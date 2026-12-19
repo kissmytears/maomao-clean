@@ -168,7 +168,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     ["信", "mail"], ["朋友圈", "aperture"], ["日历", "calendar-days"], ["小说", "book-open"],
     ["API", "key-round"], ["相册", "image"], ["音乐", "music"], ["心情", "heart"],
     ["外观", "palette"], ["钱包", "wallet"], ["提示词", "file-text"], ["世界书", "book"],
-    ["联系人设定", "user-round-cog"], ["MCP", "blocks"], ["仓库", "archive"], ["生活", "shopping-bag"],
+    ["名片", "id-card"], ["MCP", "blocks"], ["仓库", "archive"], ["生活", "shopping-bag"],
     ["心迹", "eye"], ["IF线", "git-branch"], ["夜航船", "ship"]
   ];
   const DOCK = [
@@ -178,7 +178,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   const PAGE3_APPS = [["API", "key-round"], ["外观", "palette"], ["小说", "book-open"], ["心情", "heart"]];
   const COLS = 4, ROWS = 6;
   let PAGES = 3;
-  const LAYOUT_KEY = "maomao-clean-layout-v5";
+  const LAYOUT_KEY = "maomao-clean-layout-v6";
 
   const viewport = document.getElementById("viewport");
   const track = document.getElementById("track");
@@ -249,6 +249,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     b.addEventListener("click", () => {
       if (editing || suppressClick || lpFired) return;
       if (name === "设置") { location.href = "setting/"; return; }
+      if (name === "名片") { location.href = "card/"; return; }
       showSheet(name, icon);
     });
     items.push(b);
