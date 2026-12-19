@@ -19,7 +19,7 @@
   /* 桌面分页：只能左右滑 */
   .pages {
     flex:1; display:flex; overflow-x:auto; overflow-y:hidden;
-    scroll-snap-type:x mandatory; scrollbar-width:none;
+    scrollbar-width:none;
   }
   .pages::-webkit-scrollbar { display:none; }
   .page {
@@ -75,7 +75,7 @@
   /* 应用占位 */
   .sheet-mask {
     position:fixed; inset:0; background:rgba(255,255,255,.6);
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    
     display:none; align-items:flex-end; z-index:10;
   }
   .sheet-mask.show { display:flex; }
@@ -99,7 +99,7 @@
   /* 长按挪动 */
   body.editing .app { touch-action:none; }
   body.editing .pages { overflow-x:hidden; }
-  body.editing .app .tile { animation:jiggle .28s ease-in-out infinite alternate; }
+  body.editing .app .tile { outline:1px dashed rgba(0,0,0,.18); outline-offset:3px; }
   body.editing .app:nth-child(even) .tile { animation-delay:.14s; }
   @keyframes jiggle { from { transform:rotate(-1.6deg); } to { transform:rotate(1.6deg); } }
   .app.dragging { position:relative; z-index:30; pointer-events:none; }
@@ -108,7 +108,7 @@
     position:fixed; top:calc(env(safe-area-inset-top, 0px) + 14px); right:18px; z-index:40;
     border:0; border-radius:999px; padding:8px 18px; font:inherit; font-size:14px; font-weight:600;
     background:rgba(255,255,255,.82); color:#26262b; box-shadow:0 6px 22px rgba(0,0,0,.10);
-    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    
     opacity:0; pointer-events:none; transition:opacity .2s;
   }
   body.editing .edit-done { opacity:1; pointer-events:auto; }
@@ -281,7 +281,10 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     }
     if (!dragEl) return;
     e.preventDefault();
-    dragEl.style.transform = `translate(${e.clientX - startX}px, ${e.clientY - startY}px)`;
+    dragEl.style.transform = `translate3d(${e.clientX - startX}px, ${e.clientY - startY}px, 0)`;
+    const nowT = performance.now();
+    if (nowT - (dragEl._lastCheck || 0) < 90) return;
+    dragEl._lastCheck = nowT;
     const under = document.elementFromPoint(e.clientX, e.clientY);
     const target = under && under.closest(".page > *, .dock > *");
     if (target && target !== dragEl) {
