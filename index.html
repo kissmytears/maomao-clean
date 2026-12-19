@@ -16,14 +16,17 @@
     padding-top:calc(env(safe-area-inset-top, 0px) + 28px);
     padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 18px);
   }
-  /* 桌面分页：只能左右滑 */
-  .pages {
-    flex:1; display:flex; overflow-x:auto; overflow-y:hidden;
-    scrollbar-width:none;
+  /* 桌面分页：照旧 PWA 手动翻页（track transform），只能左右滑 */
+  .viewport {
+    flex:1; overflow:hidden; touch-action:pan-y; cursor:grab;
   }
-  .pages::-webkit-scrollbar { display:none; }
+  .viewport.dragging { cursor:grabbing; }
+  .track {
+    display:flex; height:100%; will-change:transform;
+  }
+  .track.settling { transition:transform .46s cubic-bezier(.22,1,.36,1); }
   .page {
-    flex:0 0 100%; scroll-snap-align:start;
+    flex:0 0 100%; height:100%;
     padding:10px 20px 0;
     display:grid; grid-template-columns:repeat(4, 1fr);
     grid-template-rows:repeat(6, 1fr);
@@ -76,7 +79,7 @@
   .sheet-mask {
     position:fixed; inset:0; background:rgba(255,255,255,.6);
     
-    display:none; align-items:flex-end; z-index:10;
+    display:none; align-items:flex-end; z-index:80;
   }
   .sheet-mask.show { display:flex; }
   .sheet {
@@ -96,30 +99,38 @@
   .sheet h2 { font-size:19px; font-weight:600; margin-bottom:8px; }
   .sheet p { font-size:14px; color:#8e8e93; }
 
-  /* 长按挪动 */
-  body.editing .app { touch-action:none; }
-  body.editing .pages { overflow-x:hidden; }
-  body.editing .app .tile { outline:1px dashed rgba(0,0,0,.18); outline-offset:3px; }
-  body.editing .app:nth-child(even) .tile { animation-delay:.14s; }
-  @keyframes jiggle { from { transform:rotate(-1.6deg); } to { transform:rotate(1.6deg); } }
-  .app.dragging { position:relative; z-index:30; pointer-events:none; }
-  .app.dragging .tile { animation:none; transform:scale(1.12); box-shadow:0 14px 34px rgba(0,0,0,.16); }
-  .edit-done {
-    position:fixed; top:calc(env(safe-area-inset-top, 0px) + 14px); right:18px; z-index:40;
-    border:0; border-radius:999px; padding:8px 18px; font:inherit; font-size:14px; font-weight:600;
-    background:rgba(255,255,255,.82); color:#26262b; box-shadow:0 6px 22px rgba(0,0,0,.10);
-    
-    opacity:0; pointer-events:none; transition:opacity .2s;
-  }
-  body.editing .edit-done { opacity:1; pointer-events:auto; }
+  /* 整理桌面：照旧 PWA 编辑系统——抖动、拖影、编辑栏 */
+  @keyframes jig { 0% { transform:rotate(-1.8deg); } 50% { transform:rotate(1.8deg); } 100% { transform:rotate(-1.8deg); } }
+  body.editing .page .app .tile, body.editing .dock .app .tile { animation:jig .3s ease-in-out infinite; }
+  body.editing .page .app:nth-child(2n) .tile, body.editing .dock .app:nth-child(2n) .tile { animation-delay:-.15s; }
+  body.editing .slot { border:1px dashed rgba(0,0,0,.16); border-radius:24px; }
+  .drag-src { opacity:.25; }
+  .drag-ghost { position:fixed; z-index:60; pointer-events:none; margin:0; opacity:.95; will-change:transform; }
+  .drag-ghost .tile { animation:none !important; transform:scale(1.08); box-shadow:0 14px 34px rgba(0,0,0,.16); }
+  body.editing .track, .page .app, .page .slot, .dock .app { touch-action:none; -webkit-touch-callout:none; }
+  .edit-bar { position:fixed; z-index:70; top:calc(env(safe-area-inset-top, 0px) + 14px); left:18px; right:18px;
+    display:flex; justify-content:space-between; align-items:center; pointer-events:none;
+    opacity:0; visibility:hidden; transform:translateY(-10px);
+    transition:opacity .24s ease, transform .3s cubic-bezier(.22,1,.36,1), visibility .24s; }
+  body.editing .edit-bar { opacity:1; transform:none; visibility:visible; }
+  .edit-bar button { pointer-events:none; border:0; cursor:pointer; font:inherit;
+    min-width:76px; height:42px; padding:0 20px; border-radius:99px;
+    background:rgba(128,128,132,.82); color:#fff; font-size:15px; font-weight:500; letter-spacing:.08em;
+    box-shadow:0 8px 22px rgba(70,58,64,.22); }
+  body.editing .edit-bar button { pointer-events:auto; }
+  .edit-bar button:active { transform:scale(.95); }
 </style>
 </head>
 <body>
 
-<button class="edit-done" id="editDone" type="button">完成</button>
-<main class="pages" id="pages"></main>
+<main class="viewport" id="viewport"><div class="track" id="track"></div></main>
 <nav class="dots" id="dots"></nav>
 <footer class="dock" id="dock"></footer>
+<div class="edit-bar" id="editBar" aria-label="整理桌面">
+  <button type="button" id="editAdd">添加</button>
+  <button type="button" id="editCust">装扮</button>
+  <button type="button" id="editDone">完成</button>
+</div>
 
 <div class="sheet-mask" id="mask">
   <div class="sheet">
@@ -157,174 +168,429 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   const DOCK = [
     ["聊天", "message-circle"], ["记忆", "moon"], ["日记", "notebook-pen"], ["设置", "sliders-horizontal"]
   ];
-  const PER_PAGE = 24;
+  const HOME_APPS = [["信", "mail"], ["朋友圈", "aperture"], ["相册", "image"], ["音乐", "music"]];
+  const PAGE3_APPS = [["API", "key-round"], ["外观", "palette"], ["小说", "book-open"], ["心情", "heart"]];
+  const COLS = 4, ROWS = 6;
+  let PAGES = 3;
+  const LAYOUT_KEY = "maomao-clean-layout-v2";
 
-  const pagesEl = document.getElementById("pages");
+  const viewport = document.getElementById("viewport");
+  const track = document.getElementById("track");
   const dotsEl = document.getElementById("dots");
+  const dock = document.getElementById("dock");
   const mask = document.getElementById("mask");
 
-  function appButton(name, icon) {
+  let page = 0, editing = false, suppressClick = false, lpFired = false, holdPending = false, itemDrag = null;
+
+  function showSheet(name, icon) {
+    document.getElementById("sheetName").textContent = name;
+    document.getElementById("sheetTile").innerHTML = '<i data-lucide="' + icon + '"></i>';
+    lucide.createIcons();
+    mask.classList.add("show");
+  }
+  mask.addEventListener("click", () => mask.classList.remove("show"));
+
+  /* ---------- 物件与格子坐标（照旧版 dataset p/r/c + span） ---------- */
+  const items = [];           // 全部桌面/底栏物件
+  const pageEls = [];
+  const dots = [];
+  function makePage() {
+    const idx = pageEls.length;
+    const pg = document.createElement("section");
+    pg.className = "page";
+    track.appendChild(pg);
+    pageEls.push(pg);
+    const d = document.createElement("i");
+    d.addEventListener("click", () => { if (!editing) go(idx); });
+    dotsEl.appendChild(d);
+    dots.push(d);
+    PAGES = pageEls.length;
+  }
+  for (let i = 0; i < 3; i++) makePage();
+  function appendPage() { makePage(); paintDots(); }
+
+  function place(el) {
+    if (el.dataset.dock !== undefined && el.dataset.dock !== "") {
+      el.style.gridColumn = (+el.dataset.dock + 1) + " / span 1";
+      el.style.gridRow = "";
+      if (el.parentNode !== dock) dock.appendChild(el);
+    } else {
+      el.style.gridColumn = (+el.dataset.c + 1) + " / span " + el.dataset.w;
+      el.style.gridRow = (+el.dataset.r + 1) + " / span " + el.dataset.h;
+      const pg = pageEls[+el.dataset.p];
+      if (el.parentNode !== pg) pg.appendChild(el);
+    }
+  }
+  function putAt(el, p, r, c) {
+    delete el.dataset.dock;
+    el.dataset.p = p; el.dataset.r = r; el.dataset.c = c;
+    place(el);
+  }
+  function putDock(el, idx) {
+    el.dataset.dock = idx;
+    place(el);
+  }
+  function appButton(key, name, icon, w, h) {
     const b = document.createElement("button");
     b.className = "app";
+    b.dataset.key = key; b.dataset.app = name; b.dataset.w = w || 1; b.dataset.h = h || 1;
     b.innerHTML = '<span class="tile"><i data-lucide="' + icon + '"></i></span><span class="name">' + name + "</span>";
     b.addEventListener("click", () => {
+      if (editing || suppressClick || lpFired) return;
       if (name === "设置") { location.href = "setting/"; return; }
-      document.getElementById("sheetName").textContent = name;
-      document.getElementById("sheetTile").innerHTML = '<i data-lucide="' + icon + '"></i>';
-      lucide.createIcons();
-      mask.classList.add("show");
+      showSheet(name, icon);
     });
+    items.push(b);
     return b;
   }
-
-  // 一页 4×6（不算底栏）：只摆 4 个应用，剩下全是小组件
-  const HOME_APPS = [["信", "mail"], ["朋友圈", "aperture"], ["相册", "image"], ["音乐", "music"]];
-  function widget(cls) {
-    const w = document.createElement("div");
-    w.className = "slot " + cls;
-    w.setAttribute("aria-hidden", "true");
-    return w;
+  function slotEl(key, cls, w, h) {
+    const el = document.createElement("div");
+    el.className = "slot " + cls;
+    el.dataset.key = key; el.dataset.w = w; el.dataset.h = h;
+    el.setAttribute("aria-hidden", "true");
+    items.push(el);
+    return el;
   }
-  const page = document.createElement("section");
-  page.className = "page";
-  const now = new Date();
-  const week = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"][now.getDay()];
-  page.appendChild(widget("hero", "Today", (now.getMonth()+1) + "月" + now.getDate() + "日 · " + week, "先看今天，在一起"));
-  HOME_APPS.forEach(([n, i]) => page.appendChild(appButton(n, i)));
-  page.appendChild(widget("half", "Music", "音乐", "哥哥陪宝宝听歌"));
-  page.appendChild(widget("half", "Memory", "记忆", "他记得的事"));
-  page.appendChild(widget("wide", "Diary", "今天也想和宝宝说话", "日记小组件占位"));
-  pagesEl.appendChild(page);
-  dotsEl.appendChild(document.createElement("i"));
-  // 第二页：全部应用占位，同样 4×6
-  const page2 = document.createElement("section");
-  page2.className = "page";
-  APPS.forEach(([n, i]) => page2.appendChild(appButton(n, i)));
-  pagesEl.appendChild(page2);
-  dotsEl.appendChild(document.createElement("i"));
-  // 第三页：小组件页，同样只摆 4 个应用
-  const page3 = document.createElement("section");
-  page3.className = "page";
-  page3.appendChild(widget("hero", "Photo", "相册", "照片小组件占位"));
-  [["API", "key-round"], ["外观", "palette"], ["小说", "book-open"], ["心情", "heart"]].forEach(([n, i]) => page3.appendChild(appButton(n, i)));
-  page3.appendChild(widget("half", "Calendar", "日历", "日程小组件占位"));
-  page3.appendChild(widget("half", "Letter", "信箱", "新信小组件占位"));
-  page3.appendChild(widget("wide", "Us", "哥哥和宝宝", "Us 小组件占位"));
-  pagesEl.appendChild(page3);
-  dotsEl.appendChild(document.createElement("i"));
-  DOCK.forEach(([n, i]) => document.getElementById("dock").appendChild(appButton(n, i)));
-
-  const dots = [...dotsEl.children];
-  function syncDots() {
-    const idx = Math.round(pagesEl.scrollLeft / pagesEl.clientWidth);
-    dots.forEach((d, i) => d.classList.toggle("on", i === idx));
+  /* 默认布局：第一页 4 应用 + 装饰空位占满 4×6，第二页全部应用，第三页同第一页 */
+  function defaultLayout() {
+    putAt(slotEl("p0-slot-hero", "hero", 4, 2), 0, 0, 0);
+    HOME_APPS.forEach(([n, i], k) => putAt(appButton("p0-app-" + n, n, i), 0, 2, k));
+    putAt(slotEl("p0-slot-half-a", "half", 2, 2), 0, 3, 0);
+    putAt(slotEl("p0-slot-half-b", "half", 2, 2), 0, 3, 2);
+    putAt(slotEl("p0-slot-wide", "wide", 4, 1), 0, 5, 0);
+    APPS.forEach(([n, i], k) => putAt(appButton("p1-app-" + n, n, i), 1, Math.floor(k / 4), k % 4));
+    putAt(slotEl("p2-slot-hero", "hero", 4, 2), 2, 0, 0);
+    PAGE3_APPS.forEach(([n, i], k) => putAt(appButton("p2-app-" + n, n, i), 2, 2, k));
+    putAt(slotEl("p2-slot-half-a", "half", 2, 2), 2, 3, 0);
+    putAt(slotEl("p2-slot-half-b", "half", 2, 2), 2, 3, 2);
+    putAt(slotEl("p2-slot-wide", "wide", 4, 1), 2, 5, 0);
+    DOCK.forEach(([n, i], k) => putDock(appButton("dock-app-" + n, n, i), k));
   }
-  pagesEl.addEventListener("scroll", syncDots, { passive: true });
-  syncDots();
+  defaultLayout();
 
-  mask.addEventListener("click", () => mask.classList.remove("show"));
-  lucide.createIcons();
+  /* ---------- 占用与找空位 ---------- */
+  const sizeOf = el => [+el.dataset.w, +el.dataset.h];
+  const onDesk = el => el.dataset.dock === undefined || el.dataset.dock === "";
+  function overlaps(aP, aR, aC, aW, aH, b) {
+    if (!onDesk(b) || +b.dataset.p !== aP) return false;
+    const [bw, bh] = sizeOf(b);
+    return aR < +b.dataset.r + bh && aR + aH > +b.dataset.r &&
+           aC < +b.dataset.c + bw && aC + aW > +b.dataset.c;
+  }
+  function okSpot(p, r, c, w, h, exclude) {
+    if (p < 0 || p >= PAGES || r < 0 || c < 0 || r + h > ROWS || c + w > COLS) return false;
+    return !items.some(el => el !== exclude && overlaps(p, r, c, w, h, el));
+  }
+  function findSpot(w, h, exclude, preferPage) {
+    const order = [preferPage, 0, 1, 2].filter((v, i, a) => v !== undefined && a.indexOf(v) === i);
+    for (const p of order)
+      for (let r = 0; r + h <= ROWS; r++)
+        for (let c = 0; c + w <= COLS; c++)
+          if (okSpot(p, r, c, w, h, exclude)) return [p, r, c];
+    /* 照旧版：实在塞不下就新开一页放 */
+    appendPage();
+    return [PAGES - 1, 0, 0];
+  }
+  function snapshot() {
+    return items.map(el => [el, el.dataset.p, el.dataset.r, el.dataset.c, el.dataset.dock]);
+  }
+  function restore(snap) {
+    snap.forEach(([el, p, r, c, dk]) => {
+      if (dk !== undefined && dk !== "") putDock(el, +dk); else putAt(el, +p, +r, +c);
+    });
+  }
 
-  /* 长按进整理模式，拖动换位（桌面与底栏都能挪），位置存本机 */
-  const containers = () => [...document.querySelectorAll(".page, .dock")];
-  const sig = el => el.classList.contains("app") ? "app:" + el.querySelector(".name").textContent : "slot:" + [...el.classList].filter(c => c !== "slot").join(" ");
+  /* ---------- 布局存取 ---------- */
   function saveLayout() {
-    try { localStorage.setItem("maomao-clean-layout", JSON.stringify(containers().map(c => [...c.children].map(sig)))); } catch (e) {}
+    const L = {};
+    items.forEach(el => {
+      L[el.dataset.key] = onDesk(el)
+        ? [+el.dataset.p, +el.dataset.r, +el.dataset.c]
+        : ["dock", +el.dataset.dock];
+    });
+    try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(L)); } catch (e) {}
   }
   function restoreLayout() {
-    let saved;
-    try { saved = JSON.parse(localStorage.getItem("maomao-clean-layout") || "null"); } catch (e) {}
-    if (!Array.isArray(saved)) return;
-    const pool = containers().flatMap(c => [...c.children]);
-    const used = new Set();
-    const take = key => pool.find(el => !used.has(el) && sig(el) === key && used.add(el));
-    const plan = saved.map(list => list.map(take));
-    if (plan.flat().some(el => !el) || used.size !== pool.length) return;
-    containers().forEach((c, i) => plan[i].forEach(el => c.appendChild(el)));
+    let L;
+    try { L = JSON.parse(localStorage.getItem(LAYOUT_KEY) || "null"); } catch (e) {}
+    if (!L || typeof L !== "object") return;
+    const maxP = Math.max(2, ...Object.values(L).filter(v => Array.isArray(v) && v[0] !== "dock").map(v => +v[0] || 0));
+    if (maxP > 5) return;
+    while (PAGES <= maxP) appendPage();
+    const snap = snapshot();
+    const dockIdx = new Set();
+    for (const el of items) {
+      const v = L[el.dataset.key];
+      if (!Array.isArray(v)) { restore(snap); return; }
+      if (v[0] === "dock") {
+        if (!el.classList.contains("app") || !(v[1] >= 0 && v[1] < 4) || dockIdx.has(v[1])) { restore(snap); return; }
+        dockIdx.add(v[1]); putDock(el, v[1]);
+      } else {
+        const [w, h] = sizeOf(el);
+        if (!(v[0] >= 0 && v[0] < PAGES && v[1] >= 0 && v[1] + h <= ROWS && v[2] >= 0 && v[2] + w <= COLS)) { restore(snap); return; }
+        putAt(el, v[0], v[1], v[2]);
+      }
+    }
+    /* 校验不重叠，重叠就回默认 */
+    for (const el of items) {
+      if (!onDesk(el)) continue;
+      const [w, h] = sizeOf(el);
+      if (items.some(o => o !== el && overlaps(+el.dataset.p, +el.dataset.r, +el.dataset.c, w, h, o))) { restore(snap); return; }
+    }
   }
   restoreLayout();
+  lucide.createIcons();
 
-  let editing = false, dragEl = null, startX = 0, startY = 0, pressTimer = null, moved = false, swipe = null, edgeTimer = null, edgeSide = 0;
-  const setEditing = on => { editing = on; document.body.classList.toggle("editing", on); };
-  document.getElementById("editDone").addEventListener("click", () => setEditing(false));
-
-  function swap(a, b) {
-    const pa = a.parentNode, pb = b.parentNode;
-    const na = a.nextSibling, nb = b.nextSibling;
-    if (na === b) { pa.insertBefore(b, a); return; }
-    if (nb === a) { pb.insertBefore(a, b); return; }
-    pa.insertBefore(b, na); pb.insertBefore(a, nb);
+  /* ---------- 整页滑动翻页（照旧版） ---------- */
+  function paintDots() { dots.forEach((d, i) => d.classList.toggle("on", i === page)); }
+  function placeTrack(extra) {
+    track.style.transform = "translateX(calc(" + (-page * 100) + "% + " + (extra || 0) + "px))";
   }
-  document.addEventListener("pointerdown", e => {
-    const app = e.target.closest(".app");
-    if (!app) return;
-    startX = e.clientX; startY = e.clientY; moved = false;
-    swipe = editing ? null : { x: e.clientX, left: pagesEl.scrollLeft, on: false };
-    const begin = () => {
-      setEditing(true);
-      dragEl = app; moved = true;
-      app.classList.add("dragging");
-      app.style.transform = "translate(0px,0px)";
-      if (navigator.vibrate) navigator.vibrate(12);
-    };
-    if (editing) { pressTimer = setTimeout(begin, 120); }
-    else { pressTimer = setTimeout(begin, 380); }
+  function go(i) {
+    page = Math.max(0, Math.min(PAGES - 1, i));
+    track.classList.add("settling");
+    placeTrack(0);
+    paintDots();
+  }
+  placeTrack(0); paintDots();
+
+  let swipe = null;
+  viewport.addEventListener("pointerdown", e => {
+    swipe = { x: e.clientX, y: e.clientY, dx: 0, t: Date.now(), id: e.pointerId, locked: false };
+    track.classList.remove("settling");
   });
-  document.addEventListener("pointermove", e => {
-    if (pressTimer && Math.hypot(e.clientX - startX, e.clientY - startY) > 10 && !dragEl) {
-      clearTimeout(pressTimer); pressTimer = null;
+  viewport.addEventListener("pointermove", e => {
+    if (!swipe || e.pointerId !== swipe.id) return;
+    if (itemDrag || holdPending) return;
+    const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+    if (!swipe.locked) {
+      if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+      if (Math.abs(dy) > Math.abs(dx) * 1.4) { swipe = null; return; }
+      swipe.locked = true;
+      viewport.classList.add("dragging");
+      try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
     }
-    if (swipe && !dragEl && Math.abs(e.clientX - swipe.x) > 10) {
-      swipe.on = true;
-      pagesEl.scrollLeft = swipe.left - (e.clientX - swipe.x);
+    swipe.dx = dx;
+    let shown = dx;
+    if ((page === 0 && dx > 0) || (page === PAGES - 1 && dx < 0)) shown = dx * 0.32;
+    placeTrack(shown);
+  });
+  function endSwipe() {
+    if (!swipe) return;
+    const dx = swipe.dx, dt = Math.max(1, Date.now() - swipe.t), wasLocked = swipe.locked;
+    swipe = null;
+    viewport.classList.remove("dragging");
+    if (!wasLocked) return;
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 80);
+    const flick = Math.abs(dx) / dt > 0.45 && Math.abs(dx) > 24;
+    if (dx < -58 || (flick && dx < 0)) go(page + 1);
+    else if (dx > 58 || (flick && dx > 0)) go(page - 1);
+    else go(page);
+  }
+  viewport.addEventListener("pointerup", endSwipe);
+  viewport.addEventListener("pointercancel", endSwipe);
+
+  /* ---------- 整理模式（照旧版） ---------- */
+  function enterEdit() {
+    if (editing) return;
+    editing = true;
+    document.body.classList.add("editing");
+    if (navigator.vibrate) navigator.vibrate(15);
+  }
+  function exitEdit() {
+    if (!editing) return;
+    editing = false;
+    document.body.classList.remove("editing");
+    /* 拖空了的尾页收掉（照旧版，至少留三页） */
+    while (PAGES > 3 && !items.some(el => onDesk(el) && +el.dataset.p === PAGES - 1)) {
+      track.removeChild(pageEls.pop());
+      dotsEl.removeChild(dots.pop());
+      PAGES = pageEls.length;
+    }
+    if (page > PAGES - 1) go(PAGES - 1);
+    paintDots();
+  }
+  document.getElementById("editDone").addEventListener("click", exitEdit);
+  document.getElementById("editAdd").addEventListener("click", () => showSheet("添加", "plus"));
+  document.getElementById("editCust").addEventListener("click", () => showSheet("装扮", "palette"));
+
+  function cellAt(x, y) {
+    const g = pageEls[page].getBoundingClientRect();
+    const left = g.left + 20, top = g.top + 10, w = g.width - 40, h = g.height - 10;
+    const cw = (w - (COLS - 1) * 10) / COLS, ch = (h - (ROWS - 1) * 12) / ROWS;
+    return [Math.floor((x - left) / (cw + 10)), Math.floor((y - top) / (ch + 12)), cw, ch];
+  }
+  function startItemDrag(el, x, y) {
+    const r = el.getBoundingClientRect(), sz = sizeOf(el);
+    const cell = cellAt(r.left + 2, r.top + 2);
+    const ghost = el.cloneNode(true);
+    ghost.classList.add("drag-ghost");
+    ghost.style.width = r.width + "px";
+    ghost.style.height = r.height + "px";
+    ghost.style.left = r.left + "px";
+    ghost.style.top = r.top + "px";
+    document.body.appendChild(ghost);
+    el.classList.add("drag-src");
+    itemDrag = { el, ghost, sx: x, sy: y,
+      gx: Math.min(sz[0] - 1, Math.max(0, Math.floor((x - r.left) / cell[2]))),
+      gy: Math.min(sz[1] - 1, Math.max(0, Math.floor((y - r.top) / cell[3]))),
+      edge: null, edgeT: 0 };
+  }
+  function moveItemDrag(x, y) {
+    const d = itemDrag; if (!d) return;
+    d.ghost.style.transform = "translate3d(" + (x - d.sx) + "px," + (y - d.sy) + "px,0)";
+    const dr = dock.getBoundingClientRect();
+    const side = y > dr.top - 18 ? 0 : x < 26 ? -1 : x > innerWidth - 26 ? 1 : 0;
+    if (side !== d.edge) { d.edge = side; clearTimeout(d.edgeT); d.edgeT = 0; }
+    if (side && !d.edgeT) d.edgeT = setTimeout(() => {
+      d.edgeT = 0;
+      if (side > 0 && page === PAGES - 1) appendPage();
+      go(page + side);
+      d.edge = null;
+    }, 550);
+  }
+  function dockItems() {
+    return items.filter(el => !onDesk(el)).sort((a, b) => +a.dataset.dock - +b.dataset.dock);
+  }
+  function dropItem(x, y) {
+    const d = itemDrag; itemDrag = null; if (!d) return;
+    clearTimeout(d.edgeT);
+    d.ghost.remove();
+    d.el.classList.remove("drag-src");
+    const el = d.el, sz = sizeOf(el);
+    const snap = snapshot();
+    const fail = () => restore(snap);
+
+    const dr = dock.getBoundingClientRect();
+    const overDock = el.classList.contains("app") &&
+      x >= dr.left - 8 && x <= dr.right + 8 && y >= dr.top - 18 && y <= dr.bottom + 18;
+    const fromDock = !onDesk(el);
+
+    if (overDock) {
+      const idx = Math.max(0, Math.min(3, Math.floor((x - dr.left) / dr.width * 4)));
+      const list = dockItems();
+      if (fromDock) {
+        const cur = list.indexOf(el);
+        list.splice(cur, 1);
+        list.splice(Math.min(idx, list.length), 0, el);
+        list.forEach((a, i) => putDock(a, i));
+      } else if (list.length < 4) {
+        list.splice(Math.min(idx, list.length), 0, el);
+        list.forEach((a, i) => putDock(a, i));
+      } else {
+        const other = list[idx];
+        const op = +el.dataset.p, or = +el.dataset.r, oc = +el.dataset.c;
+        putDock(el, idx);
+        putAt(other, op, or, oc);
+      }
+      saveLayout();
       return;
     }
-    if (!dragEl) return;
-    e.preventDefault();
-    const side = e.clientX < 28 ? -1 : e.clientX > innerWidth - 28 ? 1 : 0;
-    if (side !== edgeSide) {
-      edgeSide = side; clearTimeout(edgeTimer); edgeTimer = null;
-      if (side) edgeTimer = setTimeout(() => {
-        const cur = Math.round(pagesEl.scrollLeft / pagesEl.clientWidth);
-        const nxt = Math.max(0, Math.min(2, cur + side));
-        pagesEl.scrollTo({ left: nxt * pagesEl.clientWidth, behavior: "smooth" });
-        edgeSide = 0;
-      }, 500);
-    }
-    dragEl.style.transform = `translate3d(${e.clientX - startX}px, ${e.clientY - startY}px, 0)`;
-    const nowT = performance.now();
-    if (nowT - (dragEl._lastCheck || 0) < 90) return;
-    dragEl._lastCheck = nowT;
-    const under = document.elementFromPoint(e.clientX, e.clientY);
-    const target = under && under.closest(".page > *, .dock > *");
-    if (target && target !== dragEl) {
-      const r = dragEl.getBoundingClientRect();
-      swap(dragEl, target);
-      const r2 = dragEl.getBoundingClientRect();
-      startX += r2.left - r.left; startY += r2.top - r.top;
-      dragEl.style.transform = `translate(${e.clientX - startX}px, ${e.clientY - startY}px)`;
-    }
-  }, { passive: false });
-  const endDrag = () => {
-    clearTimeout(pressTimer); pressTimer = null;
-    if (swipe && swipe.on) {
-      const idx = Math.max(0, Math.min(2, Math.round(pagesEl.scrollLeft / pagesEl.clientWidth)));
-      pagesEl.scrollTo({ left: idx * pagesEl.clientWidth, behavior: "smooth" });
-    }
-    swipe = null, edgeTimer = null, edgeSide = 0;
-    if (dragEl) {
-      dragEl.classList.remove("dragging");
-      dragEl.style.transform = "";
-      dragEl = null;
+
+    const cell = cellAt(x, y);
+    const p = page;
+    const c = Math.max(0, Math.min(COLS - sz[0], cell[0] - d.gx));
+    const r = Math.max(0, Math.min(ROWS - sz[1], cell[1] - d.gy));
+
+    if (fromDock) {
+      const occupants = items.filter(a => a !== el && overlaps(p, r, c, sz[0], sz[1], a));
+      if (!occupants.length) {
+        putAt(el, p, r, c);
+        dockItems().forEach((a, i) => putDock(a, i));
+      } else if (occupants.length === 1 && occupants[0].classList.contains("app")) {
+        const idx = +el.dataset.dock;
+        putAt(el, p, r, c);
+        putDock(occupants[0], idx);
+      } else {
+        const f = findSpot(sz[0], sz[1], el, p);
+        if (!f) { fail(); return; }
+        putAt(el, f[0], f[1], f[2]);
+        dockItems().forEach((a, i) => putDock(a, i));
+      }
       saveLayout();
+      return;
     }
-  };
-  document.addEventListener("contextmenu", e => { if (e.target.closest(".app")) e.preventDefault(); });
-  document.addEventListener("pointerup", endDrag);
-  document.addEventListener("pointercancel", endDrag);
-  document.addEventListener("click", e => {
-    if (editing && e.target.closest(".app")) { e.preventDefault(); e.stopPropagation(); }
-  }, true);
+
+    const op = +el.dataset.p, or = +el.dataset.r, oc = +el.dataset.c;
+    if (p === op && r === or && c === oc) return;
+    const occupants = items.filter(a => a !== el && overlaps(p, r, c, sz[0], sz[1], a));
+    putAt(el, p, r, c);
+    for (const a of occupants) {
+      const [aw, ah] = sizeOf(a);
+      let placed = false;
+      /* 先塞回拖走后空出的位置（照旧版），再找最近空位 */
+      for (let rr = or; rr + ah <= or + sz[1] && !placed; rr++)
+        for (let cc = oc; cc + aw <= oc + sz[0] && !placed; cc++)
+          if (okSpot(op, rr, cc, aw, ah, a)) { putAt(a, op, rr, cc); placed = true; }
+      if (!placed) {
+        const f = findSpot(aw, ah, a, p);
+        if (f) { putAt(a, f[0], f[1], f[2]); placed = true; }
+      }
+      if (!placed) { fail(); return; }
+    }
+    saveLayout();
+  }
+
+  /* 长按进整理（500ms）；整理中按住拖；手指先动则交还翻页（照旧版） */
+  (function () {
+    let t = null, sx = 0, sy = 0, target = null, pid = null;
+    [track, dock].forEach(root => {
+      root.addEventListener("pointerdown", e => {
+        const el = e.target.closest(".app, .slot");
+        if (!el) return;
+        target = el; sx = e.clientX; sy = e.clientY; pid = e.pointerId;
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        holdPending = true;
+        if (!editing) {
+          t = setTimeout(() => {
+            t = null;
+            enterEdit();
+            lpFired = true;
+            suppressClick = true;
+            setTimeout(() => { suppressClick = false; lpFired = false; }, 600);
+          }, 500);
+        }
+      });
+      root.addEventListener("contextmenu", e => {
+        if (e.target.closest(".app, .slot")) e.preventDefault();
+      });
+    });
+    window.addEventListener("pointermove", e => {
+      if (e.pointerId !== pid) return;
+      if (itemDrag) { e.preventDefault(); moveItemDrag(e.clientX, e.clientY); return; }
+      if (!target) return;
+      const far = Math.abs(e.clientX - sx) > 14 || Math.abs(e.clientY - sy) > 14;
+      if (!far) return;
+      if (editing) {
+        startItemDrag(target, sx, sy);
+        moveItemDrag(e.clientX, e.clientY);
+        target = null;
+        return;
+      }
+      clearTimeout(t); t = null; target = null; holdPending = false;
+    }, { passive: false });
+    function up(e) {
+      if (e.pointerId !== pid) return;
+      clearTimeout(t); t = null;
+      if (itemDrag) {
+        dropItem(e.clientX, e.clientY);
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 80);
+      }
+      target = null; holdPending = false; pid = null;
+    }
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+  })();
+
+  /* 点空白处停止抖动（照旧版） */
+  viewport.addEventListener("click", e => {
+    if (editing && !suppressClick && !e.target.closest(".app, .slot")) exitEdit();
+  });
+  dock.addEventListener("click", e => {
+    if (editing && !e.target.closest(".app")) exitEdit();
+  });
 </script>
 </body>
 </html>
