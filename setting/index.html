@@ -109,7 +109,7 @@
       @keyframes view-in { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
       @keyframes view-back { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
       @media (prefers-reduced-motion: reduce) {
-        .view.active, .duo-heart, .duo-line .ecg-pulse { animation: none; }
+        .view.active,
         * { transition: none !important; }
       }
 
@@ -135,13 +135,17 @@
       /* ===== 双人头像：头像是页面入口，上下文字可改 ===== */
       .duo { padding: 32px 10px 4px; text-align: center; }
       .duo-top { font-size: 13px; color: var(--ink-2); letter-spacing: 0.08em; margin-bottom: 14px; outline: none; }
-      .duo-row { display: flex; align-items: center; justify-content: center; }
-      .duo-person.me { margin-left: -20px; position: relative; z-index: 2; }
-      .duo-person.him { position: relative; z-index: 1; }
+      .duo-row { display: flex; align-items: flex-start; justify-content: center; gap: 18px; cursor: pointer; }
+      .duo-island { min-height: 22px; font-size: 12px; letter-spacing:.12em; color:#a87b8d; margin-bottom:10px; animation: island-float 3.2s ease-in-out infinite; }
+      @keyframes island-float { 0%,100%{transform:translateY(0);opacity:.75} 50%{transform:translateY(-3px);opacity:1} }
+      .duo-mid { align-self:center; width:86px; display:flex; flex-direction:column; align-items:center; }
+      .duo-sign { margin-top:8px; font-size:12.5px; color:var(--ink-2); }
+      .duo-person.me { position: relative; }
+      .duo-person.him { position: relative; }
       .duo-person { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; transition: transform var(--fast) var(--ease); }
       .duo-person:active { transform: scale(0.97); }
       .duo-avatar {
-        width: 96px; height: 96px; border-radius: 50%;
+        width: 84px; height: 84px; overflow:hidden; border-radius: 50%;
         background: #fff; border: 4px solid #fff;
         box-shadow: 0 10px 28px rgba(36, 54, 94, 0.14);
         display: flex; align-items: center; justify-content: center;
@@ -150,11 +154,9 @@
       .duo-names { margin-top: 6px; font-family: "Great Vibes", cursive; font-size: 42px; line-height: 1.25; color: #24365e; }
       body.dark .duo-names { color: #dbe4f5; }
       .duo-names .amp { color: #8fb0d8; font-size: 34px; padding: 0 6px; }
-      .duo-names [data-duo] { outline: none; }
-      .duo-ecg { width: 120px; margin: 10px auto 0; display: flex; flex-direction: column; align-items: center; opacity: 0.9; }
-      .duo-heart-wrap { position: relative; z-index: 1; line-height: 0; }
-      .duo-heart { width: 14px; height: 14px; display: block; fill: #e88aa0; transform-origin: center; animation: heartbeat 1.2s ease-in-out infinite; }
-      body.dark .duo-heart { fill: #f0a8bc; }
+      .duo-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+      .duo-ecg { width: 86px; margin: 0; display: flex; flex-direction: column; align-items: center; opacity: 0.9; }
+      body.dark
       @keyframes heartbeat {
         0%, 100% { transform: scale(1); }
         12% { transform: scale(1.18); }
@@ -164,7 +166,7 @@
       }
       .duo-line { width: 100%; display: block; margin-top: -7px; }
       .duo-line .ecg-base { stroke: var(--ink-3); opacity: 0.45; }
-      .duo-line .ecg-pulse { stroke: #e88aa0; stroke-dasharray: 22 78; animation: ecg-flow 1.2s linear infinite; }
+      .duo-line .ecg-pulse { stroke: #e3a9bc; stroke-dasharray: 22 78; animation: ecg-flow 1.2s linear infinite; }
       body.dark .duo-line .ecg-pulse { stroke: #f0a8bc; }
       @keyframes ecg-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
       .duo-bottom { margin-top: 2px; padding: 4px 12px; border: 0; background: none; font-family: "Playfair Display", Georgia, serif; font-size: 15px; letter-spacing: 0.18em; line-height: 1.6; color: #7d8aa5; cursor: pointer; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -391,19 +393,15 @@
           <p class="search-empty" id="searchEmpty">没有找到这一项</p>
 
           <div class="duo" id="duo">
-            <div class="duo-row">
-              <button class="duo-person him" type="button" data-nav="him" aria-label="哥哥的页面">
-                <span class="duo-avatar">他</span>
-              </button>
-              <button class="duo-person me" type="button" data-nav="me" aria-label="我的页面">
-                <span class="duo-avatar">我</span>
-              </button>
+            <div class="duo-row" id="duoRow" role="button" tabindex="0" aria-label="自定义双人头像">
+              <div class="duo-person him"><div class="duo-island" id="islandHim"></div><span class="duo-avatar" id="duoAvaHim">他</span></div>
+              <div class="duo-mid"><div class="duo-ecg" aria-hidden="true">
+              <svg class="duo-line" viewBox="0 0 96 36" fill="none" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path class="ecg-base" pathLength="100" d="M0 18h34l5-12 7 24 6-17 4 5h40"/><path class="ecg-pulse" pathLength="100" d="M0 18h34l5-12 7 24 6-17 4 5h40"/></svg>
+            </div></div>
+              <div class="duo-person me"><div class="duo-island" id="islandMe"></div><span class="duo-avatar" id="duoAvaMe">我</span></div>
             </div>
-            <div class="duo-ecg" aria-hidden="true">
-              <span class="duo-heart-wrap"><svg class="duo-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.5-10-10C.5 7 2.5 3 6.5 3c2.2 0 4 1.2 5.5 3 1.5-1.8 3.3-3 5.5-3 4 0 6 4 4.5 8-2 4.5-10 10-10 10z"/></svg></span>
-              <svg class="duo-line" viewBox="0 0 96 36" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="ecg-base" pathLength="100" d="M0 18h34l5-12 7 24 6-17 4 5h40"/><path class="ecg-pulse" pathLength="100" d="M0 18h34l5-12 7 24 6-17 4 5h40"/></svg>
-            </div>
-            <div class="duo-names"><span contenteditable="true" data-duo="name-me">Nian</span><span class="amp">&amp;</span><span contenteditable="true" data-duo="name-him">Yu</span></div>
+            <div class="duo-names"><span id="duoNameHim">Yu</span><span class="amp">&amp;</span><span id="duoNameMe">Nian</span></div>
+            <div class="duo-sign" id="duoSign"></div>
             <button class="duo-bottom" id="duoTogether" type="button">点选在一起的日子</button>
             <input class="duo-date-input" id="duoTogetherDate" type="date" aria-label="在一起的开始日期" tabindex="-1">
           </div>
@@ -572,42 +570,28 @@
           </div>
         </section>
 
+        <section class="view" id="view-duoedit" aria-label="自定义">
+          <div class="group-label small" style="margin-top:0">他的</div>
+          <div class="card">
+            <div class="form-row"><span class="form-k">头像</span><button class="pick-val" type="button" data-duo-ava="him" style="background:none;border:0;font:inherit;cursor:pointer">选图</button></div>
+            <label class="form-row"><span class="form-k">昵称</span><input data-duo-field="himName" placeholder="Yu"></label>
+            <label class="form-row"><span class="form-k">灵动岛</span><input data-duo-field="himIsland" placeholder="头像顶上的小字"></label>
+            <label class="form-row"><span class="form-k">签名</span><input data-duo-field="himSign" placeholder="写点什么"></label>
+          </div>
+          <div class="group-label small">我的</div>
+          <div class="card">
+            <div class="form-row"><span class="form-k">头像</span><button class="pick-val" type="button" data-duo-ava="me" style="background:none;border:0;font:inherit;cursor:pointer">选图</button></div>
+            <label class="form-row"><span class="form-k">昵称</span><input data-duo-field="meName" placeholder="Nian"></label>
+            <label class="form-row"><span class="form-k">灵动岛</span><input data-duo-field="meIsland" placeholder="头像顶上的小字"></label>
+            <label class="form-row"><span class="form-k">签名</span><input data-duo-field="meSign" placeholder="写点什么"></label>
+          </div>
+          <input type="file" id="duoAvaFile" accept="image/*" hidden>
+          <p class="note">改完自动保存，设置目录只显示。</p>
+        </section>
+
         <!-- ============ 子页：我的账号 ============ -->
         <section class="view" id="view-me" aria-label="我的账号">
-          <div class="me-head">
-            <button class="me-ava" type="button" aria-label="更换头像"><span class="avatar" id="meAvatar">我</span></button>
-            <div class="me-name" id="meTitle" contenteditable="true" spellcheck="false">未设置昵称</div>
-            <input type="file" id="meAvatarFile" accept="image/*" hidden>
-            <div class="me-hint">点击头像更换</div>
-          </div>
-
-          <div class="group-label small">名字</div>
-          <div class="card">
-            <label class="form-row"><span class="form-k">名字</span><input data-profile="real" placeholder="你的名字"></label>
-            <label class="form-row"><span class="form-k">昵称</span><input data-profile="call" placeholder="想被叫做"></label>
-          </div>
-          <p class="note">名字和昵称会告诉他。昵称是想被叫做，可以写好几个，用顿号隔开。</p>
-
-          <div class="group-label small">资料</div>
-          <div class="card">
-            <label class="form-row"><span class="form-k">生日</span><input data-profile="birthday" type="date"></label>
-            <div class="form-row pick-row" data-pick="mbti" role="button" tabindex="0"><span class="form-k">MBTI</span><span class="pick-val empty" data-pick-val="mbti">点选 MBTI</span></div>
-            <div class="form-row pick-row" data-pick="zodiac" role="button" tabindex="0"><span class="form-k">星座</span><span class="pick-val empty" data-pick-val="zodiac">点选星座</span></div>
-            <label class="form-row"><span class="form-k">个人签名</span><input data-profile="sub" placeholder="写点什么"></label>
-          </div>
-
-          <div class="group-label small">关于你</div>
-          <div class="card notes-card">
-            <textarea data-profile="notes" rows="5" placeholder="你是谁、在做什么、喜欢和讨厌什么、最近在忙什么……"></textarea>
-          </div>
-
-          <div class="group-label small">希望他怎么对你</div>
-          <div class="card notes-card">
-            <textarea data-profile="treat" rows="5" placeholder="说话的语气、要不要撒娇、回复长短、哪些话题别提……"></textarea>
-          </div>
-          <p class="note">这两段和名字、昵称会一起发给他，每次聊天都带着。签名、生日这些只在小猫屋里显示。</p>
-
-          <button class="reset-btn" type="button" id="resetProfile">恢复默认头像和资料</button>
+          <div class="hero"><div class="hero-title">我的名片</div><p class="hero-sub">资料搬到名片应用了。</p><p><a href="../card/" style="color:var(--blue)">打开名片</a></p></div>
         </section>
       </main>
     </div>
@@ -622,12 +606,12 @@
       (function () {
         var title = document.getElementById('topbarTitle');
         var backBtn = document.getElementById('backBtn');
-        var names = ['home', 'theme', 'bubble', 'font', 'interact', 'notifications', 'him', 'memory', 'toolbox', 'me'];
+        var names = ['home', 'theme', 'bubble', 'font', 'interact', 'notifications', 'him', 'memory', 'toolbox', 'me', 'duoedit'];
         var views = {};
         names.forEach(function (n) { views[n] = document.getElementById('view-' + n); });
         var titles = {
           home: '设置', theme: '主题', bubble: '气泡', font: '字体', interact: '交互',
-          notifications: '通知', him: '他', memory: '记忆', toolbox: '工具箱', me: '我的账号'
+          notifications: '通知', him: '他', memory: '记忆', toolbox: '工具箱', me: '我的名片', duoedit: '自定义'
         };
         var current = 'home';
         var homeScroll = 0;
@@ -700,7 +684,7 @@
         /* 我的账号：保存到本地 */
         var profile = {};
         try { profile = JSON.parse(localStorage.getItem('maomao.profile') || '{}'); } catch (e) {}
-        var meTitle = document.getElementById('meTitle');
+        var meTitle = document.getElementById('meTitle') || document.createElement('div');
         function saveProfile() { localStorage.setItem('maomao.profile', JSON.stringify(profile)); }
         function syncTitle() { meTitle.textContent = profile.call || '未设置昵称'; }
         /* 在一起天数：开始日算第 1 天，点选日期存本地 */
@@ -770,7 +754,7 @@
           meAvatar.innerHTML = url ? '<img alt="" src="' + url + '">' : '我';
         }
         if (profile.avatar) showAvatar(profile.avatar);
-        document.querySelector('.me-ava').addEventListener('click', function () { avatarFile.click(); });
+        var _meAva=document.querySelector('.me-ava'); if(_meAva) _meAva.addEventListener('click', function () { avatarFile.click(); });
         avatarFile.addEventListener('change', function () {
           var f = avatarFile.files && avatarFile.files[0];
           if (!f) return;
@@ -832,7 +816,7 @@
           });
         });
 
-        document.getElementById('resetProfile').addEventListener('click', function () {
+        var _rp=document.getElementById('resetProfile'); if(_rp) _rp.addEventListener('click', function () {
           profile = {};
           localStorage.removeItem('maomao.profile');
           fields.forEach(function (el) { el.value = ''; });
@@ -841,14 +825,34 @@
           renderPickVal('mbti'); renderPickVal('zodiac');
         });
 
-        /* 双人头像上下文字：可编辑保存 */
-        document.querySelectorAll('[data-duo]').forEach(function (el) {
-          var key = 'maomao-duo-' + el.getAttribute('data-duo');
-          var saved = localStorage.getItem(key);
-          if (saved && saved !== '我的助手') el.textContent = saved;
-          el.addEventListener('click', function (e) { e.stopPropagation(); });
-          el.addEventListener('blur', function () { var v = el.textContent.trim(); if (!v) { v = el.getAttribute('data-duo') === 'name-me' ? 'Nian' : el.getAttribute('data-duo') === 'name-him' ? 'Yu' : ''; el.textContent = v; } localStorage.setItem(key, v); });
+        /* 双人头像自定义 */
+        var duoCfg = {};
+        try { duoCfg = JSON.parse(localStorage.getItem('maomao.duo') || '{}'); } catch(e) {}
+        function saveDuo(){ localStorage.setItem('maomao.duo', JSON.stringify(duoCfg)); }
+        function renderDuo(){
+          document.getElementById('duoNameHim').textContent = duoCfg.himName || 'Yu';
+          document.getElementById('duoNameMe').textContent = duoCfg.meName || 'Nian';
+          document.getElementById('islandHim').textContent = duoCfg.himIsland || '';
+          document.getElementById('islandMe').textContent = duoCfg.meIsland || '';
+          var sign = [duoCfg.himSign, duoCfg.meSign].filter(Boolean).join(' · ');
+          document.getElementById('duoSign').textContent = sign;
+          var ah=document.getElementById('duoAvaHim'), am=document.getElementById('duoAvaMe');
+          ah.innerHTML = duoCfg.himAvatar ? '<img alt="" src="'+duoCfg.himAvatar+'">' : '他';
+          am.innerHTML = duoCfg.meAvatar ? '<img alt="" src="'+duoCfg.meAvatar+'">' : '我';
+        }
+        document.querySelectorAll('[data-duo-field]').forEach(function(el){
+          var k=el.getAttribute('data-duo-field'); if(duoCfg[k]) el.value=duoCfg[k];
+          el.addEventListener('input',function(){ duoCfg[k]=el.value; saveDuo(); renderDuo(); });
         });
+        var duoAvaTarget='me', duoAvaFile=document.getElementById('duoAvaFile');
+        document.querySelectorAll('[data-duo-ava]').forEach(function(b){ b.addEventListener('click',function(){ duoAvaTarget=b.getAttribute('data-duo-ava'); duoAvaFile.click(); }); });
+        duoAvaFile.addEventListener('change',function(){
+          var f=duoAvaFile.files&&duoAvaFile.files[0]; if(!f) return;
+          var img=new Image(); img.onload=function(){ var c=document.createElement('canvas'); c.width=c.height=256; var x=c.getContext('2d'); var side=Math.min(img.width,img.height); x.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,256,256); duoCfg[duoAvaTarget+'Avatar']=c.toDataURL('image/jpeg',0.85); saveDuo(); renderDuo(); URL.revokeObjectURL(img.src); };
+          img.src=URL.createObjectURL(f); duoAvaFile.value='';
+        });
+        document.getElementById('duoRow').addEventListener('click',function(){ history.pushState({view:'duoedit'},''); show('duoedit',false); });
+        renderDuo();
 
         /* 搜索过滤 */
         var input = document.getElementById('searchInput');
