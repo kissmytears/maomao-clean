@@ -28,7 +28,7 @@
   .page {
     flex:0 0 100%; height:100%;
     padding:10px 20px 0;
-    display:grid; grid-template-columns:repeat(4, 1fr);
+    display:grid; grid-template-columns:repeat(4, 1fr); grid-template-rows:1fr; grid-auto-flow:column;
     grid-template-rows:repeat(6, 1fr);
     column-gap:10px; row-gap:12px; align-content:stretch;
   }
@@ -172,7 +172,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   const PAGE3_APPS = [["API", "key-round"], ["外观", "palette"], ["小说", "book-open"], ["心情", "heart"]];
   const COLS = 4, ROWS = 6;
   let PAGES = 3;
-  const LAYOUT_KEY = "maomao-clean-layout-v3";
+  const LAYOUT_KEY = "maomao-clean-layout-v4";
 
   const viewport = document.getElementById("viewport");
   const track = document.getElementById("track");
@@ -212,7 +212,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   function place(el) {
     if (el.dataset.dock !== undefined && el.dataset.dock !== "") {
       el.style.gridColumn = (+el.dataset.dock + 1) + " / span 1";
-      el.style.gridRow = "";
+      el.style.gridRow = "1";
       if (el.parentNode !== dock) dock.appendChild(el);
     } else {
       el.style.gridColumn = (+el.dataset.c + 1) + " / span " + el.dataset.w;
