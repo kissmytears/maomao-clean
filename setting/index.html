@@ -151,7 +151,7 @@
 
       /* ===== 分组与卡片 ===== */
       .group-label { font-size: 14px; font-weight: 600; line-height: 26px; margin: 32px 4px 16px; }
-      .group-label.small { font-size: 15px; font-weight: 400; color: var(--ink-2); margin: 32px 4px 12px; }
+      .group-label.small { font-size: 13px; font-weight: 500; color: var(--ink-2); margin: 32px 4px 12px; }
       .card {
         background: var(--card);
         border-radius: var(--card-radius);
@@ -286,7 +286,7 @@
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       }
       .me-name { font-size: 24px; font-weight: 600; margin-top: 18px; }
-      .me-hint { font-size: 15px; color: var(--ink-2); margin-top: 8px; }
+      .me-hint { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); margin-top: 8px; }
       .form-row {
         position: relative;
         display: flex; align-items: center; gap: 16px;
@@ -296,22 +296,38 @@
         content: ""; position: absolute; top: 0; left: 0; right: 0;
         height: 0.5px; background: var(--hairline);
       }
-      .form-k { flex: none; width: 96px; font-size: 17px; font-weight: 600; white-space: nowrap; }
+      .form-k { flex: none; width: 84px; font-size: 14.5px; font-weight: 500; color: var(--ink); white-space: nowrap; }
       .form-row input {
         flex: 1; min-width: 0;
         border: 0; outline: none; background: none;
-        font: inherit; font-size: 17px; color: var(--ink);
+        font: inherit; font-size: 14.5px; color: var(--ink);
         text-align: right; padding: 6px 0;
       }
-      .form-row input::placeholder { color: var(--ink-3); }
-      .note { font-size: 14px; line-height: 1.6; color: var(--ink-2); margin: 14px 4px 0; }
+      .form-row input::placeholder { color: var(--ink-2); }
+      .note { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); margin: 14px 4px 0; }
       .notes-card { padding: 8px var(--card-pad-x); }
       .notes-card textarea {
         width: 100%; border: 0; outline: none; resize: vertical;
-        font: inherit; font-size: 17px; line-height: 1.6; color: var(--ink);
+        font: inherit; font-size: 14.5px; line-height: 1.6; color: var(--ink);
         background: none; padding: 14px 0;
       }
-      .notes-card textarea::placeholder { color: var(--ink-3); }
+      .notes-card textarea::placeholder { color: var(--ink-2); }
+      .me-ava .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+      .me-name { outline: none; cursor: text; }
+      .pick-row { cursor: pointer; }
+      .pick-val { flex: 1; text-align: right; font-size: 14.5px; color: var(--ink); }
+      .pick-val.empty { color: var(--ink-2); }
+      .sheet-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.32); z-index: 90; opacity: 0; pointer-events: none; transition: opacity 0.25s var(--ease); }
+      .sheet-mask.open { opacity: 1; pointer-events: auto; }
+      .sheet { position: fixed; left: 50%; bottom: 0; width: min(480px, 100%); transform: translate(-50%, 105%); z-index: 91; background: var(--card); border-radius: 28px 28px 0 0; padding: 12px 16px calc(20px + env(safe-area-inset-bottom, 0px)); transition: transform 0.38s cubic-bezier(0.34, 1.25, 0.64, 1); }
+      .sheet.open { transform: translate(-50%, 0); }
+      .sheet-grab { width: 40px; height: 5px; border-radius: 999px; background: var(--fill); margin: 0 auto 14px; }
+      .sheet-title { font-size: 17px; font-weight: 600; text-align: center; margin-bottom: 16px; color: var(--ink); }
+      .sheet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      .sheet-grid button { height: 46px; border: 0; border-radius: 999px; background: var(--fill); color: var(--ink); font: inherit; font-size: 14.5px; cursor: pointer; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .sheet-grid button:active { transform: scale(0.92); }
+      .sheet-grid button.on { background: #22242a; color: #fff; font-weight: 600; }
+      body.dark .sheet-grid button.on { background: #fcfcfc; color: #17171a; }
       .reset-btn {
         display: block; margin: 36px auto 8px;
         border: 0; background: none; font: inherit;
@@ -534,22 +550,23 @@
         <section class="view" id="view-me" aria-label="我的账号">
           <div class="me-head">
             <button class="me-ava" type="button" aria-label="更换头像"><span class="avatar" id="meAvatar">我</span></button>
-            <div class="me-name" id="meTitle">未设置昵称</div>
+            <div class="me-name" id="meTitle" contenteditable="true" spellcheck="false">未设置昵称</div>
+            <input type="file" id="meAvatarFile" accept="image/*" hidden>
             <div class="me-hint">点击头像更换</div>
           </div>
 
           <div class="group-label small">名字</div>
           <div class="card">
             <label class="form-row"><span class="form-k">名字</span><input data-profile="real" placeholder="比如 念念"></label>
-            <label class="form-row"><span class="form-k">想被叫作</span><input data-profile="call" placeholder="小宝、宝宝"></label>
+            <label class="form-row"><span class="form-k">昵称</span><input data-profile="call" placeholder="想被叫做"></label>
           </div>
-          <p class="note">名字和想被叫作会告诉他。想被叫作可以写好几个，用顿号隔开。</p>
+          <p class="note">名字和昵称会告诉他。昵称是想被叫做，可以写好几个，用顿号隔开。</p>
 
           <div class="group-label small">资料</div>
           <div class="card">
             <label class="form-row"><span class="form-k">生日</span><input data-profile="birthday" type="date"></label>
-            <label class="form-row"><span class="form-k">MBTI</span><input data-profile="mbti" placeholder="比如 INFP"></label>
-            <label class="form-row"><span class="form-k">所在城市</span><input data-profile="city" placeholder="天气和时间跟着它"></label>
+            <div class="form-row pick-row" data-pick="mbti" role="button" tabindex="0"><span class="form-k">MBTI</span><span class="pick-val empty" data-pick-val="mbti">点选 MBTI</span></div>
+            <div class="form-row pick-row" data-pick="zodiac" role="button" tabindex="0"><span class="form-k">星座</span><span class="pick-val empty" data-pick-val="zodiac">点选星座</span></div>
             <label class="form-row"><span class="form-k">个人签名</span><input data-profile="sub" placeholder="写点什么"></label>
           </div>
 
@@ -562,13 +579,19 @@
           <div class="card notes-card">
             <textarea data-profile="treat" rows="5" placeholder="说话的语气、要不要撒娇、回复长短、哪些话题别提……"></textarea>
           </div>
-          <p class="note">这两段和名字、想被叫作会一起发给他，每次聊天都带着。签名、生日这些只在小猫屋里显示。</p>
+          <p class="note">这两段和名字、昵称会一起发给他，每次聊天都带着。签名、生日这些只在小猫屋里显示。</p>
 
           <button class="reset-btn" type="button" id="resetProfile">恢复默认头像和资料</button>
         </section>
       </main>
     </div>
 
+    <div class="sheet-mask" id="sheetMask"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-grab"></div>
+      <div class="sheet-title" id="sheetTitle"></div>
+      <div class="sheet-grid" id="sheetGrid"></div>
+    </div>
     <script>
       (function () {
         var title = document.getElementById('topbarTitle');
@@ -650,22 +673,111 @@
         /* 我的账号：保存到本地 */
         var profile = {};
         try { profile = JSON.parse(localStorage.getItem('maomao.profile') || '{}'); } catch (e) {}
+        var meTitle = document.getElementById('meTitle');
+        function saveProfile() { localStorage.setItem('maomao.profile', JSON.stringify(profile)); }
+        function syncTitle() { meTitle.textContent = profile.call || '未设置昵称'; }
         var fields = document.querySelectorAll('[data-profile]');
         fields.forEach(function (el) {
           var k = el.getAttribute('data-profile');
           if (profile[k]) el.value = profile[k];
           el.addEventListener('input', function () {
             profile[k] = el.value;
-            localStorage.setItem('maomao.profile', JSON.stringify(profile));
-            if (k === 'real') document.getElementById('meTitle').textContent = el.value || '未设置昵称';
+            saveProfile();
+            if (k === 'call') syncTitle();
           });
         });
-        if (profile.real) document.getElementById('meTitle').textContent = profile.real;
+        syncTitle();
+        meTitle.addEventListener('focus', function () {
+          if (meTitle.textContent.trim() === '未设置昵称') meTitle.textContent = '';
+        });
+        meTitle.addEventListener('blur', function () {
+          var v = meTitle.textContent.trim();
+          profile.call = v;
+          saveProfile();
+          var callEl = document.querySelector('[data-profile="call"]');
+          if (callEl) callEl.value = v;
+          syncTitle();
+        });
+        meTitle.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); meTitle.blur(); }
+        });
+
+        /* 头像点击更换：压缩到 256px 存本地 */
+        var meAvatar = document.getElementById('meAvatar');
+        var avatarFile = document.getElementById('meAvatarFile');
+        function showAvatar(url) {
+          meAvatar.innerHTML = url ? '<img alt="" src="' + url + '">' : '我';
+        }
+        if (profile.avatar) showAvatar(profile.avatar);
+        document.querySelector('.me-ava').addEventListener('click', function () { avatarFile.click(); });
+        avatarFile.addEventListener('change', function () {
+          var f = avatarFile.files && avatarFile.files[0];
+          if (!f) return;
+          var img = new Image();
+          img.onload = function () {
+            var size = 256;
+            var c = document.createElement('canvas');
+            c.width = size; c.height = size;
+            var ctx = c.getContext('2d');
+            var side = Math.min(img.width, img.height);
+            ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+            var url = c.toDataURL('image/jpeg', 0.85);
+            profile.avatar = url;
+            saveProfile();
+            showAvatar(url);
+            URL.revokeObjectURL(img.src);
+          };
+          img.src = URL.createObjectURL(f);
+          avatarFile.value = '';
+        });
+
+        /* MBTI / 星座弹窗选择 */
+        var pickOptions = {
+          mbti: { title: '选 MBTI', empty: '点选 MBTI', list: ['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'] },
+          zodiac: { title: '选星座', empty: '点选星座', list: ['白羊座','金牛座','双子座','巨蟹座','狮子座','处女座','天秤座','天蝎座','射手座','摩羯座','水瓶座','双鱼座'] }
+        };
+        var sheet = document.getElementById('sheet');
+        var sheetMask = document.getElementById('sheetMask');
+        var sheetGrid = document.getElementById('sheetGrid');
+        function renderPickVal(k) {
+          var el = document.querySelector('[data-pick-val="' + k + '"]');
+          if (!el) return;
+          el.textContent = profile[k] || pickOptions[k].empty;
+          el.classList.toggle('empty', !profile[k]);
+        }
+        renderPickVal('mbti'); renderPickVal('zodiac');
+        function closeSheet() { sheet.classList.remove('open'); sheetMask.classList.remove('open'); }
+        sheetMask.addEventListener('click', closeSheet);
+        document.querySelectorAll('[data-pick]').forEach(function (row) {
+          row.addEventListener('click', function () {
+            var k = row.getAttribute('data-pick');
+            document.getElementById('sheetTitle').textContent = pickOptions[k].title;
+            sheetGrid.innerHTML = '';
+            pickOptions[k].list.forEach(function (opt) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = opt;
+              if (profile[k] === opt) b.className = 'on';
+              b.addEventListener('click', function () {
+                profile[k] = opt;
+                saveProfile();
+                renderPickVal(k);
+                closeSheet();
+              });
+              sheetGrid.appendChild(b);
+            });
+            sheetMask.classList.add('open');
+            sheet.classList.add('open');
+          });
+        });
+
         document.getElementById('resetProfile').addEventListener('click', function () {
           profile = {};
           localStorage.removeItem('maomao.profile');
           fields.forEach(function (el) { el.value = ''; });
-          document.getElementById('meTitle').textContent = '未设置昵称';
+          syncTitle();
+          showAvatar('');
+          renderPickVal('mbti'); renderPickVal('zodiac');
         });
 
         /* 双人头像上下文字：可编辑保存 */
