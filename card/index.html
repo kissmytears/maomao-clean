@@ -42,7 +42,17 @@ function load(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){r
 var stores={me:{key:'maomao.profile',data:load('maomao.profile')},him:{key:'maomao.himProfile',data:load('maomao.himProfile')}};
 function save(w){localStorage.setItem(stores[w].key,JSON.stringify(stores[w].data))}
 function build(w){
- var d=stores[w].data,about=w==='me'?'关于你':'关于他',treat=w==='me'?'希望他怎么对你':'希望他怎么对我';
+ var d=stores[w].data;
+ if(w==='him'){
+  var h='<div class="label">名字</div><div class="card">';
+  [['名字','real','他的名字'],['昵称','call','想被叫做']].forEach(function(f){h+='<label class="row"><span class="k">'+f[0]+'</span><input data-w="him" data-k="'+f[1]+'" placeholder="'+f[2]+'" value="'+(d[f[1]]||'').replace(/"/g,'&quot;')+'"></label>'});
+  h+='</div><div class="label">人设</div><div class="card">';
+  [['性格','personality','他是什么性格'],['说话方式','speech','他怎么说话'],['和宝宝的关系','relation','他是宝宝的谁']].forEach(function(f){h+='<label class="row"><span class="k">'+f[0]+'</span><input data-w="him" data-k="'+f[1]+'" placeholder="'+f[2]+'" value="'+(d[f[1]]||'').replace(/"/g,'&quot;')+'"></label>'});
+  h+='</div><div class="label">关于他</div><div class="card"><textarea rows="8" data-w="him" data-k="persona" placeholder="他是谁、经历、喜好、忌讳……整段人设写这里">'+(d.persona||'')+'</textarea></div>';
+  h+='<p class="note">人设会一起发给他，每次聊天都带着。</p>';
+  return h;
+ }
+ var about='关于你',treat='希望他怎么对你';
  var h='<div class="label">名字</div><div class="card">';
  FIELDS.forEach(function(f){h+='<label class="row"><span class="k">'+f[0]+'</span><input data-w="'+w+'" data-k="'+f[1]+'" placeholder="'+f[2]+'" value="'+(d[f[1]]||'').replace(/"/g,'&quot;')+'"></label>'});
  h+='</div><div class="label">资料</div><div class="card">';
