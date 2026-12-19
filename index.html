@@ -32,7 +32,7 @@
   .app {
     appearance:none; border:0; background:none; cursor:pointer;
     display:flex; flex-direction:column; align-items:center; gap:9px;
-    font:inherit;
+    font:inherit; touch-action:pan-x; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
   }
   .app .tile {
     width:58px; height:58px; border-radius:18px;
@@ -97,6 +97,8 @@
   .sheet p { font-size:14px; color:#8e8e93; }
 
   /* 长按挪动 */
+  body.editing .app { touch-action:none; }
+  body.editing .pages { overflow-x:hidden; }
   body.editing .app .tile { animation:jiggle .28s ease-in-out infinite alternate; }
   body.editing .app:nth-child(even) .tile { animation-delay:.14s; }
   @keyframes jiggle { from { transform:rotate(-1.6deg); } to { transform:rotate(1.6deg); } }
@@ -265,10 +267,10 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       if (navigator.vibrate) navigator.vibrate(12);
     };
     if (editing) { pressTimer = setTimeout(begin, 120); }
-    else { pressTimer = setTimeout(begin, 450); }
+    else { pressTimer = setTimeout(begin, 380); }
   });
   document.addEventListener("pointermove", e => {
-    if (pressTimer && Math.hypot(e.clientX - startX, e.clientY - startY) > 12 && !dragEl) {
+    if (pressTimer && Math.hypot(e.clientX - startX, e.clientY - startY) > 28 && !dragEl) {
       clearTimeout(pressTimer); pressTimer = null;
     }
     if (!dragEl) return;
@@ -293,6 +295,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       saveLayout();
     }
   };
+  document.addEventListener("contextmenu", e => { if (e.target.closest(".app")) e.preventDefault(); });
   document.addEventListener("pointerup", endDrag);
   document.addEventListener("pointercancel", endDrag);
   document.addEventListener("click", e => {
