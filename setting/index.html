@@ -757,11 +757,11 @@
         var meAvatar = document.getElementById('meAvatar');
         var avatarFile = document.getElementById('meAvatarFile');
         function showAvatar(url) {
-          meAvatar.innerHTML = url ? '<img alt="" src="' + url + '">' : '我';
+          if(meAvatar) meAvatar.innerHTML = url ? '<img alt="" src="' + url + '">' : '我';
         }
         if (profile.avatar) showAvatar(profile.avatar);
         var _meAva=document.querySelector('.me-ava'); if(_meAva) _meAva.addEventListener('click', function () { avatarFile.click(); });
-        avatarFile.addEventListener('change', function () {
+        if(avatarFile) avatarFile.addEventListener('change', function () {
           var f = avatarFile.files && avatarFile.files[0];
           if (!f) return;
           var img = new Image();
