@@ -95,10 +95,26 @@
   .sheet .tile svg { width:32px; height:32px; stroke-width:1.7; }
   .sheet h2 { font-size:19px; font-weight:600; margin-bottom:8px; }
   .sheet p { font-size:14px; color:#8e8e93; }
+
+  /* 长按挪动 */
+  body.editing .app .tile { animation:jiggle .28s ease-in-out infinite alternate; }
+  body.editing .app:nth-child(even) .tile { animation-delay:.14s; }
+  @keyframes jiggle { from { transform:rotate(-1.6deg); } to { transform:rotate(1.6deg); } }
+  .app.dragging { position:relative; z-index:30; pointer-events:none; }
+  .app.dragging .tile { animation:none; transform:scale(1.12); box-shadow:0 14px 34px rgba(0,0,0,.16); }
+  .edit-done {
+    position:fixed; top:calc(env(safe-area-inset-top, 0px) + 14px); right:18px; z-index:40;
+    border:0; border-radius:999px; padding:8px 18px; font:inherit; font-size:14px; font-weight:600;
+    background:rgba(255,255,255,.82); color:#26262b; box-shadow:0 6px 22px rgba(0,0,0,.10);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    opacity:0; pointer-events:none; transition:opacity .2s;
+  }
+  body.editing .edit-done { opacity:1; pointer-events:auto; }
 </style>
 </head>
 <body>
 
+<button class="edit-done" id="editDone" type="button">完成</button>
 <main class="pages" id="pages"></main>
 <nav class="dots" id="dots"></nav>
 <footer class="dock" id="dock"></footer>
@@ -161,10 +177,10 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 
   // 一页 4×6（不算底栏）：只摆 4 个应用，剩下全是小组件
   const HOME_APPS = [["信", "mail"], ["朋友圈", "aperture"], ["相册", "image"], ["音乐", "music"]];
-  function widget(cls, label, title, sub) {
+  function widget(cls) {
     const w = document.createElement("div");
-    w.className = "widget " + cls;
-    w.innerHTML = '<div class="w-label">' + label + '</div><div class="w-title">' + title + '</div><div class="w-sub">' + sub + "</div>";
+    w.className = "slot " + cls;
+    w.setAttribute("aria-hidden", "true");
     return w;
   }
   const page = document.createElement("section");
@@ -206,6 +222,82 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 
   mask.addEventListener("click", () => mask.classList.remove("show"));
   lucide.createIcons();
+
+  /* 长按进整理模式，拖动换位（桌面与底栏都能挪），位置存本机 */
+  const containers = () => [...document.querySelectorAll(".page, .dock")];
+  const sig = el => el.classList.contains("app") ? "app:" + el.querySelector(".name").textContent : "slot:" + [...el.classList].filter(c => c !== "slot").join(" ");
+  function saveLayout() {
+    try { localStorage.setItem("maomao-clean-layout", JSON.stringify(containers().map(c => [...c.children].map(sig)))); } catch (e) {}
+  }
+  function restoreLayout() {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem("maomao-clean-layout") || "null"); } catch (e) {}
+    if (!Array.isArray(saved)) return;
+    const pool = containers().flatMap(c => [...c.children]);
+    const used = new Set();
+    const take = key => pool.find(el => !used.has(el) && sig(el) === key && used.add(el));
+    const plan = saved.map(list => list.map(take));
+    if (plan.flat().some(el => !el) || used.size !== pool.length) return;
+    containers().forEach((c, i) => plan[i].forEach(el => c.appendChild(el)));
+  }
+  restoreLayout();
+
+  let editing = false, dragEl = null, startX = 0, startY = 0, pressTimer = null, moved = false;
+  const setEditing = on => { editing = on; document.body.classList.toggle("editing", on); };
+  document.getElementById("editDone").addEventListener("click", () => setEditing(false));
+
+  function swap(a, b) {
+    const pa = a.parentNode, pb = b.parentNode;
+    const na = a.nextSibling, nb = b.nextSibling;
+    if (na === b) { pa.insertBefore(b, a); return; }
+    if (nb === a) { pb.insertBefore(a, b); return; }
+    pa.insertBefore(b, na); pb.insertBefore(a, nb);
+  }
+  document.addEventListener("pointerdown", e => {
+    const app = e.target.closest(".app");
+    if (!app) return;
+    startX = e.clientX; startY = e.clientY; moved = false;
+    const begin = () => {
+      setEditing(true);
+      dragEl = app; moved = true;
+      app.classList.add("dragging");
+      app.style.transform = "translate(0px,0px)";
+      if (navigator.vibrate) navigator.vibrate(12);
+    };
+    if (editing) { pressTimer = setTimeout(begin, 120); }
+    else { pressTimer = setTimeout(begin, 450); }
+  });
+  document.addEventListener("pointermove", e => {
+    if (pressTimer && Math.hypot(e.clientX - startX, e.clientY - startY) > 12 && !dragEl) {
+      clearTimeout(pressTimer); pressTimer = null;
+    }
+    if (!dragEl) return;
+    e.preventDefault();
+    dragEl.style.transform = `translate(${e.clientX - startX}px, ${e.clientY - startY}px)`;
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const target = under && under.closest(".page > *, .dock > *");
+    if (target && target !== dragEl) {
+      const r = dragEl.getBoundingClientRect();
+      swap(dragEl, target);
+      const r2 = dragEl.getBoundingClientRect();
+      startX += r2.left - r.left; startY += r2.top - r.top;
+      dragEl.style.transform = `translate(${e.clientX - startX}px, ${e.clientY - startY}px)`;
+    }
+  }, { passive: false });
+  const endDrag = () => {
+    clearTimeout(pressTimer); pressTimer = null;
+    if (dragEl) {
+      dragEl.classList.remove("dragging");
+      dragEl.style.transform = "";
+      dragEl = null;
+      saveLayout();
+    }
+  };
+  document.addEventListener("pointerup", endDrag);
+  document.addEventListener("pointercancel", endDrag);
+  document.addEventListener("click", e => {
+    if (editing && e.target.closest(".app")) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 </script>
 </body>
 </html>
