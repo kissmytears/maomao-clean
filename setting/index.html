@@ -847,7 +847,7 @@
           var saved = localStorage.getItem(key);
           if (saved && saved !== '我的助手') el.textContent = saved;
           el.addEventListener('click', function (e) { e.stopPropagation(); });
-          el.addEventListener('blur', function () { localStorage.setItem(key, el.textContent.trim()); });
+          el.addEventListener('blur', function () { var v = el.textContent.trim(); if (!v) { v = el.getAttribute('data-duo') === 'name-me' ? 'Nian' : el.getAttribute('data-duo') === 'name-him' ? 'Yu' : ''; el.textContent = v; } localStorage.setItem(key, v); });
         });
 
         /* 搜索过滤 */
