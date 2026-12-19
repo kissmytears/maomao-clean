@@ -450,7 +450,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
               <circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>
             </svg>
-            <input id="searchInput" type="search" placeholder="搜索设置" autocomplete="off" />
+            <input id="searchInput" type="search" placeholder="搜索设置 Search" autocomplete="off" />
           </label>
           <p class="search-empty" id="searchEmpty">没有找到这一项</p>
           <div class="duo">
@@ -469,107 +469,24 @@
             <svg class="duo-line" viewBox="0 0 320 36" fill="none" stroke="#8a8a90" stroke-width="1.6" aria-hidden="true"><path d="M0 18h128l8-14 10 28 8-20 6 6h160"/></svg>
             <div class="duo-bottom" contenteditable="true" data-duo="bottom">I Love You Baby</div>
           </div>
-
-
-          <div class="group" data-group>
-            <div class="group-label">通用 <span class="en">General</span></div>
-            <div class="card">
-              <button class="row" type="button" data-nav="notifications" data-search="通知与铃声 notifications 铃声">
-                <span class="icon-box t-pink"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
-                <span class="row-text"><span class="row-title">通知与铃声</span><div class="row-en">Notifications</div></span>
-                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </button>
-              <button class="row" type="button" data-search="声音与触感 sounds haptics">
-                <span class="icon-box t-blue"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9.5a3.6 3.6 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></span>
-                <span class="row-text"><span class="row-title">声音与触感</span><div class="row-en">Sounds &amp; Haptics</div></span>
-                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </button>
-              <div class="row" data-search="后台保活 backstage keep alive">
-                <span class="icon-box t-mint"><svg viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.4 3 7.4 7 9 4-1.6 7-4.6 7-9V6Z"/><path d="m9 11.8 2.2 2.2 4-4.2"/></svg></span>
-                <span class="row-text"><span class="row-title">后台保活</span><div class="row-en">Backstage</div></span>
-                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="后台保活"></button>
-              </div>
-              <button class="row" type="button" data-search="悬浮球 floating ball">
-                <span class="icon-box t-lilac"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span>
-                <span class="row-text"><span class="row-title">悬浮球</span><div class="row-en">Floating Ball</div></span>
-                <span class="row-value">未开启</span>
-                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </button>
-            </div>
-          </div>
-
-          <div class="group" data-group>
-            <div class="group-label">感知 <span class="en">Context</span></div>
-            <div class="card">
-              <button class="row" type="button" data-search="环境感知 environment context">
-                <span class="icon-box t-sky"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></span>
-                <span class="row-text"><span class="row-title">环境感知</span><div class="row-en">Environment</div></span>
-                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </button>
-              <div class="row" data-search="时间感知 time awareness">
-                <span class="icon-box t-peach"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
-                <span class="row-text"><span class="row-title">时间感知</span><div class="row-en">Time Awareness</div></span>
-                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="时间感知"></button>
-              </div>
-              <div class="row" data-search="地点与天气 location weather">
-                <span class="icon-box t-blue"><svg viewBox="0 0 24 24"><path d="M12 21s6.5-5.4 6.5-11A6.5 6.5 0 0 0 5.5 10C5.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
-                <span class="row-text"><span class="row-title">地点与天气</span><div class="row-en">Location &amp; Weather</div></span>
-                <button class="switch" type="button" role="switch" aria-checked="false" aria-label="地点与天气"></button>
-              </div>
-            </div>
-          </div>
-
-          <div class="group" data-group>
-            <div class="group-label">材质 <span class="en">Material</span></div>
-            <div class="card">
-              <div class="row" data-search="卡片材质 material 白色 玻璃">
-                <span class="icon-box t-gray"><svg viewBox="0 0 24 24"><path d="m12 4 8.5 4.5L12 13 3.5 8.5Z"/><path d="m4.5 12.5 7.5 4 7.5-4"/><path d="m4.5 16.5 7.5 4 7.5-4"/></svg></span>
-                <span class="row-text"><span class="row-title">卡片材质</span><div class="row-en">Material</div></span>
-              </div>
-              <div class="material-body">
-                <div class="segmented" id="materialSeg" role="group" aria-label="卡片材质">
-                  <span class="thumb" aria-hidden="true"></span>
-                  <button type="button" data-material="white" aria-pressed="true">白色</button>
-                  <button type="button" data-material="glass" aria-pressed="false">玻璃</button>
-                </div>
-                <p class="material-hint">点「玻璃」，整页卡片一起变半透明毛玻璃。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="group" data-group>
-            <div class="group-label">数据 <span class="en">Data</span></div>
-            <div class="card">
-              <button class="row" type="button" data-nav="data" data-search="数据管理 data 导入 导出 存储">
-                <span class="icon-box t-mint"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span>
-                <span class="row-text"><span class="row-title">数据管理</span><div class="row-en">Data</div></span>
-                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </button>
-              <button class="row" type="button" data-search="使用时长 screen time usage">
-                <span class="icon-box t-lilac"><svg viewBox="0 0 24 24"><path d="M5 20V10"/><path d="M12 20V4.5"/><path d="M19 20v-7"/></svg></span>
-                <span class="row-text"><span class="row-title">使用时长</span><div class="row-en">Screen Time</div></span>
-                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </button>
-            </div>
-          </div>
-
-          <div class="group" data-group>
-            <div class="group-label">关于 <span class="en">About</span></div>
-            <div class="card">
-              <button class="row" type="button" data-search="关于小猫屋 about 版本">
-                <span class="icon-box t-gray"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.9" fill="currentColor" stroke="none"/></svg></span>
-                <span class="row-text"><span class="row-title">关于小猫屋</span><div class="row-en">About</div></span>
-                <span class="row-value">1.0.0</span>
-                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </button>
-            </div>
-          </div>
-
-          <p class="footnote">
-            小猫屋 · 设置<br />
-            <span class="spec">顶栏 52 · 边距 16 · 圆角 20 · 行高 56</span>
-          </p>
-        </section>
+          <div class="group" data-group><div class="card">
+            <div class="row" data-search="后台保活 Backstage"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg></span><span class="row-text"><span class="row-title">后台保活</span><div class="row-en">Backstage</div></span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="后台保活"></button></div>
+          </div></div>
+          <div class="group" data-group><div class="card">
+            <button class="row" type="button" data-search="环境感知 Context"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="row-text"><span class="row-title">环境感知</span><div class="row-en">Context</div></span><span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <button class="row" type="button" data-nav="notifications" data-search="通知与铃声 Notifications"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span><span class="row-text"><span class="row-title">通知与铃声</span><div class="row-en">Notifications</div></span><span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <button class="row" type="button" data-search="声音与触感 Sounds"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="row-text"><span class="row-title">声音与触感</span><div class="row-en">Sounds</div></span><span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <button class="row" type="button" data-search="悬浮球 Float Ball"><span class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg></span><span class="row-text"><span class="row-title">悬浮球</span><div class="row-en">Float Ball</div></span><span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          </div></div>
+          <div class="group" data-group><div class="card">
+            <div class="row" data-search="材质 Material 白色 玻璃"><span class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" opacity=".25"/></svg></span><span class="row-text"><span class="row-title">材质</span><div class="row-en">Material</div></span><span class="segmented" id="materialSeg" role="group" aria-label="材质"><span class="thumb" aria-hidden="true"></span><button type="button" data-material="white" aria-pressed="true">白色</button><button type="button" data-material="glass" aria-pressed="false">玻璃</button></span></div>
+            <button class="row" type="button" data-search="使用时长 Screen Time"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 7v5l3.5 2"/><circle cx="12" cy="12" r="9"/></svg></span><span class="row-text"><span class="row-title">使用时长</span><div class="row-en">Screen Time</div></span><span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          </div></div>
+          <div class="group" data-group><div class="card">
+            <button class="row" type="button" data-nav="data" data-search="数据管理 Data"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/></svg></span><span class="row-text"><span class="row-title">数据管理</span><div class="row-en">Data</div></span><span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          </div></div>
+          <p class="footnote">Version 1.0.0<br>小猫屋 · 软件更新</p>
+</section>
 
         <!-- ============ 子页：通知与铃声 ============ -->
         <section class="view" id="view-notifications" aria-label="通知与铃声">
