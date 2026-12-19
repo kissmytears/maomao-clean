@@ -32,7 +32,7 @@
   .app {
     appearance:none; border:0; background:none; cursor:pointer;
     display:flex; flex-direction:column; align-items:center; gap:9px;
-    font:inherit; touch-action:pan-x; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+    font:inherit; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
   }
   .app .tile {
     width:58px; height:58px; border-radius:18px;
@@ -244,7 +244,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   }
   restoreLayout();
 
-  let editing = false, dragEl = null, startX = 0, startY = 0, pressTimer = null, moved = false;
+  let editing = false, dragEl = null, startX = 0, startY = 0, pressTimer = null, moved = false, swipe = null;
   const setEditing = on => { editing = on; document.body.classList.toggle("editing", on); };
   document.getElementById("editDone").addEventListener("click", () => setEditing(false));
 
@@ -259,6 +259,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     const app = e.target.closest(".app");
     if (!app) return;
     startX = e.clientX; startY = e.clientY; moved = false;
+    swipe = editing ? null : { x: e.clientX, left: pagesEl.scrollLeft, on: false };
     const begin = () => {
       setEditing(true);
       dragEl = app; moved = true;
@@ -270,8 +271,13 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     else { pressTimer = setTimeout(begin, 380); }
   });
   document.addEventListener("pointermove", e => {
-    if (pressTimer && Math.hypot(e.clientX - startX, e.clientY - startY) > 28 && !dragEl) {
+    if (pressTimer && Math.hypot(e.clientX - startX, e.clientY - startY) > 10 && !dragEl) {
       clearTimeout(pressTimer); pressTimer = null;
+    }
+    if (swipe && !dragEl && Math.abs(e.clientX - swipe.x) > 10) {
+      swipe.on = true;
+      pagesEl.scrollLeft = swipe.left - (e.clientX - swipe.x);
+      return;
     }
     if (!dragEl) return;
     e.preventDefault();
@@ -288,6 +294,11 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   }, { passive: false });
   const endDrag = () => {
     clearTimeout(pressTimer); pressTimer = null;
+    if (swipe && swipe.on) {
+      const idx = Math.max(0, Math.min(2, Math.round(pagesEl.scrollLeft / pagesEl.clientWidth)));
+      pagesEl.scrollTo({ left: idx * pagesEl.clientWidth, behavior: "smooth" });
+    }
+    swipe = null;
     if (dragEl) {
       dragEl.classList.remove("dragging");
       dragEl.style.transform = "";
