@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>小猫屋</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { height:100%; }
+  body {
+    background:#ffffff;
+    color:#1c1c1e;
+    font-family:"PingFang SC","PingFang TC",-apple-system,"Helvetica Neue",sans-serif;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    padding-top:calc(env(safe-area-inset-top, 0px) + 28px);
+    padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 18px);
+  }
+  /* 桌面分页：只能左右滑 */
+  .pages {
+    flex:1; display:flex; overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type:x mandatory; scrollbar-width:none;
+  }
+  .pages::-webkit-scrollbar { display:none; }
+  .page {
+    flex:0 0 100%; scroll-snap-align:start;
+    padding:12px 28px 0;
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    column-gap:18px; row-gap:30px; align-content:start;
+  }
+  .app {
+    appearance:none; border:0; background:none; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:9px;
+    font:inherit;
+  }
+  .app .tile {
+    width:64px; height:64px; border-radius:19px;
+    background:#ffffff;
+    border:1px solid rgba(0,0,0,.05);
+    box-shadow:0 6px 22px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04);
+    display:flex; align-items:center; justify-content:center;
+    color:#26262b;
+    transition:transform .15s ease;
+  }
+  .app:active .tile { transform:scale(.93); }
+  .app .tile svg { width:29px; height:29px; stroke-width:1.7; }
+  .app .name { font-size:13px; font-weight:500; color:#2c2c30; letter-spacing:.02em; white-space:nowrap; }
+
+  .dots { display:flex; justify-content:center; gap:7px; padding:14px 0 16px; }
+  .dots i { width:6px; height:6px; border-radius:50%; background:#d8d8dc; transition:all .2s; }
+  .dots i.on { background:#26262b; width:18px; border-radius:3px; }
+
+  .dock {
+    margin:0 22px; padding:16px 10px 12px;
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    background:#ffffff;
+    border:1px solid rgba(0,0,0,.05);
+    border-radius:30px;
+    box-shadow:0 10px 34px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.04);
+  }
+  .dock .app .tile { box-shadow:none; border-color:transparent; width:58px; height:58px; }
+
+  /* 应用占位 */
+  .sheet-mask {
+    position:fixed; inset:0; background:rgba(255,255,255,.6);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    display:none; align-items:flex-end; z-index:10;
+  }
+  .sheet-mask.show { display:flex; }
+  .sheet {
+    width:100%; background:#ffffff; border-radius:28px 28px 0 0;
+    box-shadow:0 -12px 44px rgba(0,0,0,.10);
+    padding:16px 28px calc(env(safe-area-inset-bottom, 0px) + 40px);
+    text-align:center;
+  }
+  .sheet .grab { width:38px; height:5px; border-radius:3px; background:#e2e2e6; margin:0 auto 30px; }
+  .sheet .tile {
+    width:72px; height:72px; margin:0 auto 18px; border-radius:21px;
+    background:#ffffff; border:1px solid rgba(0,0,0,.05);
+    box-shadow:0 6px 22px rgba(0,0,0,.07);
+    display:flex; align-items:center; justify-content:center; color:#26262b;
+  }
+  .sheet .tile svg { width:32px; height:32px; stroke-width:1.7; }
+  .sheet h2 { font-size:19px; font-weight:600; margin-bottom:8px; }
+  .sheet p { font-size:14px; color:#8e8e93; }
+</style>
+</head>
+<body>
+
+<main class="pages" id="pages"></main>
+<nav class="dots" id="dots"></nav>
+<footer class="dock" id="dock"></footer>
+
+<div class="sheet-mask" id="mask">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="tile" id="sheetTile"></div>
+    <h2 id="sheetName"></h2>
+    <p>占位，下一步再做</p>
+  </div>
+</div>
+
+<script src="vendor/lucide.min.js"></script>
+<script>
+  // 应用占位清单：家里应用 + 成品该有的
+  const APPS = [
+    ["信", "mail"], ["朋友圈", "aperture"], ["日历", "calendar-days"], ["小说", "book-open"],
+    ["API", "key-round"], ["相册", "image"], ["音乐", "music"], ["心情", "heart"],
+    ["外观", "palette"], ["钱包", "wallet"], ["提示词", "file-text"], ["世界书", "book"],
+    ["联系人设定", "user-round-cog"], ["MCP", "blocks"], ["仓库", "archive"], ["生活", "shopping-bag"],
+    ["心迹", "eye"], ["IF线", "git-branch"], ["夜航船", "ship"]
+  ];
+  const DOCK = [
+    ["聊天", "message-circle"], ["记忆", "moon"], ["日记", "notebook-pen"], ["设置", "sliders-horizontal"]
+  ];
+  const PER_PAGE = 8;
+
+  const pagesEl = document.getElementById("pages");
+  const dotsEl = document.getElementById("dots");
+  const mask = document.getElementById("mask");
+
+  function appButton(name, icon) {
+    const b = document.createElement("button");
+    b.className = "app";
+    b.innerHTML = '<span class="tile"><i data-lucide="' + icon + '"></i></span><span class="name">' + name + "</span>";
+    b.addEventListener("click", () => {
+      if (name === "设置") { location.href = "setting/"; return; }
+      document.getElementById("sheetName").textContent = name;
+      document.getElementById("sheetTile").innerHTML = '<i data-lucide="' + icon + '"></i>';
+      lucide.createIcons();
+      mask.classList.add("show");
+    });
+    return b;
+  }
+
+  const pageCount = Math.ceil(APPS.length / PER_PAGE);
+  for (let p = 0; p < pageCount; p++) {
+    const page = document.createElement("section");
+    page.className = "page";
+    APPS.slice(p * PER_PAGE, (p + 1) * PER_PAGE).forEach(([n, i]) => page.appendChild(appButton(n, i)));
+    pagesEl.appendChild(page);
+    dotsEl.appendChild(document.createElement("i"));
+  }
+  DOCK.forEach(([n, i]) => document.getElementById("dock").appendChild(appButton(n, i)));
+
+  const dots = [...dotsEl.children];
+  function syncDots() {
+    const idx = Math.round(pagesEl.scrollLeft / pagesEl.clientWidth);
+    dots.forEach((d, i) => d.classList.toggle("on", i === idx));
+  }
+  pagesEl.addEventListener("scroll", syncDots, { passive: true });
+  syncDots();
+
+  mask.addEventListener("click", () => mask.classList.remove("show"));
+  lucide.createIcons();
+</script>
+</body>
+</html>

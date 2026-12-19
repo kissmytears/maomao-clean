@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>设置页布局样板</title>
+    <style>
+      /* ===== 全站共用框子：尺寸 token，所有小应用共用这一套 ===== */
+      :root {
+        --page-pad: 16px;          /* 页面左右边距 */
+        --card-radius: 20px;       /* 卡片圆角 */
+        --card-gap: 16px;          /* 卡片间距 */
+        --row-h: 56px;             /* 列表行高 */
+        --icon-box: 32px;          /* 行首图标盒 */
+        --row-title: 16px;         /* 行标题字号 */
+        --topbar-h: 52px;          /* 顶栏高 */
+        --title-size: 17px;        /* 顶栏标题 */
+        --search-h: 40px;          /* 搜索框高 */
+        --switch-w: 51px;
+        --switch-h: 31px;
+
+        --bg: #f2f2f6;
+        --ink: #1c1c1e;
+        --ink-2: #8a8a90;
+        --ink-3: #b9b9c0;
+        --hairline: rgba(60, 60, 67, 0.10);
+        --card: #ffffff;
+        --card-border: rgba(255, 255, 255, 0);
+        --card-shadow: 0 1px 2px rgba(28, 28, 40, 0.04), 0 8px 24px rgba(28, 28, 40, 0.05);
+        --bar-bg: rgba(246, 246, 248, 0.72);
+        --accent: #34c759;
+        --danger: #e5484d;
+      }
+
+      /* 玻璃材质：整页卡片一起变 */
+      body.glass {
+        --card: rgba(255, 255, 255, 0.52);
+        --card-border: rgba(255, 255, 255, 0.75);
+        --card-shadow: 0 8px 32px rgba(90, 100, 140, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        --bar-bg: rgba(250, 250, 252, 0.45);
+      }
+
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "PingFang SC",
+          "Helvetica Neue", "Microsoft YaHei", sans-serif;
+        color: var(--ink);
+        background: #e7e7ec;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      /* 手机宽度优先，桌面居中不拉长 */
+      .app {
+        position: relative;
+        max-width: 480px;
+        margin: 0 auto;
+        min-height: 100dvh;
+        background: var(--bg);
+        transition: background 0.5s ease;
+      }
+      body.glass .app {
+        background:
+          radial-gradient(420px 320px at 12% 6%, rgba(255, 205, 222, 0.55), transparent 65%),
+          radial-gradient(460px 380px at 92% 34%, rgba(190, 214, 255, 0.6), transparent 65%),
+          radial-gradient(420px 360px at 20% 88%, rgba(205, 240, 226, 0.55), transparent 65%),
+          linear-gradient(180deg, #f4f4f8, #eef0f6);
+        background-attachment: fixed;
+      }
+
+      /* ===== 固定顶栏：不动，内容在下面滚 ===== */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(480px, 100%);
+        z-index: 50;
+        padding-top: env(safe-area-inset-top, 0px);
+        background: var(--bar-bg);
+        -webkit-backdrop-filter: blur(22px) saturate(1.7);
+        backdrop-filter: blur(22px) saturate(1.7);
+        border-bottom: 0.5px solid transparent;
+        transition: border-color 0.25s ease, background 0.4s ease;
+      }
+      .topbar.scrolled { border-bottom-color: var(--hairline); }
+      .topbar-inner {
+        position: relative;
+        height: var(--topbar-h);
+        display: flex;
+        align-items: center;
+        padding: 0 var(--page-pad);
+      }
+      .topbar-title {
+        position: absolute;
+        left: 64px; right: 64px;
+        text-align: center;
+        font-size: var(--title-size);
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        pointer-events: none;
+      }
+      /* 返回：光秃秃细 chevron，无圆钮底、无文字 */
+      .back-btn {
+        appearance: none;
+        border: 0;
+        background: none;
+        padding: 0;
+        margin-left: -6px;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        color: var(--ink);
+        cursor: pointer;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateX(6px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      }
+      .back-btn.show { visibility: visible; opacity: 1; transform: none; }
+      .back-btn:active { opacity: 0.35; }
+      .back-btn svg { width: 11px; height: 19px; display: block; }
+
+      /* ===== 内容区 ===== */
+      main {
+        padding:
+          calc(env(safe-area-inset-top, 0px) + var(--topbar-h) + 14px)
+          var(--page-pad)
+          calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .view { display: none; }
+      .view.active { display: block; animation: view-in 0.32s cubic-bezier(0.32, 0.72, 0, 1); }
+      .view.active.back { animation-name: view-back; }
+      @keyframes view-in { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+      @keyframes view-back { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .view.active { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      /* 搜索框 */
+      .search {
+        height: var(--search-h);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 12px;
+        border-radius: 12px;
+        background: rgba(118, 118, 128, 0.12);
+        border: 0.5px solid transparent;
+        transition: background 0.4s ease, border-color 0.4s ease;
+      }
+      body.glass .search {
+        background: rgba(255, 255, 255, 0.45);
+        border-color: rgba(255, 255, 255, 0.7);
+        -webkit-backdrop-filter: blur(16px) saturate(1.6);
+        backdrop-filter: blur(16px) saturate(1.6);
+      }
+      .search svg { width: 16px; height: 16px; color: var(--ink-2); flex: none; }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: none;
+        font: inherit;
+        font-size: 16px;
+        color: var(--ink);
+        height: 100%;
+      }
+      .search input::placeholder { color: var(--ink-2); }
+      .search-empty {
+        display: none;
+        text-align: center;
+        color: var(--ink-2);
+        font-size: 14px;
+        padding: 44px 0 12px;
+      }
+
+      /* 分组 */
+      .group { margin-top: 26px; }
+      .group:first-of-type { margin-top: 22px; }
+      .group-label {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        padding: 0 6px 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-2);
+      }
+      .group-label .en {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+
+      /* 卡片 */
+      .card {
+        background: var(--card);
+        border: 0.5px solid var(--card-border);
+        border-radius: var(--card-radius);
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+        transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+      }
+      body.glass .card {
+        -webkit-backdrop-filter: blur(20px) saturate(1.7);
+        backdrop-filter: blur(20px) saturate(1.7);
+      }
+
+      /* 列表行 */
+      .row {
+        position: relative;
+        width: 100%;
+        min-height: var(--row-h);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 16px;
+        border: 0;
+        background: none;
+        font: inherit;
+        text-align: left;
+        color: var(--ink);
+      }
+      button.row { cursor: pointer; }
+      button.row:active { background: rgba(118, 118, 128, 0.10); }
+      .row + .row::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: calc(16px + var(--icon-box) + 12px);
+        right: 0;
+        height: 0.5px;
+        background: var(--hairline);
+      }
+      .row.no-icon + .row::before,
+      .row + .row.no-icon::before { left: 16px; }
+
+      .icon-box {
+        width: var(--icon-box);
+        height: var(--icon-box);
+        flex: none;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        color: #3a3a3c;
+        box-shadow: none;
+      }
+      .icon-box svg {
+        width: 18px; height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .row-text { flex: 1; min-width: 0; }
+      .row-title { font-size: var(--row-title); line-height: 1.25; }
+      .row-title.danger { color: var(--danger); }
+      .row-en {
+        margin-top: 1px;
+        font-size: 10.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .row-value { font-size: 15px; color: var(--ink-2); flex: none; }
+      .row-chevron { flex: none; color: var(--ink-3); display: grid; place-items: center; }
+      .row-chevron svg { width: 7px; height: 12px; display: block; }
+
+      /* iOS 式开关 51x31 */
+      .switch {
+        position: relative;
+        flex: none;
+        width: var(--switch-w);
+        height: var(--switch-h);
+        border: 0;
+        border-radius: 999px;
+        padding: 0;
+        background: rgba(120, 120, 128, 0.22);
+        cursor: pointer;
+        transition: background 0.28s ease;
+        box-shadow: inset 0 1px 3px rgba(28, 28, 40, 0.12);
+      }
+      .switch::after {
+        content: "";
+        position: absolute;
+        top: 2px; left: 2px;
+        width: calc(var(--switch-h) - 4px);
+        height: calc(var(--switch-h) - 4px);
+        border-radius: 50%;
+        background: linear-gradient(180deg, #ffffff, #f4f4f6);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+        transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      .switch[aria-checked="true"] { background: var(--accent); }
+      .switch[aria-checked="true"]::after { transform: translateX(calc(var(--switch-w) - var(--switch-h))); }
+      .switch:active::after { width: calc(var(--switch-h) + 3px); }
+      .switch[aria-checked="true"]:active::after {
+        transform: translateX(calc(var(--switch-w) - var(--switch-h) - 7px));
+      }
+
+      /* 材质分段切换 */
+      .material-body { padding: 4px 16px 16px 60px; }
+      .segmented {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: 36px;
+        padding: 3px;
+        border-radius: 11px;
+        background: rgba(118, 118, 128, 0.14);
+      }
+      .segmented .thumb {
+        position: absolute;
+        top: 3px; bottom: 3px; left: 3px;
+        width: calc(50% - 3px);
+        border-radius: 8.5px;
+        background: linear-gradient(180deg, #ffffff, #f6f6f8);
+        box-shadow: 0 2px 8px rgba(28, 28, 40, 0.14), inset 0 1px 0 #fff;
+        transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      .segmented.glass-on .thumb { transform: translateX(100%); }
+      .segmented button {
+        position: relative;
+        z-index: 1;
+        border: 0;
+        background: none;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-2);
+        cursor: pointer;
+        border-radius: 8.5px;
+        min-height: 30px;
+        transition: color 0.25s ease;
+      }
+      .segmented button[aria-pressed="true"] { color: var(--ink); }
+      .material-hint {
+        margin: 10px 2px 0;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--ink-2);
+      }
+
+      /* 存储占用条（子页） */
+      .storage-body { padding: 2px 16px 16px 60px; }
+      .storage-track {
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(118, 118, 128, 0.16);
+        overflow: hidden;
+      }
+      .storage-fill {
+        height: 100%;
+        width: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #a8c8f5, #f3b8cd);
+      }
+      .storage-note { margin: 8px 2px 0; font-size: 12.5px; color: var(--ink-2); }
+
+      .footnote {
+        margin-top: 34px;
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.9;
+        color: var(--ink-3);
+      }
+      .footnote .spec { letter-spacing: 0.06em; }
+
+      .hidden-by-search { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- 固定顶栏：全站共用框子，子页只换标题、出现返回 -->
+      <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+          <button class="back-btn" id="backBtn" type="button" aria-label="返回设置" aria-hidden="true" tabindex="-1">
+            <svg viewBox="0 0 11 19" fill="none" aria-hidden="true">
+              <path d="M9.5 1.5 2 9.5l7.5 8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="topbar-title" id="topbarTitle">设置</div>
+        </div>
+      </header>
+
+      <main>
+        <!-- ============ 设置主页 ============ -->
+        <section class="view active" id="view-home" aria-label="设置">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>
+            </svg>
+            <input id="searchInput" type="search" placeholder="搜索设置" autocomplete="off" />
+          </label>
+          <p class="search-empty" id="searchEmpty">没有找到这一项</p>
+
+          <div class="group" data-group>
+            <div class="group-label">通用 <span class="en">General</span></div>
+            <div class="card">
+              <button class="row" type="button" data-nav="notifications" data-search="通知与铃声 notifications 铃声">
+                <span class="icon-box t-pink"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
+                <span class="row-text"><span class="row-title">通知与铃声</span><div class="row-en">Notifications</div></span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <button class="row" type="button" data-search="声音与触感 sounds haptics">
+                <span class="icon-box t-blue"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9.5a3.6 3.6 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></span>
+                <span class="row-text"><span class="row-title">声音与触感</span><div class="row-en">Sounds &amp; Haptics</div></span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <div class="row" data-search="后台保活 backstage keep alive">
+                <span class="icon-box t-mint"><svg viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.4 3 7.4 7 9 4-1.6 7-4.6 7-9V6Z"/><path d="m9 11.8 2.2 2.2 4-4.2"/></svg></span>
+                <span class="row-text"><span class="row-title">后台保活</span><div class="row-en">Backstage</div></span>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="后台保活"></button>
+              </div>
+              <button class="row" type="button" data-search="悬浮球 floating ball">
+                <span class="icon-box t-lilac"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+                <span class="row-text"><span class="row-title">悬浮球</span><div class="row-en">Floating Ball</div></span>
+                <span class="row-value">未开启</span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="group" data-group>
+            <div class="group-label">感知 <span class="en">Context</span></div>
+            <div class="card">
+              <button class="row" type="button" data-search="环境感知 environment context">
+                <span class="icon-box t-sky"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></span>
+                <span class="row-text"><span class="row-title">环境感知</span><div class="row-en">Environment</div></span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <div class="row" data-search="时间感知 time awareness">
+                <span class="icon-box t-peach"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+                <span class="row-text"><span class="row-title">时间感知</span><div class="row-en">Time Awareness</div></span>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="时间感知"></button>
+              </div>
+              <div class="row" data-search="地点与天气 location weather">
+                <span class="icon-box t-blue"><svg viewBox="0 0 24 24"><path d="M12 21s6.5-5.4 6.5-11A6.5 6.5 0 0 0 5.5 10C5.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+                <span class="row-text"><span class="row-title">地点与天气</span><div class="row-en">Location &amp; Weather</div></span>
+                <button class="switch" type="button" role="switch" aria-checked="false" aria-label="地点与天气"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group" data-group>
+            <div class="group-label">材质 <span class="en">Material</span></div>
+            <div class="card">
+              <div class="row" data-search="卡片材质 material 白色 玻璃">
+                <span class="icon-box t-gray"><svg viewBox="0 0 24 24"><path d="m12 4 8.5 4.5L12 13 3.5 8.5Z"/><path d="m4.5 12.5 7.5 4 7.5-4"/><path d="m4.5 16.5 7.5 4 7.5-4"/></svg></span>
+                <span class="row-text"><span class="row-title">卡片材质</span><div class="row-en">Material</div></span>
+              </div>
+              <div class="material-body">
+                <div class="segmented" id="materialSeg" role="group" aria-label="卡片材质">
+                  <span class="thumb" aria-hidden="true"></span>
+                  <button type="button" data-material="white" aria-pressed="true">白色</button>
+                  <button type="button" data-material="glass" aria-pressed="false">玻璃</button>
+                </div>
+                <p class="material-hint">点「玻璃」，整页卡片一起变半透明毛玻璃。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="group" data-group>
+            <div class="group-label">数据 <span class="en">Data</span></div>
+            <div class="card">
+              <button class="row" type="button" data-nav="data" data-search="数据管理 data 导入 导出 存储">
+                <span class="icon-box t-mint"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span>
+                <span class="row-text"><span class="row-title">数据管理</span><div class="row-en">Data</div></span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <button class="row" type="button" data-search="使用时长 screen time usage">
+                <span class="icon-box t-lilac"><svg viewBox="0 0 24 24"><path d="M5 20V10"/><path d="M12 20V4.5"/><path d="M19 20v-7"/></svg></span>
+                <span class="row-text"><span class="row-title">使用时长</span><div class="row-en">Screen Time</div></span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="group" data-group>
+            <div class="group-label">关于 <span class="en">About</span></div>
+            <div class="card">
+              <button class="row" type="button" data-search="关于小猫屋 about 版本">
+                <span class="icon-box t-gray"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.9" fill="currentColor" stroke="none"/></svg></span>
+                <span class="row-text"><span class="row-title">关于小猫屋</span><div class="row-en">About</div></span>
+                <span class="row-value">1.0.0</span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+            </div>
+          </div>
+
+          <p class="footnote">
+            小猫屋 · 设置<br />
+            <span class="spec">顶栏 52 · 边距 16 · 圆角 20 · 行高 56</span>
+          </p>
+        </section>
+
+        <!-- ============ 子页：通知与铃声 ============ -->
+        <section class="view" id="view-notifications" aria-label="通知与铃声">
+          <div class="group">
+            <div class="group-label">通知 <span class="en">Notifications</span></div>
+            <div class="card">
+              <div class="row">
+                <span class="icon-box t-pink"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
+                <span class="row-text"><span class="row-title">允许通知</span><div class="row-en">Allow Notifications</div></span>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="允许通知"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-label">铃声 <span class="en">Sounds</span></div>
+            <div class="card">
+              <button class="row" type="button">
+                <span class="icon-box t-blue"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4Z"/><path d="m9.5 12 5-4.5M14.5 12l-5-4.5" opacity="0"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg></span>
+                <span class="row-text"><span class="row-title">消息接收铃声</span><div class="row-en">Incoming</div></span>
+                <span class="row-value">默认</span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <button class="row" type="button">
+                <span class="icon-box t-sky"><svg viewBox="0 0 24 24"><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4h-13A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H15l5 4Z"/><path d="M8.5 9.5h7M12 12.5h3.5"/></svg></span>
+                <span class="row-text"><span class="row-title">消息发送铃声</span><div class="row-en">Outgoing</div></span>
+                <span class="row-value">默认</span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <button class="row" type="button">
+                <span class="icon-box t-mint"><svg viewBox="0 0 24 24"><path d="M5.5 4h3l1.8 4.5-2.3 1.7a12.5 12.5 0 0 0 5.8 5.8l1.7-2.3L20 15.5v3A1.5 1.5 0 0 1 18.4 20 15.5 15.5 0 0 1 4 5.6 1.5 1.5 0 0 1 5.5 4Z"/></svg></span>
+                <span class="row-text"><span class="row-title">电话铃声</span><div class="row-en">Ringtone</div></span>
+                <span class="row-value">默认</span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 子页：数据管理 ============ -->
+        <section class="view" id="view-data" aria-label="数据管理">
+          <div class="group">
+            <div class="group-label">存储 <span class="en">Storage</span></div>
+            <div class="card">
+              <div class="row">
+                <span class="icon-box t-mint"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span>
+                <span class="row-text"><span class="row-title">本地存储占用</span><div class="row-en">Local Storage</div></span>
+                <span class="row-value">—</span>
+              </div>
+              <div class="storage-body">
+                <div class="storage-track"><div class="storage-fill"></div></div>
+                <p class="storage-note">聊天、记忆、日记和主题图片都算在这里。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-label">备份 <span class="en">Backup</span></div>
+            <div class="card">
+              <button class="row" type="button">
+                <span class="icon-box t-blue"><svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg></span>
+                <span class="row-text"><span class="row-title">导入数据</span><div class="row-en">Import</div></span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <button class="row" type="button">
+                <span class="icon-box t-sky"><svg viewBox="0 0 24 24"><path d="M12 14V4"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M4.5 19.5h15"/></svg></span>
+                <span class="row-text"><span class="row-title">导出全部数据</span><div class="row-en">Export All</div></span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-label">重置 <span class="en">Reset</span></div>
+            <div class="card">
+              <button class="row" type="button">
+                <span class="icon-box t-peach"><svg viewBox="0 0 24 24"><path d="M4.5 10a8 8 0 1 1-1 6"/><path d="M4 4.5V10h5.5"/></svg></span>
+                <span class="row-text"><span class="row-title">恢复桌面布局</span><div class="row-en">Reset Layout</div></span>
+                <span class="row-chevron"><svg viewBox="0 0 7 12" fill="none"><path d="m1.5 1 4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <button class="row" type="button">
+                <span class="icon-box t-pink"><svg viewBox="0 0 24 24"><path d="M4.5 6.5h15"/><path d="M9.5 6V4.5A1.5 1.5 0 0 1 11 3h2a1.5 1.5 0 0 1 1.5 1.5V6"/><path d="M6.5 6.5l1 13A1.5 1.5 0 0 0 9 21h6a1.5 1.5 0 0 0 1.5-1.5l1-13"/></svg></span>
+                <span class="row-text"><span class="row-title danger">清除全部数据</span><div class="row-en">Erase All Data</div></span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        var topbar = document.getElementById('topbar');
+        var title = document.getElementById('topbarTitle');
+        var backBtn = document.getElementById('backBtn');
+        var views = {
+          home: document.getElementById('view-home'),
+          notifications: document.getElementById('view-notifications'),
+          data: document.getElementById('view-data')
+        };
+        var titles = { home: '设置', notifications: '通知与铃声', data: '数据管理' };
+        var current = 'home';
+        var homeScroll = 0;
+
+        function show(name, isBack) {
+          if (current === 'home' && name !== 'home') homeScroll = window.scrollY;
+          Object.keys(views).forEach(function (key) {
+            views[key].classList.toggle('active', key === name);
+            views[key].classList.toggle('back', key === name && !!isBack);
+          });
+          current = name;
+          title.textContent = titles[name];
+          backBtn.classList.toggle('show', name !== 'home');
+          backBtn.setAttribute('aria-hidden', name === 'home' ? 'true' : 'false');
+          backBtn.tabIndex = name === 'home' ? -1 : 0;
+          window.scrollTo(0, name === 'home' ? homeScroll : 0);
+          onScroll();
+        }
+
+        document.querySelectorAll('[data-nav]').forEach(function (el) {
+          el.addEventListener('click', function () { show(el.getAttribute('data-nav'), false); });
+        });
+        backBtn.addEventListener('click', function () { show('home', true); });
+
+        /* 顶栏滚动时出现细分隔线，本身不动 */
+        function onScroll() {
+          topbar.classList.toggle('scrolled', window.scrollY > 6);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        /* 开关 */
+        document.querySelectorAll('.switch').forEach(function (sw) {
+          sw.addEventListener('click', function () {
+            sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') !== 'true' ? 'true' : 'false');
+          });
+        });
+
+        /* 材质：白色 / 玻璃，整页一起变 */
+        var seg = document.getElementById('materialSeg');
+        seg.querySelectorAll('button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var glass = btn.getAttribute('data-material') === 'glass';
+            document.body.classList.toggle('glass', glass);
+            seg.classList.toggle('glass-on', glass);
+            seg.querySelectorAll('button').forEach(function (b) {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+          });
+        });
+
+        /* 搜索过滤 */
+        var input = document.getElementById('searchInput');
+        var empty = document.getElementById('searchEmpty');
+        input.addEventListener('input', function () {
+          var q = input.value.trim().toLowerCase();
+          var anyVisible = false;
+          document.querySelectorAll('#view-home [data-group]').forEach(function (group) {
+            var groupVisible = false;
+            group.querySelectorAll('[data-search]').forEach(function (row) {
+              var hit = !q || row.getAttribute('data-search').toLowerCase().indexOf(q) !== -1;
+              row.classList.toggle('hidden-by-search', !hit);
+              if (hit) groupVisible = true;
+            });
+            /* 材质分段区跟着它的行一起显隐 */
+            var matBody = group.querySelector('.material-body');
+            if (matBody) {
+              var matRow = group.querySelector('[data-search]');
+              matBody.classList.toggle('hidden-by-search', matRow.classList.contains('hidden-by-search'));
+            }
+            group.classList.toggle('hidden-by-search', !groupVisible);
+            if (groupVisible) anyVisible = true;
+          });
+          empty.style.display = anyVisible ? 'none' : 'block';
+        });
+      })();
+    </script>
+  </body>
+</html>
