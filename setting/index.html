@@ -615,16 +615,16 @@
           });
           current = name;
           title.textContent = titles[name];
-          backBtn.classList.toggle('show', name !== 'home');
-          backBtn.setAttribute('aria-hidden', name === 'home' ? 'true' : 'false');
-          backBtn.tabIndex = name === 'home' ? -1 : 0;
+          backBtn.classList.add('show');
+          backBtn.setAttribute('aria-hidden', 'false');
+          backBtn.tabIndex = 0;
           window.scrollTo(0, name === 'home' ? homeScroll : 0);
         }
 
         document.querySelectorAll('[data-nav]').forEach(function (el) {
           el.addEventListener('click', function () { show(el.getAttribute('data-nav'), false); });
         });
-        backBtn.addEventListener('click', function () { show('home', true); });
+        backBtn.addEventListener('click', function () { if (current === 'home') { location.href = '../'; } else { show('home', true); } });
 
         /* 颜色模式药丸 */
         var pills = document.getElementById('colorPills');
