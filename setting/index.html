@@ -19,8 +19,8 @@
         --blue: #0088ff;
         --danger: #d93025;
         --page-pad: 16px;
-        --card-radius: 28px;
-        --card-pad-x: 20px;
+        --card-radius: 22px;
+        --card-pad-x: 16px;
         --ease: cubic-bezier(0.4, 0, 0.2, 1);
         --fast: 0.15s;
         --slow: 0.5s;
@@ -64,7 +64,7 @@
         position: absolute;
         left: 79px; right: 79px;
         text-align: center;
-        font-size: 17px;
+        font-size: 15px;
         font-weight: 600;
         line-height: 26px;
         white-space: nowrap;
@@ -122,7 +122,7 @@
         border-radius: 999px;
         background: #fff;
       }
-      .search svg { width: 24px; height: 24px; color: var(--ink-2); flex: none; }
+      .search svg { width: 20px; height: 20px; color: var(--ink-2); flex: none; }
       .search input {
         flex: 1; min-width: 0; height: 100%;
         border: 0; outline: 0; background: none;
@@ -150,7 +150,7 @@
       .duo-bottom { margin-top: 12px; font-size: 17px; color: var(--ink); outline: none; }
 
       /* ===== 分组与卡片 ===== */
-      .group-label { font-size: 16px; font-weight: 600; line-height: 26px; margin: 32px 4px 16px; }
+      .group-label { font-size: 14px; font-weight: 600; line-height: 26px; margin: 32px 4px 16px; }
       .group-label.small { font-size: 15px; font-weight: 400; color: var(--ink-2); margin: 32px 4px 12px; }
       .card {
         background: var(--card);
@@ -161,11 +161,11 @@
       .row {
         position: relative;
         width: 100%;
-        min-height: 68px;
+        min-height: 54px;
         display: flex;
         align-items: center;
-        gap: 20px;
-        padding: 14px 0;
+        gap: 14px;
+        padding: 10px 0;
         border: 0;
         background: none;
         font: inherit;
@@ -173,29 +173,29 @@
         color: var(--ink);
         transition: background var(--fast) var(--ease), transform var(--fast) var(--ease);
       }
-      .row.has-sub { min-height: 92px; }
+      .row.has-sub { min-height: 70px; }
       button.row { cursor: pointer; }
       button.row:active { background: rgba(0, 0, 0, 0.04); transform: scale(0.99); }
       .row + .row::before {
         content: "";
         position: absolute;
         top: 0;
-        left: 44px;
+        left: 34px;
         right: 0;
         height: 0.5px;
         background: var(--hairline);
       }
       .row.no-icon + .row::before, .row + .row.no-icon::before { left: 0; }
-      .row-ico { flex: none; width: 24px; display: grid; place-items: center; color: #3a3a3c; }
+      .row-ico { flex: none; width: 20px; display: grid; place-items: center; color: #3a3a3c; }
       .row-ico svg {
         width: 24px; height: 24px;
         fill: none; stroke: currentColor; stroke-width: 1.7;
         stroke-linecap: round; stroke-linejoin: round;
       }
       .row-text { flex: 1; min-width: 0; }
-      .row-title { font-size: 15.5px; line-height: 1.3; }
+      .row-title { font-size: 14.5px; line-height: 1.3; }
       .row-title.danger { color: var(--danger); }
-      .row-sub { font-size: 13px; line-height: 1.45; color: var(--ink-2); margin-top: 4px; }
+      .row-sub { font-size: 12px; line-height: 1.45; color: var(--ink-2); margin-top: 4px; }
       .row-value { font-size: 17px; color: var(--ink-2); flex: none; }
       .row-chevron { flex: none; color: var(--ink-3); display: grid; place-items: center; }
       .row-chevron svg { width: 8px; height: 14px; display: block; }
@@ -211,12 +211,12 @@
       }
       .pills button {
         flex: 1;
-        height: 48px;
+        height: 40px;
         border: 0;
         border-radius: 999px;
         background: none;
         font: inherit;
-        font-size: 17px;
+        font-size: 14px;
         color: var(--ink);
         cursor: pointer;
         transition: background var(--fast) var(--ease), transform var(--fast) var(--ease);
