@@ -24,9 +24,9 @@
   .pages::-webkit-scrollbar { display:none; }
   .page {
     flex:0 0 100%; scroll-snap-align:start;
-    padding:20px 20px 0;
+    padding:14px 20px 0;
     display:grid; grid-template-columns:repeat(4, 1fr);
-    column-gap:8px; row-gap:24px; align-content:start;
+    column-gap:8px; row-gap:18px; align-content:start;
   }
   .app {
     appearance:none; border:0; background:none; cursor:pointer;
@@ -124,7 +124,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   const DOCK = [
     ["聊天", "message-circle"], ["记忆", "moon"], ["日记", "notebook-pen"], ["设置", "sliders-horizontal"]
   ];
-  const PER_PAGE = 8;
+  const PER_PAGE = 24;
 
   const pagesEl = document.getElementById("pages");
   const dotsEl = document.getElementById("dots");
