@@ -135,7 +135,7 @@
       /* ===== 双人头像：头像是页面入口，上下文字可改 ===== */
       .duo { padding: 32px 10px 4px; text-align: center; }
       .duo-top { font-size: 13px; color: var(--ink-2); letter-spacing: 0.08em; margin-bottom: 14px; outline: none; }
-      .duo-row { display: flex; align-items: center; justify-content: center; gap: 56px; }
+      .duo-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
       .duo-person { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; transition: transform var(--fast) var(--ease); }
       .duo-person:active { transform: scale(0.97); }
       .duo-avatar {
@@ -146,9 +146,9 @@
         font-size: 30px; color: var(--ink-2); margin: 0 auto;
       }
       .duo-name { display: block; margin-top: 12px; font-size: 16px; color: var(--ink); outline: none; }
-      .duo-ecg { position: relative; margin: 18px auto 0; width: 88%; }
-      .duo-heart-wrap { position: absolute; left: 50%; top: calc(50% - 19px); transform: translateX(-50%); line-height: 0; }
-      .duo-heart { width: 16px; height: 16px; display: block; fill: #e88aa0; transform-origin: center; animation: heartbeat 1.2s ease-in-out infinite; }
+      .duo-ecg { flex: none; width: 84px; margin-bottom: 36px; display: flex; flex-direction: column; align-items: center; }
+      .duo-heart-wrap { position: relative; z-index: 1; line-height: 0; }
+      .duo-heart { width: 18px; height: 18px; display: block; fill: #e88aa0; transform-origin: center; animation: heartbeat 1.2s ease-in-out infinite; }
       body.dark .duo-heart { fill: #f0a8bc; }
       @keyframes heartbeat {
         0%, 100% { transform: scale(1); }
@@ -157,12 +157,15 @@
         36% { transform: scale(1.12); }
         50% { transform: scale(1); }
       }
-      .duo-line { width: 100%; display: block; }
+      .duo-line { width: 100%; display: block; margin-top: -7px; }
       .duo-line .ecg-base { stroke: var(--ink-3); opacity: 0.45; }
       .duo-line .ecg-pulse { stroke: #e88aa0; stroke-dasharray: 22 78; animation: ecg-flow 1.2s linear infinite; }
       body.dark .duo-line .ecg-pulse { stroke: #f0a8bc; }
       @keyframes ecg-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-      .duo-bottom { margin-top: 12px; font-size: 17px; color: var(--ink); outline: none; }
+      .duo-bottom { margin-top: 12px; padding: 4px 12px; border: 0; background: none; font: inherit; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); cursor: pointer; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .duo-bottom:active { transform: scale(0.96); }
+      .duo-days-num { font-family: Georgia, "Times New Roman", "Songti SC", serif; font-size: 17px; font-weight: 700; color: var(--ink); padding: 0 2px; }
+      .duo-date-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
       /* ===== 分组与卡片 ===== */
       .group-label { font-size: 15px; font-weight: 700; line-height: 26px; margin: 32px 4px 16px; }
@@ -355,7 +358,7 @@
       .footnote { margin-top: 40px; text-align: center; font-size: 12px; line-height: 1.9; color: var(--ink-3); }
       .hidden-by-search { display: none !important; }
     </style>
-  </head>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet"></head>
   <body>
     <div class="app">
       <header class="topbar" id="topbar">
@@ -386,16 +389,17 @@
                 <span class="duo-avatar">他</span>
                 <span class="duo-name" contenteditable="true" data-duo="him">他</span>
               </button>
+              <div class="duo-ecg" aria-hidden="true">
+                <span class="duo-heart-wrap"><svg class="duo-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.5-10-10C.5 7 2.5 3 6.5 3c2.2 0 4 1.2 5.5 3 1.5-1.8 3.3-3 5.5-3 4 0 6 4 4.5 8-2 4.5-10 10-10 10z"/></svg></span>
+                <svg class="duo-line" viewBox="0 0 96 36" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="ecg-base" pathLength="100" d="M0 18h34l5-12 7 24 6-17 4 5h40"/><path class="ecg-pulse" pathLength="100" d="M0 18h34l5-12 7 24 6-17 4 5h40"/></svg>
+              </div>
               <button class="duo-person" type="button" data-nav="me" aria-label="我的页面">
                 <span class="duo-avatar">我</span>
                 <span class="duo-name" contenteditable="true" data-duo="me">我</span>
               </button>
             </div>
-            <div class="duo-ecg">
-              <span class="duo-heart-wrap"><svg class="duo-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.5-10-10C.5 7 2.5 3 6.5 3c2.2 0 4 1.2 5.5 3 1.5-1.8 3.3-3 5.5-3 4 0 6 4 4.5 8-2 4.5-10 10-10 10z"/></svg></span>
-              <svg class="duo-line" viewBox="0 0 320 36" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ecg-base" pathLength="100" d="M0 18h128l8-14 10 28 8-20 6 6h160"/><path class="ecg-pulse" pathLength="100" d="M0 18h128l8-14 10 28 8-20 6 6h160"/></svg>
-            </div>
-            <div class="duo-bottom" id="duoSign">写点什么</div>
+            <button class="duo-bottom" id="duoTogether" type="button">点选在一起的日子</button>
+            <input class="duo-date-input" id="duoTogetherDate" type="date" aria-label="在一起的开始日期" tabindex="-1">
           </div>
 
           <div class="group-label" data-group-label>外观</div>
@@ -693,8 +697,40 @@
         var meTitle = document.getElementById('meTitle');
         function saveProfile() { localStorage.setItem('maomao.profile', JSON.stringify(profile)); }
         function syncTitle() { meTitle.textContent = profile.call || '未设置昵称'; }
-        var duoSign = document.getElementById('duoSign');
-        function syncSign() { if (duoSign) duoSign.textContent = profile.sub || '写点什么'; }
+        /* 在一起天数：开始日算第 1 天，点选日期存本地 */
+        var duoTogether = document.getElementById('duoTogether');
+        var duoTogetherDate = document.getElementById('duoTogetherDate');
+        function localDay(date) { return new Date(date.getFullYear(), date.getMonth(), date.getDate()); }
+        function renderTogether() {
+          var saved = localStorage.getItem('maomao.together');
+          var m = saved && /^(\d{4})-(\d{2})-(\d{2})$/.exec(saved);
+          if (!m) { duoTogether.textContent = '点选在一起的日子'; return; }
+          var start = new Date(+m[1], +m[2] - 1, +m[3]);
+          if (start.getFullYear() !== +m[1] || start.getMonth() !== +m[2] - 1 || start.getDate() !== +m[3]) {
+            duoTogether.textContent = '点选在一起的日子'; return;
+          }
+          var days = Math.round((localDay(new Date()) - start) / 86400000) + 1;
+          if (days < 1) days = 1;
+          duoTogether.innerHTML = 'Together <span class="duo-days-num">' + days + '</span> days';
+        }
+        duoTogether.addEventListener('click', function () {
+          var now = new Date();
+          var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+          duoTogetherDate.max = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+          duoTogetherDate.value = localStorage.getItem('maomao.together') || '';
+          try {
+            if (duoTogetherDate.showPicker) duoTogetherDate.showPicker();
+            else duoTogetherDate.click();
+          } catch (e) { duoTogetherDate.click(); }
+        });
+        duoTogetherDate.addEventListener('change', function () {
+          if (!duoTogetherDate.value) return;
+          localStorage.setItem('maomao.together', duoTogetherDate.value);
+          renderTogether();
+        });
+        renderTogether();
+        setInterval(renderTogether, 60000);
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) renderTogether(); });
         var fields = document.querySelectorAll('[data-profile]');
         fields.forEach(function (el) {
           var k = el.getAttribute('data-profile');
@@ -703,10 +739,9 @@
             profile[k] = el.value;
             saveProfile();
             if (k === 'call') syncTitle();
-            if (k === 'sub') syncSign();
           });
         });
-        syncTitle(); syncSign();
+        syncTitle();
         meTitle.addEventListener('focus', function () {
           if (meTitle.textContent.trim() === '未设置昵称') meTitle.textContent = '';
         });
@@ -795,7 +830,7 @@
           profile = {};
           localStorage.removeItem('maomao.profile');
           fields.forEach(function (el) { el.value = ''; });
-          syncTitle(); syncSign();
+          syncTitle();
           showAvatar('');
           renderPickVal('mbti'); renderPickVal('zodiac');
         });
@@ -804,7 +839,7 @@
         document.querySelectorAll('[data-duo]').forEach(function (el) {
           var key = 'maomao-duo-' + el.getAttribute('data-duo');
           var saved = localStorage.getItem(key);
-          if (saved) el.textContent = saved;
+          if (saved && saved !== '我的助手') el.textContent = saved;
           el.addEventListener('click', function (e) { e.stopPropagation(); });
           el.addEventListener('blur', function () { localStorage.setItem(key, el.textContent.trim()); });
         });
