@@ -60,7 +60,7 @@
   .widget.half { grid-column:span 2; grid-row:span 2; }
   .widget.wide { grid-column:span 4; }
   .page .app { justify-content:center; }
-  .dots { display:none; }
+  .dots { display:flex; justify-content:center; gap:7px; padding:10px 0 12px; }
   .dots i { width:6px; height:6px; border-radius:50%; background:#d8d8dc; transition:all .2s; }
   .dots i.on { background:#26262b; width:18px; border-radius:3px; }
 
@@ -176,6 +176,23 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   page.appendChild(widget("half", "Memory", "记忆", "他记得的事"));
   page.appendChild(widget("wide", "Diary", "今天也想和宝宝说话", "日记小组件占位"));
   pagesEl.appendChild(page);
+  dotsEl.appendChild(document.createElement("i"));
+  // 第二页：全部应用占位，同样 4×6
+  const page2 = document.createElement("section");
+  page2.className = "page";
+  APPS.forEach(([n, i]) => page2.appendChild(appButton(n, i)));
+  pagesEl.appendChild(page2);
+  dotsEl.appendChild(document.createElement("i"));
+  // 第三页：小组件页，同样只摆 4 个应用
+  const page3 = document.createElement("section");
+  page3.className = "page";
+  page3.appendChild(widget("hero", "Photo", "相册", "照片小组件占位"));
+  [["API", "key-round"], ["外观", "palette"], ["小说", "book-open"], ["心情", "heart"]].forEach(([n, i]) => page3.appendChild(appButton(n, i)));
+  page3.appendChild(widget("half", "Calendar", "日历", "日程小组件占位"));
+  page3.appendChild(widget("half", "Letter", "信箱", "新信小组件占位"));
+  page3.appendChild(widget("wide", "Us", "哥哥和宝宝", "Us 小组件占位"));
+  pagesEl.appendChild(page3);
+  dotsEl.appendChild(document.createElement("i"));
   DOCK.forEach(([n, i]) => document.getElementById("dock").appendChild(appButton(n, i)));
 
   const dots = [...dotsEl.children];
