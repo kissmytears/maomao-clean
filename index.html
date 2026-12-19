@@ -69,13 +69,13 @@
   .dots i.on { background:#26262b; width:18px; border-radius:3px; }
 
   .dock {
-    margin:0 22px; padding:12px 6px 10px; border-radius:32px;
-    background:rgba(255,255,255,.72); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
+    margin:0; padding:10px 20px 0; border-radius:0;
+    background:transparent;
     display:grid; grid-template-columns:repeat(4, 1fr);
     column-gap:8px;
-    border:1px solid rgba(0,0,0,.05); box-shadow:0 12px 32px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.9);
+    border:0; box-shadow:none;
   }
-  .dock .app .tile { background:transparent; border:0; color:#26262b; box-shadow:none; }
+  .dock .app .tile { background:#ffffff; border:1px solid rgba(0,0,0,.05); color:#26262b; box-shadow:0 4px 16px rgba(0,0,0,.05); }
   .dock .app .name { color:#2c2c30; }
   .dock .app .tile { width:48px; height:48px; border-radius:14px; }
   .dock .app .tile svg { width:27px; height:27px; }
@@ -172,7 +172,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     ["心迹", "eye"], ["IF线", "git-branch"], ["夜航船", "ship"]
   ];
   const DOCK = [
-    ["电话", "mustache"], ["聊天", "message-circle"], ["记忆", "moon"], ["设置", "key-custom"]
+    ["电话", "phone"], ["聊天", "message-circle"], ["记忆", "moon"], ["设置", "key-round"]
   ];
   const HOME_APPS = [["信", "mail"], ["朋友圈", "aperture"], ["相册", "image"], ["音乐", "music"]];
   const PAGE3_APPS = [["API", "key-round"], ["外观", "palette"], ["小说", "book-open"], ["心情", "heart"]];
