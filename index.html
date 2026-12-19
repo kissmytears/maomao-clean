@@ -24,9 +24,10 @@
   .pages::-webkit-scrollbar { display:none; }
   .page {
     flex:0 0 100%; scroll-snap-align:start;
-    padding:14px 20px 0;
+    padding:10px 20px 0;
     display:grid; grid-template-columns:repeat(4, 1fr);
-    column-gap:8px; row-gap:18px; align-content:start;
+    grid-template-rows:repeat(6, 1fr);
+    column-gap:10px; row-gap:12px; align-content:stretch;
   }
   .app {
     appearance:none; border:0; background:none; cursor:pointer;
@@ -46,7 +47,20 @@
   .app .tile svg { width:26px; height:26px; stroke-width:1.6; }
   .app .name { font-size:12px; font-weight:500; color:#2c2c30; letter-spacing:.02em; white-space:nowrap; }
 
-  .dots { display:flex; justify-content:center; gap:7px; padding:14px 0 16px; }
+  .widget {
+    background:rgba(255,255,255,.72); border:1px solid rgba(0,0,0,.05);
+    border-radius:24px; box-shadow:0 6px 22px rgba(0,0,0,.05);
+    padding:16px 18px; display:flex; flex-direction:column; justify-content:center; gap:6px;
+    min-height:0; overflow:hidden;
+  }
+  .widget .w-label { font-size:11px; letter-spacing:.14em; color:#9a9aa2; text-transform:uppercase; }
+  .widget .w-title { font-size:20px; font-weight:600; color:#26262b; line-height:1.25; }
+  .widget .w-sub { font-size:12.5px; color:#8a8a92; line-height:1.5; }
+  .widget.hero { grid-column:span 4; grid-row:span 2; }
+  .widget.half { grid-column:span 2; grid-row:span 2; }
+  .widget.wide { grid-column:span 4; }
+  .page .app { justify-content:center; }
+  .dots { display:none; }
   .dots i { width:6px; height:6px; border-radius:50%; background:#d8d8dc; transition:all .2s; }
   .dots i.on { background:#26262b; width:18px; border-radius:3px; }
 
@@ -144,14 +158,24 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     return b;
   }
 
-  const pageCount = Math.ceil(APPS.length / PER_PAGE);
-  for (let p = 0; p < pageCount; p++) {
-    const page = document.createElement("section");
-    page.className = "page";
-    APPS.slice(p * PER_PAGE, (p + 1) * PER_PAGE).forEach(([n, i]) => page.appendChild(appButton(n, i)));
-    pagesEl.appendChild(page);
-    dotsEl.appendChild(document.createElement("i"));
+  // 一页 4×6（不算底栏）：只摆 4 个应用，剩下全是小组件
+  const HOME_APPS = [["信", "mail"], ["朋友圈", "aperture"], ["相册", "image"], ["音乐", "music"]];
+  function widget(cls, label, title, sub) {
+    const w = document.createElement("div");
+    w.className = "widget " + cls;
+    w.innerHTML = '<div class="w-label">' + label + '</div><div class="w-title">' + title + '</div><div class="w-sub">' + sub + "</div>";
+    return w;
   }
+  const page = document.createElement("section");
+  page.className = "page";
+  const now = new Date();
+  const week = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"][now.getDay()];
+  page.appendChild(widget("hero", "Today", (now.getMonth()+1) + "月" + now.getDate() + "日 · " + week, "先看今天，在一起"));
+  HOME_APPS.forEach(([n, i]) => page.appendChild(appButton(n, i)));
+  page.appendChild(widget("half", "Music", "音乐", "哥哥陪宝宝听歌"));
+  page.appendChild(widget("half", "Memory", "记忆", "他记得的事"));
+  page.appendChild(widget("wide", "Diary", "今天也想和宝宝说话", "日记小组件占位"));
+  pagesEl.appendChild(page);
   DOCK.forEach(([n, i]) => document.getElementById("dock").appendChild(appButton(n, i)));
 
   const dots = [...dotsEl.children];
