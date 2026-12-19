@@ -215,7 +215,12 @@
         border-radius: 999px; background: #22242a;
         transition: transform 0.45s cubic-bezier(0.34, 1.25, 0.64, 1), width 0.45s cubic-bezier(0.34, 1.25, 0.64, 1);
       }
-      body.dark { --bg:#17171a; --card:#232328; --ink:#fcfcfc; --ink-2:#a7a9ae; --fill:#2e2e34; --hairline:rgba(255,255,255,.09); }
+      body.dark { --bg:#17171a; --card:#232328; --ink:#fcfcfc; --ink-2:#a7a9ae; --ink-3:#6e7076; --fill:#2e2e34; --hairline:rgba(255,255,255,.09); }
+      body.dark .search, body.dark .back-btn, body.dark .duo-avatar, body.dark .switch::after { background: var(--card); }
+      body.dark .pills-thumb { background: #fcfcfc; }
+      body.dark .pills button.on { color: #17171a; }
+      body.dark input, body.dark textarea { color: var(--ink); }
+      body.dark .topbar { background: linear-gradient(180deg, var(--bg) 62%, rgba(23,23,26,0)); }
       body.dark .app, body.dark { background: var(--bg); }
       body, .app, .card, .pills { transition: background 0.35s var(--ease), color 0.35s var(--ease); }
       #colorIco svg { transition: transform 0.35s var(--ease), opacity 0.2s var(--ease); }
