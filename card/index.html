@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>名片</title>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#111112;--ink2:#5c5e62;--hair:rgba(0,0,0,.07)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"PingFang TC","PingFang SC",sans-serif;background:var(--bg);color:var(--ink)}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px 48px}
+.top{display:flex;align-items:center;gap:14px}.back{width:47px;height:47px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08);font-size:20px;cursor:pointer}
+h1{font-size:17px;margin:0;flex:1;text-align:center;margin-right:47px}
+.seg{display:flex;background:#eff0f1;border-radius:999px;padding:4px;margin:24px 0 8px}
+.seg button{flex:1;height:40px;border:0;border-radius:999px;background:none;font:inherit;font-size:14px;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.seg button.on{background:#22242a;color:#fff;font-weight:600}.seg button:active{transform:scale(.93)}
+.label{font-size:15px;font-weight:700;margin:28px 4px 12px}
+.card{background:var(--card);border-radius:22px;padding:0 16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 0;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:0;right:0;height:.5px;background:var(--hair)}
+.k{width:84px;flex:none;font-size:14.5px;font-weight:500}
+.row input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14.5px;text-align:right}
+textarea{width:100%;border:0;outline:0;background:none;font:inherit;font-size:14.5px;line-height:1.6;padding:14px 0;resize:vertical}
+.note{font-size:12.5px;line-height:1.6;color:var(--ink2);margin:14px 4px 0}
+.view{display:none}.view.on{display:block;animation:in .32s cubic-bezier(.4,0,.2,1)}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.pick{flex:1;text-align:right;font-size:14.5px;color:var(--ink2);cursor:pointer;background:none;border:0;font:inherit}
+.sheet-mask{position:fixed;inset:0;background:rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet-mask.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:min(480px,100%);transform:translate(-50%,105%);background:#fff;border-radius:28px 28px 0 0;padding:12px 16px 24px;transition:transform .38s cubic-bezier(.34,1.25,.64,1)}
+.sheet.open{transform:translate(-50%,0)}.grab{width:40px;height:5px;border-radius:99px;background:#eff0f1;margin:0 auto 14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.grid button{height:46px;border:0;border-radius:999px;background:#eff0f1;font:inherit;cursor:pointer}
+.grid button.on{background:#22242a;color:#fff}
+</style></head><body><div class="app">
+<div class="top"><button class="back" onclick="location.href='../'" aria-label="返回">‹</button><h1>名片</h1></div>
+<div class="seg"><button id="tabMe" class="on">我的名片</button><button id="tabHim">他的名片</button></div>
+<div id="views"></div>
+<p class="note">填完自动保存。</p>
+</div>
+<div class="sheet-mask" id="mask"></div><div class="sheet" id="sheet"><div class="grab"></div><div class="grid" id="grid"></div></div>
+<script>
+var FIELDS=[['名字','real','你的名字'],['昵称','call','想被叫做']];
+var INFO=[['生日','birthday','date'],['MBTI','mbti','pick'],['星座','zodiac','pick'],['个人签名','sub','写点什么']];
+var OPT={mbti:['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'],zodiac:['白羊座','金牛座','双子座','巨蟹座','狮子座','处女座','天秤座','天蝎座','射手座','摩羯座','水瓶座','双鱼座']};
+function load(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}}
+var stores={me:{key:'maomao.profile',data:load('maomao.profile')},him:{key:'maomao.himProfile',data:load('maomao.himProfile')}};
+function save(w){localStorage.setItem(stores[w].key,JSON.stringify(stores[w].data))}
+function build(w){
+ var d=stores[w].data,about=w==='me'?'关于你':'关于他',treat=w==='me'?'希望他怎么对你':'希望他怎么对我';
+ var h='<div class="label">名字</div><div class="card">';
+ FIELDS.forEach(function(f){h+='<label class="row"><span class="k">'+f[0]+'</span><input data-w="'+w+'" data-k="'+f[1]+'" placeholder="'+f[2]+'" value="'+(d[f[1]]||'').replace(/"/g,'&quot;')+'"></label>'});
+ h+='</div><div class="label">资料</div><div class="card">';
+ INFO.forEach(function(f){
+  if(f[2]==='pick')h+='<div class="row"><span class="k">'+f[0]+'</span><button class="pick" data-pick="'+w+':'+f[1]+'">'+(d[f[1]]||'点选'+f[0])+'</button></div>';
+  else if(f[2]==='date')h+='<label class="row"><span class="k">'+f[0]+'</span><input type="date" data-w="'+w+'" data-k="'+f[1]+'" value="'+(d[f[1]]||'')+'"></label>';
+  else h+='<label class="row"><span class="k">'+f[0]+'</span><input data-w="'+w+'" data-k="'+f[1]+'" placeholder="'+f[2]+'" value="'+(d[f[1]]||'').replace(/"/g,'&quot;')+'"></label>';
+ });
+ h+='</div><div class="label">'+about+'</div><div class="card"><textarea rows="5" data-w="'+w+'" data-k="notes" placeholder="写点什么……">'+(d.notes||'')+'</textarea></div>';
+ h+='<div class="label">'+treat+'</div><div class="card"><textarea rows="5" data-w="'+w+'" data-k="treat" placeholder="写点什么……">'+(d.treat||'')+'</textarea></div>';
+ return h;
+}
+document.getElementById('views').innerHTML='<section class="view on" id="v-me">'+build('me')+'</section><section class="view" id="v-him">'+build('him')+'</section>';
+document.querySelectorAll('[data-w]').forEach(function(el){el.addEventListener('input',function(){var w=el.dataset.w;stores[w].data[el.dataset.k]=el.value;save(w)})});
+function tab(w){document.getElementById('v-me').classList.toggle('on',w==='me');document.getElementById('v-him').classList.toggle('on',w==='him');document.getElementById('tabMe').classList.toggle('on',w==='me');document.getElementById('tabHim').classList.toggle('on',w==='him')}
+document.getElementById('tabMe').onclick=function(){tab('me')};document.getElementById('tabHim').onclick=function(){tab('him')};
+var mask=document.getElementById('mask'),sheet=document.getElementById('sheet'),grid=document.getElementById('grid');
+function close(){mask.classList.remove('open');sheet.classList.remove('open')}
+mask.onclick=close;
+document.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=function(){
+ var p=b.dataset.pick.split(':'),w=p[0],k=p[1];grid.innerHTML='';
+ OPT[k].forEach(function(o){var btn=document.createElement('button');btn.textContent=o;if(stores[w].data[k]===o)btn.className='on';btn.onclick=function(){stores[w].data[k]=o;save(w);b.textContent=o;close()};grid.appendChild(btn)});
+ mask.classList.add('open');sheet.classList.add('open');
+}});
+</script></body></html>
