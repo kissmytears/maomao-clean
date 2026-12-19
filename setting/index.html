@@ -119,7 +119,7 @@
       .duo-head-btn { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--fill, rgba(120,120,128,.12)); color: var(--ink); font-size: 17px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .18s cubic-bezier(.34,1.56,.64,1); }
       .duo-head-btn:active { transform: scale(.88); }
       .duo-head-btn.ok { color: #e88aa0; font-weight: 700; }
-      #duoMask { position: fixed; inset: 0; z-index: 89; background: rgba(20,20,25,.32); opacity: 0; pointer-events: none; transition: opacity .3s ease; touch-action: none; overscroll-behavior: contain; }
+      #duoMask { position: fixed; inset: 0; z-index: 89; background: rgba(20,20,25,.25); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); opacity: 0; pointer-events: none; transition: opacity .3s ease; touch-action: none; overscroll-behavior: contain; }
       #duoMask.on { opacity: 1; pointer-events: auto; }
 
       @keyframes view-in { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
