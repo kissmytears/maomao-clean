@@ -135,7 +135,7 @@
       /* ===== 双人头像：头像是页面入口，上下文字可改 ===== */
       .duo { padding: 32px 10px 4px; text-align: center; }
       .duo-top { font-size: 13px; color: var(--ink-2); letter-spacing: 0.08em; margin-bottom: 14px; outline: none; }
-      .duo-row { display: flex; align-items: center; justify-content: center; gap: 28px; }
+      .duo-row { display: flex; align-items: center; justify-content: center; gap: 56px; }
       .duo-person { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; transition: transform var(--fast) var(--ease); }
       .duo-person:active { transform: scale(0.97); }
       .duo-avatar {
@@ -146,8 +146,10 @@
         font-size: 30px; color: var(--ink-2); margin: 0 auto;
       }
       .duo-name { display: block; margin-top: 12px; font-size: 16px; color: var(--ink); outline: none; }
-      .duo-heart { display: inline-block; font-size: 24px; color: #e88aa0; transform-origin: center; animation: heartbeat 1.2s ease-in-out infinite; }
-      body.dark .duo-heart { color: #f0a8bc; }
+      .duo-ecg { position: relative; margin: 18px auto 0; width: 88%; }
+      .duo-heart-wrap { position: absolute; left: 50%; top: calc(50% - 19px); transform: translateX(-50%); line-height: 0; }
+      .duo-heart { width: 16px; height: 16px; display: block; fill: #e88aa0; transform-origin: center; animation: heartbeat 1.2s ease-in-out infinite; }
+      body.dark .duo-heart { fill: #f0a8bc; }
       @keyframes heartbeat {
         0%, 100% { transform: scale(1); }
         12% { transform: scale(1.18); }
@@ -155,7 +157,7 @@
         36% { transform: scale(1.12); }
         50% { transform: scale(1); }
       }
-      .duo-line { margin: 18px auto 0; width: 88%; display: block; }
+      .duo-line { width: 100%; display: block; }
       .duo-line .ecg-base { stroke: var(--ink-3); opacity: 0.45; }
       .duo-line .ecg-pulse { stroke: #e88aa0; stroke-dasharray: 22 78; animation: ecg-flow 1.2s linear infinite; }
       body.dark .duo-line .ecg-pulse { stroke: #f0a8bc; }
@@ -384,13 +386,15 @@
                 <span class="duo-avatar">他</span>
                 <span class="duo-name" contenteditable="true" data-duo="him">他</span>
               </button>
-              <span class="duo-heart">♥</span>
               <button class="duo-person" type="button" data-nav="me" aria-label="我的页面">
                 <span class="duo-avatar">我</span>
                 <span class="duo-name" contenteditable="true" data-duo="me">我</span>
               </button>
             </div>
-            <svg class="duo-line" viewBox="0 0 320 36" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ecg-base" pathLength="100" d="M0 18h128l8-14 10 28 8-20 6 6h160"/><path class="ecg-pulse" pathLength="100" d="M0 18h128l8-14 10 28 8-20 6 6h160"/></svg>
+            <div class="duo-ecg">
+              <span class="duo-heart-wrap"><svg class="duo-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.5-10-10C.5 7 2.5 3 6.5 3c2.2 0 4 1.2 5.5 3 1.5-1.8 3.3-3 5.5-3 4 0 6 4 4.5 8-2 4.5-10 10-10 10z"/></svg></span>
+              <svg class="duo-line" viewBox="0 0 320 36" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ecg-base" pathLength="100" d="M0 18h128l8-14 10 28 8-20 6 6h160"/><path class="ecg-pulse" pathLength="100" d="M0 18h128l8-14 10 28 8-20 6 6h160"/></svg>
+            </div>
             <div class="duo-bottom" id="duoSign">写点什么</div>
           </div>
 
