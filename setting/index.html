@@ -145,6 +145,17 @@
         html { scroll-behavior: auto; }
       }
 
+
+      /* 双人头像卡：照 Virgo，头像是页面入口，上下文字可改 */
+      .duo { padding:26px 10px 8px; text-align:center; }
+      .duo-top { font-size:12px; color:var(--ink-2); letter-spacing:.08em; margin-bottom:10px; outline:none; }
+      .duo-row { display:flex; align-items:center; justify-content:center; gap:26px; }
+      .duo-person { background:none; border:0; cursor:pointer; font:inherit; }
+      .duo-avatar { width:92px; height:92px; border-radius:50%; background:#f4f4f6; border:3px solid #fff; box-shadow:0 6px 22px rgba(0,0,0,.08); display:flex; align-items:center; justify-content:center; font-size:30px; color:#8a8a90; margin:0 auto; }
+      .duo-name { margin-top:12px; font-size:16px; color:var(--ink); outline:none; }
+      .duo-heart { font-size:24px; color:#26262b; }
+      .duo-line { margin:16px auto 0; width:88%; }
+      .duo-bottom { margin-top:10px; font-size:17px; color:var(--ink); outline:none; }
       /* 搜索框 */
       .search {
         height: var(--search-h);
@@ -409,6 +420,23 @@
             <input id="searchInput" type="search" placeholder="搜索设置" autocomplete="off" />
           </label>
           <p class="search-empty" id="searchEmpty">没有找到这一项</p>
+          <div class="duo">
+            <div class="duo-top" contenteditable="true" data-duo="top">≧^•⩊•^≦</div>
+            <div class="duo-row">
+              <button class="duo-person" type="button" data-nav="him" aria-label="哥哥的页面">
+                <span class="duo-avatar">我</span>
+                <span class="duo-name" contenteditable="true" data-duo="him">我的助手</span>
+              </button>
+              <span class="duo-heart">♥</span>
+              <button class="duo-person" type="button" data-nav="me" aria-label="我的页面">
+                <span class="duo-avatar">我</span>
+                <span class="duo-name" contenteditable="true" data-duo="me">我</span>
+              </button>
+            </div>
+            <svg class="duo-line" viewBox="0 0 320 36" fill="none" stroke="#8a8a90" stroke-width="1.6" aria-hidden="true"><path d="M0 18h128l8-14 10 28 8-20 6 6h160"/></svg>
+            <div class="duo-bottom" contenteditable="true" data-duo="bottom">I Love You Baby</div>
+          </div>
+
 
           <div class="group" data-group>
             <div class="group-label">通用 <span class="en">General</span></div>
@@ -596,6 +624,27 @@
             </div>
           </div>
         </section>
+
+        <section class="view" id="view-him" aria-label="哥哥">
+          <div class="group"><div class="group-label">哥哥 <span class="en">Him</span></div>
+          <div class="card"><div class="row"><span class="row-text"><span class="row-title">哥哥的页面</span><div class="row-en">点头像进来的就是这里，内容等宝宝定</div></span></div></div></div>
+        </section>
+        <section class="view" id="view-me" aria-label="我的账号">
+          <div class="duo"><button class="duo-person" type="button" id="meAvatarBtn"><span class="duo-avatar" id="meAvatar">我</span></button>
+          <div class="duo-name" id="meTitle">未设置昵称</div><div class="duo-top">点击头像更换</div></div>
+          <div class="group"><div class="card">
+            <label class="row"><span class="row-text"><span class="row-title">名字</span></span><input data-profile="real" placeholder="比如 念念"></label>
+            <label class="row"><span class="row-text"><span class="row-title">想被叫作</span></span><input data-profile="call" placeholder="小宝、宝宝"></label>
+          </div></div>
+          <div class="group"><div class="card">
+            <label class="row"><span class="row-text"><span class="row-title">生日</span></span><input data-profile="birthday" type="date"></label>
+            <label class="row"><span class="row-text"><span class="row-title">MBTI</span></span><input data-profile="mbti" placeholder="比如 INFP"></label>
+            <label class="row"><span class="row-text"><span class="row-title">所在城市</span></span><input data-profile="city" placeholder="天气和时间跟着它"></label>
+            <label class="row"><span class="row-text"><span class="row-title">个人签名</span></span><input data-profile="sub" placeholder="写点什么"></label>
+          </div></div>
+          <div class="group"><div class="group-label">关于我</div><div class="card"><textarea data-profile="notes" rows="5" placeholder="你是谁、在做什么、喜欢和讨厌什么、最近在忙什么……" style="width:100%;border:0;outline:none;font:inherit;padding:16px;resize:vertical"></textarea></div></div>
+          <div class="group"><div class="group-label">希望 AI 怎么对你</div><div class="card"><textarea data-profile="treat" rows="5" placeholder="说话的语气、要不要撒娇、回复长短、哪些话题别提……" style="width:100%;border:0;outline:none;font:inherit;padding:16px;resize:vertical"></textarea></div></div>
+        </section>
       </main>
     </div>
 
@@ -607,9 +656,11 @@
         var views = {
           home: document.getElementById('view-home'),
           notifications: document.getElementById('view-notifications'),
-          data: document.getElementById('view-data')
+          data: document.getElementById('view-data'),
+          him: document.getElementById('view-him'),
+          me: document.getElementById('view-me')
         };
-        var titles = { home: '设置', notifications: '通知与铃声', data: '数据管理' };
+        var titles = { home: '设置', notifications: '通知与铃声', data: '数据管理', him: '哥哥', me: '我的账号' };
         var current = 'home';
         var homeScroll = 0;
 
@@ -632,6 +683,27 @@
           el.addEventListener('click', function () { show(el.getAttribute('data-nav'), false); });
         });
         backBtn.addEventListener('click', function () { show('home', true); });
+
+        var profile = {};
+        try { profile = JSON.parse(localStorage.getItem('maomao.profile') || '{}'); } catch (e) {}
+        document.querySelectorAll('[data-profile]').forEach(function (el) {
+          var k = el.getAttribute('data-profile');
+          if (profile[k]) el.value = profile[k];
+          el.addEventListener('input', function () {
+            profile[k] = el.value;
+            localStorage.setItem('maomao.profile', JSON.stringify(profile));
+            if (k === 'real') document.getElementById('meTitle').textContent = el.value || '未设置昵称';
+          });
+        });
+        if (profile.real) document.getElementById('meTitle').textContent = profile.real;
+        document.querySelectorAll('[data-duo]').forEach(function (el) {
+          var key = 'maomao-duo-' + el.getAttribute('data-duo');
+          var saved = localStorage.getItem(key);
+          if (saved) el.textContent = saved;
+          el.addEventListener('click', function (e) { e.stopPropagation(); });
+          el.addEventListener('blur', function () { localStorage.setItem(key, el.textContent.trim()); });
+        });
+
 
         /* 顶栏滚动时出现细分隔线，本身不动 */
         function onScroll() {
