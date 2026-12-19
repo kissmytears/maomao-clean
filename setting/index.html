@@ -151,7 +151,7 @@
 
       /* ===== 分组与卡片 ===== */
       .group-label { font-size: 15px; font-weight: 700; line-height: 26px; margin: 32px 4px 16px; }
-      .group-label.small { font-size: 13px; font-weight: 500; color: var(--ink-2); margin: 32px 4px 12px; }
+      .group-label.small { font-size: 15px; font-weight: 700; color: var(--ink); margin: 32px 4px 12px; }
       .card {
         background: var(--card);
         border-radius: var(--card-radius);
@@ -345,7 +345,7 @@
     <div class="app">
       <header class="topbar" id="topbar">
         <div class="topbar-inner">
-          <button class="back-btn" id="backBtn" type="button" aria-label="返回设置" aria-hidden="true" tabindex="-1">
+          <button class="back-btn show" id="backBtn" type="button" aria-label="返回设置" aria-hidden="false">
             <svg viewBox="0 0 11 19" fill="none" aria-hidden="true">
               <path d="M9.5 1.5 2 9.5l7.5 8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -557,7 +557,7 @@
 
           <div class="group-label small">名字</div>
           <div class="card">
-            <label class="form-row"><span class="form-k">名字</span><input data-profile="real" placeholder="比如 念念"></label>
+            <label class="form-row"><span class="form-k">名字</span><input data-profile="real" placeholder="你的名字"></label>
             <label class="form-row"><span class="form-k">昵称</span><input data-profile="call" placeholder="想被叫做"></label>
           </div>
           <p class="note">名字和昵称会告诉他。昵称是想被叫做，可以写好几个，用顿号隔开。</p>
@@ -570,7 +570,7 @@
             <label class="form-row"><span class="form-k">个人签名</span><input data-profile="sub" placeholder="写点什么"></label>
           </div>
 
-          <div class="group-label small">关于我</div>
+          <div class="group-label small">关于你</div>
           <div class="card notes-card">
             <textarea data-profile="notes" rows="5" placeholder="你是谁、在做什么、喜欢和讨厌什么、最近在忙什么……"></textarea>
           </div>
