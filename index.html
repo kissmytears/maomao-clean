@@ -172,7 +172,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   const PAGE3_APPS = [["API", "key-round"], ["外观", "palette"], ["小说", "book-open"], ["心情", "heart"]];
   const COLS = 4, ROWS = 6;
   let PAGES = 3;
-  const LAYOUT_KEY = "maomao-clean-layout-v2";
+  const LAYOUT_KEY = "maomao-clean-layout-v3";
 
   const viewport = document.getElementById("viewport");
   const track = document.getElementById("track");
@@ -251,19 +251,11 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     items.push(el);
     return el;
   }
-  /* 默认布局：第一页 4 应用 + 装饰空位占满 4×6，第二页全部应用，第三页同第一页 */
+  /* 默认布局：第一页只摆 4 应用、其余格子真空着（不摆空白小组件），第二页全部应用，第三页同第一页 */
   function defaultLayout() {
-    putAt(slotEl("p0-slot-hero", "hero", 4, 2), 0, 0, 0);
     HOME_APPS.forEach(([n, i], k) => putAt(appButton("p0-app-" + n, n, i), 0, 2, k));
-    putAt(slotEl("p0-slot-half-a", "half", 2, 2), 0, 3, 0);
-    putAt(slotEl("p0-slot-half-b", "half", 2, 2), 0, 3, 2);
-    putAt(slotEl("p0-slot-wide", "wide", 4, 1), 0, 5, 0);
     APPS.forEach(([n, i], k) => putAt(appButton("p1-app-" + n, n, i), 1, Math.floor(k / 4), k % 4));
-    putAt(slotEl("p2-slot-hero", "hero", 4, 2), 2, 0, 0);
     PAGE3_APPS.forEach(([n, i], k) => putAt(appButton("p2-app-" + n, n, i), 2, 2, k));
-    putAt(slotEl("p2-slot-half-a", "half", 2, 2), 2, 3, 0);
-    putAt(slotEl("p2-slot-half-b", "half", 2, 2), 2, 3, 2);
-    putAt(slotEl("p2-slot-wide", "wide", 4, 1), 2, 5, 0);
     DOCK.forEach(([n, i], k) => putDock(appButton("dock-app-" + n, n, i), k));
   }
   defaultLayout();
