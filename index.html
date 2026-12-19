@@ -244,7 +244,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   }
   restoreLayout();
 
-  let editing = false, dragEl = null, startX = 0, startY = 0, pressTimer = null, moved = false, swipe = null;
+  let editing = false, dragEl = null, startX = 0, startY = 0, pressTimer = null, moved = false, swipe = null, edgeTimer = null, edgeSide = 0;
   const setEditing = on => { editing = on; document.body.classList.toggle("editing", on); };
   document.getElementById("editDone").addEventListener("click", () => setEditing(false));
 
@@ -281,6 +281,16 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     }
     if (!dragEl) return;
     e.preventDefault();
+    const side = e.clientX < 28 ? -1 : e.clientX > innerWidth - 28 ? 1 : 0;
+    if (side !== edgeSide) {
+      edgeSide = side; clearTimeout(edgeTimer); edgeTimer = null;
+      if (side) edgeTimer = setTimeout(() => {
+        const cur = Math.round(pagesEl.scrollLeft / pagesEl.clientWidth);
+        const nxt = Math.max(0, Math.min(2, cur + side));
+        pagesEl.scrollTo({ left: nxt * pagesEl.clientWidth, behavior: "smooth" });
+        edgeSide = 0;
+      }, 500);
+    }
     dragEl.style.transform = `translate3d(${e.clientX - startX}px, ${e.clientY - startY}px, 0)`;
     const nowT = performance.now();
     if (nowT - (dragEl._lastCheck || 0) < 90) return;
@@ -301,7 +311,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       const idx = Math.max(0, Math.min(2, Math.round(pagesEl.scrollLeft / pagesEl.clientWidth)));
       pagesEl.scrollTo({ left: idx * pagesEl.clientWidth, behavior: "smooth" });
     }
-    swipe = null;
+    swipe = null, edgeTimer = null, edgeSide = 0;
     if (dragEl) {
       dragEl.classList.remove("dragging");
       dragEl.style.transform = "";
