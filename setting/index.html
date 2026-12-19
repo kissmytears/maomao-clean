@@ -162,6 +162,33 @@
       #view-me .row-title { white-space:nowrap; }
       #view-me input[data-profile] { flex:1; min-width:0; border:0; outline:none; background:transparent; font:inherit; font-size:15px; color:var(--ink); text-align:right; padding:6px 0; }
       #view-me input[data-profile]::placeholder { color:var(--ink-3); }
+
+      /* 我的账号：照小猫屋原版邮票卡 */
+      #view-me .stamp-sh { filter: drop-shadow(0 4px 10px rgba(0,0,0,.10)) drop-shadow(0 1px 2px rgba(0,0,0,.05)); }
+      #view-me .stamp { border:0; padding:14px; margin:0 6px 22px; background:#fff;
+        -webkit-mask: radial-gradient(circle 5px at 50% 50%, #0000 98%, #000) -6px -6px / 12px 12px round, linear-gradient(#000 0 0) 6px 6px / calc(100% - 12px) calc(100% - 12px) no-repeat;
+        -webkit-mask-composite: source-over; }
+      #view-me .stamp-in { position:relative; border:1px solid #dedee0; padding:24px 18px 22px; text-align:center; }
+      #view-me .stamp-no { position:absolute; top:10px; left:14px; right:14px; display:flex; justify-content:space-between; font-size:11px; letter-spacing:.16em; color:#a8a8ac; font-family:"Helvetica Neue",Arial,sans-serif; }
+      #view-me .stamp-title { font-size:25px; font-weight:600; letter-spacing:.1em; color:#222; }
+      #view-me .stamp-sub { font-size:13.5px; color:#a2a2a6; margin-top:10px; letter-spacing:.06em; }
+      #view-me .stamp-sub i.en, #view-me .ed-k i.en { font-style:normal; font-weight:400; color:#a8a8ac; }
+      #view-me .stamp-sub i.en { font-size:11px; margin-left:.45em; }
+      #view-me .ac-ava { display:block; margin:4px auto 12px; border:0; background:none; padding:0; cursor:pointer; }
+      #view-me .ac-ava .avatar { width:92px; height:92px; border-radius:50%; overflow:hidden; display:grid; place-items:center; background:#efeff1; color:#8e8e93; font-size:28px; }
+      #view-me .api-card { background:#fff; border-radius:28px; padding:2px 22px; margin-bottom:10px; box-shadow:0 6px 20px rgba(0,0,0,.07),0 1px 4px rgba(0,0,0,.04); }
+      #view-me .ed-row { display:flex; align-items:center; gap:12px; width:100%; padding:14px 2px; border-top:1px solid #eeeeef; }
+      #view-me .api-card .ed-row:first-child { border-top:0; }
+      #view-me .ed-k { flex:none; min-width:92px; font-size:16px; font-weight:600; color:#222; }
+      #view-me .ed-k i.en { display:block; margin:2px 0 0; font-size:11px; }
+      #view-me .ed-row input { flex:1; min-width:0; border:0; background:none; outline:none; font:inherit; font-size:15.5px; color:#222; text-align:left; padding:4px 0; }
+      #view-me .ed-row input::placeholder { color:#b4b4b8; }
+      #view-me .ac-note { font-size:12.5px; color:#a8a8ac; line-height:1.6; margin:0 14px 18px; }
+      #view-me .ac-label { font-size:13.5px; font-weight:600; color:#8e8e93; margin:18px 14px 8px; }
+      #view-me .ac-label i.en { font-style:normal; font-weight:400; font-size:.72em; color:#a8a8ac; margin-left:.45em; }
+      #view-me .ac-notes textarea { width:100%; border:0; outline:none; resize:vertical; font:inherit; font-size:15px; color:#222; background:none; padding:16px 2px; line-height:1.6; }
+      #view-me .ac-notes textarea::placeholder { color:#b4b4b8; }
+      #view-me .ed-del { display:block; margin:10px auto 30px; border:0; background:none; font:inherit; font-size:14px; color:#c46a7a; padding:8px 14px; cursor:pointer; }
       /* 搜索框 */
       .search {
         height: var(--search-h);
@@ -636,20 +663,28 @@
           <div class="card"><div class="row"><span class="row-text"><span class="row-title">哥哥的页面</span><div class="row-en">点头像进来的就是这里，内容等宝宝定</div></span></div></div></div>
         </section>
         <section class="view" id="view-me" aria-label="我的账号">
-          <div class="duo"><div class="duo-top">No.001 · ACCOUNT</div><button class="duo-person" type="button" id="meAvatarBtn"><span class="duo-avatar" id="meAvatar">我</span></button>
-          <div class="duo-name" id="meTitle">未设置昵称</div><div class="duo-top">点击头像更换</div></div>
-          <div class="group"><div class="card">
-            <label class="row"><span class="row-text"><span class="row-title">名字</span></span><input data-profile="real" placeholder="比如 念念"></label>
-            <label class="row"><span class="row-text"><span class="row-title">想被叫作</span></span><input data-profile="call" placeholder="小宝、宝宝"></label>
-          </div></div>
-          <div class="group"><div class="card">
-            <label class="row"><span class="row-text"><span class="row-title">生日</span></span><input data-profile="birthday" type="date"></label>
-            <label class="row"><span class="row-text"><span class="row-title">MBTI</span></span><input data-profile="mbti" placeholder="比如 INFP"></label>
-            <label class="row"><span class="row-text"><span class="row-title">所在城市</span></span><input data-profile="city" placeholder="天气和时间跟着它"></label>
-            <label class="row"><span class="row-text"><span class="row-title">个人签名</span></span><input data-profile="sub" placeholder="写点什么"></label>
-          </div></div>
-          <div class="group"><div class="group-label">关于我</div><div class="card"><textarea data-profile="notes" rows="5" placeholder="你是谁、在做什么、喜欢和讨厌什么、最近在忙什么……" style="width:100%;border:0;outline:none;font:inherit;padding:16px;resize:vertical"></textarea></div></div>
-          <div class="group"><div class="group-label">希望他怎么对你</div><div class="card"><textarea data-profile="treat" rows="5" placeholder="说话的语气、要不要撒娇、回复长短、哪些话题别提……" style="width:100%;border:0;outline:none;font:inherit;padding:16px;resize:vertical"></textarea></div></div>
+          <div class="stamp-sh"><div class="stamp"><div class="stamp-in"><div class="stamp-no"><span>No.001</span><span>ACCOUNT</span></div>
+            <button class="ac-ava" type="button"><span class="avatar" id="meAvatar">我</span></button>
+            <div class="stamp-title" id="meTitle">未设置昵称</div>
+            <div class="stamp-sub">点击头像更换<i class="en">Tap to change</i></div>
+          </div></div></div>
+          <div class="api-card">
+            <label class="ed-row"><span class="ed-k">名字<i class="en">Name</i></span><input data-profile="real" placeholder="比如 念念"></label>
+            <label class="ed-row"><span class="ed-k">想被叫作<i class="en">Call me</i></span><input data-profile="call" placeholder="小宝、宝宝"></label>
+          </div>
+          <p class="ac-note">名字和想被叫作会告诉他。想被叫作可以写好几个，用顿号隔开。</p>
+          <div class="api-card">
+            <label class="ed-row"><span class="ed-k">生日<i class="en">Birthday</i></span><input data-profile="birthday" type="date"></label>
+            <label class="ed-row"><span class="ed-k">MBTI<i class="en">Type</i></span><input data-profile="mbti" placeholder="比如 INFP"></label>
+            <label class="ed-row"><span class="ed-k">所在城市<i class="en">City</i></span><input data-profile="city" placeholder="天气和时间跟着它"></label>
+            <label class="ed-row"><span class="ed-k">个人签名<i class="en">Signature</i></span><input data-profile="sub" placeholder="写点什么"></label>
+          </div>
+          <div class="ac-label">关于我<i class="en">About me</i></div>
+          <div class="api-card ac-notes"><textarea data-profile="notes" rows="5" placeholder="你是谁、在做什么、喜欢和讨厌什么、最近在忙什么……"></textarea></div>
+          <div class="ac-label">希望他怎么对你<i class="en">How to treat me</i></div>
+          <div class="api-card ac-notes"><textarea data-profile="treat" rows="5" placeholder="说话的语气、要不要撒娇、回复长短、哪些话题别提……"></textarea></div>
+          <p class="ac-note">这两段和名字、想被叫作会一起发给他，每次聊天都带着。签名、生日这些只在小猫屋里显示。</p>
+          <button class="ed-del" type="button">恢复默认头像和资料</button>
         </section>
       </main>
     </div>
