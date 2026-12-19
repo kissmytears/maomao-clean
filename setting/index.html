@@ -72,6 +72,7 @@
         text-overflow: ellipsis;
       }
       .back-btn {
+        position: relative; z-index: 2;
         pointer-events: auto;
         appearance: none;
         border: 0;
@@ -108,7 +109,7 @@
       @keyframes view-in { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
       @keyframes view-back { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
       @media (prefers-reduced-motion: reduce) {
-        .view.active { animation: none; }
+        .view.active, .duo-heart, .duo-line .ecg-pulse { animation: none; }
         * { transition: none !important; }
       }
 
@@ -145,8 +146,20 @@
         font-size: 30px; color: var(--ink-2); margin: 0 auto;
       }
       .duo-name { display: block; margin-top: 12px; font-size: 16px; color: var(--ink); outline: none; }
-      .duo-heart { font-size: 24px; color: var(--ink); }
+      .duo-heart { display: inline-block; font-size: 24px; color: #e88aa0; transform-origin: center; animation: heartbeat 1.2s ease-in-out infinite; }
+      body.dark .duo-heart { color: #f0a8bc; }
+      @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        12% { transform: scale(1.18); }
+        24% { transform: scale(1); }
+        36% { transform: scale(1.12); }
+        50% { transform: scale(1); }
+      }
       .duo-line { margin: 18px auto 0; width: 88%; display: block; }
+      .duo-line .ecg-base { stroke: var(--ink-3); opacity: 0.45; }
+      .duo-line .ecg-pulse { stroke: #e88aa0; stroke-dasharray: 22 78; animation: ecg-flow 1.2s linear infinite; }
+      body.dark .duo-line .ecg-pulse { stroke: #f0a8bc; }
+      @keyframes ecg-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
       .duo-bottom { margin-top: 12px; font-size: 17px; color: var(--ink); outline: none; }
 
       /* ===== 分组与卡片 ===== */
@@ -366,10 +379,9 @@
           <p class="search-empty" id="searchEmpty">没有找到这一项</p>
 
           <div class="duo" id="duo">
-            <div class="duo-top" contenteditable="true" data-duo="top">≧^•⩊•^≦</div>
             <div class="duo-row">
               <button class="duo-person" type="button" data-nav="him" aria-label="哥哥的页面">
-                <span class="duo-avatar">我</span>
+                <span class="duo-avatar">他</span>
                 <span class="duo-name" contenteditable="true" data-duo="him">他</span>
               </button>
               <span class="duo-heart">♥</span>
@@ -378,8 +390,8 @@
                 <span class="duo-name" contenteditable="true" data-duo="me">我</span>
               </button>
             </div>
-            <svg class="duo-line" viewBox="0 0 320 36" fill="none" stroke="#8a8a90" stroke-width="1.6" aria-hidden="true"><path d="M0 18h128l8-14 10 28 8-20 6 6h160"/></svg>
-            <div class="duo-bottom" contenteditable="true" data-duo="bottom">I Love You Baby</div>
+            <svg class="duo-line" viewBox="0 0 320 36" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ecg-base" pathLength="100" d="M0 18h128l8-14 10 28 8-20 6 6h160"/><path class="ecg-pulse" pathLength="100" d="M0 18h128l8-14 10 28 8-20 6 6h160"/></svg>
+            <div class="duo-bottom" id="duoSign">写点什么</div>
           </div>
 
           <div class="group-label" data-group-label>外观</div>
@@ -622,8 +634,9 @@
         }
 
         document.querySelectorAll('[data-nav]').forEach(function (el) {
-          el.addEventListener('click', function () { show(el.getAttribute('data-nav'), false); });
+          el.addEventListener('click', function () { var n = el.getAttribute('data-nav'); history.pushState({ view: n }, ''); show(n, false); });
         });
+        window.addEventListener('popstate', function (e) { var n = e.state && e.state.view; if (n) { show(n, true); } else if (current !== 'home') { show('home', true); } });
         backBtn.addEventListener('click', function () { if (current === 'home') { location.href = '../'; } else { show('home', true); } });
 
         /* 颜色模式药丸 */
@@ -676,6 +689,8 @@
         var meTitle = document.getElementById('meTitle');
         function saveProfile() { localStorage.setItem('maomao.profile', JSON.stringify(profile)); }
         function syncTitle() { meTitle.textContent = profile.call || '未设置昵称'; }
+        var duoSign = document.getElementById('duoSign');
+        function syncSign() { if (duoSign) duoSign.textContent = profile.sub || '写点什么'; }
         var fields = document.querySelectorAll('[data-profile]');
         fields.forEach(function (el) {
           var k = el.getAttribute('data-profile');
@@ -684,9 +699,10 @@
             profile[k] = el.value;
             saveProfile();
             if (k === 'call') syncTitle();
+            if (k === 'sub') syncSign();
           });
         });
-        syncTitle();
+        syncTitle(); syncSign();
         meTitle.addEventListener('focus', function () {
           if (meTitle.textContent.trim() === '未设置昵称') meTitle.textContent = '';
         });
@@ -775,7 +791,7 @@
           profile = {};
           localStorage.removeItem('maomao.profile');
           fields.forEach(function (el) { el.value = ''; });
-          syncTitle();
+          syncTitle(); syncSign();
           showAvatar('');
           renderPickVal('mbti'); renderPickVal('zodiac');
         });
