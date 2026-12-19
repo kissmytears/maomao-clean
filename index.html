@@ -70,13 +70,13 @@
 
   .dock {
     margin:0 14px; padding:14px 10px 12px; border-radius:34px;
-    background:#5a5a5e;
+    background:rgba(0,0,0,.05);
     display:grid; grid-template-columns:repeat(4, 1fr);
     column-gap:8px;
     border:0; box-shadow:0 10px 30px rgba(0,0,0,.14);
   }
-  .dock .app .tile { background:#17171a; border-color:rgba(255,255,255,.08); color:#ffffff; box-shadow:none; }
-  .dock .app .name { color:#ffffff; }
+  .dock .app .tile { background:#ffffff; border-color:rgba(0,0,0,.05); color:#26262b; box-shadow:0 4px 16px rgba(0,0,0,.05); }
+  .dock .app .name { color:#2c2c30; }
   .dock .app .tile svg { width:30px; height:30px; }
 
   /* 应用占位 */
@@ -239,7 +239,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     b.className = "app";
     b.dataset.key = key; b.dataset.app = name; b.dataset.w = w || 1; b.dataset.h = h || 1;
     const glyph = icon === "mustache"
-      ? '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 20c-2.2-3.4-5.6-5-9.4-4.6C9.4 16 5.8 19.6 4 24.6c2.8.6 5.2-.2 7-2-1 3.4.6 6.6 3.8 7.8 3.4 1.3 7-.4 9.2-3.6 2.2 3.2 5.8 4.9 9.2 3.6 3.2-1.2 4.8-4.4 3.8-7.8 1.8 1.8 4.2 2.6 7 2C42.2 19.6 38.6 16 33.4 15.4 29.6 15 26.2 16.6 24 20z"/></svg>'
+      ? '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 21.5c-1.8-2.6-4.6-4-7.8-3.9C11.6 17.8 7.9 20.7 6 25.4c2.3.1 4.2-.7 5.7-2.2-.4 3 1.1 5.7 3.9 6.7 3 1 6.2-.5 8.4-3.4 2.2 2.9 5.4 4.4 8.4 3.4 2.8-1 4.3-3.7 3.9-6.7 1.5 1.5 3.4 2.3 5.7 2.2-1.9-4.7-5.6-7.6-10.2-7.8-3.2-.1-6 1.3-7.8 3.9z"/></svg>'
       : icon === "key-custom"
       ? '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="14" r="7"/><circle cx="31" cy="14" r="7"/><circle cx="24" cy="21" r="6"/><path d="M24 27v15M24 36h6M24 42h5"/></svg>'
       : '<i data-lucide="' + icon + '"></i>';
