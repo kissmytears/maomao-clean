@@ -69,11 +69,15 @@
   .dots i.on { background:#26262b; width:18px; border-radius:3px; }
 
   .dock {
-    margin:0; padding:10px 20px 0;
+    margin:0 14px; padding:14px 10px 12px; border-radius:34px;
+    background:#5a5a5e;
     display:grid; grid-template-columns:repeat(4, 1fr);
     column-gap:8px;
-    background:transparent; border:0; border-radius:0; box-shadow:none;
+    border:0; box-shadow:0 10px 30px rgba(0,0,0,.14);
   }
+  .dock .app .tile { background:#17171a; border-color:rgba(255,255,255,.08); color:#ffffff; box-shadow:none; }
+  .dock .app .name { color:#ffffff; }
+  .dock .app .tile svg { width:30px; height:30px; }
 
   /* 应用占位 */
   .sheet-mask {
@@ -166,13 +170,13 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     ["心迹", "eye"], ["IF线", "git-branch"], ["夜航船", "ship"]
   ];
   const DOCK = [
-    ["聊天", "message-circle"], ["记忆", "moon"], ["日记", "notebook-pen"], ["设置", "sliders-horizontal"]
+    ["电话", "mustache"], ["聊天", "message-circle"], ["记忆", "moon"], ["设置", "key-custom"]
   ];
   const HOME_APPS = [["信", "mail"], ["朋友圈", "aperture"], ["相册", "image"], ["音乐", "music"]];
   const PAGE3_APPS = [["API", "key-round"], ["外观", "palette"], ["小说", "book-open"], ["心情", "heart"]];
   const COLS = 4, ROWS = 6;
   let PAGES = 3;
-  const LAYOUT_KEY = "maomao-clean-layout-v4";
+  const LAYOUT_KEY = "maomao-clean-layout-v5";
 
   const viewport = document.getElementById("viewport");
   const track = document.getElementById("track");
@@ -234,7 +238,12 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     const b = document.createElement("button");
     b.className = "app";
     b.dataset.key = key; b.dataset.app = name; b.dataset.w = w || 1; b.dataset.h = h || 1;
-    b.innerHTML = '<span class="tile"><i data-lucide="' + icon + '"></i></span><span class="name">' + name + "</span>";
+    const glyph = icon === "mustache"
+      ? '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 20c-2.2-3.4-5.6-5-9.4-4.6C9.4 16 5.8 19.6 4 24.6c2.8.6 5.2-.2 7-2-1 3.4.6 6.6 3.8 7.8 3.4 1.3 7-.4 9.2-3.6 2.2 3.2 5.8 4.9 9.2 3.6 3.2-1.2 4.8-4.4 3.8-7.8 1.8 1.8 4.2 2.6 7 2C42.2 19.6 38.6 16 33.4 15.4 29.6 15 26.2 16.6 24 20z"/></svg>'
+      : icon === "key-custom"
+      ? '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="14" r="7"/><circle cx="31" cy="14" r="7"/><circle cx="24" cy="21" r="6"/><path d="M24 27v15M24 36h6M24 42h5"/></svg>'
+      : '<i data-lucide="' + icon + '"></i>';
+    b.innerHTML = '<span class="tile">' + glyph + '</span><span class="name">' + name + "</span>";
     b.addEventListener("click", () => {
       if (editing || suppressClick || lpFired) return;
       if (name === "设置") { location.href = "setting/"; return; }
