@@ -116,9 +116,9 @@
 
       .duo-head { position: sticky; top: -20px; z-index: 2; display: flex; align-items: center; justify-content: space-between; margin: -6px -4px 14px; padding: 6px 0 10px; background: inherit; }
       .duo-head-title { font-size: 16px; font-weight: 700; color: var(--ink); }
-      .duo-head-btn { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--fill, rgba(120,120,128,.12)); color: var(--ink); font-size: 17px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .18s cubic-bezier(.34,1.56,.64,1); }
+      .duo-head-btn { width: 36px; height: 36px; border: 1px solid rgba(0,0,0,.06); border-radius: 50%; background: rgba(255,255,255,.55); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 2px 10px rgba(0,0,0,.06), inset 0 1px 0 rgba(255,255,255,.7); color: #17171a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .18s cubic-bezier(.34,1.56,.64,1); } .duo-head-btn svg{width:16px;height:16px} body.dark .duo-head-btn{background:rgba(255,255,255,.1);color:#f2f2f5;border-color:rgba(255,255,255,.08);box-shadow:none}
       .duo-head-btn:active { transform: scale(.88); }
-      .duo-head-btn.ok { color: #e88aa0; font-weight: 700; }
+      .duo-head-btn.ok { color: #17171a; } body.dark .duo-head-btn.ok{color:#f2f2f5}
       #duoMask { position: fixed; inset: 0; z-index: 89; background: rgba(20,20,25,.25); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); opacity: 0; pointer-events: none; transition: opacity .3s ease; touch-action: none; overscroll-behavior: contain; }
       #duoMask.on { opacity: 1; pointer-events: auto; }
 
@@ -138,7 +138,7 @@
         border: 0; outline: 0; background: none;
         font: inherit; font-size: 17px; color: var(--ink);
       }
-      .search input::placeholder { color: var(--ink-2); }
+      .search input::placeholder { color: var(--ink-2); } .search input::-webkit-search-cancel-button{display:none} .paw-btn{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s} .paw-btn svg{width:20px;height:20px;fill:#b9bcc2;transition:fill .25s,transform .35s cubic-bezier(.34,1.56,.64,1)} .paw-btn:active{transform:scale(.82)} .paw-btn.on{background:rgba(120,120,128,.12);transform:rotate(-12deg)} .paw-btn.on svg{fill:#6a6e75;transform:scale(1.12)} .paw-btn.pop svg{animation:paw-pop .45s cubic-bezier(.34,1.8,.64,1)} @keyframes paw-pop{0%{transform:scale(.7) rotate(0)}55%{transform:scale(1.25) rotate(-14deg)}100%{transform:scale(1.12) rotate(0)}}
       .search-empty { display: none; text-align: center; color: var(--ink-2); font-size: 16px; padding: 44px 0 12px; }
 
       /* ===== 双人头像：头像是页面入口，上下文字可改 ===== */
@@ -397,7 +397,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
             </svg>
-            <input id="searchInput" type="search" placeholder="搜索设置" autocomplete="off" /><svg viewBox="0 0 24 24" width="20" height="20" fill="#b9bcc2" aria-hidden="true" style="flex:none"><ellipse cx="12" cy="15.5" rx="4.5" ry="3.8"/><circle cx="5.5" cy="10.5" r="2"/><circle cx="9.5" cy="7" r="2.1"/><circle cx="14.5" cy="7" r="2.1"/><circle cx="18.5" cy="10.5" r="2"/></svg>
+            <input id="searchInput" type="text" placeholder="搜索设置" autocomplete="off" /><button class="paw-btn" id="pawBtn" type="button" aria-label="猫爪清空"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.5" ry="3.8"/><circle cx="5.5" cy="10.5" r="2"/><circle cx="9.5" cy="7" r="2.1"/><circle cx="14.5" cy="7" r="2.1"/><circle cx="18.5" cy="10.5" r="2"/></svg></button>
           </label>
           <p class="search-empty" id="searchEmpty">没有找到这一项</p>
 
@@ -581,7 +581,7 @@
         </section>
 
         <div id="duoMask"></div><section class="view" id="view-duoedit" aria-label="自定义">
-          <div class="duo-head"><button class="duo-head-btn" id="duoClose" type="button" aria-label="关闭">✕</button><span class="duo-head-title">自定义</span><button class="duo-head-btn ok" id="duoSave" type="button" aria-label="保存">✓</button></div>
+          <div class="duo-head"><button class="duo-head-btn" id="duoClose" type="button" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="duo-head-title">自定义</span><button class="duo-head-btn ok" id="duoSave" type="button" aria-label="保存"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
           <div class="group-label small" style="margin-top:0">他的</div>
           <div class="card">
             <div class="form-row"><span class="form-k">头像</span><button class="pick-val" type="button" data-duo-ava="him" style="background:none;border:0;font:inherit;cursor:pointer">选图</button></div>
@@ -876,7 +876,7 @@
         renderDuo();
 
         /* 搜索过滤 */
-        var input = document.getElementById('searchInput'); document.getElementById('searchBtn').addEventListener('click',function(){var b=document.getElementById('searchBox');b.classList.toggle('open');if(b.classList.contains('open'))input.focus();});
+        var input = document.getElementById('searchInput'); document.getElementById('searchBtn').addEventListener('click',function(){var b=document.getElementById('searchBox');b.classList.toggle('open');if(b.classList.contains('open'))input.focus();}); var paw=document.getElementById('pawBtn'); paw.addEventListener('click',function(e){e.preventDefault(); paw.classList.toggle('on'); paw.classList.remove('pop'); void paw.offsetWidth; paw.classList.add('pop'); if(input.value){input.value=''; input.dispatchEvent(new Event('input',{bubbles:true}));} input.focus();}); input.addEventListener('input',function(){paw.classList.toggle('on',!!input.value);});
         var empty = document.getElementById('searchEmpty');
         var duo = document.getElementById('duo');
         input.addEventListener('input', function () {
