@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>小猫屋</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Luxurious+Script&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html, body { height:100%; }
+  html, body { height:100%; height:100dvh; }
   body {
     background:#ffffff;
     color:#1c1c1e;
     font-family:"PingFang SC","PingFang TC",-apple-system,"Helvetica Neue",sans-serif;
     overflow:hidden;
     display:flex; flex-direction:column;
-    padding-top:calc(env(safe-area-inset-top, 0px) + 28px);
+    padding-top:calc(env(safe-area-inset-top, 0px) + 12px);
     padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 18px);
   }
   /* 桌面分页：照旧 PWA 手动翻页（track transform），只能左右滑 */
@@ -72,7 +73,7 @@
   .slot.rain-slot [data-rain-island-slot] { width:100%; }
   .page .app { justify-content:center; }
   /* 第一页页眉：Home 花体 + 日期，右上宝宝扣的图 + online；只在第一页，跟着横滑走 */
-  .home-head { grid-column:1 / span 4; grid-row:1; display:flex; justify-content:space-between; align-items:flex-start; padding:0 2px; pointer-events:none; user-select:none; -webkit-user-select:none; }
+  .home-head { grid-column:1 / span 4; grid-row:1; position:relative; z-index:6; min-height:62px; display:flex; justify-content:space-between; align-items:flex-start; padding:0 2px; pointer-events:none; user-select:none; -webkit-user-select:none; }
   .home-head .hh-title { font-family:"Luxurious Script",cursive; font-size:44px; font-weight:400; line-height:.92; color:#1c1c1e; }
   .home-head .hh-date { margin-top:3px; font-family:Georgia,"Times New Roman",serif; font-size:13.5px; color:#5a5a60; letter-spacing:.01em; }
   .home-head .hh-right { display:flex; align-items:center; gap:8px; padding-top:8px; }
@@ -393,7 +394,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   /* 一次性迁移：页眉占第一行后，音乐岛归到上半部分、第一页四应用归到最后一行；
      只跑一次，之后宝宝自己整理的位置照常保存；其他页布局不动 */
   (function migrateHomeHead() {
-    const FLAG = "maomao-clean-home-head-v1";
+    const FLAG = "maomao-clean-home-head-v2";
     try { if (localStorage.getItem(FLAG)) return; } catch (e) {}
     const rainEl = items.find(el => el.dataset.key === "p0-widget-rain");
     if (rainEl) putAt(rainEl, 0, 1, 0);
@@ -727,13 +728,27 @@ window.DEVIL_RAIN_CONFIG={
     var inner = panel.shadowRoot && panel.shadowRoot.querySelector(".ra-panel");
     /* 触发条不再出现；面板入场动画关掉，原地就是展开的样子，不像弹窗 */
     island.style.setProperty("display", "none", "important");
+    island.style.setProperty("visibility", "hidden", "important");
+    island.style.setProperty("opacity", "0", "important");
+    island.style.setProperty("pointer-events", "none", "important");
     if (panel.shadowRoot) {
       var fix = document.createElement("style");
-      fix.textContent = ".ra-panel{animation:none!important;transition:none!important}";
+      fix.textContent = ".ra-panel{animation:none!important;transition:none!important;opacity:1!important;visibility:visible!important;transform:none!important}";
       panel.shadowRoot.appendChild(fix);
       panel.shadowRoot.querySelectorAll("button").forEach(function (b) {
         var label = (b.getAttribute("aria-label") || "") + b.textContent;
-        if (label.indexOf("收起") >= 0) b.style.setProperty("display", "none", "important");
+        if (label.indexOf("收起") >= 0 || label.indexOf("你根本就没有用力握紧我的手") >= 0)
+          b.style.setProperty("display", "none", "important");
+      });
+    }
+    if (panel.shadowRoot) {
+      panel.shadowRoot.querySelectorAll("*").forEach(function (el) {
+        var t = (el.textContent || "").trim();
+        if (t === "你根本就没有用力握紧我的手" && !el.querySelector("*")) {
+          var host = el.closest("button,[role=button]");
+          if (!host && el.parentElement && (el.parentElement.textContent || "").trim() === t) host = el.parentElement;
+          (host || el).style.setProperty("display", "none", "important");
+        }
       });
     }
     function setImp(style, key, value) {
@@ -743,11 +758,18 @@ window.DEVIL_RAIN_CONFIG={
     function pin() {
       if (panel.parentNode !== slot) slot.appendChild(panel);
       var st = panel.style;
+      var slotW = slot.clientWidth || 0, slotH = slot.clientHeight || 0;
+      var fitW = slotW && slotH ? Math.min(slotW, Math.floor(slotH * 1.5)) : 0;
       setImp(st, "position", "absolute");
-      setImp(st, "left", "0");
+      setImp(st, "left", fitW ? Math.floor((slotW - fitW) / 2) + "px" : "0");
       setImp(st, "top", "0");
       setImp(st, "right", "auto");
-      setImp(st, "width", "100%");
+      setImp(st, "width", fitW ? fitW + "px" : "100%");
+      setImp(st, "opacity", "1");
+      setImp(st, "visibility", "visible");
+      setImp(st, "transform", "none");
+      setImp(st, "animation", "none");
+      setImp(st, "transition", "none");
       setImp(st, "height", "auto");
       setImp(st, "aspect-ratio", "3 / 2");
       setImp(st, "max-width", "none");
@@ -780,6 +802,8 @@ window.DEVIL_RAIN_CONFIG={
         if (a) a.blur();
       }, 80);
     }
+    window.addEventListener("resize", pin);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", pin);
     pin();
     api.open();
     pin();
