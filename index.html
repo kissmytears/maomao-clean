@@ -303,7 +303,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     rain.removeAttribute("aria-hidden");
     rain.innerHTML = '<div data-rain-island-slot></div>';
     putAt(rain, 0, 1, 0);
-    HOME_APPS.forEach(([n, i], k) => putAt(appButton("p0-app-" + n, n, i), 0, 5, k));
+    HOME_APPS.forEach(([n, i], k) => putAt(appButton("p0-app-" + n, n, i), 0, 4, k));
     APPS.forEach(([n, i], k) => putAt(appButton("p1-app-" + n, n, i), 1, Math.floor(k / 4), k % 4));
     PAGE3_APPS.forEach(([n, i], k) => putAt(appButton("p2-app-" + n, n, i), 2, 2, k));
     DOCK.forEach(([n, i], k) => putDock(appButton("dock-app-" + n, n, i), k));
@@ -405,16 +405,16 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     }
   }
   restoreLayout();
-  /* 一次性迁移：页眉占第一行后，音乐岛归到上半部分、第一页四应用归到最后一行；
+  /* 一次性迁移：页眉占第一行后，音乐岛归到上半部分、第一页四应用归到小组件下一行；
      只跑一次，之后宝宝自己整理的位置照常保存；其他页布局不动 */
   (function migrateHomeHead() {
-    const FLAG = "maomao-clean-home-head-v4";
+    const FLAG = "maomao-clean-home-head-v5";
     try { if (localStorage.getItem(FLAG)) return; } catch (e) {}
     const rainEl = items.find(el => el.dataset.key === "p0-widget-rain");
     if (rainEl) putAt(rainEl, 0, 1, 0);
     HOME_APPS.forEach(([n], k) => {
       const el = items.find(o => o.dataset.key === "p0-app-" + n);
-      if (el) putAt(el, 0, 5, k);
+      if (el) putAt(el, 0, 4, k);
     });
     /* 被顶到的其他物件挪去最近空位，不挤掉 */
     for (const el of items) {
