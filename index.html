@@ -136,13 +136,17 @@
   body.editing .page .app .tile, body.editing .dock .app .tile { animation:jig .3s ease-in-out infinite; }
   body.editing .page .app:nth-child(2n) .tile, body.editing .dock .app:nth-child(2n) .tile { animation-delay:-.15s; }
   body.editing .slot { border:1px dashed rgba(0,0,0,.16); border-radius:24px; }
+  /* 音乐岛整理框只包 quote 行+卡片本身，不框整格、不框页眉 */
+  body.editing .slot.rain-slot { border:0; }
+  .slot.rain-slot .rain-frame { position:absolute; z-index:7; display:none; border:1px dashed rgba(0,0,0,.22); border-radius:24px; pointer-events:none; }
+  body.editing .slot.rain-slot .rain-frame { display:block; }
   .drag-src { opacity:.25; }
   .drag-ghost { position:fixed; z-index:60; pointer-events:none; margin:0; opacity:.95; will-change:transform; }
   .drag-ghost .tile { animation:none !important; transform:scale(1.08); box-shadow:0 14px 34px rgba(0,0,0,.16); }
   body.editing .track, .page .app, .page .slot, .dock .app { touch-action:none; -webkit-touch-callout:none; }
-  .edit-bar { position:fixed; z-index:70; top:calc(env(safe-area-inset-top, 0px) + 14px); left:18px; right:18px;
+  .edit-bar { position:fixed; z-index:70; bottom:calc(env(safe-area-inset-bottom, 0px) + 122px); left:18px; right:18px;
     display:flex; justify-content:space-between; align-items:center; pointer-events:none;
-    opacity:0; visibility:hidden; transform:translateY(-10px);
+    opacity:0; visibility:hidden; transform:translateY(10px);
     transition:opacity .24s ease, transform .3s cubic-bezier(.22,1,.36,1), visibility .24s; }
   body.editing .edit-bar { opacity:1; transform:none; visibility:visible; }
   .edit-bar button { pointer-events:none; border:0; cursor:pointer; font:inherit;
@@ -770,6 +774,11 @@ window.DEVIL_RAIN_CONFIG={
       quoteEl.textContent = (window.DEVIL_RAIN_CONFIG && window.DEVIL_RAIN_CONFIG.quote) || "我存在的意義就是接住你的眼淚";
       slot.appendChild(quoteEl);
     }
+    if (!slot.querySelector(".rain-frame")) {
+      var frameEl = document.createElement("div");
+      frameEl.className = "rain-frame";
+      slot.appendChild(frameEl);
+    }
     function setImp(style, key, value) {
       if (style.getPropertyValue(key) !== value || style.getPropertyPriority(key) !== "important")
         style.setProperty(key, value, "important");
@@ -781,11 +790,18 @@ window.DEVIL_RAIN_CONFIG={
       /* 整体约 3 行：上方留 quote 细行，卡片在剩余高度里按 3:2 紧凑完整显示 */
       var quoteH = 28;
       var availH = Math.max(0, slotH - quoteH);
-      var fitW = slotW ? Math.min(slotW, Math.floor(availH * 3 / 2)) : 0;
+      var fitW = slotW ? Math.min(slotW, 330, Math.floor(availH * 3 / 2)) : 0;
       var fitH = fitW ? Math.round(fitW * 2 / 3) : 0;
       setImp(st, "position", "absolute");
       setImp(st, "left", fitW ? Math.floor((slotW - fitW) / 2) + "px" : "0");
-      setImp(st, "top", (28 + (fitH && availH > fitH ? Math.floor((availH - fitH) / 2) : 0)) + "px");
+      setImp(st, "top", quoteH + "px");
+      var frame = slot.querySelector(".rain-frame");
+      if (frame && fitW) {
+        frame.style.left = Math.floor((slotW - fitW) / 2) + "px";
+        frame.style.top = "0px";
+        frame.style.width = fitW + "px";
+        frame.style.height = (quoteH + fitH) + "px";
+      }
       setImp(st, "right", "auto");
       setImp(st, "width", fitW ? fitW + "px" : "100%");
       setImp(st, "opacity", "1");
