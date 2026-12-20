@@ -396,8 +396,8 @@
 
           <div class="duo" id="duo">
             <div class="duo-row" id="duoRow" role="button" tabindex="0" aria-label="自定义双人头像">
-              <div class="duo-person him"><div class="duo-island" id="islandHim"></div><span class="duo-avatar" id="duoAvaHim">他</span><div class="duo-name" id="duoNameHim">He</div></div>
-              <div class="duo-person me"><div class="duo-island" id="islandMe"></div><span class="duo-avatar" id="duoAvaMe">我</span><div class="duo-name" id="duoNameMe">Me</div></div>
+              <div class="duo-person him"><div class="duo-island" id="islandHim"></div><span class="duo-avatar" id="duoAvaHim"><img alt="" src="../avatars/1797770660077.png"></span><div class="duo-name" id="duoNameHim">He</div></div>
+              <div class="duo-person me"><div class="duo-island" id="islandMe"></div><span class="duo-avatar" id="duoAvaMe"><img alt="" src="../avatars/1797770554443.png"></span><div class="duo-name" id="duoNameMe">Me</div></div>
             </div>
             <div class="duo-ecg" aria-hidden="true">
               <svg class="duo-hearts" width="18" height="18" viewBox="0 0 24 24" fill="#e88aa0"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.8 5.2 3.5 8 3.5c1.7 0 3.2.9 4 2.2.8-1.3 2.3-2.2 4-2.2 2.8 0 5 2.3 5 5.3 0 4.2-4 7.7-9 12.2Z"/></svg>
@@ -801,8 +801,8 @@
           document.getElementById('islandHim').textContent = duoCfg.himIsland || '';
           document.getElementById('islandMe').textContent = duoCfg.meIsland || '';
           var ah=document.getElementById('duoAvaHim'), am=document.getElementById('duoAvaMe');
-          ah.innerHTML = duoCfg.himAvatar ? '<img alt="" src="'+duoCfg.himAvatar+'">' : '他';
-          am.innerHTML = duoCfg.meAvatar ? '<img alt="" src="'+duoCfg.meAvatar+'">' : '我';
+          ah.innerHTML = '<img alt="" src="'+(duoCfg.himAvatar || '../avatars/1797770660077.png')+'">';
+          am.innerHTML = '<img alt="" src="'+(duoCfg.meAvatar || '../avatars/1797770554443.png')+'">';
         }
         document.querySelectorAll('[data-duo-field]').forEach(function(el){
           var k=el.getAttribute('data-duo-field'); if(duoCfg[k]) el.value=duoCfg[k];
