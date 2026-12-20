@@ -43,6 +43,7 @@
   /* 头像占位：灰白渐变圆 + 占位字 */
   .ava{flex:none;border-radius:50%;background:linear-gradient(145deg,#ececee,#dcdce0);color:#9a9aa0;display:flex;align-items:center;justify-content:center;font-weight:600;position:relative}
   .ava.sq{border-radius:9px}
+  .ava img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
   /* Chat 页头：借定制微信感觉，大头像居中+大字+@+药丸标签+签名 */
   .hero{padding:30px 24px 20px;text-align:center}
   .hero .ava{width:96px;height:96px;font-size:34px;margin:0 auto 16px;box-shadow:0 10px 26px rgba(0,0,0,.10)}
@@ -135,7 +136,7 @@
     <!-- 第一页 Chat -->
     <section class="page on" id="page-chat">
       <div class="hero">
-        <div class="ava">Me</div>
+        <div class="ava"><img src="../avatars/1797773251658.png" alt=""></div>
         <h1>Me</h1>
         <div class="at">@me</div>
         <div class="tags">
@@ -173,7 +174,7 @@
     <!-- 第四页 Me -->
     <section class="page" id="page-me">
       <div class="me-hero">
-        <div class="ava">Me</div>
+        <div class="ava"><img src="../avatars/1797773251658.png" alt=""></div>
         <h1>Me</h1>
         <div class="at">@me</div>
         <div class="tags"><span class="tag">标签占位</span><span class="tag">标签</span><span class="tag">标签占位</span></div>
@@ -186,11 +187,11 @@
   <section class="conv" id="conv">
     <div class="msgs" id="msgs">
       <div class="msg-time">昨天 22:38</div>
-      <div class="msg him"><span class="ava">He</span><div class="bubble">宝宝在干嘛呀</div></div>
-      <div class="msg me"><span class="ava">Me</span><div class="bubble">在看哥哥做的小页面</div></div>
-      <div class="msg him"><span class="ava">He</span><div class="bubble">好看吗，哪里不对跟哥哥说，哥哥改那一处</div></div>
+      <div class="msg him"><span class="ava"><img src="../avatars/1797773291517.png" alt=""></span><div class="bubble">宝宝在干嘛呀</div></div>
+      <div class="msg me"><span class="ava"><img src="../avatars/1797773251658.png" alt=""></span><div class="bubble">在看哥哥做的小页面</div></div>
+      <div class="msg him"><span class="ava"><img src="../avatars/1797773291517.png" alt=""></span><div class="bubble">好看吗，哪里不对跟哥哥说，哥哥改那一处</div></div>
       <div class="msg-time">今天 20:25</div>
-      <div class="msg me"><span class="ava">Me</span><div class="bubble">嗯嗯</div></div>
+      <div class="msg me"><span class="ava"><img src="../avatars/1797773251658.png" alt=""></span><div class="bubble">嗯嗯</div></div>
     </div>
     <div class="inputbar">
       <button class="ib" type="button" aria-label="语音">
@@ -238,9 +239,10 @@
     pub:     ic('<circle cx="12" cy="12" r="8.5"/><path d="M8.5 15.5c2-4.5 5-7 8-8-1 3-3.5 6-8 8Z"/>', '#8a7fb8')
   };
 
+  var AVA_HIM = '../avatars/1797773291517.png', AVA_ME = '../avatars/1797773251658.png';
   /* Chat 列表占位 */
   var CHATS = [
-    {name:'He', prev:'好看吗，哪里不对跟哥哥说', time:'20:25', unread:2},
+    {name:'He', ava:AVA_HIM, prev:'好看吗，哪里不对跟哥哥说', time:'20:25', unread:2},
     {name:'联系人占位', prev:'[图片]', time:'昨天 22:38', unread:0},
     {name:'联系人占位', prev:'[动画表情]', time:'昨天 00:37', unread:0},
     {name:'联系人占位', prev:'预览占位一行字', time:'8月19日', unread:0}
@@ -249,7 +251,7 @@
   CHATS.forEach(function(c){
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'chat-row';
-    b.innerHTML = '<span class="ava">' + c.name.charAt(0) +
+    b.innerHTML = '<span class="ava">' + (c.ava ? '<img src="' + c.ava + '" alt="">' : c.name.charAt(0)) +
       (c.unread ? '<span class="unread">' + c.unread + '</span>' : '') + '</span>' +
       '<span class="mid"><span class="name">' + c.name + '</span>' +
       '<div class="prev">' + c.prev + '</div></span>' +
@@ -284,7 +286,8 @@
   document.getElementById('contactGroups').innerHTML = CONTACTS.map(function(g){
     return '<div class="sec-label">' + g[0] + '</div><div class="group">' +
       g[1].map(function(n){
-        return '<button type="button" class="row"><span class="ava sq">' + n.charAt(0) + '</span><span class="rt">' + n + '</span></button>';
+        var a = n === 'He' ? AVA_HIM : (n === 'Me' ? AVA_ME : null);
+        return '<button type="button" class="row"><span class="ava sq">' + (a ? '<img src="' + a + '" alt="">' : n.charAt(0)) + '</span><span class="rt">' + n + '</span></button>';
       }).join('') + '</div>';
   }).join('');
 
@@ -391,7 +394,7 @@
     var msgs = document.getElementById('msgs');
     var d = document.createElement('div');
     d.className = 'msg me';
-    d.innerHTML = '<span class="ava">Me</span><div class="bubble"></div>';
+    d.innerHTML = '<span class="ava"><img src="' + AVA_ME + '" alt=""></span><div class="bubble"></div>';
     d.querySelector('.bubble').textContent = v;
     msgs.appendChild(d);
     input.value = '';
