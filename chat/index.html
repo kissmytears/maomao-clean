@@ -243,9 +243,9 @@
   /* Chat 列表占位 */
   var CHATS = [
     {name:'He', ava:AVA_HIM, prev:'好看吗，哪里不对跟哥哥说', time:'20:25', unread:2},
-    {name:'联系人占位', prev:'[图片]', time:'昨天 22:38', unread:0},
-    {name:'联系人占位', prev:'[动画表情]', time:'昨天 00:37', unread:0},
-    {name:'联系人占位', prev:'预览占位一行字', time:'8月19日', unread:0}
+    {name:'联系人占位', ava:'../avatars/1797770534438.png', prev:'[图片]', time:'昨天 22:38', unread:0},
+    {name:'联系人占位', ava:'../avatars/1797770539139.png', prev:'[动画表情]', time:'昨天 00:37', unread:0},
+    {name:'联系人占位', ava:'../avatars/1797770544356.png', prev:'预览占位一行字', time:'8月19日', unread:0}
   ];
   var chatList = document.getElementById('chatList');
   CHATS.forEach(function(c){
@@ -279,15 +279,14 @@
     rowHTML(ICONS.tag, '标签') +
     rowHTML(ICONS.pub, '公众号');
   var CONTACTS = [
-    ['H', ['He']],
-    ['L', ['联系人占位', '联系人占位']],
-    ['M', ['Me']]
+    ['H', [['He', AVA_HIM]]],
+    ['L', [['联系人占位', '../avatars/1797770560410.png'], ['联系人占位', '../avatars/1797770645350.png']]],
+    ['M', [['Me', AVA_ME]]]
   ];
   document.getElementById('contactGroups').innerHTML = CONTACTS.map(function(g){
     return '<div class="sec-label">' + g[0] + '</div><div class="group">' +
       g[1].map(function(n){
-        var a = n === 'He' ? AVA_HIM : (n === 'Me' ? AVA_ME : null);
-        return '<button type="button" class="row"><span class="ava sq">' + (a ? '<img src="' + a + '" alt="">' : n.charAt(0)) + '</span><span class="rt">' + n + '</span></button>';
+        return '<button type="button" class="row"><span class="ava sq">' + (n[1] ? '<img src="' + n[1] + '" alt="">' : n[0].charAt(0)) + '</span><span class="rt">' + n[0] + '</span></button>';
       }).join('') + '</div>';
   }).join('');
 
