@@ -50,8 +50,8 @@
   .hero h1{font-size:27px;font-weight:700;letter-spacing:.01em}
   .hero .at{margin-top:5px;font-size:15px;color:var(--ink2)}
   .tags{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
-  .tag{padding:7px 16px;border-radius:999px;background:#e7e7ea;color:#55555a;font-size:14px}
-  .hero .sign{margin-top:18px;font-size:15px;line-height:1.65;color:#44444a;padding:0 6px}
+  .tag{padding:6px 12px;border-radius:999px;background:#e7e7ea;color:#55555a;font-size:13px;line-height:1.35}
+  .hero .sign,.me-hero .sign{margin-top:18px;font-size:15px;line-height:1.65;color:#44444a;padding:0 6px}
   .hero .meta{margin-top:14px;display:flex;justify-content:center;gap:20px;font-size:14px;color:#55555a}
   /* 分类药丸条 */
   .cats{margin:4px 14px 14px;background:var(--card);border-radius:999px;display:flex;padding:6px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
@@ -139,11 +139,8 @@
         <div class="ava"><img src="../avatars/1797773251658.png" alt=""></div>
         <h1>Me</h1>
         <div class="at">@MeToTio</div>
-        <div class="tags">
-          <span class="tag">标签占位</span><span class="tag">标签占位</span>
-          <span class="tag">标签</span><span class="tag">标签</span><span class="tag">标签占位</span><span class="tag">标签占位</span>
-        </div>
-        <p class="sign">一句签名占位，写在这里。</p>
+        <div class="tags"><span class="tag">🩶✩* iwish..★행복｡◍•)♡</span><span class="tag">작은우... 🖤🤍</span><span class="tag">★☆ Noanswer［眼淚會替你回答］</span><span class="tag">一则daily mail✉️</span><span class="tag">：最 近ᯣ.ᯣก？</span><span class="tag">‧ ₊˚𝕆𝕟𝕖 𝕄𝕠𝕞𝕖𝕟𝕥✰🪽💬</span><span class="tag">Say something…</span><span class="tag">kisseye ★² ？</span><span class="tag">°̥̥̥̥̥̥̥̥☕️ ჻჻჻჻</span><span class="tag"># 一則新动态𓏽‬‎ᜊ</span><span class="tag">𝟸𝚘𝚏𝚞𝚜˖✶ *</span><span class="tag">๐๐de... ❣︎</span><span class="tag">iNeEDu🍴</span><span class="tag">🩶🖇️Irreplicable</span></div>
+        <p class="sign">只是一个哥哥控&gt;ㅅ&lt;</p>
         <div class="meta"><span>城市</span><span>WeChat ID</span><span>520+</span></div>
       </div>
       <nav class="cats" id="cats">
@@ -177,7 +174,8 @@
         <div class="ava"><img src="../avatars/1797773251658.png" alt=""></div>
         <h1>Me</h1>
         <div class="at">@MeToTio</div>
-        <div class="tags"><span class="tag">标签占位</span><span class="tag">标签</span><span class="tag">标签占位</span></div>
+        <div class="tags"><span class="tag">🩶✩* iwish..★행복｡◍•)♡</span><span class="tag">작은우... 🖤🤍</span><span class="tag">★☆ Noanswer［眼淚會替你回答］</span><span class="tag">一则daily mail✉️</span><span class="tag">：最 近ᯣ.ᯣก？</span><span class="tag">‧ ₊˚𝕆𝕟𝕖 𝕄𝕠𝕞𝕖𝕟𝕥✰🪽💬</span><span class="tag">Say something…</span><span class="tag">kisseye ★² ？</span><span class="tag">°̥̥̥̥̥̥̥̥☕️ ჻჻჻჻</span><span class="tag"># 一則新动态𓏽‬‎ᜊ</span><span class="tag">𝟸𝚘𝚏𝚞𝚜˖✶ *</span><span class="tag">๐๐de... ❣︎</span><span class="tag">iNeEDu🍴</span><span class="tag">🩶🖇️Irreplicable</span></div>
+        <p class="sign">只是一个哥哥控&gt;ㅅ&lt;</p>
       </div>
       <div id="meGroups"></div>
     </section>
@@ -286,7 +284,7 @@
   document.getElementById('contactGroups').innerHTML = CONTACTS.map(function(g){
     return '<div class="sec-label">' + g[0] + '</div><div class="group">' +
       g[1].map(function(n){
-        return '<button type="button" class="row"><span class="ava sq">' + (n[1] ? '<img src="' + n[1] + '" alt="">' : n[0].charAt(0)) + '</span><span class="rt">' + n[0] + '</span></button>';
+        return '<button type="button" class="row"><span class="ava sq">' + (n[1] ? '<img src="' + n[1] + '" alt="">' : n[0].charAt(0)) + '</span><span class="rt">' + n[0] + (n[2] ? '<span class="rsub">' + n[2] + '</span>' : '') + '</span></button>';
       }).join('') + '</div>';
   }).join('');
 
