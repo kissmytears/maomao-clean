@@ -747,7 +747,7 @@ window.DEVIL_RAIN_CONFIG={
     island.style.setProperty("pointer-events", "none", "important");
     if (panel.shadowRoot) {
       var fix = document.createElement("style");
-      fix.textContent = ".ra-panel{animation:none!important;transition:none!important;opacity:1!important;visibility:visible!important;transform:none!important}" + ".ra-panel .topline{display:flex!important}.ra-panel .main-grid{display:grid!important}" + ".ra-panel .statusrow{display:flex!important}.ra-panel .player-bottom{display:block!important}" + ".ra-panel .timeline{display:flex!important}.ra-panel .transport{display:flex!important}"
+      fix.textContent = ".ra-panel{animation:none!important;transition:none!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:0 6px 22px rgba(0,0,0,.05)!important}" + ".ra-panel .topline{display:flex!important}.ra-panel .main-grid{display:grid!important}" + ".ra-panel .statusrow{display:flex!important}.ra-panel .player-bottom{display:block!important}" + ".ra-panel .timeline{display:flex!important}.ra-panel .transport{display:flex!important}"
 ;
       panel.shadowRoot.appendChild(fix);
       panel.shadowRoot.querySelectorAll("button").forEach(function (b) {
@@ -814,6 +814,8 @@ window.DEVIL_RAIN_CONFIG={
       setImp(st, "max-width", "none");
       setImp(st, "margin", "0");
       setImp(st, "z-index", "5");
+      setImp(st, "box-shadow", "none");
+      setImp(st, "filter", "none");
       if (inner) {
         setImp(inner.style, "width", "100%");
         setImp(inner.style, "height", "100%");
