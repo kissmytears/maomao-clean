@@ -1,7 +1,7 @@
 /* 小猫屋最小 service worker：页面网络优先（不拿旧版糊弄），静态资源后台更新 */
 const CACHE = "maomao-clean-v1";
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["manifest.webmanifest", "icon.svg"])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["manifest.webmanifest", "avatars/1797773291517.png"])).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
