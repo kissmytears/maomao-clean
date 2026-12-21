@@ -2088,7 +2088,7 @@
     var newFrom=(win.seenCount<msgs.length)?win.seenCount:-1;
     msgs.forEach(function(m,i){
       var prev=msgs[i-1],next=msgs[i+1],g;
-      if(i===newFrom){ var nd=document.createElement('div');nd.className='new-divider';nd.textContent='New messages';inner.appendChild(nd); }
+      if(i===newFrom){ var nd=document.createElement('div');nd.className='new-divider';nd.textContent='New';inner.appendChild(nd); }
       if(!prev||prev.me!==m.me||i===newFrom){ g=document.createElement('div');g.className='msg-group';inner.appendChild(g); }
       else g=inner.lastElementChild;
       var row=document.createElement('div');row.className='msg '+(m.me?'me':'him');
