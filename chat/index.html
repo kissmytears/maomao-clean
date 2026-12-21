@@ -258,8 +258,10 @@
      图二个人主页排版接在标题下面。整页一张壁纸：换图改下面两个变量即可，
      现在纯白占位。--chat-wallpaper 整页壁纸，--chat-banner 头像上方背景图 */
   #page-chat{--chat-wallpaper:url(../avatars/chat-wallpaper.svg);--chat-banner:url(../avatars/chat-banner.svg);position:relative}
-  /* 壁纸原图字在中段：按原比例 100% 宽不拉满，下移让雨天字落在列表下半部透出，透明度照图二调淡 */
-  .fig2-wallpaper{position:absolute;inset:0;background:#ffffff;background-image:var(--chat-wallpaper);background-size:100% auto;background-position:center 175px;background-repeat:no-repeat;opacity:.34;pointer-events:none;z-index:0}
+  /* 壁纸原图字在中段：按原比例 100% 宽不拉满，下移让雨天字落在列表下半部透出，透明度照图二调淡。
+     固定背景层：钉在视口（宽与 .phone 同为 max 430 居中），下滑时不随内容滚、不被页面高度裁切；
+     纵向位置 = 原页面内 175px + 顶栏 157px，保持初始落点不变 */
+  .fig2-wallpaper{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;background:#ffffff;background-image:var(--chat-wallpaper);background-size:100% auto;background-position:center calc(env(safe-area-inset-top,0px) + 332px);background-repeat:no-repeat;opacity:.34;pointer-events:none;z-index:0}
   .fig2{position:relative;z-index:1;padding:2px 24px 30px}
   /* 名片背景原图大字在图下半偏右：放大定位把大字送到头像上方偏右，伪元素单独调透明度 */
   .fig2-banner{position:relative;min-height:96px;margin:0 -24px;padding:6px 24px 0;overflow:hidden}
