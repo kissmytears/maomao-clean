@@ -1126,7 +1126,7 @@
     background-repeat: no-repeat;
     mix-blend-mode: multiply;
     filter: invert(1) grayscale(1);
-    will-change: transform, opacity;
+    opacity: 0.32; /* 黑色版静态淡底图,不做加深摆动 */
     -webkit-mask-image:
         radial-gradient(ellipse 80% 74% at 50% 48%, black 32%, transparent 94%),
         linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,0.14) 76%, transparent 92%);
@@ -1137,14 +1137,7 @@
     mask-composite: intersect;
 }
 
-.cen-baishui-container.is-inview .cen-window-mist-img {
-    animation: cenBgSwayGpuLoop 9.0s ease-in-out infinite 1.43s;
-}
-
-@keyframes cenBgSwayGpuLoop {
-    0%, 100% { transform: translate3d(-5px, 0px, 0) scale(1.03); opacity: 0.46; }
-    50%      { transform: translate3d(5px, -1px, 0) scale(1.01); opacity: 0.78; }
-}
+/* 底图加深摆动已去掉:原 opacity 0.46→0.78 摆动在黑色版上会一深一浅,保留静态淡图 */
 
 .cen-glass-raindrop-streak {
     position: absolute;
@@ -1349,9 +1342,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-quote-left-art {
-    animation:
-        cenLeftArtFadeIn 0.83s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.67s,
-        cenLeftArtBreath 7.2s ease-in-out infinite 3.52s;
+    animation: cenLeftArtFadeIn 0.83s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.67s;
 }
 
 .cen-quote-left-img {
@@ -1380,13 +1371,9 @@
 
 @keyframes cenLeftArtFadeIn {
     0%   { opacity: 0; transform: translate3d(-5px, 4px, 0); }
-    100% { opacity: 0.78; transform: translate3d(0, 0, 0); }
+    100% { opacity: 0.45; transform: translate3d(0, 0, 0); }
 }
-
-@keyframes cenLeftArtBreath {
-    0%, 100% { opacity: 0.78; transform: translate3d(0, 0, 0); }
-    50%      { opacity: 0.94; transform: translate3d(1.5px, -1px, 0); }
-}
+/* 左下装饰图呼吸加深(0.78→0.94)已去掉,淡入后静态停在 0.45 */
 
 /* ==========
    【第四幕 · 底部杂志台词舱 + 零卡顿持续无缝心跳线】
