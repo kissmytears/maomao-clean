@@ -143,11 +143,11 @@
   .pc-tags span{padding:1px 6px;border-radius:999px;background:#f2f2f2;color:#8e8e8e;font-size:9.5px;line-height:1.4;white-space:nowrap}
   /* Chats 标题下右侧一行：名字/online、个人头像、新版圆形搜索（点开向左展开） */
   .chat-presence-row{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-height:54px;padding:6px 20px 10px}
-  .chat-presence-txt{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;line-height:1.35;white-space:nowrap}
+  .chat-presence-txt{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;line-height:1.35;white-space:nowrap;cursor:pointer}
   .chat-presence-name{font-size:15px;font-weight:650;color:#111111}
   .chat-presence-online{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11.5px;color:#8e8e8e}
   .chat-presence-online i{width:6px;height:6px;border-radius:50%;background:#34c759;flex:none}
-  .chat-presence-ava{width:40px;height:40px;flex:none;border:1px solid #eeeeee;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+  .chat-presence-ava{width:40px;height:40px;flex:none;border:1px solid #eeeeee;box-shadow:0 3px 10px rgba(0,0,0,.06);cursor:pointer}
   .chat-search-new{height:40px;flex:none;display:flex;align-items:center;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);border:.5px solid rgba(0,0,0,.12);border-top:1px solid rgba(0,0,0,.2);border-radius:999px;color:#111111;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.06),inset 0 1px 1px rgba(255,255,255,.9);transition:background .25s ease,box-shadow .25s ease}
   .chat-search-new.open{background:#ffffff;box-shadow:0 4px 14px rgba(0,0,0,.07)}
   .chat-search-new input{width:0;opacity:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#111111;min-width:0;padding:0;transition:width .38s cubic-bezier(.34,1.3,.64,1),opacity .22s ease,padding .38s cubic-bezier(.34,1.3,.64,1)}
@@ -328,11 +328,11 @@
     <!-- 第一页 Chat：照 Whatever Chats，只留哥哥一个人 -->
     <section class="page on" id="page-chat">
       <div class="chat-presence-row">
-        <div class="chat-presence-txt">
+        <div class="chat-presence-txt" id="presenceTxt" title="重播戒指动画">
           <div class="chat-presence-name">Me</div>
           <div class="chat-presence-online"><i></i><span>online</span></div>
         </div>
-        <span class="ava chat-presence-ava"><img src="../avatars/me-avatar.svg" alt="Me"></span>
+        <span class="ava chat-presence-ava" id="presenceAva" title="重播戒指动画"><img src="../avatars/me-avatar.svg" alt="Me"></span>
         <label class="chat-search-new" id="chatSearchWrap">
           <input id="chatSearch" type="text" placeholder="Search" autocomplete="off" aria-label="Search">
           <button class="chat-search-btn" id="chatSearchBtn" type="button" aria-label="搜索" aria-expanded="false">
@@ -423,13 +423,27 @@
   var root=document.getElementById('dualRingObserver');
   if(!root) return;
   var timerLine=null, timerSplit=null;
+  function play(){
+    clearTimeout(timerLine); clearTimeout(timerSplit);
+    root.classList.add('observed');
+    root.classList.add('phase-ring');
+    timerLine=setTimeout(function(){root.classList.add('phase-line');},1400);
+    timerSplit=setTimeout(function(){root.classList.add('phase-split');},3200);
+  }
+  function replay(){
+    clearTimeout(timerLine); clearTimeout(timerSplit);
+    root.classList.remove('observed','phase-ring','phase-line','phase-split');
+    void root.offsetWidth;
+    requestAnimationFrame(function(){requestAnimationFrame(play);});
+  }
+  ['presenceTxt','presenceAva'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.addEventListener('click',replay);
+  });
   var observer=new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
       if(entry.isIntersecting){
-        root.classList.add('observed');
-        root.classList.add('phase-ring');
-        timerLine=setTimeout(function(){root.classList.add('phase-line');},1400);
-        timerSplit=setTimeout(function(){root.classList.add('phase-split');},3200);
+        play();
       }else{
         clearTimeout(timerLine); clearTimeout(timerSplit);
         root.classList.remove('observed','phase-ring','phase-line','phase-split');
