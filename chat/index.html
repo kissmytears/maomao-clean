@@ -1,6 +1,42 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script>
+/* 全屏：点页面任意处进全屏。只挂 click（用户手势最可靠）；
+   touchend 先试失败会触发节流、吞掉紧随的 click，所以不用 touchend。
+   失败立即解锁，下一次点按再试。 */
+(function () {
+  var fsPending = false;
+  function tryFullscreen() {
+    if (fsPending) return;
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      if (navigator.standalone) return;
+      if (window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches ||
+          matchMedia('(display-mode: standalone)').matches)) return;
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!req) return;
+      fsPending = true;
+      var done = function () { fsPending = false; };
+      var p;
+      p = req.call(el);
+      if (p && p.then) { p.then(done, function () { done(); }); }
+      else { setTimeout(done, 600); }
+    } catch (err) {
+      /* 带参数被拒时退回无参调用 */
+      try {
+        var el2 = document.documentElement;
+        var req2 = el2.requestFullscreen || el2.webkitRequestFullscreen;
+        if (req2) { var p2 = req2.call(el2); if (p2 && p2.then) p2.then(function(){fsPending=false;},function(){fsPending=false;}); else fsPending=false; }
+        else fsPending = false;
+      } catch (e2) { fsPending = false; }
+    }
+  }
+  document.addEventListener('click', tryFullscreen, true);
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WeChat</title>
@@ -422,35 +458,6 @@
   }
   sendBtn.addEventListener('click', send);
   input.addEventListener('keydown', function(e){ if(e.key === 'Enter') send(); });
-})();
-</script>
-<script>
-/* 子页全屏：和桌面一样，浏览器里未全屏时每次点按都尝试进全屏，失败下次再试 */
-(function () {
-  var fsPending = false;
-  var fsLastTry = 0;
-  function tryFullscreen() {
-    if (fsPending) return;
-    try {
-      if (document.fullscreenElement || document.webkitFullscreenElement) return;
-      if (navigator.standalone) return;
-      if (window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches ||
-          matchMedia('(display-mode: standalone)').matches)) return;
-      var now = Date.now();
-      if (now - fsLastTry < 700) return;
-      fsLastTry = now;
-      var el = document.documentElement;
-      var req = el.requestFullscreen || el.webkitRequestFullscreen;
-      if (!req) return;
-      fsPending = true;
-      var done = function () { fsPending = false; };
-      var p = req.call(el);
-      if (p && p.then) { p.then(done, done); }
-      else { setTimeout(done, 600); }
-    } catch (err) { fsPending = false; }
-  }
-  document.addEventListener('click', tryFullscreen, true);
-  document.addEventListener('touchend', tryFullscreen, { capture: true, passive: true });
 })();
 </script>
 </body>
