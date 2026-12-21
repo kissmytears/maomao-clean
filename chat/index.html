@@ -156,14 +156,14 @@
   .chat-search-btn{width:40px;height:40px;flex:none;border:0;background:none;color:#111111;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
   .chat-search-btn svg{width:18px;height:18px}
   .chat-search-btn:active{opacity:.55}
-  .list-card{padding-top:16px}
-  .chat-row{display:flex;align-items:center;gap:12px;margin:0 20px 7px;padding:7px 11px;cursor:pointer;width:calc(100% - 40px);border:0;background:#f7f7f7;border-radius:18px;font:inherit;text-align:left}
-  .chat-row:active{background:#efefef}
-  .chat-row .ava{width:46px;height:46px;font-size:15px;background:#1a1a1a;color:#ffffff}
+  .list-card{padding:6px 19px 0}
+  .chat-row{display:flex;align-items:center;gap:13px;padding:14px 0;cursor:pointer;width:100%;border:0;border-bottom:1px solid #f2f2f2;background:none;border-radius:0;font:inherit;text-align:left;color:#161616}
+  .chat-row:active{opacity:.55}
+  .chat-row .ava{width:46px;height:46px;flex:0 0 46px;font-size:15px;background:#ffffff;border:1px solid #f0f0f0;color:#161616;overflow:hidden}
   .chat-row .mid{flex:1;min-width:0}
-  .chat-row .name{font-size:15px;font-weight:600;color:#000000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;top:3px}
-  .chat-row .prev{margin-top:1px;font-size:13.5px;color:#8e8e8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .chat-row .time{flex:none;font-size:12px;color:#8e8e8e;align-self:flex-start;padding-top:10px}
+  .chat-row .name{display:block;font-size:15px;font-weight:500;color:#161616;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-row .prev{margin-top:4px;font-size:12.5px;color:#8f8f8f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-row .time{flex:none;font-size:11px;font-style:italic;font-family:Georgia,serif;color:#b5b5b5;align-self:flex-start;padding-top:3px}
   /* 搜索药丸 */
   .search{margin:10px 19px;display:flex;align-items:center;gap:7px;background:#f6f5f8;border-radius:999px;padding:9px 14px;color:var(--ink2);font-size:13.5px}
   .search svg{width:15px;height:15px;flex:none}
@@ -343,7 +343,7 @@
 <!-- 戒指动态组件（用户截图代码，白色系换黑色版）试放 Chats 档案区 -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@200;300;400&display=swap');
-.ring-visual-scope{width:auto;max-width:420px;height:205px;margin:-8px 20px -6px;padding:0 10px;background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.05);border-radius:24px;box-shadow:0 6px 22px rgba(0,0,0,.05);display:flex;justify-content:center;align-items:center;box-sizing:border-box;position:relative;overflow:hidden}
+.ring-visual-scope{width:auto;max-width:420px;height:205px;margin:-8px 0 -6px;padding:0 10px;background:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(246,244,248,.55) 0%,rgba(250,249,250,.28) 52%,transparent 78%);border:0;border-radius:0;box-shadow:none;display:flex;justify-content:center;align-items:center;box-sizing:border-box;position:relative;overflow:hidden}
 .ring-scene{position:relative;width:340px;max-width:100%;height:320px;flex:none;display:flex;align-items:center;justify-content:center;transform:scale(0.8);transform-origin:center}
 /* 实体戒身实物底图背景（柔焦微晕，悬浮在核心） */
 .ring-photo-capsule{position:absolute;width:140px;height:140px;border-radius:50%;overflow:hidden;opacity:0;transform:scale(0.85);transition:opacity 2s cubic-bezier(0.2,0.9,0.3,1),transform 2s cubic-bezier(0.2,0.9,0.3,1);z-index:1;pointer-events:none;box-shadow:0 0 30px rgba(0,0,0,0.02),inset 0 0 20px rgba(0,0,0,0.015)}
@@ -406,8 +406,7 @@
 .ring-visual-scope:not(.observed) .core-statement,.ring-visual-scope:not(.observed) .orbit-particles{opacity:0;transform:scale(0.94);transition-duration:0.6s}
 </style>
 <div class="ring-visual-scope" id="dualRingObserver">
-  <div class="ring-side ring-side-left"><div class="ring-side-line"></div><div class="ring-side-txt">stay with me</div><div class="ring-side-line"></div></div>
-  <div class="ring-side ring-side-right"><div class="ring-side-stars"><i>✦</i><i>✦</i><i>✦</i></div><div class="ring-side-txt">even if it hurts</div></div>
+  <div class="ring-side ring-side-right"><div class="ring-side-stars"><i>✦</i><i>✦</i><i>✦</i></div><div class="ring-side-txt">stay with me</div></div>
   <div class="ring-scene">
     <div class="ring-photo-capsule"><img class="ring-photo-img" src="https://imgbed.heliar.top/i/ssKq832OFDwNBz4n_Screenshot_20261028_050436_edit_437284002924541.jpg" alt="Ring Silhouette"></div>
     <div class="orbit-particles"><div class="dust d1"></div><div class="dust d2"></div><div class="dust d3"></div></div>
