@@ -879,7 +879,7 @@ window.DEVIL_RAIN_CONFIG={
 
 <script>
 /* PWA 全屏：照旧小猫屋的做法——manifest 在页里现拼（图标内嵌真 PNG 192/512），
-   浏览器里首次点按就进全屏，不用安装；已全屏/主屏幕打开的不动，只试一次 */
+   浏览器里点按进全屏，失败下次点按再试，不用安装；已全屏/主屏幕打开的不动，只试一次 */
 (function () {
   var link = document.getElementById('pwaManifest');
   if (link && window.top === window.self) {
@@ -901,23 +901,27 @@ window.DEVIL_RAIN_CONFIG={
       link.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' }));
     } catch (err) {}
   }
-  var tried = false;
+  var fsPending = false;
+  var fsLastTry = 0;
   function tryFullscreen() {
-    if (tried) return;
-    tried = true;
-    document.removeEventListener('click', tryFullscreen, true);
-    document.removeEventListener('touchend', tryFullscreen, true);
+    if (fsPending) return;
     try {
       if (document.fullscreenElement || document.webkitFullscreenElement) return;
       if (navigator.standalone) return;
       if (window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches ||
           matchMedia('(display-mode: standalone)').matches)) return;
+      var now = Date.now();
+      if (now - fsLastTry < 700) return;
+      fsLastTry = now;
       var el = document.documentElement;
       var req = el.requestFullscreen || el.webkitRequestFullscreen;
       if (!req) return;
+      fsPending = true;
+      var done = function () { fsPending = false; };
       var p = req.call(el);
-      if (p && p.catch) p.catch(function () {});
-    } catch (err) {}
+      if (p && p.then) { p.then(done, done); }
+      else { setTimeout(done, 600); }
+    } catch (err) { fsPending = false; }
   }
   document.addEventListener('click', tryFullscreen, true);
   document.addEventListener('touchend', tryFullscreen, { capture: true, passive: true });

@@ -334,6 +334,12 @@
   var topSide = document.getElementById('topSide');
   var conv = document.getElementById('conv');
   var current = 'chat';
+  var convOpen = false;
+  /* 返回层级：exit 哨兵 -> 列表 -> 对话。系统返回先回列表，再回桌面；四页切换不堆历史 */
+  if (!(history.state && history.state.maomaoLayer)) {
+    history.replaceState({maomaoLayer:'exit'}, '');
+    history.pushState({maomaoLayer:'list'}, '');
+  }
 
   TABS.forEach(function(t){
     var b = document.createElement('button');
@@ -358,7 +364,9 @@
   }
 
   /* 对话页进出：底栏收起，返回回 Chat */
-  function openConv(name){
+  function openConv(name, fromHistory){
+    convOpen = true;
+    if (!fromHistory) history.pushState({maomaoLayer:'conv', name:name}, '');
     document.getElementById('topbar').classList.remove('plain');
     pages.style.display = 'none';
     conv.classList.add('on');
@@ -370,7 +378,9 @@
     var msgs = document.getElementById('msgs');
     msgs.scrollTop = msgs.scrollHeight;
   }
-  function closeConv(){
+  function closeConv(fromHistory){
+    if (!fromHistory && convOpen && history.state && history.state.maomaoLayer === 'conv') { history.back(); return; }
+    convOpen = false;
     document.getElementById('topbar').classList.add('plain');
     conv.classList.remove('on');
     pages.style.display = '';
@@ -380,7 +390,13 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>';
     showPage('chat');
   }
-  backBtn.addEventListener('click', closeConv);
+  backBtn.addEventListener('click', function(){ closeConv(false); });
+  window.addEventListener('popstate', function(e){
+    var st = e.state || {};
+    if (st.maomaoLayer === 'conv') { openConv(st.name || 'He', true); }
+    else if (st.maomaoLayer === 'list') { if (convOpen) closeConv(true); }
+    else { location.replace('../'); }
+  });
 
   /* 发送占位气泡 */
   var input = document.getElementById('msgInput');
@@ -409,25 +425,29 @@
 })();
 </script>
 <script>
-/* 子页全屏：和桌面一样，浏览器里首次点按任意处进全屏（只试一次） */
+/* 子页全屏：和桌面一样，浏览器里未全屏时每次点按都尝试进全屏，失败下次再试 */
 (function () {
-  var tried = false;
+  var fsPending = false;
+  var fsLastTry = 0;
   function tryFullscreen() {
-    if (tried) return;
-    tried = true;
-    document.removeEventListener('click', tryFullscreen, true);
-    document.removeEventListener('touchend', tryFullscreen, true);
+    if (fsPending) return;
     try {
       if (document.fullscreenElement || document.webkitFullscreenElement) return;
       if (navigator.standalone) return;
       if (window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches ||
           matchMedia('(display-mode: standalone)').matches)) return;
+      var now = Date.now();
+      if (now - fsLastTry < 700) return;
+      fsLastTry = now;
       var el = document.documentElement;
       var req = el.requestFullscreen || el.webkitRequestFullscreen;
       if (!req) return;
+      fsPending = true;
+      var done = function () { fsPending = false; };
       var p = req.call(el);
-      if (p && p.catch) p.catch(function () {});
-    } catch (err) {}
+      if (p && p.then) { p.then(done, done); }
+      else { setTimeout(done, 600); }
+    } catch (err) { fsPending = false; }
   }
   document.addEventListener('click', tryFullscreen, true);
   document.addEventListener('touchend', tryFullscreen, { capture: true, passive: true });

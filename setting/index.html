@@ -633,11 +633,16 @@
           window.scrollTo(0, name === 'home' ? homeScroll : 0);
         }
 
+        /* 返回层级：exit 哨兵 -> 设置主页 -> 子页。系统返回先回主页，再回桌面 */
+        if (!(history.state && (history.state.view || history.state.maomaoLayer))) {
+          history.replaceState({ maomaoLayer: 'exit' }, '');
+          history.pushState({ view: 'home' }, '');
+        }
         document.querySelectorAll('[data-nav]').forEach(function (el) {
           el.addEventListener('click', function () { var n = el.getAttribute('data-nav'); history.pushState({ view: n }, ''); show(n, false); });
         });
-        window.addEventListener('popstate', function (e) { var n = e.state && e.state.view; if (n) { show(n, true); } else if (current !== 'home') { show('home', true); } });
-        backBtn.addEventListener('click', function () { if (current === 'home') { location.href = '../'; } else { show('home', true); } });
+        window.addEventListener('popstate', function (e) { var n = e.state && e.state.view; if (n) { show(n, true); } else { location.replace('../'); } });
+        backBtn.addEventListener('click', function () { if (current === 'home') { location.href = '../'; } else { history.back(); } });
 
         /* 颜色模式药丸 */
         var pills = document.getElementById('colorPills');
@@ -855,25 +860,29 @@
       })();
     </script>
   <script>
-/* 子页全屏：和桌面一样，浏览器里首次点按任意处进全屏（只试一次） */
+/* 子页全屏：和桌面一样，浏览器里未全屏时每次点按都尝试进全屏，失败下次再试 */
 (function () {
-  var tried = false;
+  var fsPending = false;
+  var fsLastTry = 0;
   function tryFullscreen() {
-    if (tried) return;
-    tried = true;
-    document.removeEventListener('click', tryFullscreen, true);
-    document.removeEventListener('touchend', tryFullscreen, true);
+    if (fsPending) return;
     try {
       if (document.fullscreenElement || document.webkitFullscreenElement) return;
       if (navigator.standalone) return;
       if (window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches ||
           matchMedia('(display-mode: standalone)').matches)) return;
+      var now = Date.now();
+      if (now - fsLastTry < 700) return;
+      fsLastTry = now;
       var el = document.documentElement;
       var req = el.requestFullscreen || el.webkitRequestFullscreen;
       if (!req) return;
+      fsPending = true;
+      var done = function () { fsPending = false; };
       var p = req.call(el);
-      if (p && p.catch) p.catch(function () {});
-    } catch (err) {}
+      if (p && p.then) { p.then(done, done); }
+      else { setTimeout(done, 600); }
+    } catch (err) { fsPending = false; }
   }
   document.addEventListener('click', tryFullscreen, true);
   document.addEventListener('touchend', tryFullscreen, { capture: true, passive: true });
