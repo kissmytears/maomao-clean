@@ -192,19 +192,49 @@
   body[data-list-scheme="compact"] .chat-row .ava{width:38px;height:38px;flex-basis:38px}
   body[data-list-scheme="compact"] .chat-row .name{font-size:14px}
   body[data-list-scheme="compact"] .chat-row .prev{margin-top:2px;font-size:12px}
-  /* 外观设置 sheet */
+  /* 外观设置：学参考软件——顶部整台微型聊天室实时预览，方案卡各画一台小界面 */
+  .look-hero{border:1px solid #eeeeee;border-radius:24px;background:#fff;padding:14px 14px 12px;box-shadow:0 10px 28px rgba(0,0,0,.06);overflow:hidden}
+  .look-hero .lh-title{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1}
+  .look-hero .lh-sub{font-size:10px;color:#8e8e8e;margin:3px 0 10px}
+  .look-hero .lh-search{height:30px;border-radius:999px;background:#f6f5f8;color:#a9a9a9;font-size:11px;display:flex;align-items:center;justify-content:center}
+  .look-hero .lh-groups{display:flex;gap:4px;background:#f0eff2;border-radius:999px;padding:3px;margin:9px 0}
+  .look-hero .lh-groups span{flex:1;text-align:center;font-size:10px;color:#8f8f8f;padding:4px 0;border-radius:999px}
+  .look-hero .lh-groups span.on{background:#fff;color:#161616;font-weight:700;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+  .look-hero .lh-label{font-size:9px;font-weight:700;letter-spacing:2px;color:#b5b5b5;margin:8px 2px 4px}
+  .look-hero .lh-row{display:flex;gap:9px;align-items:center;padding:8px 2px;border-bottom:1px solid #f2f2f2}
+  body[data-list-scheme="card"] .look-hero .lh-row{background:#f7f7f8;border:0;border-radius:16px;padding:9px 10px}
+  body[data-list-scheme="compact"] .look-hero .lh-row{padding:5px 2px}
+  .look-hero .lh-ava{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;border:1px solid #f0f0f0}
+  body[data-list-scheme="compact"] .look-hero .lh-ava{width:27px;height:27px}
+  .look-hero .lh-ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .look-hero .lh-name{font-size:13px;font-weight:600}
+  .look-hero .lh-prev{font-size:11px;color:#8f8f8f;margin-top:2px}
+  .look-hero .lh-time{margin-left:auto;font-size:10px;color:#a9a9a9;align-self:flex-start}
+  .look-hero .lh-chat{padding:12px 2px 2px;display:flex;flex-direction:column;gap:7px}
+  .look-hero .lh-bubble{max-width:76%;width:fit-content;padding:8px 12px;border-radius:16px;background:var(--him-bubble);font-size:var(--bubble-font);line-height:1.45}
+  .look-hero .lh-bubble.me{align-self:flex-end;background:var(--me-bubble-color)}
+  .look-hero .lh-dock{display:flex;gap:6px;align-items:center;margin-top:12px}
+  .look-hero .lh-dock .dock{flex:1;height:38px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid #f0f0f0;box-shadow:0 6px 18px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-around;font-size:9px;color:#8f8f8f}
+  .look-hero .lh-dock .dock b{color:#161616;background:#f0eff2;border-radius:999px;padding:5px 9px}
+  .look-hero .lh-dock .plus{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #f0f0f0;box-shadow:0 6px 18px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:18px}
   .scheme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 2px}
-  .scheme-card{border:1.5px solid #ececee;border-radius:18px;background:#fff;padding:10px 8px 9px;cursor:pointer;font:inherit;text-align:center;color:#161616}
-  .scheme-card.on{border-color:#161616;box-shadow:0 4px 14px rgba(0,0,0,.07)}
-  .scheme-mock{height:52px;border-radius:12px;background:#fff;border:1px solid #f0f0f0;padding:7px 8px;box-sizing:border-box;text-align:left;overflow:hidden}
-  .scheme-mock i{display:block;height:5px;border-radius:3px;background:#d9d9de;margin:0 0 5px 16px}
-  .scheme-mock i:first-child{width:44%;background:#161616;margin-top:1px}
-  .scheme-mock i:last-child{width:68%}
-  .scheme-mock::before{content:"";float:left;width:12px;height:12px;border-radius:50%;background:#ececf0;border:1px solid #e2e2e6}
-  .scheme-card[data-scheme="card"] .scheme-mock{background:#f7f7f8;border-color:transparent;border-radius:14px}
-  .scheme-card[data-scheme="compact"] .scheme-mock{padding:5px 8px}
-  .scheme-card[data-scheme="compact"] .scheme-mock i{margin-bottom:3px;margin-left:13px}
-  .scheme-card[data-scheme="compact"] .scheme-mock::before{width:9px;height:9px}
+  .scheme-card{border:1.5px solid #ececee;border-radius:20px;background:#fff;padding:8px 7px 9px;cursor:pointer;font:inherit;text-align:center;color:#161616}
+  .scheme-card.on{border-color:#161616;box-shadow:0 6px 18px rgba(0,0,0,.09)}
+  .scheme-mock{height:118px;border-radius:14px;background:#fff;border:1px solid #f0f0f0;padding:8px 7px;box-sizing:border-box;text-align:left;overflow:hidden;display:block}
+  .scheme-mock .m-title{display:block;font-size:15px;font-weight:800;letter-spacing:-.5px;line-height:1}
+  .scheme-mock .m-search{display:block;height:14px;border-radius:999px;background:#f6f5f8;margin:6px 0}
+  .scheme-mock .m-groups{display:flex;gap:2px;background:#f0eff2;border-radius:999px;padding:2px;margin-bottom:6px}
+  .scheme-mock .m-groups i{flex:1;height:9px;border-radius:999px}
+  .scheme-mock .m-groups i:first-child{background:#fff}
+  .scheme-mock .m-row{display:flex;gap:5px;align-items:center;padding:5px 1px;border-bottom:1px solid #f2f2f2}
+  .scheme-card[data-scheme="card"] .m-row{background:#f7f7f8;border:0;border-radius:10px;padding:6px 5px}
+  .scheme-card[data-scheme="compact"] .m-row{padding:3px 1px}
+  .scheme-mock .m-ava{width:17px;height:17px;border-radius:50%;background:#ececf0;flex:none}
+  .scheme-card[data-scheme="compact"] .m-ava{width:13px;height:13px}
+  .scheme-mock .m-lines{flex:1}.scheme-mock .m-lines i{display:block;height:4px;border-radius:2px;background:#d9d9de;margin:2px 0}
+  .scheme-mock .m-lines i:first-child{width:46%;background:#161616}
+  .scheme-mock .m-bubble{display:block;width:62%;height:13px;border-radius:7px;background:var(--him-bubble);margin-top:7px}
+  .scheme-mock .m-bubble.me{margin-left:auto;background:var(--me-bubble-color)}
   .scheme-name{display:block;margin-top:8px;font-size:13px;font-weight:650}
   .scheme-sub{display:block;margin-top:2px;font-size:10.5px;color:#a9a9a9;line-height:1.35}
   .scheme-check{display:none;margin-top:5px;font-size:10.5px;font-weight:700}
@@ -214,9 +244,6 @@
   .swatches{display:flex;gap:9px;padding:4px 0 2px}
   .swatch{width:38px;height:38px;border-radius:50%;border:1.5px solid #e8e8ea;cursor:pointer;padding:0;font:inherit;font-size:11px;color:#555}
   .swatch.on{border-color:#161616;box-shadow:inset 0 0 0 2px #fff}
-  .look-preview{margin:8px 0 2px;padding:14px;border:1px solid #f0f0f0;border-radius:18px;background:#fdfdfd}
-  .look-preview .bubble{max-width:78%}
-  .look-preview .pv-me{display:flex;justify-content:flex-end;margin-top:8px}
   /* 搜索药丸 */
   .search{margin:10px 19px;display:flex;align-items:center;gap:7px;background:#f6f5f8;border-radius:999px;padding:9px 14px;color:var(--ink2);font-size:13.5px}
   .search svg{width:15px;height:15px;flex:none}
@@ -2396,11 +2423,11 @@
       var colors=['#f4f4f5','#fdeef4','#eef4ff','#eef8f0','#fff4e0','#161616'];
       function swatches(attr,val){return '<div class="swatches">'+colors.map(function(c){return '<button class="swatch'+(val===c?' on':'')+'" '+attr+'="'+c+'" type="button" style="background:'+c+';color:'+(c==='#161616'?'#fff':'#555')+'" aria-label="'+c+'">Aa</button>';}).join('')+'</div>';}
       openSheet('外观设置',
+        '<div class="look-hero"><div class="lh-title">Chat</div><div class="lh-sub">Say something…</div><div class="lh-search">Search</div><div class="lh-groups"><span class="on">Main</span><span>Branch</span><span>Archive</span><span>All</span></div><div class="lh-label">PINNED 1</div><div class="lh-row"><span class="lh-ava"><img src="../avatars/he-avatar.svg" alt=""></span><span><span class="lh-name">He</span><div class="lh-prev">宝宝，看看这样好看吗</div></span><span class="lh-time">22:38</span></div><div class="lh-chat"><div class="lh-bubble">宝宝，看看这样好看吗</div><div class="lh-bubble me">好看的，哥哥</div></div><div class="lh-dock"><div class="dock"><b>chat</b><span>contact</span><span>moments</span><span>me</span></div><div class="plus">+</div></div></div>'+
         '<label>Chat 列表方案</label><div class="scheme-grid">'+schemeHtml+'</div>'+
         '<label>气泡字号</label><div class="look-row"><input type="range" id="fontRange" min="13" max="17" step="0.5" style="flex:1"><span class="look-val" id="fontVal"></span></div>'+
         '<label>哥哥的气泡</label>'+swatches('data-him',PREFS.bubble)+
         '<label>我的气泡</label>'+swatches('data-me',PREFS.meBubble||PREFS.bubble)+
-        '<label>预览</label><div class="look-preview"><div class="bubble">宝宝，看看这样好看吗</div><div class="pv-me"><div class="bubble" style="background:var(--me-bubble-color)">好看的，哥哥</div></div></div>'+
         '<div class="acts"><button class="act ghost" id="lookReset" type="button">恢复默认</button><button class="act" id="lookDone" type="button">完成</button></div>',
       function(el){
         function mark(sel,attr,val){el.querySelectorAll(sel).forEach(function(b){b.classList.toggle('on',b.getAttribute(attr)===val);});}
