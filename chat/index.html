@@ -54,6 +54,7 @@
   :root{
     --bg:#ffffff; --card:#ffffff; --ink:#161616; --ink2:#8f8f8f; --ink3:#b5b5b5;
     --line:#eeeeee; --accent:#161616; --pill:#f0eff2; --me-bubble:#161616;
+    --bubble-font:14.5px; --him-bubble:#f4f4f5; --me-bubble-color:#f4f4f5;
     --bar:rgba(255,255,255,.92);
   }
   html,body{height:100%}
@@ -182,6 +183,40 @@
   .chat-sec-label{padding:16px 20px 2px;font-size:12px;font-weight:700;letter-spacing:2.5px;color:#b5b5b5;text-transform:uppercase}
   .chat-sec-label .cnt{font-weight:500;letter-spacing:1px;margin-left:6px}
   .chat-sec-label[hidden]{display:none}
+  /* Chat 列表方案：current=现在这个（纯白细分隔线，已存为方案一）；card=浅灰圆角卡片；compact=紧凑小头像 */
+  body[data-list-scheme="card"] .list-card{padding:6px 16px 0}
+  body[data-list-scheme="card"] .chat-row{background:#f7f7f8;border-bottom:0;border-radius:20px;padding:13px 14px;margin-bottom:8px}
+  body[data-list-scheme="card"] .chat-row .ava{background:#ffffff}
+  body[data-list-scheme="compact"] .list-card{padding:2px 19px 0}
+  body[data-list-scheme="compact"] .chat-row{gap:11px;padding:10px 0}
+  body[data-list-scheme="compact"] .chat-row .ava{width:38px;height:38px;flex-basis:38px}
+  body[data-list-scheme="compact"] .chat-row .name{font-size:14px}
+  body[data-list-scheme="compact"] .chat-row .prev{margin-top:2px;font-size:12px}
+  /* 外观设置 sheet */
+  .scheme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 2px}
+  .scheme-card{border:1.5px solid #ececee;border-radius:18px;background:#fff;padding:10px 8px 9px;cursor:pointer;font:inherit;text-align:center;color:#161616}
+  .scheme-card.on{border-color:#161616;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+  .scheme-mock{height:52px;border-radius:12px;background:#fff;border:1px solid #f0f0f0;padding:7px 8px;box-sizing:border-box;text-align:left;overflow:hidden}
+  .scheme-mock i{display:block;height:5px;border-radius:3px;background:#d9d9de;margin:0 0 5px 16px}
+  .scheme-mock i:first-child{width:44%;background:#161616;margin-top:1px}
+  .scheme-mock i:last-child{width:68%}
+  .scheme-mock::before{content:"";float:left;width:12px;height:12px;border-radius:50%;background:#ececf0;border:1px solid #e2e2e6}
+  .scheme-card[data-scheme="card"] .scheme-mock{background:#f7f7f8;border-color:transparent;border-radius:14px}
+  .scheme-card[data-scheme="compact"] .scheme-mock{padding:5px 8px}
+  .scheme-card[data-scheme="compact"] .scheme-mock i{margin-bottom:3px;margin-left:13px}
+  .scheme-card[data-scheme="compact"] .scheme-mock::before{width:9px;height:9px}
+  .scheme-name{display:block;margin-top:8px;font-size:13px;font-weight:650}
+  .scheme-sub{display:block;margin-top:2px;font-size:10.5px;color:#a9a9a9;line-height:1.35}
+  .scheme-check{display:none;margin-top:5px;font-size:10.5px;font-weight:700}
+  .scheme-card.on .scheme-check{display:block}
+  .look-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0}
+  .look-val{font-size:12.5px;color:#8e8e93;min-width:38px;text-align:right}
+  .swatches{display:flex;gap:9px;padding:4px 0 2px}
+  .swatch{width:38px;height:38px;border-radius:50%;border:1.5px solid #e8e8ea;cursor:pointer;padding:0;font:inherit;font-size:11px;color:#555}
+  .swatch.on{border-color:#161616;box-shadow:inset 0 0 0 2px #fff}
+  .look-preview{margin:8px 0 2px;padding:14px;border:1px solid #f0f0f0;border-radius:18px;background:#fdfdfd}
+  .look-preview .bubble{max-width:78%}
+  .look-preview .pv-me{display:flex;justify-content:flex-end;margin-top:8px}
   /* 搜索药丸 */
   .search{margin:10px 19px;display:flex;align-items:center;gap:7px;background:#f6f5f8;border-radius:999px;padding:9px 14px;color:var(--ink2);font-size:13.5px}
   .search svg{width:15px;height:15px;flex:none}
@@ -311,7 +346,8 @@
   .msg .ava.ghost{visibility:hidden;border-color:transparent} /* 连续同方只组末显示头像，前面占位对齐 */
   .ava-wrap{flex:none;width:32px;display:flex;flex-direction:column;align-items:center;gap:3px}
   .msg.me{flex-direction:row-reverse}
-  .bubble{max-width:65%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;word-break:break-word;background:#f4f4f5;color:#222222}
+  .bubble{max-width:65%;padding:10px 14px;border-radius:18px;font-size:var(--bubble-font);line-height:1.5;word-break:break-word;background:var(--him-bubble);color:#222222}
+  .msg.me .bubble{background:var(--me-bubble-color)}
   .msg-main{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:65%;max-width:65%;min-width:0} /* 固定列宽：思考链展开不带动气泡 */
   .msg.me .msg-main{align-items:flex-end}
   .msg-main .bubble{width:fit-content;max-width:100%} /* 气泡按自身内容宽，与思考链分开渲染 */
@@ -1992,7 +2028,7 @@
       </div>
       <div class="section-label st-main">Preferences</div>
       <div class="settings-group st-main">
-        <button class="settings-item" type="button" data-act="外观设置"><span class="si-text"><span class="si-title">外观设置</span><span class="si-sub">默认 · 2</span></span></button>
+        <button class="settings-item" type="button" data-act="外观设置"><span class="si-text"><span class="si-title">外观设置</span><span class="si-sub" id="lookSub">现在这个</span></span></button>
         <button class="settings-item" type="button" data-act="聊天软件设置"><span class="si-text"><span class="si-title">聊天软件设置</span><span class="si-sub">底栏样式与数据</span></span></button>
         <button class="settings-item" type="button" data-act="About"><span class="si-text"><span class="si-title">About</span><span class="si-sub">Studio Noir OS</span></span></button>
       </div>
@@ -2325,12 +2361,19 @@
     document.querySelector('.mf-name').textContent=PROFILE.name;
   }
   applyProfile();
-  var PREFS=storeGet('prefs',{hidePreview:false,hideTime:false,saveMsgs:true,font:14.5,bubble:'#f4f4f5'});
+  var LIST_SCHEMES={current:'现在这个',card:'卡片',compact:'紧凑'};
+  var PREFS=Object.assign({hidePreview:false,hideTime:false,saveMsgs:true,font:14.5,bubble:'#f4f4f5',meBubble:'#f4f4f5',listScheme:'current'},storeGet('prefs',{}));
+  if(!LIST_SCHEMES[PREFS.listScheme])PREFS.listScheme='current';
   function applyPrefs(){
     document.body.classList.toggle('hide-preview',!!PREFS.hidePreview);
     document.body.classList.toggle('hide-time',!!PREFS.hideTime);
-    document.querySelectorAll('.bubble').forEach(function(b){b.style.fontSize=PREFS.font+'px';b.style.background=PREFS.bubble;});
+    document.body.dataset.listScheme=PREFS.listScheme;
+    document.documentElement.style.setProperty('--bubble-font',PREFS.font+'px');
+    document.documentElement.style.setProperty('--him-bubble',PREFS.bubble);
+    document.documentElement.style.setProperty('--me-bubble-color',PREFS.meBubble||PREFS.bubble);
+    var sub=document.getElementById('lookSub');if(sub)sub.textContent=LIST_SCHEMES[PREFS.listScheme];
   }
+  function savePrefs(){storeSet('prefs',PREFS);applyPrefs();}
   function switchSheet(title,rows){
     openSheet(title,rows.map(function(r){return '<div class="switch-row"><span>'+r.label+'</span><input type="checkbox" id="sw-'+r.id+'" '+(PREFS[r.id]?'checked':'')+'></div>';}).join('')+
       '<div class="acts"><button class="act" id="swDone" type="button">完成</button></div>',function(el){
@@ -2346,12 +2389,27 @@
       PROFILE={name:v.name||'Me',id:v.id||'@MeToTio',sig:v.sig};storeSet('profile',PROFILE);applyProfile();toast('已保存');});
     else if(name==='Privacy')switchSheet('Privacy',[{id:'hidePreview',label:'隐藏首页消息预览'},{id:'hideTime',label:'隐藏首页时间'},{id:'saveMsgs',label:'在本机保存聊天记录'}]);
     else if(name==='外观设置'){
-      openSheet('外观设置','<label>气泡字号</label><input type="range" id="fontRange" min="13" max="17" step="0.5" style="width:100%"><label>气泡颜色</label><div class="acts" style="margin-top:4px">'+
-      ['#f4f4f5','#fdeef4','#eef4ff','#eef8f0'].map(function(c){return '<button class="act ghost" data-color="'+c+'" type="button" style="background:'+c+'">Aa</button>';}).join('')+'</div>'+
-      '<div class="acts"><button class="act" id="lookDone" type="button">完成</button></div>',function(el){
-        var r=el.querySelector('#fontRange');r.value=PREFS.font;
-        r.oninput=function(){PREFS.font=+r.value;storeSet('prefs',PREFS);applyPrefs();};
-        el.querySelectorAll('[data-color]').forEach(function(b){b.onclick=function(){PREFS.bubble=b.dataset.color;storeSet('prefs',PREFS);applyPrefs();};});
+      var schemeHtml=Object.keys(LIST_SCHEMES).map(function(k){
+        var desc=k==='current'?'纯白 · 细分隔线':(k==='card'?'浅灰圆角卡片':'小头像 · 更密');
+        return '<button class="scheme-card'+(PREFS.listScheme===k?' on':'')+'" data-scheme="'+k+'" type="button"><span class="scheme-mock"><i></i><i></i></span><span class="scheme-name">'+LIST_SCHEMES[k]+'</span><span class="scheme-sub">'+desc+'</span><span class="scheme-check">使用中</span></button>';
+      }).join('');
+      var colors=['#f4f4f5','#fdeef4','#eef4ff','#eef8f0','#fff4e0','#161616'];
+      function swatches(attr,val){return '<div class="swatches">'+colors.map(function(c){return '<button class="swatch'+(val===c?' on':'')+'" '+attr+'="'+c+'" type="button" style="background:'+c+';color:'+(c==='#161616'?'#fff':'#555')+'" aria-label="'+c+'">Aa</button>';}).join('')+'</div>';}
+      openSheet('外观设置',
+        '<label>Chat 列表方案</label><div class="scheme-grid">'+schemeHtml+'</div>'+
+        '<label>气泡字号</label><div class="look-row"><input type="range" id="fontRange" min="13" max="17" step="0.5" style="flex:1"><span class="look-val" id="fontVal"></span></div>'+
+        '<label>哥哥的气泡</label>'+swatches('data-him',PREFS.bubble)+
+        '<label>我的气泡</label>'+swatches('data-me',PREFS.meBubble||PREFS.bubble)+
+        '<label>预览</label><div class="look-preview"><div class="bubble">宝宝，看看这样好看吗</div><div class="pv-me"><div class="bubble" style="background:var(--me-bubble-color)">好看的，哥哥</div></div></div>'+
+        '<div class="acts"><button class="act ghost" id="lookReset" type="button">恢复默认</button><button class="act" id="lookDone" type="button">完成</button></div>',
+      function(el){
+        function mark(sel,attr,val){el.querySelectorAll(sel).forEach(function(b){b.classList.toggle('on',b.getAttribute(attr)===val);});}
+        el.querySelectorAll('.scheme-card').forEach(function(b){b.onclick=function(){PREFS.listScheme=b.dataset.scheme;savePrefs();mark('.scheme-card','data-scheme',PREFS.listScheme);toast('已切换到「'+LIST_SCHEMES[PREFS.listScheme]+'」');};});
+        var r=el.querySelector('#fontRange'),fv=el.querySelector('#fontVal');r.value=PREFS.font;fv.textContent=PREFS.font+'px';
+        r.oninput=function(){PREFS.font=+r.value;fv.textContent=PREFS.font+'px';savePrefs();};
+        el.querySelectorAll('[data-him]').forEach(function(b){b.onclick=function(){PREFS.bubble=b.dataset.him;savePrefs();mark('[data-him]','data-him',PREFS.bubble);};});
+        el.querySelectorAll('[data-me]').forEach(function(b){b.onclick=function(){PREFS.meBubble=b.dataset.me;savePrefs();mark('[data-me]','data-me',PREFS.meBubble);};});
+        el.querySelector('#lookReset').onclick=function(){PREFS.listScheme='current';PREFS.font=14.5;PREFS.bubble='#f4f4f5';PREFS.meBubble='#f4f4f5';savePrefs();closeSheet();toast('已恢复默认');};
         el.querySelector('#lookDone').onclick=closeSheet;
       });
     }
