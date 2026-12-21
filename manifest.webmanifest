@@ -1,14 +1,13 @@
 {
   "name": "小猫屋",
   "short_name": "小猫屋",
-  "id": ".",
-  "start_url": ".",
-  "scope": ".",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "fullscreen",
   "display_override": [
     "fullscreen",
-    "standalone",
-    "minimal-ui"
+    "standalone"
   ],
   "orientation": "portrait",
   "theme_color": "#ffffff",
@@ -19,6 +18,12 @@
       "sizes": "1259x1259",
       "type": "image/jpeg",
       "purpose": "any"
+    },
+    {
+      "src": "avatars/1797773291517.png",
+      "sizes": "1259x1259",
+      "type": "image/jpeg",
+      "purpose": "maskable"
     }
   ]
 }
