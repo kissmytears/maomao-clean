@@ -27,7 +27,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Contacts</title>
+<title>chats</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <style>
@@ -83,13 +83,102 @@
   .tbtn svg{width:20px;height:20px}
   .tbtn.on{background:var(--pill);color:var(--ink);flex:1.7}
   .tbtn.on span{font-size:14.5px;font-style:italic}
+
+  /* chats 页（视频实测：纯白底、选中药丸#f2f1f6、头像圈53、横幅110） */
+  .page{display:none;height:100%}
+  .page.on{display:block}
+  .cscroll{height:100%;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 19px 96px;scrollbar-width:none}
+  .cscroll::-webkit-scrollbar{display:none}
+  .ctop{display:flex;align-items:center;gap:10px}
+  .round{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid #f0f0f0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:17px}
+  .music{display:flex;align-items:center;gap:8px;background:#f6f5f8;border:0;border-radius:999px;padding:5px 14px 5px 5px;font-family:inherit;text-align:left;transition:.3s;overflow:hidden}
+  .music .disc{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#161616;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px}
+  .music.playing .disc{animation:spin 4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .music .mt{line-height:1.15}.music .mt b{display:block;font-size:12.5px;font-weight:500;font-family:Georgia,serif}
+  .music .mt span{font-size:10.5px;color:var(--ink2);font-style:italic;font-family:Georgia,serif}
+  .music .mctl{display:none;align-items:center;gap:12px;margin-left:8px;font-size:13px;color:var(--ink)}
+  .music.open .mctl{display:flex}
+  .ctop .sp{flex:1}
+  .chead{margin-top:20px;display:flex;align-items:flex-end;justify-content:space-between}
+  .ctitle{font-size:42px;font-style:italic;font-weight:400;font-family:Georgia,"Times New Roman",serif;line-height:1}
+  .ctitle small{font-size:13px;font-style:normal;color:var(--ink2);letter-spacing:.3em;margin-left:8px}
+  .cmeta{text-align:right;font-size:10.5px;letter-spacing:.22em;color:var(--ink3);line-height:1.9;font-family:Georgia,serif}
+  .stories{margin-top:22px;display:flex;gap:18px;overflow-x:auto;padding:4px 2px 2px;scrollbar-width:none}
+  .stories::-webkit-scrollbar{display:none}
+  .story{flex:0 0 64px;background:none;border:0;font-family:inherit;color:var(--ink);text-align:center;padding:0}
+  .story .mood{display:block;min-height:34px;background:#f4f3f6;border-radius:12px;padding:6px 7px;font-size:10.5px;line-height:1.45;color:#555;text-align:left;position:relative}
+  .story .mood::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:#f4f3f6;transform:translateX(-50%) rotate(45deg)}
+  .story .ava{display:block;width:53px;height:53px;border-radius:50%;overflow:hidden;margin:8px auto 0;border:1px solid #f0f0f0;background:#f5f5f5}
+  .story .ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .story .plus{display:flex;width:53px;height:53px;border-radius:50%;margin:42px auto 0;border:1px dashed #d9d9d9;align-items:center;justify-content:center;font-size:20px;font-weight:300;color:var(--ink2)}
+  .story .nm{margin-top:7px;font-size:12px;white-space:nowrap}
+  .story .td{margin-top:2px;font-size:9.5px;letter-spacing:.18em;color:var(--ink3);font-family:Georgia,serif}
+  .mdiv{margin-top:24px;display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.3em;color:var(--ink3);font-family:Georgia,serif}
+  .mdiv .dots-line{flex:1;border-top:2px dotted #e3e3e3}
+  .moment{margin-top:14px;width:100%;height:110px;border:0;border-radius:16px;position:relative;overflow:hidden;text-align:left;font-family:inherit;background:linear-gradient(120deg,#f6e8f3,#eef0f7 55%,#e8f3ee);transition:.4s}
+  .moment img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:.4s}
+  .moment.hasimg img{opacity:1}
+  .moment .mlab{position:absolute;left:16px;bottom:14px;font-size:11.5px;font-style:italic;color:#8a8496;font-family:Georgia,serif;z-index:1}
+  .moment.hasimg .mlab{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+  .allhead{margin-top:22px;display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.26em;color:var(--ink3);font-family:Georgia,serif}
+  .allhead b{font-weight:400}.allhead span{font-style:italic;letter-spacing:.05em}
+  .crow{width:100%;display:flex;align-items:center;gap:13px;padding:14px 0;border:0;border-bottom:1px solid #f2f2f2;background:none;font-family:inherit;text-align:left;color:var(--ink)}
+  .crow .no{font-size:11px;font-style:italic;color:var(--ink3);font-family:Georgia,serif;width:18px}
+  .crow .ava{display:block;width:46px;height:46px;flex:0 0 46px;border-radius:50%;overflow:hidden;border:1px solid #f0f0f0;background:#f5f5f5}
+  .crow .ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .crow .cm{flex:1;min-width:0}.crow .cm b{display:block;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .crow .cm span{display:block;margin-top:4px;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .crow .cr{text-align:right}.crow .cr time{display:block;font-size:11px;font-style:italic;color:var(--ink3);font-family:Georgia,serif}
+  .crow .un{display:inline-block;margin-top:6px;min-width:20px;padding:2px 6px;border-radius:99px;background:#f2f1f6;font-size:10.5px;color:#777;text-align:center}
+  .pinlab{font-size:9px;letter-spacing:.2em;color:var(--ink3);font-family:Georgia,serif}
+  /* 弹层 */
+  .mask{position:fixed;inset:0;background:rgba(250,250,250,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);z-index:40;display:none;align-items:flex-end;justify-content:center}
+  .mask.on{display:flex}
+  .mask.center{align-items:center;padding:0 26px}
+  .sheet{width:min(430px,100%);background:#fff;border-radius:24px 24px 0 0;padding:22px 22px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(0,0,0,.10);max-height:82dvh;overflow-y:auto}
+  .sheet h3{font-size:24px;font-style:italic;font-weight:400;font-family:Georgia,serif}
+  .sheet h3 small{font-size:12px;font-style:normal;color:var(--ink2);letter-spacing:.14em;margin-left:8px}
+  .sheet .sub{margin-top:6px;font-size:12px;color:var(--ink2)}
+  .sheet .sel{float:right;font-size:10px;letter-spacing:.2em;color:var(--ink3);font-family:Georgia,serif;margin-top:8px}
+  .rrow{width:100%;display:flex;align-items:center;gap:13px;padding:13px 0;border:0;border-bottom:1px solid #f4f4f4;background:none;font-family:inherit;text-align:left;color:var(--ink)}
+  .rrow .ava{display:block;width:42px;height:42px;border-radius:50%;overflow:hidden;border:1px solid #f0f0f0}
+  .rrow .ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .rrow .rm{flex:1}.rrow .rm b{display:block;font-size:14.5px;font-weight:500}
+  .rrow .rm span{font-size:11.5px;color:var(--ink2)}
+  .rrow .ck{width:22px;height:22px;border-radius:50%;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent}
+  .rrow.on .ck{background:#f2f1f6;border-color:#e6e4ec;color:var(--ink)}
+  .joinbtn{margin-top:18px;width:100%;height:50px;border:0;border-radius:999px;background:#161616;color:#fff;font-size:14px;letter-spacing:.14em;font-family:inherit}
+  .joinbtn:disabled{background:#c9c9c9}
+  .menu-card{width:100%;background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 18px 50px rgba(0,0,0,.12)}
+  .menu-card .who{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid #f2f2f2}
+  .menu-card .who .ava{display:block;width:40px;height:40px;border-radius:50%;overflow:hidden;border:1px solid #f0f0f0}
+  .menu-card .who img{width:100%;height:100%;object-fit:cover;display:block}
+  .menu-card .who b{font-size:15px;font-weight:500}
+  .menu-card .who span{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px}
+  .mrow{width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 0;border:0;border-bottom:1px solid #f4f4f4;background:none;font-family:inherit;font-size:14.5px;color:var(--ink)}
+  .mrow span{font-size:12px;font-style:italic;color:var(--ink3);font-family:Georgia,serif}
+  .cancel{width:100%;padding:15px 0 2px;border:0;background:none;font-family:inherit;font-size:13.5px;color:var(--ink2)}
+  .voice-txt{margin-top:16px;font-size:13.5px;line-height:2;color:#444}
+  .delopt{width:100%;margin-top:12px;padding:15px 16px;border:0;border-radius:14px;background:#f7f6f9;font-family:inherit;text-align:left;color:var(--ink)}
+  .delopt b{display:block;font-size:14px;font-weight:500}.delopt span{font-size:11.5px;color:var(--ink2)}
+  .delopt.red b{color:#b4554d}
+  .searchpage{position:fixed;inset:0;background:#fff;z-index:50;display:none;flex-direction:column;max-width:430px;margin:0 auto}
+  .searchpage.on{display:flex}
+  .sbar{margin:calc(14px + env(safe-area-inset-top,0px)) 19px 0;display:flex;align-items:center;gap:10px}
+  .sbar .box{flex:1;display:flex;align-items:center;gap:8px;background:#f6f5f8;border-radius:999px;padding:0 16px;height:40px;color:var(--ink2)}
+  .sbar input{flex:1;border:0;background:none;outline:0;font-family:inherit;font-size:14px;color:var(--ink);-webkit-user-select:text;user-select:text}
+  .sbody{padding:24px 19px;overflow-y:auto}
+  .popmenu{position:fixed;z-index:45;background:#fff;border:1px solid #f0f0f0;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.12);padding:6px;display:none}
+  .popmenu.on{display:block}
+  .popmenu button{display:block;width:100%;padding:11px 16px;border:0;background:none;font-family:inherit;font-size:13.5px;text-align:left;color:var(--ink);white-space:nowrap}
   .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(8px);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:13.5px;letter-spacing:.08em;box-shadow:0 10px 26px rgba(0,0,0,.10);opacity:0;pointer-events:none;transition:.25s;z-index:30;white-space:nowrap}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 <div class="phone">
-  <div class="scroll">
+  <div class="page" id="page-contacts"><div class="scroll">
     <div class="head">
       <div>
         <div class="title">Contacts</div>
@@ -146,14 +235,56 @@
     </div>
 
     <div class="pager"><span style="width:28px"></span><span class="dots2"><i class="on"></i><i></i></span><span class="pg">1 / 2</span></div>
-  </div>
+  </div></div>
 
+
+  <div class="page on" id="page-chats"><div class="cscroll">
+    <div class="ctop">
+      <button class="round" id="backBtn" aria-label="返回">‹</button>
+      <button class="music" id="music">
+        <span class="disc">♪</span>
+        <span class="mt"><b id="songName">Little World</b><span>tus radio</span></span>
+        <span class="mctl"><span data-m="prev">⏮</span><span data-m="play" id="playBtn">▶</span><span data-m="next">⏭</span></span>
+      </button>
+      <span class="sp"></span>
+      <button class="round" id="searchBtn" aria-label="搜索">⌕</button>
+    </div>
+    <div class="chead">
+      <div class="ctitle">chats<small>聊天</small></div>
+      <div class="cmeta"><div id="unreadMeta">0 UNREAD</div><div id="todayMeta">TODAY</div></div>
+    </div>
+    <div class="stories" id="stories"></div>
+    <div class="mdiv"><span>MESSAGES</span><span class="dots-line"></span><span id="msgCount">05</span></div>
+    <button class="moment" id="moment"><img id="momentImg" src="../avatars/1797773251658.png" alt=""><span class="mlab">my moment · 点一下换图</span></button>
+    <div class="allhead"><b>ALL MESSAGES <span id="allCount">05</span></b><span>⌄</span></div>
+    <div id="chatList"></div>
+  </div></div>
   <nav class="tabbar">
-    <button class="tbtn" data-tip="消息页还没做"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></button>
-    <button class="tbtn on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg><span>contacts</span></button>
+    <button class="tbtn on" data-page="chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></button>
+    <button class="tbtn" data-page="contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg><span id="tabLabel">chats</span></button>
     <button class="tbtn" data-tip="还没做"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="M19 15.5l.8 2.2L22 18.5l-2.2.8L19 21.5l-.8-2.2L16 18.5l2.2-.8z"/></svg></button>
     <button class="tbtn" data-tip="还没做"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="13" r="6.5"/><path d="M7 8.5 5.5 4l4 2M17 8.5 18.5 4l-4 2"/><circle cx="9.6" cy="12.6" r=".4" fill="currentColor"/><circle cx="14.4" cy="12.6" r=".4" fill="currentColor"/><path d="M10.8 15.6c.4.4 2 .4 2.4 0"/></svg></button>
   </nav>
+
+  <div class="popmenu" id="plusMenu">
+    <button data-act="roster">从名册添加</button>
+    <button data-act="group">发起群聊</button>
+  </div>
+  <div class="mask" id="sheetMask"><div class="sheet" id="sheetBox"></div></div>
+  <div class="mask center" id="cardMask"><div class="menu-card" id="cardBox"></div></div>
+  <div class="searchpage" id="searchPage">
+    <div class="sbar"><button class="round" id="searchBack">‹</button>
+      <div class="box"><span>⌕</span><input id="searchInput" placeholder="搜索聊天记录"></div></div>
+    <div class="sbody">
+      <div class="ctitle" style="font-size:30px">search<small>聊天记录</small></div>
+      <div class="allhead" style="margin-top:18px"><b>CHATS <span id="searchCount"></span></b></div>
+      <div id="searchList"></div>
+      <div id="searchEmpty" style="text-align:center;margin-top:70px;color:var(--ink3)">
+        <div style="font-style:italic;font-family:Georgia,serif;font-size:17px">search</div>
+        <div style="font-size:12px;margin-top:8px">输入名字或聊天内容</div>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast"></div>
 </div>
 <script>
@@ -178,6 +309,219 @@
       timer = setTimeout(function(){ toast.classList.remove('show'); }, 1600);
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var AV=['1797773291517','1797770544356','1797770560410','1797770645350','1797770534438','1797770539139','1797773251658'];
+  function av(i){return '../avatars/'+AV[i%AV.length]+'.png';}
+  var people=[
+    {name:'He',mood:'今天也想黏着你',voice:'今天也想黏着你。\n下午路过窗边，风把帘子吹起来一点。\n晚点要不要一起散步？'},
+    {name:'测试人员2',mood:'帽子又歪了，不许笑',voice:'帽子又歪了。\n不许笑，帮我扶正。'},
+    {name:'测试人员3',mood:'窗台上的太阳刚刚好',voice:'窗台上的太阳刚刚好。\n想把今天的好天气分你一半。'},
+    {name:'测试人员4',mood:'楼下的猫又来蹭饭了',voice:'楼下的猫又来了。\n它今天多吃了一小块鱼干。'}
+  ];
+  var chats=[
+    {name:'He、测试人员2、测试人员3',prev:'测试人员3：我带猫猫一起来！',time:'22:58',un:6,ava:0,group:true},
+    {name:'测试人员4',prev:'楼下的猫又来了',time:'22:41',un:'99+',ava:3},
+    {name:'测试人员3',prev:'明天的会改到十点了',time:'21:08',un:0,ava:2},
+    {name:'测试人员2',prev:'[图片] 周末去海边吗',time:'yesterday',un:12,ava:1},
+    {name:'He',prev:'今天下班早，等你吃饭',time:'12.03',un:3,ava:0}
+  ];
+  var toast=document.getElementById('toast'),tt=null;
+  function tip(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},1600);}
+  /* 页切换 */
+  var label=document.getElementById('tabLabel');
+  document.querySelectorAll('.tbtn[data-page]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tbtn[data-page]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      document.getElementById('page-chats').classList.toggle('on',b.dataset.page==='chats');
+      document.getElementById('page-contacts').classList.toggle('on',b.dataset.page==='contacts');
+      label.textContent=b.dataset.page;
+      b.appendChild(label);
+    });
+  });
+  document.getElementById('backBtn').addEventListener('click',function(){history.back();});
+  /* 日期与未读 */
+  var d=new Date();
+  document.getElementById('todayMeta').textContent='TODAY · '+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  function refreshMeta(){
+    var un=chats.reduce(function(a,c){return a+(typeof c.un==='number'?c.un:0);},0);
+    document.getElementById('unreadMeta').textContent=un+' UNREAD';
+    var n=String(chats.length).padStart(2,'0');
+    document.getElementById('msgCount').textContent=n;
+    document.getElementById('allCount').textContent=n;
+  }
+  /* 头像排 */
+  var stories=document.getElementById('stories');
+  function renderStories(){
+    stories.innerHTML='';
+    people.forEach(function(p,i){
+      var b=document.createElement('button');b.className='story';
+      b.innerHTML='<span class="mood"></span><span class="ava"><img alt=""></span><div class="nm"></div><div class="td">TODAY</div>';
+      b.querySelector('.mood').textContent=p.mood;
+      b.querySelector('img').src=av(i);
+      b.querySelector('.nm').textContent=p.name;
+      b.addEventListener('click',function(){openVoice(p,i);});
+      stories.appendChild(b);
+    });
+    var plus=document.createElement('button');plus.className='story';plus.id='plusBtn';
+    plus.innerHTML='<span class="plus">+</span><div class="nm">&nbsp;</div>';
+    plus.addEventListener('click',function(e){openPlus(e);});
+    stories.appendChild(plus);
+  }
+  /* 列表 */
+  var list=document.getElementById('chatList');
+  function renderList(){
+    list.innerHTML='';
+    chats.forEach(function(c,i){
+      var b=document.createElement('button');b.className='crow';
+      b.innerHTML='<span class="no"></span><span class="ava"><img alt=""></span><span class="cm"><b></b><span></span></span><span class="cr"><time></time></span>';
+      b.querySelector('.no').textContent=String(i+1).padStart(2,'0');
+      b.querySelector('img').src=av(c.ava);
+      b.querySelector('.cm b').textContent=c.name+(c.pinned?'':'');
+      b.querySelector('.cm span').textContent=c.prev;
+      b.querySelector('time').textContent=c.time;
+      if(c.pinned){var pl=document.createElement('span');pl.className='pinlab';pl.textContent=' PINNED';b.querySelector('.cm b').appendChild(pl);}
+      if(c.un){var u=document.createElement('span');u.className='un';u.textContent=c.un;b.querySelector('.cr').appendChild(u);}
+      var timer=null,long=false;
+      b.addEventListener('touchstart',function(){long=false;timer=setTimeout(function(){long=true;openRowMenu(c);},550);},{passive:true});
+      b.addEventListener('touchend',function(){clearTimeout(timer);});
+      b.addEventListener('touchmove',function(){clearTimeout(timer);},{passive:true});
+      b.addEventListener('contextmenu',function(e){e.preventDefault();openRowMenu(c);});
+      b.addEventListener('click',function(){if(!long)tip('对话页还没做');});
+      list.appendChild(b);
+    });
+    refreshMeta();
+  }
+  /* 弹层通用 */
+  var sheetMask=document.getElementById('sheetMask'),sheetBox=document.getElementById('sheetBox');
+  var cardMask=document.getElementById('cardMask'),cardBox=document.getElementById('cardBox');
+  sheetMask.addEventListener('click',function(e){if(e.target===sheetMask)sheetMask.classList.remove('on');});
+  cardMask.addEventListener('click',function(e){if(e.target===cardMask)cardMask.classList.remove('on');});
+  function openVoice(p,i){
+    cardBox.innerHTML='<div class="who"><span class="ava"><img alt=""></span><div><b></b><span>恋人 · 测试</span></div></div>'
+      +'<div style="margin-top:16px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-style:italic;font-family:Georgia,serif;font-size:16px">inner voice</span><span style="font-size:9.5px;letter-spacing:.2em;color:var(--ink3);font-family:Georgia,serif">TODAY</span></div>'
+      +'<div class="voice-txt"></div><button class="cancel">关闭</button>';
+    cardBox.querySelector('img').src=av(i);
+    cardBox.querySelector('.who b').textContent=p.name;
+    cardBox.querySelector('.voice-txt').innerHTML=p.voice.split('\n').map(function(x){return x.replace(/</g,'&lt;');}).join('<br>');
+    cardBox.querySelector('.cancel').addEventListener('click',function(){cardMask.classList.remove('on');});
+    cardMask.classList.add('on');
+  }
+  function openRowMenu(c){
+    cardBox.innerHTML='<div class="who"><span class="ava"><img alt=""></span><div><b></b></div></div>'
+      +'<button class="mrow" data-a="pin">'+(c.pinned?'取消置顶':'置顶聊天')+'<span>pin to top</span></button>'
+      +'<button class="mrow" data-a="del">删除聊天<span>delete</span></button>'
+      +'<button class="cancel">取消</button>';
+    cardBox.querySelector('img').src=av(c.ava);
+    cardBox.querySelector('.who b').textContent=c.name;
+    cardBox.querySelector('.cancel').addEventListener('click',function(){cardMask.classList.remove('on');});
+    cardBox.querySelector('[data-a=pin]').addEventListener('click',function(){
+      c.pinned=!c.pinned;
+      chats.sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0);});
+      cardMask.classList.remove('on');renderList();tip(c.pinned?'已置顶':'已取消置顶');
+    });
+    cardBox.querySelector('[data-a=del]').addEventListener('click',function(){openDelete(c);});
+    cardMask.classList.add('on');
+  }
+  function openDelete(c){
+    cardBox.innerHTML='<div style="text-align:center"><b style="font-size:16px;font-weight:500">删除聊天</b>'
+      +'<div style="font-size:12px;color:var(--ink2);margin-top:6px">和 <span class="dn"></span> 的聊天将会被移除</div></div>'
+      +'<button class="delopt" data-a="rec"><b>删除聊天记录</b><span>记忆保留，ta 还记得你们的事，重新开始聊</span></button>'
+      +'<button class="delopt red" data-a="all"><b>删除聊天记录和记忆</b><span>彻底清空，ta 会忘记之前的一切</span></button>'
+      +'<button class="cancel">取消</button>';
+    cardBox.querySelector('.dn').textContent=c.name;
+    cardBox.querySelector('.cancel').addEventListener('click',function(){cardMask.classList.remove('on');});
+    cardBox.querySelectorAll('.delopt').forEach(function(b){
+      b.addEventListener('click',function(){
+        chats=chats.filter(function(x){return x!==c;});
+        cardMask.classList.remove('on');renderList();tip('已删除');
+      });
+    });
+    cardMask.classList.add('on');
+  }
+  /* + 菜单与名册 */
+  var plusMenu=document.getElementById('plusMenu');
+  function openPlus(e){
+    var r=e.currentTarget.getBoundingClientRect();
+    plusMenu.style.left=Math.max(12,Math.min(r.left-120,innerWidth-180))+'px';
+    plusMenu.style.top=(r.bottom+8)+'px';
+    plusMenu.classList.add('on');
+  }
+  document.addEventListener('click',function(e){if(!plusMenu.contains(e.target)&&e.target.id!=='plusBtn'&&!e.target.closest('#plusBtn'))plusMenu.classList.remove('on');});
+  plusMenu.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){plusMenu.classList.remove('on');openRoster(b.dataset.act==='group');});
+  });
+  function openRoster(group){
+    var picked={};
+    sheetBox.innerHTML='<span class="sel" id="selCount">0 SELECTED</span><h3>'+(group?'new group':'roster')+'<small>'+(group?'发起群聊':'从名册添加')+'</small></h3>'
+      +'<div class="sub">'+(group?'选两个以上的角色，拉进同一个群':'选中的角色会出现在聊天顶部和聊天列表里')+'</div><div id="rosterRows"></div>'
+      +'<button class="joinbtn" id="joinBtn" disabled>· '+(group?'建群':'加入')+' · 0</button>';
+    var rows=sheetBox.querySelector('#rosterRows');
+    people.concat([{name:'测试人员5'}]).forEach(function(p,i){
+      var b=document.createElement('button');b.className='rrow';
+      b.innerHTML='<span class="ava"><img alt=""></span><span class="rm"><b></b><span>好友 · 测试</span></span><span class="ck">✓</span>';
+      b.querySelector('img').src=av(i);b.querySelector('.rm b').textContent=p.name;
+      b.addEventListener('click',function(){
+        picked[i]=!picked[i];b.classList.toggle('on',!!picked[i]);
+        var n=Object.keys(picked).filter(function(k){return picked[k];}).length;
+        sheetBox.querySelector('#selCount').textContent=n+' SELECTED';
+        var jb=sheetBox.querySelector('#joinBtn');
+        jb.disabled=group?n<2:n<1;
+        jb.textContent='· '+(group?'建群':'加入')+' · '+n;
+      });
+      rows.appendChild(b);
+    });
+    sheetBox.querySelector('#joinBtn').addEventListener('click',function(){
+      var names=Object.keys(picked).filter(function(k){return picked[k];}).map(function(k){return (people[k]||{name:'测试人员5'}).name;});
+      if(group){chats.unshift({name:names.join('、'),prev:'群聊刚建好',time:'now',un:0,ava:0,group:true});}
+      else{names.forEach(function(nm){if(!chats.some(function(c){return c.name===nm;}))chats.unshift({name:nm,prev:'刚加入，来打个招呼',time:'now',un:0,ava:0});});}
+      sheetMask.classList.remove('on');renderList();tip(group?'群聊建好了':'加入好了');
+    });
+    sheetMask.classList.add('on');
+  }
+  /* 音乐 */
+  var songs=['Little World','Rainy Window','Paper Moon'],si=0,playing=false;
+  var music=document.getElementById('music');
+  music.addEventListener('click',function(e){
+    var m=e.target.dataset&&e.target.dataset.m;
+    if(!music.classList.contains('open')){music.classList.add('open');return;}
+    if(m==='next'||m==='prev'){si=(si+(m==='next'?1:songs.length-1))%songs.length;document.getElementById('songName').textContent=songs[si];playing=true;}
+    else if(m==='play'){playing=!playing;}
+    else{music.classList.remove('open');}
+    music.classList.toggle('playing',playing);
+    document.getElementById('playBtn').textContent=playing?'⏸':'▶';
+  });
+  /* 横幅换图 */
+  var moment=document.getElementById('moment'),mi=0;
+  var grads=['linear-gradient(120deg,#f6e8f3,#eef0f7 55%,#e8f3ee)','linear-gradient(120deg,#fdeef2,#f3ecfb)','linear-gradient(120deg,#e9f4fb,#eef7ef)'];
+  moment.addEventListener('click',function(){
+    mi++;
+    if(mi%4===3){moment.classList.add('hasimg');}
+    else{moment.classList.remove('hasimg');moment.style.background=grads[mi%grads.length];}
+  });
+  /* 搜索 */
+  var sp=document.getElementById('searchPage'),sInput=document.getElementById('searchInput');
+  document.getElementById('searchBtn').addEventListener('click',function(){sp.classList.add('on');setTimeout(function(){sInput.focus();},60);});
+  document.getElementById('searchBack').addEventListener('click',function(){sp.classList.remove('on');});
+  sInput.addEventListener('input',function(){
+    var q=sInput.value.trim(),box=document.getElementById('searchList');
+    var hits=q?chats.filter(function(c){return c.name.indexOf(q)>-1||c.prev.indexOf(q)>-1;}):[];
+    document.getElementById('searchCount').textContent=hits.length?'· '+hits.length:'';
+    document.getElementById('searchEmpty').style.display=hits.length?'none':'block';
+    box.innerHTML='';
+    hits.forEach(function(c){
+      var b=document.createElement('button');b.className='crow';
+      b.innerHTML='<span class="ava"><img alt=""></span><span class="cm"><b></b><span></span></span><span class="cr"><time></time></span>';
+      b.querySelector('img').src=av(c.ava);b.querySelector('.cm b').textContent=c.name;
+      b.querySelector('.cm span').textContent=c.prev;b.querySelector('time').textContent=c.time;
+      box.appendChild(b);
+    });
+  });
+  renderStories();renderList();
 })();
 </script>
 <!-- maomao fake status bar: only in fullscreen, real bar hidden there -->
