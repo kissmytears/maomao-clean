@@ -12,7 +12,7 @@
     try {
       if (document.fullscreenElement || document.webkitFullscreenElement) return;
       if (navigator.standalone) return;
-      if (window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches ||
+      if (window.matchMedia && (window.matchMedia('(display-mode: fullscreen)').matches ||
           matchMedia('(display-mode: standalone)').matches)) return;
       var el = document.documentElement;
       var req = el.requestFullscreen || el.webkitRequestFullscreen;
@@ -461,5 +461,55 @@
   input.addEventListener('keydown', function(e){ if(e.key === 'Enter') send(); });
 })();
 </script>
+
+<!-- maomao fake status bar: only in fullscreen, real bar hidden there -->
+<style>
+.fake-status{display:none;position:fixed;top:0;left:0;right:0;height:34px;z-index:120;align-items:center;justify-content:space-between;padding:2px 20px 0 24px;pointer-events:none;background:transparent;color:#1a1a1c;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html.maomao-fs .fake-status{display:flex}
+.fake-status .fs-time{font-size:14.5px;font-weight:600;letter-spacing:.02em;line-height:1}
+.fake-status .fs-icons{display:flex;align-items:center;gap:6px}
+.fake-status svg{display:block}
+</style>
+<div class="fake-status" aria-hidden="true">
+  <span class="fs-time">--:--</span>
+  <span class="fs-icons">
+    <svg width="17" height="11" viewBox="0 0 17 11" fill="#1a1a1c"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg>
+    <svg width="16" height="11" viewBox="0 0 16 12" fill="none" stroke="#1a1a1c" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.15" fill="#1a1a1c" stroke="none"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".6" y=".6" width="20" height="10.8" rx="3.2" fill="none" stroke="#1a1a1c" stroke-opacity=".4" stroke-width="1"/><rect class="fs-batt-fill" x="2.2" y="2.2" width="13" height="7.6" rx="1.8" fill="#1a1a1c"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4z" fill="#1a1a1c" fill-opacity=".45"/></svg>
+  </span>
+</div>
+<script>
+(function(){
+  function updFs(){
+    var fs = !!(document.fullscreenElement || document.webkitFullscreenElement) ||
+      (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches);
+    document.documentElement.classList.toggle('maomao-fs', fs);
+  }
+  document.addEventListener('fullscreenchange', updFs);
+  document.addEventListener('webkitfullscreenchange', updFs);
+  document.addEventListener('click', function(){ setTimeout(updFs, 60); setTimeout(updFs, 400); }, true);
+  window.addEventListener('resize', updFs);
+  updFs();
+  function tick(){
+    var d = new Date(), h = d.getHours(), m = d.getMinutes();
+    var s = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+    var els = document.querySelectorAll('.fake-status .fs-time');
+    for (var i = 0; i < els.length; i++) els[i].textContent = s;
+  }
+  tick();
+  setInterval(tick, 10000);
+  if (navigator.getBattery) {
+    navigator.getBattery().then(function(b){
+      function paint(){
+        var w = Math.max(1.5, Math.min(16.8, 16.8 * b.level));
+        var els = document.querySelectorAll('.fake-status .fs-batt-fill');
+        for (var i = 0; i < els.length; i++) els[i].setAttribute('width', w.toFixed(1));
+      }
+      paint(); b.addEventListener('levelchange', paint);
+    }).catch(function(){});
+  }
+})();
+</script>
+<style>html.maomao-fs .phone{padding-top:34px}</style>
 </body>
 </html>
