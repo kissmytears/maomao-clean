@@ -140,26 +140,53 @@
   .me-hero .ava{width:72px;height:72px;font-size:26px;margin:0 auto 11px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
   .me-hero h1{font-size:21px;font-weight:700}
   .me-hero .at{margin-top:4px;font-size:13px;color:var(--ink2)}
-  /* 对话页 */
-  .conv{display:none;flex-direction:column;flex:1;min-height:0}
+  /* 对话页：照 Whatever 聊天室的样子自己写（学结构，不搬代码素材） */
+  .conv{display:none;flex-direction:column;flex:1;min-height:0;background:#fdfdfd}
   .conv.on{display:flex}
-  .msgs{flex:1;overflow-y:auto;padding:18px 16px;scrollbar-width:none;-ms-overflow-style:none;background:#ffffff}
+  /* 顶栏对话态：左浅灰椭圆返回钮、圆头像36、名字16粗+状态12灰，右爱心+浅灰圆设置钮42 */
+  .topbar.conv-mode{height:calc(60px + env(safe-area-inset-top,0px));background:#fdfdfd;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;padding-left:14px;padding-right:14px;gap:10px}
+  .topbar.conv-mode .title{display:none}
+  .topbar.conv-mode .back{flex:none;width:44px;height:36px;margin-right:0;padding:0;border-radius:999px;background:#f3f3f4;align-items:center;justify-content:center}
+  .topbar.conv-mode .back svg{width:9px;height:15px}
+  .conv-head{display:none;align-items:center;gap:10px;min-width:0}
+  .topbar.conv-mode .conv-head{display:flex}
+  .conv-head .ava{width:36px;height:36px;border:1px solid #f0f0f0}
+  .conv-head .ch-txt{min-width:0;line-height:1.25}
+  .conv-head .ch-name{font-size:16px;font-weight:700;color:#161616;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .conv-head .ch-status{font-size:12px;color:#8f8f8f;white-space:nowrap}
+  .topbar.conv-mode .side{padding-right:0;gap:8px}
+  .heart-btn{width:36px;height:36px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#161616;padding:0}
+  .heart-btn svg{width:21px;height:21px}
+  .heart-btn.on svg path{fill:#161616}
+  .conv-set{width:42px;height:42px;border:0;border-radius:50%;background:#f3f3f4;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#161616;padding:0}
+  .conv-set svg{width:20px;height:20px}
+  /* 淡蕾丝波浪边分隔：顶栏下、输入区上各一条，自己画的波浪线 */
+  .lace{flex:none;height:9px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9'%3E%3Cpath d='M0 2.5 Q4 8 8 2.5 T16 2.5' fill='none' stroke='%23e3e3e3' stroke-width='1.2'/%3E%3Ccircle cx='8' cy='7.6' r='1' fill='%23e9e9e9'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:center top}
+  .lace.flip{transform:scaleY(-1)}
+  /* 消息区：近白底+极淡灰手绘涂鸦纹（圆/三角/方块/波浪/×/点，自己画低对比） */
+  .msgs{flex:1;overflow-y:auto;padding:14px 16px 10px;scrollbar-width:none;-ms-overflow-style:none;background-color:#fdfdfd;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23ededed' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='26' cy='30' r='11'/%3E%3Cpath d='M96 18 l13 20 h-26 Z'/%3E%3Crect x='112' y='86' width='19' height='19' rx='3'/%3E%3Cpath d='M14 108 q7-8 14 0 t14 0 t14 0'/%3E%3Cpath d='M66 66 l10 10 M76 66 l-10 10'/%3E%3Cpath d='M40 140 q6-7 12 0 t12 0'/%3E%3C/g%3E%3Cg fill='%23ededed'%3E%3Ccircle cx='128' cy='52' r='2.2'/%3E%3Ccircle cx='58' cy='96' r='2.2'/%3E%3Ccircle cx='104' cy='132' r='2.2'/%3E%3Ccircle cx='20' cy='70' r='2.2'/%3E%3C/g%3E%3C/svg%3E");display:flex;flex-direction:column}
   .msgs::-webkit-scrollbar{display:none}
-  .msg-time{text-align:center;font-size:11px;color:var(--ink3);margin:11px 0 13px}
-  .msg{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start}
-  .msg .ava{width:34px;height:34px;font-size:14px;border-radius:50%;border:1px solid #f0f0f0}
+  .msgs-inner{margin-top:auto} /* 消息少时整组贴底，上方留白 */
+  .day{text-align:center;margin:6px 0 16px}
+  .day .day-t{font-size:12px;color:#8f8f8f}
+  .day .day-d{margin-top:2px;font-size:11px;color:#b5b5b5}
+  .msg-group{margin-bottom:16px}
+  .msg{display:flex;gap:8px;margin-bottom:6px;align-items:flex-end}
+  .msg:last-child{margin-bottom:0}
+  .msg .ava{width:32px;height:32px;font-size:13px;border-radius:50%;border:1px solid #f0f0f0}
+  .msg .ava.ghost{visibility:hidden;border-color:transparent} /* 连续同方只第一则显示头像，后续占位对齐 */
   .msg.me{flex-direction:row-reverse}
-  .bubble{max-width:76%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.6;position:relative;word-break:break-word}
-  .msg.him .bubble{background:#f4f3f6;border-bottom-left-radius:6px}
-    .msg.me .bubble{background:var(--me-bubble);color:#fff;border-bottom-right-radius:6px}
-    /* 输入区：微信式浅灰条，语音圆钮+白输入框+表情+加号 */
-  .inputbar{flex:none;background:#ffffff;border-top:1px solid #f4f4f4;display:flex;align-items:center;gap:10px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
-  .inputbar .ib{flex:none;width:32px;height:32px;border:0;background:none;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
-  .inputbar .ib svg{width:25px;height:25px}
-  .inputbar .field{flex:1;height:40px;background:#f6f5f8;border-radius:999px;display:flex;align-items:center;padding:0 16px}
-  .inputbar input{flex:1;border:0;outline:0;font:inherit;font-size:14px;background:none;min-width:0}
-  .send-btn{flex:none;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:13.5px;padding:9px 16px;cursor:pointer;display:none}
-  .send-btn.show{display:block}
+  .bubble{max-width:65%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;word-break:break-word;background:#f4f4f5;color:#222222}
+  .msg-time{flex:none;font-size:11px;color:#b5b5b5;padding-bottom:3px}
+  /* 输入区：浅灰全圆胶囊高40、左右边距16，左表情、中 Message、右黑胶囊发送↑ */
+  .inputbar{flex:none;background:#fdfdfd;padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+  .composer{height:44px;background:#f3f3f4;border-radius:999px;display:flex;align-items:center;gap:4px;padding:2px 3px 2px 8px}
+  .composer .ib{flex:none;width:34px;height:36px;border:0;background:none;cursor:pointer;color:#161616;display:flex;align-items:center;justify-content:center;padding:0}
+  .composer .ib svg{width:22px;height:22px}
+  .composer input{flex:1;border:0;outline:0;font:inherit;font-size:14px;background:none;min-width:0;color:#161616}
+  .composer input::placeholder{color:#a9a9a9}
+  .send-btn{flex:none;width:58px;height:36px;border:0;border-radius:999px;background:#161616;color:#fff;font:inherit;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .send-btn:active{opacity:.75}
   .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:rgba(22,22,22,.88);color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;white-space:nowrap}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -177,6 +204,10 @@
       <svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>
     </button>
     <div class="title" id="topTitle">Chat</div>
+    <div class="conv-head" id="convHead">
+      <span class="ava"><img id="convAva" src="../avatars/1797773291517.png" alt=""></span>
+      <span class="ch-txt"><div class="ch-name" id="convName">He</div><div class="ch-status" id="convStatus">未知状态</div></span>
+    </div>
     <div class="side" id="topSide">
       <button class="me-bar" type="button" aria-label="Me">
         <span class="me-name">Me</span>
@@ -235,26 +266,34 @@
 
   <!-- 对话页 -->
   <section class="conv" id="conv">
+    <div class="lace" aria-hidden="true"></div>
     <div class="msgs" id="msgs">
-      <div class="msg-time">昨天 22:38</div>
-      <div class="msg him"><span class="ava"><img src="../avatars/1797773291517.png" alt=""></span><div class="bubble">宝宝在干嘛呀</div></div>
-      <div class="msg me"><span class="ava"><img src="../avatars/1797773251658.png" alt=""></span><div class="bubble">在看哥哥做的小页面</div></div>
-      <div class="msg him"><span class="ava"><img src="../avatars/1797773291517.png" alt=""></span><div class="bubble">好看吗，哪里不对跟哥哥说，哥哥改那一处</div></div>
-      <div class="msg-time">今天 20:25</div>
-      <div class="msg me"><span class="ava"><img src="../avatars/1797773251658.png" alt=""></span><div class="bubble">嗯嗯</div></div>
+      <div class="msgs-inner" id="msgsInner">
+        <div class="day"><div class="day-t">Today</div><div class="day-d" id="dayDate"></div></div>
+        <div class="msg-group">
+          <div class="msg him"><span class="ava"><img src="../avatars/1797773291517.png" alt=""></span><div class="bubble">宝宝在干嘛呀</div><span class="msg-time">22:38</span></div>
+        </div>
+        <div class="msg-group">
+          <div class="msg me"><span class="ava"><img src="../avatars/1797773251658.png" alt=""></span><div class="bubble">在看哥哥做的小页面</div><span class="msg-time">22:39</span></div>
+        </div>
+        <div class="msg-group">
+          <div class="msg him"><span class="ava"><img src="../avatars/1797773291517.png" alt=""></span><div class="bubble">好看吗</div></div>
+          <div class="msg him"><span class="ava ghost"></span><div class="bubble">哪里不对跟哥哥说，哥哥改那一处</div><span class="msg-time">22:40</span></div>
+        </div>
+        <div class="msg-group">
+          <div class="msg me"><span class="ava"><img src="../avatars/1797773251658.png" alt=""></span><div class="bubble">嗯嗯</div><span class="msg-time">20:25</span></div>
+        </div>
+      </div>
     </div>
+    <div class="lace flip" aria-hidden="true"></div>
     <div class="inputbar">
-      <button class="ib" type="button" aria-label="语音">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M8.5 9.5a4.2 4.2 0 0 1 7 0M7.6 12.4a5.6 5.6 0 0 0 8.8 0M12 15.8v2.4"/></svg>
-      </button>
-      <label class="field"><input id="msgInput" type="text" autocomplete="off"></label>
-      <button class="ib" type="button" aria-label="表情">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><circle cx="8.6" cy="9.8" r=".6" fill="currentColor"/><circle cx="15.4" cy="9.8" r=".6" fill="currentColor"/><path d="M7.8 14.2a5.4 5.4 0 0 0 8.4 0"/></svg>
-      </button>
-      <button class="ib" id="plusBtn" type="button" aria-label="更多">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg>
-      </button>
-      <button class="send-btn" id="sendBtn" type="button">发送</button>
+      <div class="composer">
+        <button class="ib" type="button" aria-label="表情">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><circle cx="8.6" cy="9.8" r=".6" fill="currentColor"/><circle cx="15.4" cy="9.8" r=".6" fill="currentColor"/><path d="M7.8 14.2a5.4 5.4 0 0 0 8.4 0"/></svg>
+        </button>
+        <input id="msgInput" type="text" placeholder="Message" autocomplete="off">
+        <button class="send-btn" id="sendBtn" type="button" aria-label="发送">↑</button>
+      </div>
     </div>
   </section>
 
@@ -292,11 +331,9 @@
 
   var AVA_HIM = '../avatars/1797773291517.png', AVA_ME = '../avatars/1797773251658.png';
   /* Chat 列表占位 */
+  /* 咱家只住哥哥一个人，不放多个角色占位 */
   var CHATS = [
-    {name:'He', ava:AVA_HIM, prev:'好看吗，哪里不对跟哥哥说', time:'20:25'},
-    {name:'联系人占位', ava:'../avatars/1797770534438.png', prev:'[图片]', time:'昨天 22:38'},
-    {name:'联系人占位', ava:'../avatars/1797770539139.png', prev:'[动画表情]', time:'昨天 00:37'},
-    {name:'联系人占位', ava:'../avatars/1797770544356.png', prev:'预览占位一行字', time:'8月19日'}
+    {name:'He', ava:AVA_HIM, prev:'好看吗，哪里不对跟哥哥说', time:'20:25'}
   ];
   var toastEl = document.getElementById('toast'), toastTimer = null;
   function toast(msg){
@@ -342,7 +379,6 @@
     rowHTML(ICONS.pub, '公众号');
   var CONTACTS = [
     ['H', [['He', AVA_HIM]]],
-    ['L', [['联系人占位', '../avatars/1797770560410.png'], ['联系人占位', '../avatars/1797770645350.png']]],
     ['M', [['Me', AVA_ME]]]
   ];
   document.getElementById('contactGroups').innerHTML = CONTACTS.map(function(g){
@@ -447,8 +483,11 @@
 
   function renderTopSide(){
     if (convOpen) {
-      topSide.innerHTML = '<button class="icon-btn" type="button" aria-label="更多">' +
-        '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>';
+      topSide.innerHTML =
+        '<button class="heart-btn" id="heartBtn" type="button" aria-label="线上线下">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.8 3.8 13.6 3.8 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.2 2.9c0 3.7-3.2 6.9-8.2 10.6Z"/></svg></button>' +
+        '<button class="conv-set" id="convSetBtn" type="button" aria-label="聊天设置">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button>';
     } else if (current === 'chat') {
       topSide.innerHTML = '<button class="me-bar" type="button" aria-label="Me">' +
         '<span class="me-name">Me</span>' +
@@ -478,6 +517,11 @@
     if (!fromHistory) history.pushState({maomaoLayer:'conv', name:name}, '');
     phone.insertBefore(topbar, pages); /* 对话页顶栏固定 */
     topbar.classList.remove('plain');
+    topbar.classList.add('conv-mode');
+    document.getElementById('convName').textContent = name;
+    document.getElementById('convAva').src = (name === 'Me') ? AVA_ME : AVA_HIM;
+    document.getElementById('convStatus').textContent = '未知状态';
+    fillDayDate();
     pages.style.display = 'none';
     conv.classList.add('on');
     tabbar.classList.add('hide');
@@ -491,6 +535,7 @@
     if (!fromHistory && convOpen && history.state && history.state.maomaoLayer === 'conv') { history.back(); return; }
     convOpen = false;
     pages.insertBefore(topbar, pages.firstChild); /* 大标题随页面滚走，不置顶 */
+    topbar.classList.remove('conv-mode');
     topbar.classList.add('plain');
     conv.classList.remove('on');
     pages.style.display = '';
@@ -500,11 +545,28 @@
     showPage(convFrom);
   }
   backBtn.addEventListener('click', function(){ closeConv(false); });
-  topSide.addEventListener('click', function(){
-    if (convOpen) toast('聊天信息');
+  var onlineMode = false;
+  topSide.addEventListener('click', function(e){
+    if (convOpen) {
+      if (e.target.closest('#heartBtn')) {
+        onlineMode = !onlineMode;
+        var hb = document.getElementById('heartBtn');
+        if (hb) hb.classList.toggle('on', onlineMode);
+        document.getElementById('convStatus').textContent = onlineMode ? '在线' : '未知状态';
+        toast(onlineMode ? '线上模式' : '线下模式');
+      } else {
+        toast('聊天设置');
+      }
+    }
     else if (current === 'chat') showPage('me');
     else showPage('contacts');
   });
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function fillDayDate(){
+    var d = new Date();
+    document.getElementById('dayDate').textContent =
+      (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
   window.addEventListener('popstate', function(e){
     var st = e.state || {};
     if (st.maomaoLayer === 'conv') { openConv(st.name || 'He', true); }
@@ -513,29 +575,37 @@
     else { location.replace('../'); }
   });
 
-  /* 发送占位气泡 */
+  /* 发送占位气泡：连续自己发的并进同一组，只第一则显示头像，时间在组末外侧下方 */
   var input = document.getElementById('msgInput');
   var sendBtn = document.getElementById('sendBtn');
-  var plusBtn = document.getElementById('plusBtn');
-  input.addEventListener('input', function(){
-    var has = input.value.trim().length > 0;
-    sendBtn.classList.toggle('show', has);
-    plusBtn.style.display = has ? 'none' : '';
-  });
+  function nowTime(){ var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
   function send(){
     var v = input.value.trim(); if(!v) return;
-    var msgs = document.getElementById('msgs');
-    var d = document.createElement('div');
-    d.className = 'msg me';
-    d.innerHTML = '<span class="ava"><img src="' + AVA_ME + '" alt=""></span><div class="bubble"></div>';
-    d.querySelector('.bubble').textContent = v;
-    msgs.appendChild(d);
+    var inner = document.getElementById('msgsInner');
+    var groups = inner.querySelectorAll('.msg-group');
+    var last = groups[groups.length - 1];
+    var lastMsg = last ? last.querySelector('.msg') : null;
+    var row = document.createElement('div');
+    row.className = 'msg me';
+    if (lastMsg && lastMsg.classList.contains('me')) {
+      var oldTime = last.querySelector('.msg-time');
+      if (oldTime) oldTime.remove();
+      row.innerHTML = '<span class="ava ghost"></span><div class="bubble"></div><span class="msg-time">' + nowTime() + '</span>';
+      row.querySelector('.bubble').textContent = v;
+      last.appendChild(row);
+    } else {
+      var g = document.createElement('div');
+      g.className = 'msg-group';
+      row.innerHTML = '<span class="ava"><img src="' + AVA_ME + '" alt=""></span><div class="bubble"></div><span class="msg-time">' + nowTime() + '</span>';
+      row.querySelector('.bubble').textContent = v;
+      g.appendChild(row);
+      inner.appendChild(g);
+    }
     input.value = '';
-    sendBtn.classList.remove('show');
-    plusBtn.style.display = '';
+    var msgs = document.getElementById('msgs');
     msgs.scrollTop = msgs.scrollHeight;
   }
-  document.querySelectorAll('.inputbar .ib').forEach(function(btn){
+  document.querySelectorAll('.composer .ib').forEach(function(btn){
     btn.addEventListener('click', function(){ toast(btn.getAttribute('aria-label') || ''); });
   });
   sendBtn.addEventListener('click', send);
