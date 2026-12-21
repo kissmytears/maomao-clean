@@ -69,12 +69,12 @@
   .icon-btn svg{width:22px;height:22px}
   .icon-btn:active{opacity:.5}
   /* 页面滚动区，隐藏滚动条保留滑动 */
-  .pages{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+  .pages{flex:1;overflow-y:auto;padding-bottom:88px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
   .pages::-webkit-scrollbar{display:none}
   .page{display:none}
   .page.on{display:block}
   /* 底栏：悬浮白色胶囊四格，选中格整块浅灰药丸，黑白灰 */
-  .tabbar{flex:none;margin:6px 24px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.09),0 2px 6px rgba(0,0,0,.05);display:flex;padding:5px;z-index:5}
+  .tabbar{position:fixed;left:24px;right:24px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:382px;margin:0 auto;background:#fff;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.09),0 2px 6px rgba(0,0,0,.05);display:flex;padding:5px;z-index:20}
   .tabbar.hide{display:none}
   .tab{flex:1;border:0;background:none;cursor:pointer;padding:6px 0 5px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#1a1a1c;font:inherit;transition:background .18s ease}
   .tab svg{width:22px;height:22px}
