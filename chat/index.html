@@ -318,12 +318,12 @@
   .msg-main{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:65%;max-width:65%;min-width:0} /* 固定列宽：思考链展开不带动气泡 */
   .msg.me .msg-main{align-items:flex-end}
   .msg-main .bubble{width:fit-content;max-width:100%} /* 气泡按自身内容宽，与思考链分开渲染 */
-  .think{width:100%;max-width:100%;align-self:flex-start;text-align:left;background:#fafafa;border:1px solid #f0f0f0;border-radius:14px;padding:7px 11px;box-sizing:border-box}
+  .think{width:100%;max-width:100%;align-self:flex-start;text-align:left}
   .think-toggle{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:#b3b3b3;font:inherit;font-size:11px;line-height:1.4;letter-spacing:.03em;padding:0;cursor:pointer}
   .think-toggle:active{color:#8f8f8f}
   .think-toggle svg{width:7px;height:7px;opacity:.7;transition:transform .18s ease}
   .think.open .think-toggle svg{transform:rotate(90deg)}
-  .think-body{display:none;margin:0;padding:4px 0 0;color:#a8a8a8;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;text-align:left}
+  .think-body{display:none;margin:4px 0 0;padding:2px 0 2px 10px;border-left:1px solid #eeeeee;color:#a8a8a8;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;text-align:left}
   .think.open .think-body{display:block}
   .msg-time{flex:none;font-size:11px;line-height:1;color:#b5b5b5;text-align:center;white-space:nowrap} /* 时间戳在头像下面 */
   /* 输入区：浅灰全圆胶囊高40、左右边距16，左表情、中 Message、右黑胶囊发送↑ */
