@@ -123,6 +123,9 @@
   .moment .mlab{position:absolute;left:16px;bottom:14px;font-size:11.5px;font-style:italic;color:#8a8496;font-family:Georgia,serif;z-index:1}
   .moment.hasimg .mlab{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
   .allhead{margin-top:22px;display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.26em;color:var(--ink3);font-family:Georgia,serif}
+  .pinhead{margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;letter-spacing:.26em;color:var(--ink3);font-family:Georgia,serif}
+  .pinhead b{font-weight:400}.pinhead span{font-style:italic;letter-spacing:.05em}
+  #pinnedSection[hidden]{display:none}
   .allhead b{font-weight:400}.allhead span{font-style:italic;letter-spacing:.05em}
   .crow{width:100%;display:flex;align-items:center;gap:13px;padding:14px 0;border:0;border-bottom:1px solid #f2f2f2;background:none;font-family:inherit;text-align:left;color:var(--ink)}
   .crow .no{font-size:11px;font-style:italic;color:var(--ink3);font-family:Georgia,serif;width:18px}
@@ -205,7 +208,6 @@
 
   <div class="page on" id="page-chats"><div class="cscroll">
     <div class="ctop">
-      <button class="round" id="backBtn" aria-label="返回">‹</button>
       <button class="music" id="music">
         <span class="disc">♪</span>
         <span class="mt"><b id="songName">Little World</b><span>tus radio</span></span>
@@ -216,11 +218,15 @@
     </div>
     <div class="chead">
       <div class="ctitle">chats<small>聊天</small></div>
-      <div class="cmeta"><div id="unreadMeta">0 UNREAD</div><div id="todayMeta">TODAY</div></div>
+      <div class="cmeta"><div id="unreadMeta">0 UNREAD</div></div>
     </div>
     <div class="stories" id="stories"></div>
     <div class="mdiv"><span>MESSAGES</span><span class="dots-line"></span><span id="msgCount">05</span></div>
     <button class="moment" id="moment"><img id="momentImg" src="../avatars/1797773251658.png" alt=""><span class="mlab">my moment · 点一下换图</span></button>
+    <div id="pinnedSection" hidden>
+      <div class="pinhead"><b>PINNED <span id="pinnedCount">00</span></b><span>置顶</span></div>
+      <div id="pinnedList"></div>
+    </div>
     <div class="allhead"><b>ALL MESSAGES <span id="allCount">05</span></b><span>⌄</span></div>
     <div id="chatList"></div>
   </div></div>
@@ -344,16 +350,13 @@
       b.appendChild(label);
     });
   });
-  document.getElementById('backBtn').addEventListener('click',function(){history.back();});
   /* 日期与未读 */
-  var d=new Date();
-  document.getElementById('todayMeta').textContent='TODAY · '+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
   function refreshMeta(){
     var un=chats.reduce(function(a,c){return a+(typeof c.un==='number'?c.un:0);},0);
     document.getElementById('unreadMeta').textContent=un+' UNREAD';
-    var n=String(chats.length).padStart(2,'0');
-    document.getElementById('msgCount').textContent=n;
-    document.getElementById('allCount').textContent=n;
+    document.getElementById('msgCount').textContent=String(chats.length).padStart(2,'0');
+    document.getElementById('pinnedCount').textContent=String(chats.filter(function(c){return c.pinned;}).length).padStart(2,'0');
+    document.getElementById('allCount').textContent=String(chats.filter(function(c){return !c.pinned;}).length).padStart(2,'0');
   }
   /* 头像排 */
   var stories=document.getElementById('stories');
@@ -361,7 +364,7 @@
     stories.innerHTML='';
     friends.forEach(function(p,i){
       var b=document.createElement('button');b.className='story';
-      b.innerHTML='<span class="mood"></span><span class="ava"><img alt=""></span><div class="nm"></div><div class="td">TODAY</div>';
+      b.innerHTML='<span class="mood"></span><span class="ava"><img alt=""></span><div class="nm"></div>';
       b.querySelector('.mood').textContent=p.mood;
       b.querySelector('img').src=av(p.ava);
       b.querySelector('.nm').textContent=p.name;
@@ -375,18 +378,17 @@
   }
   /* 列表 */
   var list=document.getElementById('chatList');
-  function renderList(){
-    list.innerHTML='';
-    chats.forEach(function(c,i){
+  var pinnedList=document.getElementById('pinnedList');
+  var pinnedSection=document.getElementById('pinnedSection');
+  function chatRow(c,i){
       var b=document.createElement('button');b.className='crow';
       b.innerHTML='<span class="no"></span><span class="ava"><img alt=""></span><span class="cm"><b></b><span></span></span><span class="cr"><time></time></span>';
       b.querySelector('.no').textContent=String(i+1).padStart(2,'0');
       var cp=c.group?null:personByName(c.name);
       b.querySelector('img').src=av(cp?cp.ava:c.ava);
-      b.querySelector('.cm b').textContent=c.name+(c.pinned?'':'');
+      b.querySelector('.cm b').textContent=c.name;
       b.querySelector('.cm span').textContent=c.prev;
       b.querySelector('time').textContent=c.time;
-      if(c.pinned){var pl=document.createElement('span');pl.className='pinlab';pl.textContent=' PINNED';b.querySelector('.cm b').appendChild(pl);}
       if(c.un){var u=document.createElement('span');u.className='un';u.textContent=c.un;b.querySelector('.cr').appendChild(u);}
       var timer=null,long=false;
       b.addEventListener('touchstart',function(){long=false;timer=setTimeout(function(){long=true;openRowMenu(c);},550);},{passive:true});
@@ -394,8 +396,15 @@
       b.addEventListener('touchmove',function(){clearTimeout(timer);},{passive:true});
       b.addEventListener('contextmenu',function(e){e.preventDefault();openRowMenu(c);});
       b.addEventListener('click',function(){if(!long&&window.__openConv)window.__openConv(c);});
-      list.appendChild(b);
-    });
+      return b;
+  }
+  function renderList(){
+    var pinned=chats.filter(function(c){return c.pinned;});
+    var ordinary=chats.filter(function(c){return !c.pinned;});
+    pinnedList.innerHTML='';list.innerHTML='';
+    pinned.forEach(function(c,i){pinnedList.appendChild(chatRow(c,i));});
+    ordinary.forEach(function(c,i){list.appendChild(chatRow(c,i));});
+    pinnedSection.hidden=pinned.length===0;
     refreshMeta();
   }
   /* 弹层通用 */
@@ -405,7 +414,7 @@
   cardMask.addEventListener('click',function(e){if(e.target===cardMask)cardMask.classList.remove('on');});
   function openVoice(p,i){
     cardBox.innerHTML='<div class="who"><span class="ava"><img alt=""></span><div><b></b><span>恋人 · 测试</span></div></div>'
-      +'<div style="margin-top:16px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-style:italic;font-family:Georgia,serif;font-size:16px">inner voice</span><span style="font-size:9.5px;letter-spacing:.2em;color:var(--ink3);font-family:Georgia,serif">TODAY</span></div>'
+      +'<div style="margin-top:16px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-style:italic;font-family:Georgia,serif;font-size:16px">inner voice</span></div>'
       +'<div class="voice-txt"></div><button class="cancel">关闭</button>';
     cardBox.querySelector('img').src=av(i);
     cardBox.querySelector('.who b').textContent=p.name;
@@ -423,7 +432,6 @@
     cardBox.querySelector('.cancel').addEventListener('click',function(){cardMask.classList.remove('on');});
     cardBox.querySelector('[data-a=pin]').addEventListener('click',function(){
       c.pinned=!c.pinned;
-      chats.sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0);});
       cardMask.classList.remove('on');renderList();tip(c.pinned?'已置顶':'已取消置顶');
     });
     cardBox.querySelector('[data-a=del]').addEventListener('click',function(){openDelete(c);});
