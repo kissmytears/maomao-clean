@@ -19,6 +19,7 @@
       if (!req) return;
       fsPending = true;
       var done = function () { fsPending = false; };
+      setTimeout(done, 1200); /* 请求一直不回也不能锁死，下次点按还能再试 */
       var p;
       p = req.call(el);
       if (p && p.then) { p.then(done, function () { done(); }); }
@@ -73,14 +74,14 @@
   .page{display:none}
   .page.on{display:block}
   /* 底栏：悬浮白色胶囊四格，选中格整块浅灰药丸，黑白灰 */
-  .tabbar{flex:none;margin:8px 14px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.10),0 2px 8px rgba(0,0,0,.05);display:flex;padding:6px;z-index:5}
+  .tabbar{flex:none;margin:6px 24px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.09),0 2px 6px rgba(0,0,0,.05);display:flex;padding:5px;z-index:5}
   .tabbar.hide{display:none}
-  .tab{flex:1;border:0;background:none;cursor:pointer;padding:9px 0 8px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#1a1a1c;font:inherit;transition:background .18s ease}
-  .tab svg{width:24px;height:24px}
-  .tab span{font-size:11px;line-height:1}
+  .tab{flex:1;border:0;background:none;cursor:pointer;padding:6px 0 5px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#1a1a1c;font:inherit;transition:background .18s ease}
+  .tab svg{width:22px;height:22px}
+  .tab span{font-size:10px;line-height:1}
   .tab.on{background:#e6e6e8;color:#1a1a1c}
   .tab .badge{position:relative}
-  .tab .dot{position:absolute;top:-2px;right:-7px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#e35d5d;color:#fff;font-size:10px;line-height:16px;text-align:center;font-weight:600}
+  .tab .dot{position:absolute;top:-2px;right:-6px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;background:#e35d5d;color:#fff;font-size:9px;line-height:14px;text-align:center;font-weight:600}
   /* 头像占位：灰白渐变圆 + 占位字 */
   .ava{flex:none;border-radius:50%;background:linear-gradient(145deg,#ececee,#dcdce0);color:#9a9aa0;display:flex;align-items:center;justify-content:center;font-weight:600;position:relative}
   .ava.sq{border-radius:9px}

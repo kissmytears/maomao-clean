@@ -19,6 +19,7 @@
       if (!req) return;
       fsPending = true;
       var done = function () { fsPending = false; };
+      setTimeout(done, 1200); /* 请求一直不回也不能锁死，下次点按还能再试 */
       var p;
       p = req.call(el);
       if (p && p.then) { p.then(done, function () { done(); }); }
@@ -1037,6 +1038,6 @@ html.maomao-fs .fake-status{display:flex}
   }
 })();
 </script>
-<style>html.maomao-fs body{padding-top:calc(env(safe-area-inset-top,0px) + 44px)}html.maomao-fs .home-head{margin-top:0}html.maomao-fs .app-overlay{top:34px}</style>
+<style>html.maomao-fs body{padding-top:calc(env(safe-area-inset-top,0px) + 44px)}html.maomao-fs .home-head{margin-top:0}html.maomao-fs .app-overlay{top:34px}html.maomao-fs .app-overlay iframe{height:calc(100dvh - 34px)}</style>
 </body>
 </html>

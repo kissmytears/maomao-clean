@@ -18,6 +18,7 @@
       if (!req) return;
       fsPending = true;
       var done = function () { fsPending = false; };
+      setTimeout(done, 1200); /* 请求一直不回也不能锁死，下次点按还能再试 */
       var p;
       p = req.call(el);
       if (p && p.then) { p.then(done, function () { done(); }); }
