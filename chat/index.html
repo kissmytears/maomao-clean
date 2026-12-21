@@ -339,7 +339,7 @@
         <button type="button" data-group="archive" role="tab" aria-selected="false">Archive<span class="cnt">0</span></button>
       </div>
 
-      <div class="chat-sec-label" id="chatSecLabel">MAIN<span class="cnt">1</span></div>
+      <div class="chat-sec-label" id="chatSecLabel">PINNED<span class="cnt">1</span></div>
       <div class="list-card" id="chatList"></div>
       <div class="chat-empty" id="chatEmpty" hidden></div>
     </section>
@@ -2050,7 +2050,7 @@
       if (ok) shown++;
     });
     chatSecLabel.hidden = shown === 0;
-    chatSecLabel.innerHTML = chatGroup.toUpperCase() + '<span class="cnt">' + shown + '</span>';
+    chatSecLabel.innerHTML = (chatGroup==='main'?'PINNED':chatGroup.toUpperCase()) + '<span class="cnt">' + shown + '</span>';
     chatEmpty.hidden = shown > 0;
     chatEmpty.textContent = q ? '没找到' : (GROUP_EMPTY[chatGroup] || '');
   }
