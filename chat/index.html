@@ -308,25 +308,1576 @@
 
     <!-- 第一页 Chat：照 Whatever Chats，只留哥哥一个人 -->
     <section class="page on" id="page-chat">
-      <div class="profile-row">
-        <div class="profile-side">
-          <div class="ps-title">我的<br>档案</div>
-          <div class="ps-sub">今天也要<br>好好过呀</div>
+      <!-- 白水鉴心（黑色版，源：小止止/Evan美化助手，可二改）替换我的档案区 -->
+<style>
+/* UI Structure & Copywriting by evan */
+/* ==========
+   【韩系高定杂志风 · 白水鉴心·黑 (无边框纯净版 + 鉴字上提微调 + GPU零卡顿丝滑版)】
+   规范：全div+内嵌SVG / 零span / 划出重置·划入重播 / 纯GPU加速防掉帧 / 固定318px / 零行内样式
+   ========== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;600&family=Rajdhani:wght@300;400;500&display=swap');
+
+/* --- 1. 全局最高级父容器 (318px固定高度，无任何外边框，禁止vh，margin默认0 auto) --- */
+.cen-baishui-container {
+    position: relative;
+    width: 100%;
+    height: 318px;          /* 修改这里：主容器固定px高度 */
+    margin: 0 auto;          /* 严格遵循 margin: 0 auto */
+    background: transparent;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========
+   【核心引擎：视口待命态隔离 —— 划出屏幕时全部归零静默】
+   ========== */
+.cen-baishui-container:not(.is-inview) *,
+.cen-baishui-container:not(.is-inview) *::before,
+.cen-baishui-container:not(.is-inview) *::after {
+    animation: none !important;
+}
+
+@keyframes cenSimpleOpacityIn {
+    to { opacity: 1; }
+}
+
+/* ==========
+   【顶部居中 · 弯月微星刊头】
+   ========== */
+.cen-top-crown {
+    position: absolute;
+    top: 9px;          /* 修改这里：顶部刊头距离顶边位置 */
+    left: 50%;
+    transform: translate3d(-50%, 0, 0);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5px;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.cen-baishui-container.is-inview .cen-top-crown {
+    animation: cenTopCrownIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.65s;
+}
+
+@keyframes cenTopCrownIn {
+    0%   { opacity: 0; transform: translate3d(-50%, -6px, 0); }
+    100% { opacity: 1; transform: translate3d(-50%, 0, 0); }
+}
+
+.cen-crown-emblem-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cen-crown-wing-left,
+.cen-crown-wing-right {
+    width: 42px;        /* 修改这里：顶部装饰左右渐隐细线宽度 */
+    height: 0.8px;
+}
+
+.cen-crown-wing-left {
+    background: linear-gradient(to right, transparent, rgba(17,17,17, 0.38));
+}
+
+.cen-crown-wing-right {
+    background: linear-gradient(to left, transparent, rgba(17,17,17, 0.38));
+}
+
+.cen-crown-moon-svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+
+.cen-baishui-container.is-inview .cen-crown-moon-svg {
+    animation: cenPureOpacityBreath 5.6s ease-in-out infinite 2.6s;
+}
+
+@keyframes cenPureOpacityBreath {
+    0%, 100% { opacity: 0.62; }
+    50%      { opacity: 1; }
+}
+
+.cen-crown-kicker {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 400;
+    font-size: 7.5px;   /* 修改这里：顶部英文刊眉字号 */
+    letter-spacing: 4.8px;
+    padding-left: 4.8px;
+    color: rgba(17,17,17, 0.52);
+    white-space: nowrap;
+}
+
+.cen-crown-pendant {
+    width: 7px;
+    height: 11px;
+    display: block;
+    opacity: 0.68;
+}
+
+/* ==========
+   【左右两侧杂志页边标 + 右上悬垂凝露丝】
+   ========== */
+.cen-side-margin-left {
+    position: absolute;
+    top: 24%;          /* 修改这里：左侧页边微标纵向位置 */
+    left: 6.8%;         /* 修改这里：左侧页边微标横向位置 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+}
+
+.cen-baishui-container.is-inview .cen-side-margin-left {
+    animation: cenSimpleOpacityIn 1.4s ease forwards 2.9s;
+}
+
+.cen-side-margin-svg {
+    width: 9px;
+    height: 30px;
+    display: block;
+}
+
+.cen-side-margin-tag {
+    writing-mode: vertical-rl;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 7.5px;
+    letter-spacing: 2.5px;
+    color: rgba(17,17,17, 0.30);
+    white-space: nowrap;
+}
+
+.cen-side-margin-right {
+    position: absolute;
+    top: 19%;          /* 修改这里：右侧星芒凝露装饰纵向位置 */
+    right: 7.2%;        /* 修改这里：右侧星芒凝露装饰横向位置 */
+    width: 20px;
+    height: 52px;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+}
+
+.cen-baishui-container.is-inview .cen-side-margin-right {
+    animation:
+        cenSimpleOpacityIn 1.4s ease forwards 3.3s,
+        cenPureOpacityBreath 4.8s ease-in-out infinite 4.8s;
+}
+
+.cen-underwater-mark {
+    position: absolute;
+    top: 59.5%;         /* 修改这里：左下静水区坐标微标纵向位置 */
+    left: 9.5%;         /* 修改这里：左下静水区坐标微标横向位置 */
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+}
+
+.cen-baishui-container.is-inview .cen-underwater-mark {
+    animation: cenSimpleOpacityIn 1.5s ease forwards 4.6s;
+}
+
+.cen-underwater-svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+    opacity: 0.65;
+}
+
+.cen-underwater-code {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 7.5px;
+    letter-spacing: 2.2px;
+    color: rgba(17,17,17, 0.28);
+    white-space: nowrap;
+}
+
+/* ==========
+   【水面交界处闪烁的冷白十字微星芒】
+   ========== */
+.cen-water-sparkle {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+}
+
+.cen-sparkle-1 {
+    top: 47.8%;
+    left: 26%;
+}
+
+.cen-sparkle-2 {
+    top: 50.2%;
+    right: 24%;
+    width: 7px;
+    height: 7px;
+}
+
+.cen-baishui-container.is-inview .cen-sparkle-1 {
+    animation: cenStarTwinkle 4.2s ease-in-out infinite 2.8s;
+}
+
+.cen-baishui-container.is-inview .cen-sparkle-2 {
+    animation: cenStarTwinkle 5.0s ease-in-out infinite 3.9s;
+}
+
+@keyframes cenStarTwinkle {
+    0%, 100% { opacity: 0.12; transform: scale3d(0.75, 0.75, 1); }
+    50%      { opacity: 0.88; transform: scale3d(1.12, 1.12, 1); }
+}
+
+/* ==========
+   【第一幕：孤滴坠落 + 撞水横澜铺展 (纯transform加速)】
+   ========== */
+.cen-hero-drop {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1.5px;
+    height: 42px;
+    margin-left: -0.75px;
+    pointer-events: none;
+    z-index: 7;
+    background: linear-gradient(to bottom, rgba(17,17,17,0) 0%, rgba(40,40,40,0.58) 64%, #111111 100%);
+    border-radius: 99px;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.cen-baishui-container.is-inview .cen-hero-drop {
+    animation: cenHeroDropPlunge 1.25s cubic-bezier(0.45, 0.02, 0.85, 0.98) forwards 0.08s;
+}
+
+.cen-hero-drop::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 3.8px;
+    height: 5px;
+    transform: translate3d(-50%, 0, 0);
+    border-radius: 50%;
+    background: #111111;
+    box-shadow: 0 0 10px rgba(17,17,17, 0.95);
+}
+
+@keyframes cenHeroDropPlunge {
+    0%   { opacity: 0; transform: translate3d(0, -44px, 0) scaleY(0.45); }
+    16%  { opacity: 1; }
+    88%  { opacity: 1; transform: translate3d(0, 114px, 0) scaleY(1.28); }
+    100% { opacity: 0; transform: translate3d(0, 122px, 0) scale3d(2.8, 0.12, 1); }
+}
+
+.cen-impact-flash {
+    position: absolute;
+    top: 50.5%;
+    left: 50%;
+    width: 220px;
+    height: 22px;
+    transform: translate3d(-50%, -50%, 0) scale(0.05);
+    pointer-events: none;
+    z-index: 6;
+    background: radial-gradient(ellipse at center, rgba(17,17,17,0.85) 0%, rgba(40,40,40,0.32) 40%, transparent 75%);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.cen-baishui-container.is-inview .cen-impact-flash {
+    animation: cenImpactBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.28s;
+}
+
+@keyframes cenImpactBurst {
+    0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scale3d(0.05, 0.3, 1); }
+    20%  { opacity: 1; transform: translate3d(-50%, -50%, 0) scale3d(0.95, 1.05, 1); }
+    100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale3d(1.85, 0.12, 1); }
+}
+
+.cen-impact-wave-main,
+.cen-impact-wave-echo {
+    position: absolute;
+    top: 50.5%;
+    left: 50%;
+    width: 300px;
+    height: 30px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 3;
+    transform: translate3d(-50%, -50%, 0) scale(0.04);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.cen-impact-wave-main {
+    border: 1px solid rgba(17,17,17, 0.78);
+}
+
+.cen-impact-wave-echo {
+    border: 0.7px solid rgba(17,17,17, 0.42);
+}
+
+.cen-baishui-container.is-inview .cen-impact-wave-main {
+    animation: cenWaveShockExpand 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.30s;
+}
+
+.cen-baishui-container.is-inview .cen-impact-wave-echo {
+    animation: cenWaveShockExpand 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.50s;
+}
+
+@keyframes cenWaveShockExpand {
+    0%   { opacity: 0.9; transform: translate3d(-50%, -50%, 0) scale(0.04); }
+    30%  { opacity: 0.68; }
+    100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(1.18); }
+}
+
+/* --- 2. 远方冷白微闪与纯圆点浮尘 (纯净无任何杂线) --- */
+.cen-distant-lightning {
+    position: absolute;
+    top: 8%;
+    bottom: 8%;
+    left: 8%;
+    right: 8%;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(ellipse 56% 44% at 50% 46%, rgba(40,40,40, 0.20) 0%, rgba(225, 236, 250, 0.07) 48%, transparent 82%);
+    opacity: 0;
+}
+
+.cen-baishui-container.is-inview .cen-distant-lightning {
+    animation: cenSilentLightning 9.6s linear infinite 8.2s;
+}
+
+@keyframes cenSilentLightning {
+    0%, 47.6%  { opacity: 0; }
+    48.4%      { opacity: 0.88; }
+    49.1%      { opacity: 0.25; }
+    49.8%      { opacity: 0.60; }
+    50.8%, 100%{ opacity: 0; }
+}
+
+.cen-floating-motes {
+    position: absolute;
+    top: 32px;
+    bottom: 28px;
+    left: 12%;
+    right: 12%;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='180'%3E%3Ccircle cx='38' cy='132' r='1' fill='rgba(17,17,17,0.45)'/%3E%3Ccircle cx='92' cy='68' r='0.75' fill='rgba(17,17,17,0.26)'/%3E%3Ccircle cx='154' cy='116' r='1.1' fill='rgba(17,17,17,0.38)'/%3E%3Ccircle cx='202' cy='58' r='0.8' fill='rgba(17,17,17,0.28)'/%3E%3Ccircle cx='124' cy='152' r='0.65' fill='rgba(17,17,17,0.24)'/%3E%3C/svg%3E");
+    background-size: 240px 180px;
+    -webkit-mask-image: radial-gradient(ellipse 55% 50% at center, black 20%, transparent 78%);
+    mask-image: radial-gradient(ellipse 55% 50% at center, black 20%, transparent 78%);
+    will-change: transform, opacity;
+}
+
+.cen-baishui-container.is-inview .cen-floating-motes {
+    animation:
+        cenMotesFadeIn 2.2s ease forwards 2.0s,
+        cenMotesGpuFloat 12s ease-in-out infinite alternate 2.0s;
+}
+
+@keyframes cenMotesFadeIn {
+    to { opacity: 0.68; }
+}
+
+@keyframes cenMotesGpuFloat {
+    0%   { transform: translate3d(-6px, 6px, 0); }
+    100% { transform: translate3d(8px, -10px, 0); }
+}
+
+/* --- 3. 漫天斜雨幕 (GPU translate3d循环位移，消除掉帧) --- */
+.cen-rain-back {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    opacity: 0;
+    -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 50%, rgba(0,0,0,1) 28%, rgba(0,0,0,0.45) 62%, transparent 92%);
+    mask-image: radial-gradient(ellipse 76% 68% at 50% 50%, rgba(0,0,0,1) 28%, rgba(0,0,0,0.45) 62%, transparent 92%);
+}
+
+.cen-baishui-container.is-inview .cen-rain-back {
+    animation: cenSimpleOpacityIn 2.2s ease-out forwards 1.5s;
+}
+
+.cen-rain-back::before {
+    content: '';
+    position: absolute;
+    top: -260px;
+    bottom: -40px;
+    left: -60px;
+    right: -60px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240'%3E%3Cline x1='22' y1='12' x2='17' y2='38' stroke='rgba(17,17,17,0.05)' stroke-width='0.45' stroke-linecap='round'/%3E%3Cline x1='52' y1='64' x2='44' y2='108' stroke='rgba(17,17,17,0.16)' stroke-width='0.65' stroke-linecap='round'/%3E%3Cline x1='82' y1='22' x2='77' y2='48' stroke='rgba(17,17,17,0.08)' stroke-width='0.5' stroke-linecap='round'/%3E%3Cline x1='138' y1='40' x2='130' y2='82' stroke='rgba(17,17,17,0.18)' stroke-width='0.68' stroke-linecap='round'/%3E%3Cline x1='166' y1='150' x2='161' y2='176' stroke='rgba(17,17,17,0.09)' stroke-width='0.5' stroke-linecap='round'/%3E%3Cline x1='68' y1='172' x2='61' y2='210' stroke='rgba(17,17,17,0.13)' stroke-width='0.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: 200px 240px;
+    will-change: transform;
+}
+
+.cen-baishui-container.is-inview .cen-rain-back::before {
+    animation: cenRainGpuBack 2.2s linear infinite;
+}
+
+@keyframes cenRainGpuBack {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-44px, 240px, 0); }
+}
+
+.cen-rain-front {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 6;
+    overflow: hidden;
+    opacity: 0;
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 24%, rgba(0,0,0,0.95) 54%, rgba(0,0,0,0.2) 80%, transparent 98%),
+        linear-gradient(to right, transparent 2%, black 18%, black 82%, transparent 98%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 24%, rgba(0,0,0,0.95) 54%, rgba(0,0,0,0.2) 80%, transparent 98%),
+        linear-gradient(to right, transparent 2%, black 18%, black 82%, transparent 98%);
+    mask-composite: intersect;
+}
+
+.cen-baishui-container.is-inview .cen-rain-front {
+    animation: cenSimpleOpacityIn 2.4s ease-out forwards 2.3s;
+}
+
+.cen-rain-front::before {
+    content: '';
+    position: absolute;
+    top: -340px;
+    bottom: -40px;
+    left: -80px;
+    right: -80px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='320'%3E%3Cdefs%3E%3ClinearGradient id='rg1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='rgba(17,17,17,0)'/%3E%3Cstop offset='100%25' stop-color='rgba(17,17,17,0.44)'/%3E%3C/linearGradient%3E%3ClinearGradient id='rg3' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='rgba(17,17,17,0)'/%3E%3Cstop offset='100%25' stop-color='rgba(17,17,17,0.26)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cline x1='58' y1='26' x2='46' y2='86' stroke='url(%23rg1)' stroke-width='0.85' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='86' r='0.8' fill='rgba(17,17,17,0.54)'/%3E%3Cline x1='190' y1='144' x2='176' y2='212' stroke='url(%23rg3)' stroke-width='0.78' stroke-linecap='round'/%3E%3Ccircle cx='176' cy='212' r='0.7' fill='rgba(17,17,17,0.34)'/%3E%3C/svg%3E");
+    background-size: 280px 320px;
+    will-change: transform;
+}
+
+.cen-baishui-container.is-inview .cen-rain-front::before {
+    animation: cenRainGpuFront 1.35s linear infinite;
+}
+
+@keyframes cenRainGpuFront {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-62px, 320px, 0); }
+}
+
+/* --- 4. 水面 50.5% 黄金分割水平基准虚线 --- */
+.cen-baishui-geo-base {
+    position: absolute;
+    top: 50.5%;         /* 修改这里：水平水面虚线纵向位置 */
+    left: 6.5%;
+    right: 6.5%;
+    height: 20px;
+    pointer-events: none;
+    z-index: 3;
+    transform: translate3d(0, -50%, 0) scaleX(0);
+    transform-origin: center center;
+    opacity: 0;
+    will-change: transform, opacity;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cline x1='0' y1='10' x2='100%25' y2='10' stroke='rgba(17,17,17,0.32)' stroke-width='0.95' stroke-dasharray='4.5 4.5'/%3E%3Cpolygon points='50%25,7.6 50.7%25,10 50%25,12.4 49.3%25,10' fill='rgba(17,17,17,0.62)'/%3E%3Ccircle cx='17%25' cy='10' r='2.2' fill='none' stroke='rgba(17,17,17,0.32)' stroke-width='0.75'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.cen-baishui-container.is-inview .cen-baishui-geo-base {
+    animation: cenHorizonShockSplit 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.29s;
+}
+
+@keyframes cenHorizonShockSplit {
+    0%   { transform: translate3d(0, -50%, 0) scaleX(0.01); opacity: 0; }
+    22%  { opacity: 1; }
+    100% { transform: translate3d(0, -50%, 0) scaleX(1); opacity: 1; }
+}
+
+.cen-baishui-geo-base::after {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 14%;
+    width: 34%;
+    height: 2px;
+    background: radial-gradient(ellipse at center, rgba(17,17,17,0.56) 0%, transparent 75%);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.cen-baishui-container.is-inview .cen-baishui-geo-base::after {
+    animation: cenWaterGlint 6.4s ease-in-out infinite alternate 2.8s;
+}
+
+@keyframes cenWaterGlint {
+    0%   { transform: translate3d(0%, 0, 0); opacity: 0.30; }
+    50%  { opacity: 0.85; }
+    100% { transform: translate3d(145%, 0, 0); opacity: 0.35; }
+}
+
+.cen-rain-splash-left {
+    position: absolute;
+    top: 50.5%;
+    left: 21%;
+    width: 30px;
+    height: 6.5px;
+    border-radius: 50%;
+    border: 0.9px solid rgba(17,17,17, 0.44);
+    transform: translate3d(-50%, -50%, 0) scale(0.2);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.cen-baishui-container.is-inview .cen-rain-splash-left {
+    animation: cenRainSplash 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite 3.4s;
+}
+
+@keyframes cenRainSplash {
+    0%   { transform: translate3d(-50%, -50%, 0) scale(0.15); opacity: 0.85; }
+    80%  { transform: translate3d(-50%, -50%, 0) scale(1.25); opacity: 0; }
+    100% { transform: translate3d(-50%, -50%, 0) scale(1.3); opacity: 0; }
+}
+
+/* --- 5. 折纸孤舟 --- */
+.cen-origami-boat-stage {
+    position: absolute;
+    top: 53.8%;         /* 修改这里：折纸小船纵向高低位置 */
+    right: 8.8%;        /* 修改这里：折纸小船左右位置 */
+    width: 54px;
+    height: 50px;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.cen-baishui-container.is-inview .cen-origami-boat-stage {
+    animation: cenBoatSmoothEnter 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 4.2s;
+}
+
+@keyframes cenBoatSmoothEnter {
+    0%   { opacity: 0; transform: translate3d(14px, 10px, 0) scale(0.92); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.cen-boat-water-ring {
+    position: absolute;
+    top: 21px;
+    left: 50%;
+    width: 48px;
+    height: 11px;
+    border-radius: 50%;
+    border: 0.8px solid rgba(17,17,17, 0.32);
+    transform: translate3d(-50%, -50%, 0);
+}
+
+.cen-baishui-container.is-inview .cen-boat-water-ring {
+    animation: cenBoatRingPulse 4.2s ease-in-out infinite 4.8s;
+}
+
+.cen-origami-boat-hull {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 54px;
+    height: 29px;
+    transform-origin: 50% 78%;
+    will-change: transform;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 36'%3E%3Cdefs%3E%3ClinearGradient id='bsail' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='rgba(17,17,17,0.28)'/%3E%3Cstop offset='100%25' stop-color='rgba(17,17,17,0.04)'/%3E%3C/linearGradient%3E%3ClinearGradient id='bhull' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='rgba(17,17,17,0.20)'/%3E%3Cstop offset='100%25' stop-color='rgba(17,17,17,0.02)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='22,21 31,4.5 36,21' fill='url(%23bsail)' stroke='rgba(17,17,17,0.84)' stroke-width='0.75' stroke-linejoin='round'/%3E%3Cpolygon points='31,4.5 42,20.5 34,21.5' fill='rgba(17,17,17,0.08)' stroke='rgba(17,17,17,0.68)' stroke-width='0.7' stroke-linejoin='round'/%3E%3Cpolygon points='17,21.5 25,11.5 29,21.5' fill='rgba(17,17,17,0.05)' stroke='rgba(17,17,17,0.52)' stroke-width='0.65' stroke-linejoin='round'/%3E%3Cpolygon points='4,15.5 32,22.5 60,14.5 47,26.5 16,26.5' fill='url(%23bhull)' stroke='rgba(17,17,17,0.92)' stroke-width='0.85' stroke-linejoin='round'/%3E%3Cline x1='4' y1='15.5' x2='22' y2='21' stroke='rgba(17,17,17,0.55)' stroke-width='0.6'/%3E%3Cline x1='60' y1='14.5' x2='42' y2='20.5' stroke='rgba(17,17,17,0.55)' stroke-width='0.6'/%3E%3Cline x1='16' y1='26.5' x2='32' y2='22.5' stroke='rgba(17,17,17,0.42)' stroke-width='0.55'/%3E%3Cline x1='47' y1='26.5' x2='32' y2='22.5' stroke='rgba(17,17,17,0.42)' stroke-width='0.55'/%3E%3Cpath d='M11,26.8 Q22,28.4 32,26.8 T53,26.8' fill='none' stroke='rgba(17,17,17,0.48)' stroke-width='0.65' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.cen-baishui-container.is-inview .cen-origami-boat-hull {
+    animation: cenSmoothBoatSway 5.2s ease-in-out infinite 4.2s;
+}
+
+.cen-origami-boat-shadow {
+    position: absolute;
+    top: 26px;
+    left: 0;
+    width: 54px;
+    height: 23px;
+    transform-origin: 50% 15%;
+    will-change: transform, opacity;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.22) 65%, transparent 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.22) 65%, transparent 100%);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 30'%3E%3Cg fill='none' stroke='rgba(17,17,17,0.26)' stroke-width='0.75' stroke-linejoin='round'%3E%3Cpolygon points='4,12.5 32,6.5 60,13.5 47,2.5 16,2.5'/%3E%3Cpolygon points='22,8 31,23.5 42,8.5' stroke='rgba(17,17,17,0.18)'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.cen-baishui-container.is-inview .cen-origami-boat-shadow {
+    animation: cenSmoothShadowSway 5.2s ease-in-out infinite 4.2s;
+}
+
+@keyframes cenSmoothBoatSway {
+    0%, 100% { transform: translate3d(-1.5px, 0.8px, 0) rotate(-2.4deg); }
+    50%      { transform: translate3d(1.8px, -1.4px, 0) rotate(2.6deg); }
+}
+
+@keyframes cenSmoothShadowSway {
+    0%, 100% { transform: translate3d(-1.5px, 0.5px, 0) rotate(2.0deg); opacity: 0.68; }
+    50%      { transform: translate3d(1.8px, 1.4px, 0) rotate(-2.2deg); opacity: 0.46; }
+}
+
+@keyframes cenBoatRingPulse {
+    0%, 100% { transform: translate3d(-50%, -50%, 0) scale(0.88); opacity: 0.26; }
+    50%      { transform: translate3d(-50%, -50%, 0) scale(1.10); opacity: 0.64; }
+}
+
+/* ==========
+   【第二幕 · 主标题四字 (鉴字已上提微调，纯GPU硬件加速丝滑浮沉)】
+   ========== */
+.cen-text-track {
+    position: relative;
+    z-index: 4;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 18px;          /* 修改这里：主标题四字呼吸间距 */
+    color: #111111;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: 42px;    /* 修改这里：主标题字号 */
+    transform: translate3d(0, -32px, 0); /* 修改这里：主标题整体纵向高度 */
+    transition: gap 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cen-text-track:hover {
+    gap: 28px;
+}
+
+.cen-char-block {
+    position: relative;
+    z-index: 3;
+    line-height: 1;
+    cursor: default;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 0.45s ease;
+}
+
+.cen-baishui-container.is-inview .cen-char-bai {
+    animation: cenEnterBai 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.55s;
+}
+.cen-baishui-container.is-inview .cen-char-shui {
+    animation: cenEnterShui 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.85s;
+}
+.cen-baishui-container.is-inview .cen-char-jian {
+    animation: cenEnterJian 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.75s;
+}
+.cen-baishui-container.is-inview .cen-char-xin {
+    animation: cenEnterXin 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards 3.05s;
+}
+
+@keyframes cenEnterBai {
+    0%   { opacity: 0; transform: translate3d(0, 26px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 9px, 0); }
+}
+@keyframes cenEnterShui {
+    0%   { opacity: 0; transform: translate3d(0, 14px, 0); }
+    100% { opacity: 1; transform: translate3d(0, -9px, 0); }
+}
+/* 修改点：「鉴」字定格位置从 12px 往上提至 5px */
+@keyframes cenEnterJian {
+    0%   { opacity: 0; transform: translate3d(10px, 5px, 0) scale(1.06); }
+    100% { opacity: 1; transform: translate3d(0, 5px, 0) scale(1); }
+}
+@keyframes cenEnterXin {
+    0%   { opacity: 0; transform: translate3d(14px, -6px, 0) scale(1.06); }
+    100% { opacity: 1; transform: translate3d(0, -6px, 0) scale(1); }
+}
+
+/* 内层负责常驻丝滑呼吸浮沉 (仅动 translate3d，满帧零卡顿) */
+.cen-char-float-inner {
+    position: relative;
+    will-change: transform;
+}
+
+.cen-baishui-container.is-inview .cen-char-bai .cen-char-float-inner {
+    animation: cenSilkyFloat 4.8s ease-in-out infinite 2.90s;
+}
+.cen-baishui-container.is-inview .cen-char-shui .cen-char-float-inner {
+    animation: cenSilkyFloat 5.2s ease-in-out infinite 3.20s;
+}
+.cen-baishui-container.is-inview .cen-char-jian .cen-char-float-inner {
+    animation: cenSilkyFloat 5.0s ease-in-out infinite 4.20s;
+}
+.cen-baishui-container.is-inview .cen-char-xin .cen-char-float-inner {
+    animation: cenSilkyFloat 5.4s ease-in-out infinite 4.50s;
+}
+
+@keyframes cenSilkyFloat {
+    0%, 100% { transform: translate3d(0, 0px, 0); }
+    50%      { transform: translate3d(0, -3.2px, 0); }
+}
+
+.cen-char-glyph {
+    position: relative;
+    display: block;
+    color: rgba(17,17,17, 0.96);
+    text-shadow: 0 0 12px rgba(17,17,17, 0.22);
+}
+
+.cen-char-aura {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #111111;
+    text-shadow: 0 0 18px rgba(40,40,40, 0.85), 0 0 6px rgba(17,17,17, 0.65);
+    pointer-events: none;
+    opacity: 0;
+    will-change: opacity;
+}
+
+.cen-baishui-container.is-inview .cen-char-bai .cen-char-aura {
+    animation: cenAuraSilkBreath 4.8s ease-in-out infinite 2.90s;
+}
+.cen-baishui-container.is-inview .cen-char-shui .cen-char-aura {
+    animation: cenAuraSilkBreath 5.2s ease-in-out infinite 3.50s;
+}
+.cen-baishui-container.is-inview .cen-char-jian .cen-char-aura {
+    animation: cenAuraSilkBreath 5.0s ease-in-out infinite 4.20s;
+}
+.cen-baishui-container.is-inview .cen-char-xin .cen-char-aura {
+    animation: cenAuraSilkBreath 5.4s ease-in-out infinite 4.80s;
+}
+
+@keyframes cenAuraSilkBreath {
+    0%, 100% { opacity: 0.08; }
+    50%      { opacity: 0.88; }
+}
+
+/* ---------- 【鉴·心后方动态雨窗】 ---------- */
+.cen-window-mist-pane {
+    position: absolute;
+    top: -20px;         /* 修改这里：后方雨窗纵向位置 */
+    right: -16px;       /* 修改这里：后方雨窗横向位置 */
+    width: 128px;       /* 修改这里：后方雨窗宽度 */
+    height: 74px;       /* 修改这里：后方雨窗高度 */
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    opacity: 0;
+    will-change: transform, opacity;
+    background: linear-gradient(180deg, rgba(17,17,17,0.05) 0%, rgba(17,17,17,0.015) 56%, rgba(17,17,17,0) 100%);
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.92) 22%, rgba(0,0,0,0.88) 52%, rgba(0,0,0,0.24) 76%, transparent 94%),
+        linear-gradient(to right, transparent 0%, black 22%, black 82%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.92) 22%, rgba(0,0,0,0.88) 52%, rgba(0,0,0,0.24) 76%, transparent 94%),
+        linear-gradient(to right, transparent 0%, black 22%, black 82%, transparent 100%);
+    mask-composite: intersect;
+}
+
+.cen-baishui-container.is-inview .cen-window-mist-pane {
+    animation: cenPaneMistCondense 1.6s ease-out forwards 2.55s;
+}
+
+@keyframes cenPaneMistCondense {
+    0%   { opacity: 0; transform: scale3d(0.96, 0.96, 1); }
+    100% { opacity: 0.90; transform: scale3d(1, 1, 1); }
+}
+
+.cen-window-mist-img {
+    position: absolute;
+    top: -6%;
+    left: -10%;
+    width: 120%;
+    height: 112%;
+    z-index: 1;
+    background-image: url("https://u2.fukit.cn/bzv26AUJF"); /* 修改这里：鉴心后方底图地址 */
+    background-size: cover;
+    background-position: center 35%;
+    background-repeat: no-repeat;
+    mix-blend-mode: multiply;
+    filter: invert(1) grayscale(1);
+    will-change: transform, opacity;
+    -webkit-mask-image:
+        radial-gradient(ellipse 80% 74% at 50% 48%, black 32%, transparent 94%),
+        linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,0.14) 76%, transparent 92%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        radial-gradient(ellipse 80% 74% at 50% 48%, black 32%, transparent 94%),
+        linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,0.14) 76%, transparent 92%);
+    mask-composite: intersect;
+}
+
+.cen-baishui-container.is-inview .cen-window-mist-img {
+    animation: cenBgSwayGpuLoop 9.0s ease-in-out infinite 2.6s;
+}
+
+@keyframes cenBgSwayGpuLoop {
+    0%, 100% { transform: translate3d(-5px, 0px, 0) scale(1.03); opacity: 0.46; }
+    50%      { transform: translate3d(5px, -1px, 0) scale(1.01); opacity: 0.78; }
+}
+
+.cen-glass-raindrop-streak {
+    position: absolute;
+    top: 4px;
+    right: 23px;
+    width: 1.8px;
+    height: 20px;
+    pointer-events: none;
+    z-index: 3;
+    background: linear-gradient(to bottom, rgba(17,17,17,0) 0%, rgba(17,17,17,0.45) 75%, rgba(17,17,17,0.92) 100%);
+    border-radius: 99px;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.cen-baishui-container.is-inview .cen-glass-raindrop-streak {
+    animation: cenGlassBeadSlide 4.4s cubic-bezier(0.35, 0, 0.25, 1) infinite 3.8s;
+}
+
+.cen-glass-raindrop-streak::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translate3d(-50%, 0, 0);
+    width: 3.4px;
+    height: 4.4px;
+    border-radius: 50%;
+    background: #111111;
+}
+
+@keyframes cenGlassBeadSlide {
+    0%   { transform: translate3d(0, 0px, 0); opacity: 0; }
+    15%  { opacity: 0.88; }
+    55%  { transform: translate3d(0, 22px, 0); opacity: 0.70; }
+    100% { transform: translate3d(0, 44px, 0); opacity: 0; }
+}
+
+/* ---------- 水下倒影层 (鉴字倒影同步校准至 96px，保持水面对称) ---------- */
+.cen-char-bai::after,
+.cen-char-shui::after,
+.cen-char-jian::after,
+.cen-char-xin::after {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: 42px;
+    line-height: 1;
+    color: rgba(17,17,17, 0.30);
+    pointer-events: none;
+    transform-origin: top center;
+    transform: scale3d(1, 0, 1);
+    opacity: 0;
+    filter: blur(0.75px);
+    will-change: transform, opacity;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.14) 0%, rgba(0,0,0,0.86) 65%, rgba(0,0,0,1) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.14) 0%, rgba(0,0,0,0.86) 65%, rgba(0,0,0,1) 100%);
+}
+
+.cen-char-bai::after  { content: '白'; top: 86px; }
+.cen-char-shui::after { content: '水'; top: 114px; }
+.cen-char-jian::after { content: '鉴'; top: 96px; }  /* 修改这里：随鉴字上提同步校准的倒影水面对称距离 */
+.cen-char-xin::after  { content: '心'; top: 106px; }
+
+.cen-baishui-container.is-inview .cen-char-bai::after {
+    animation:
+        cenMirrorSinkIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.05s,
+        cenMirrorSilkWave 4.8s ease-in-out infinite 3.30s;
+}
+.cen-baishui-container.is-inview .cen-char-shui::after {
+    animation:
+        cenMirrorSinkIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.35s,
+        cenMirrorSilkWave 5.2s ease-in-out infinite 3.60s;
+}
+.cen-baishui-container.is-inview .cen-char-jian::after {
+    animation:
+        cenMirrorSinkIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards 3.35s,
+        cenMirrorSilkWave 5.0s ease-in-out infinite 4.60s;
+}
+.cen-baishui-container.is-inview .cen-char-xin::after {
+    animation:
+        cenMirrorSinkIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards 3.65s,
+        cenMirrorSilkWave 5.4s ease-in-out infinite 4.90s;
+}
+
+@keyframes cenMirrorSinkIn {
+    0%   { opacity: 0; transform: scale3d(1, -0.08, 1); }
+    100% { opacity: 0.90; transform: scale3d(1, -0.74, 1); }
+}
+
+@keyframes cenMirrorSilkWave {
+    0%, 100% { opacity: 0.90; transform: translate3d(0, 0px, 0) scale3d(1, -0.74, 1); }
+    50%      { opacity: 0.58; transform: translate3d(0, 1.8px, 0) scale3d(1, -0.78, 1); }
+}
+
+.cen-text-track:hover .cen-char-block {
+    opacity: 0.28;
+}
+
+.cen-text-track .cen-char-block:hover {
+    opacity: 1;
+}
+
+.cen-char-feather {
+    display: block;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 56%, rgba(0,0,0,0.16) 98%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 56%, rgba(0,0,0,0.16) 98%);
+}
+
+.cen-water-ripple {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translate3d(-50%, 0, 0);
+    width: 44px;
+    height: 12px;
+    pointer-events: none;
+    opacity: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cellipse cx='22' cy='7' rx='20' ry='5' fill='none' stroke='rgba(17,17,17,0.56)' stroke-width='0.75'/%3E%3Cellipse cx='22' cy='7' rx='11' ry='2.5' fill='none' stroke='rgba(17,17,17,0.34)' stroke-width='0.55'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.cen-baishui-container.is-inview .cen-water-ripple {
+    animation: cenRippleSway 3.2s ease-in-out infinite 2.2s;
+}
+
+@keyframes cenRippleSway {
+    0%, 100% { transform: translate3d(-50%, 0, 0) scale(0.86); opacity: 0.44; }
+    50%      { transform: translate3d(-50%, 0, 0) scale(1.10); opacity: 0.92; }
+}
+
+.cen-romaji-sub {
+    position: absolute;
+    left: 2px;
+    top: -16px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 400;
+    font-size: 8.5px;
+    letter-spacing: 4px;
+    color: rgba(17,17,17, 0.56);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.cen-baishui-container.is-inview .cen-char-bai .cen-romaji-sub {
+    animation:
+        cenRomajiIn 0.85s ease forwards 2.25s,
+        cenPureOpacityBreath 4.8s ease-in-out infinite 3.2s;
+}
+.cen-baishui-container.is-inview .cen-char-jian .cen-romaji-sub {
+    animation:
+        cenRomajiIn 0.85s ease forwards 3.45s,
+        cenPureOpacityBreath 4.8s ease-in-out infinite 4.4s;
+}
+
+@keyframes cenRomajiIn {
+    0%   { opacity: 0; transform: translate3d(0, 3px, 0); }
+    100% { opacity: 0.85; transform: translate3d(0, 0, 0); }
+}
+
+.cen-divider-line {
+    position: relative;
+    z-index: 3;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(17,17,17, 0.38), transparent);
+    opacity: 0;
+    transform-origin: center;
+}
+
+.cen-line-1 { height: 44px; --rot-y: 0px; }
+.cen-line-2 { height: 50px; --rot-y: 4px; }
+
+.cen-baishui-container.is-inview .cen-line-1 {
+    animation: cenSlashGrowIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.72s;
+}
+.cen-baishui-container.is-inview .cen-line-2 {
+    animation: cenSlashGrowIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.60s;
+}
+
+@keyframes cenSlashGrowIn {
+    0%   { opacity: 0; transform: rotate(15deg) translateY(var(--rot-y, 0px)) scaleY(0); }
+    100% { opacity: 1; transform: rotate(15deg) translateY(var(--rot-y, 0px)) scaleY(1); }
+}
+
+/* ==========
+   【下方文案左侧 · 强羽化装饰图】
+   ========== */
+.cen-quote-left-art {
+    position: absolute;
+    left: 6px;          /* 修改这里：左下装饰图横向位置 */
+    bottom: -4px;       /* 修改这里：左下装饰图纵向位置 */
+    width: 88px;        /* 修改这里：左下装饰图宽度 */
+    height: 68px;       /* 修改这里：左下装饰图高度 */
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.cen-baishui-container.is-inview .cen-quote-left-art {
+    animation:
+        cenLeftArtFadeIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 4.85s,
+        cenLeftArtBreath 7.2s ease-in-out infinite 6.4s;
+}
+
+.cen-quote-left-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://u2.fukit.cn/ykJBsP6Ic"); /* 修改这里：左下装饰图片地址 */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    mix-blend-mode: multiply;
+    filter: invert(1) grayscale(1);
+    -webkit-mask-image:
+        radial-gradient(ellipse 52% 50% at 48% 50%, rgba(0,0,0,0.92) 6%, rgba(0,0,0,0.42) 42%, rgba(0,0,0,0.08) 70%, transparent 92%),
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 26%, rgba(0,0,0,0.75) 60%, transparent 96%),
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.88) 28%, rgba(0,0,0,0.82) 68%, transparent 96%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        radial-gradient(ellipse 52% 50% at 48% 50%, rgba(0,0,0,0.92) 6%, rgba(0,0,0,0.42) 42%, rgba(0,0,0,0.08) 70%, transparent 92%),
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 26%, rgba(0,0,0,0.75) 60%, transparent 96%),
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.88) 28%, rgba(0,0,0,0.82) 68%, transparent 96%);
+    mask-composite: intersect;
+}
+
+@keyframes cenLeftArtFadeIn {
+    0%   { opacity: 0; transform: translate3d(-5px, 4px, 0); }
+    100% { opacity: 0.78; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes cenLeftArtBreath {
+    0%, 100% { opacity: 0.78; transform: translate3d(0, 0, 0); }
+    50%      { opacity: 0.94; transform: translate3d(1.5px, -1px, 0); }
+}
+
+/* ==========
+   【第四幕 · 底部杂志台词舱 + 零卡顿持续无缝心跳线】
+   ========== */
+.cen-sub-quote-box {
+    position: absolute;
+    bottom: 15px;       /* 修改这里：底部文案舱距离底边的高度 */
+    left: 50%;
+    transform: translate3d(-50%, 0, 0);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 288px;       /* 修改这里：杂志排版舱宽度 */
+    padding: 6px 10px 4px 10px;
+    z-index: 4;
+}
+
+.cen-quote-header-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 22px;
+    margin-bottom: 1px;
+}
+
+.cen-quote-kicker {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 7.5px;
+    letter-spacing: 3px;
+    color: rgba(17,17,17, 0.38);
+    padding-left: 4px;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.cen-baishui-container.is-inview .cen-quote-kicker {
+    animation: cenSimpleOpacityIn 0.8s ease forwards 4.95s;
+}
+
+.cen-quote-side-axis {
+    position: absolute;
+    top: 8px;
+    bottom: 4px;
+    left: -2px;
+    width: 6px;
+    pointer-events: none;
+    opacity: 0;
+    transform-origin: top center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 48'%3E%3Ccircle cx='3' cy='3' r='1.1' fill='rgba(17,17,17,0.64)'/%3E%3Cline x1='3' y1='7' x2='3' y2='42' stroke='rgba(17,17,17,0.24)' stroke-width='0.6' stroke-dasharray='2 2'/%3E%3Cline x1='1' y1='45' x2='5' y2='45' stroke='rgba(17,17,17,0.36)' stroke-width='0.6'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+}
+
+.cen-baishui-container.is-inview .cen-quote-side-axis {
+    animation: cenAxisDropIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards 4.85s;
+}
+
+@keyframes cenAxisDropIn {
+    0%   { opacity: 0; transform: scaleY(0); }
+    100% { opacity: 1; transform: scaleY(1); }
+}
+
+/* --- 零卡顿无缝连续心跳线 --- */
+.cen-heartbeat-stage {
+    position: relative;
+    width: 132px;       /* 修改这里：心跳线区域总宽度 */
+    height: 22px;       /* 修改这里：心跳线区域总高度 */
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+}
+
+.cen-baishui-container.is-inview .cen-heartbeat-stage {
+    animation: cenSimpleOpacityIn 1.0s ease forwards 4.90s;
+}
+
+.cen-heartbeat-ruler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 22px;
+    opacity: 0.68;
+}
+
+.cen-heartbeat-viewport {
+    position: relative;
+    width: 120px;
+    height: 22px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.88) 16%, rgba(0,0,0,1) 82%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.88) 16%, rgba(0,0,0,1) 82%, transparent 100%);
+}
+
+.cen-heartbeat-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 22px;
+    display: block;
+    will-change: transform;
+}
+
+.cen-baishui-container.is-inview .cen-heartbeat-track {
+    animation: cenContinuousEcgGlide 2.8s linear infinite;
+}
+
+@keyframes cenContinuousEcgGlide {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.cen-heartbeat-beacon {
+    position: absolute;
+    right: 0px;
+    top: 50%;
+    width: 9.5px;
+    height: 9.5px;
+    transform: translate3d(0, -50%, 0);
+    display: block;
+    will-change: transform, opacity;
+}
+
+.cen-baishui-container.is-inview .cen-heartbeat-beacon {
+    animation: cenBeaconSmoothBeat 1.4s ease-in-out infinite;
+}
+
+@keyframes cenBeaconSmoothBeat {
+    0%, 100% { opacity: 0.42; transform: translate3d(0, -50%, 0) scale(0.84); }
+    50%      { opacity: 1; transform: translate3d(0, -50%, 0) scale(1.16); }
+}
+
+/* --- 台词排版与循环轻呼吸 --- */
+.cen-quote-text {
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: 10.5px;  /* 修改这里：底部两句小字大小 */
+    letter-spacing: 6.2px;
+    color: rgba(17,17,17, 0.66);
+    white-space: nowrap;
+    cursor: default;
+    transition: letter-spacing 0.45s cubic-bezier(0.25, 1, 0.5, 1), color 0.45s ease;
+}
+
+.cen-quote-line1 {
+    align-self: flex-start;
+    padding-left: 4px;
+}
+
+.cen-quote-line2 {
+    align-self: flex-end;
+    padding-right: 2px;
+}
+
+.cen-quote-text:hover {
+    letter-spacing: 8px;
+    color: rgba(17,17,17, 0.96);
+}
+
+.cen-quote-idx {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: rgba(17,17,17, 0.34);
+    margin-right: 7px;
+    opacity: 0;
+}
+
+.cen-phrase-seg {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.cen-baishui-container.is-inview .cen-q1-idx { animation: cenSimpleOpacityIn 0.6s ease forwards 5.05s; }
+.cen-baishui-container.is-inview .cen-q1-s1  { animation: cenSegSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards 5.12s; }
+.cen-baishui-container.is-inview .cen-q1-key {
+    animation:
+        cenSegSlideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 5.36s,
+        cenKeyWordSilkPulse 2.8s ease-in-out infinite 6.2s;
+}
+.cen-baishui-container.is-inview .cen-q1-s2  { animation: cenSegSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards 5.58s; }
+
+.cen-baishui-container.is-inview .cen-q2-idx { animation: cenSimpleOpacityIn 0.6s ease forwards 5.82s; }
+.cen-baishui-container.is-inview .cen-q2-s1  { animation: cenSegSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards 5.90s; }
+.cen-baishui-container.is-inview .cen-q2-key {
+    animation:
+        cenSegSlideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 6.14s,
+        cenKeyWordSilkPulse 2.8s ease-in-out infinite 6.9s;
+}
+
+@keyframes cenSegSlideIn {
+    0%   { opacity: 0; transform: translate3d(0, 5px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes cenKeyWordSilkPulse {
+    0%, 100% { opacity: 0.86; transform: translate3d(0, 0px, 0); }
+    50%      { opacity: 1; transform: translate3d(0, -0.9px, 0); }
+}
+
+.cen-dashed-mark {
+    position: relative;
+    opacity: 0;
+    color: #111111;
+    font-weight: 400;
+    padding: 1px 4px 2.5px 6px;
+    margin: 0 2px;
+    background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,0.07) 100%);
+    border-bottom: 0.8px dashed rgba(17,17,17, 0.62);
+    text-shadow: 0 0 10px rgba(40,40,40, 0.45);
+    will-change: transform, opacity;
+}
+
+.cen-quote-ghost {
+    position: absolute;
+    top: 2px;
+    left: 22px;
+    color: rgba(17,17,17, 0.16);
+    filter: blur(1.4px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.cen-baishui-container.is-inview .cen-quote-ghost {
+    animation: cenGhostSilk 4.4s ease-in-out infinite 6.4s;
+}
+
+@keyframes cenGhostSilk {
+    0%, 100% { opacity: 0.12; transform: translate3d(-1px, 1.5px, 0); }
+    50%      { opacity: 0.36; transform: translate3d(-2px, 2.5px, 0); }
+}
+
+.cen-deco-note {
+    position: absolute;
+    bottom: -9px;
+    left: 10px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 7px;
+    letter-spacing: 2.8px;
+    color: rgba(17,17,17, 0.26);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.cen-baishui-container.is-inview .cen-deco-note {
+    animation: cenSimpleOpacityIn 0.8s ease forwards 6.45s;
+}
+
+.evan-credit {
+    position: absolute;
+    bottom: 4px;
+    right: 6%;
+    font-size: 7.5px;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.5px;
+    color: rgba(17,17,17, 0.16);
+    pointer-events: none;
+}
+</style>
+
+<!-- ========== HTML组件主体 (纯净无边框版) ========== -->
+<div class="cen-baishui-container evan-ui-core is-inview">
+    <!-- 顶部居中弯月与刊眉 -->
+    <div class="cen-top-crown">
+        <div class="cen-crown-emblem-row">
+          <div class="cen-crown-wing-left"></div>
+          <svg class="cen-crown-moon-svg" viewBox="0 0 20 20">
+          <path d="M 11.8,3.2 A 6.6,6.6 0 1,0 16.4,13.6 A 5.4,5.4 0 1,1 11.8,3.2 Z" fill="none" stroke="rgba(17,17,17,0.78)" stroke-width="0.85" />
+          <path d="M 14.2,5.0 L 14.7,6.7 L 16.4,7.2 L 14.7,7.7 L 14.2,9.4 L 13.7,7.7 L 12.0,7.2 L 13.7,6.7 Z" fill="rgba(17,17,17,0.94)" />
+          </svg>
+          <div class="cen-crown-wing-right"></div>
         </div>
-        <div class="profile-card">
-          <div class="photo-card">
-            <div class="photo-frame"><img src="../avatars/me-avatar.svg" alt=""></div>
-            <div class="photo-no">2OFUS</div>
+        <div class="cen-crown-kicker">VOL.04 // CLEAR MIRROR</div>
+        <svg class="cen-crown-pendant" viewBox="0 0 8 14">
+          <line x1="4" y1="0" x2="4" y2="9.5" stroke="rgba(17,17,17,0.34)" stroke-width="0.6" stroke-dasharray="1.6 1.6" />
+          <circle cx="4" cy="11.5" r="1.1" fill="rgba(17,17,17,0.78)" />
+        </svg>
+    </div>
+
+    <!-- 左侧中上杂志竖排页边微标 -->
+    <div class="cen-side-margin-left">
+        <svg class="cen-side-margin-svg" viewBox="0 0 10 36">
+          <polygon points="5,1 8.2,4.5 5,8 1.8,4.5" fill="none" stroke="rgba(17,17,17,0.46)" stroke-width="0.7" />
+          <line x1="5" y1="11" x2="5" y2="31" stroke="rgba(17,17,17,0.22)" stroke-width="0.6" />
+          <circle cx="5" cy="34" r="1" fill="rgba(17,17,17,0.48)" />
+        </svg>
+        <div class="cen-side-margin-tag">N.52</div>
+    </div>
+
+    <!-- 右侧中上星芒游标 + 悬垂凝露细丝 -->
+    <div class="cen-side-margin-right">
+        <svg viewBox="0 0 20 52">
+          <path d="M 8,2 L 8.8,5.2 L 12,6 L 8.8,6.8 L 8,10 L 7.2,6.8 L 4,6 L 7.2,5.2 Z" fill="rgba(17,17,17,0.70)" />
+          <line x1="8" y1="13" x2="8" y2="31" stroke="rgba(17,17,17,0.22)" stroke-width="0.6" stroke-dasharray="2 2.2" />
+          <circle cx="8" cy="36" r="1.3" fill="none" stroke="rgba(17,17,17,0.44)" stroke-width="0.65" />
+          <line x1="15" y1="8" x2="15" y2="44" stroke="rgba(17,17,17,0.16)" stroke-width="0.5" />
+          <circle cx="15" cy="46" r="1.1" fill="rgba(17,17,17,0.62)" />
+        </svg>
+    </div>
+
+    <!-- 左下静水区微缩十字水纹标 -->
+    <div class="cen-underwater-mark">
+        <svg class="cen-underwater-svg" viewBox="0 0 20 20">
+          <ellipse cx="10" cy="11" rx="8" ry="2.8" fill="none" stroke="rgba(17,17,17,0.28)" stroke-width="0.65" stroke-dasharray="2.5 2" />
+          <line x1="10" y1="4" x2="10" y2="16" stroke="rgba(17,17,17,0.34)" stroke-width="0.6" />
+          <line x1="5" y1="11" x2="15" y2="11" stroke="rgba(17,17,17,0.34)" stroke-width="0.6" />
+          <circle cx="10" cy="11" r="1.1" fill="rgba(17,17,17,0.65)" />
+        </svg>
+        <div class="cen-underwater-code">052°W</div>
+    </div>
+
+    <!-- 水面交界冷白微星芒 -->
+    <svg class="cen-water-sparkle cen-sparkle-1" viewBox="0 0 12 12">
+        <path d="M 6,0.5 L 6.8,5.2 L 11.5,6 L 6.8,6.8 L 6,11.5 L 5.2,6.8 L 0.5,6 L 5.2,5.2 Z" fill="rgba(17,17,17,0.86)" />
+    </svg>
+    <svg class="cen-water-sparkle cen-sparkle-2" viewBox="0 0 12 12">
+        <path d="M 6,0.5 L 6.8,5.2 L 11.5,6 L 6.8,6.8 L 6,11.5 L 5.2,6.8 L 0.5,6 L 5.2,5.2 Z" fill="rgba(17,17,17,0.75)" />
+    </svg>
+
+    <!-- 第一幕：高空孤滴 + 破水光闪 + 双层慢扩散水环 -->
+    <div class="cen-hero-drop"></div>
+    <div class="cen-impact-flash"></div>
+    <div class="cen-impact-wave-main"></div>
+    <div class="cen-impact-wave-echo"></div>
+
+    <!-- 远景雨幕、冷白微闪电与水下纯圆点微尘 -->
+    <div class="cen-rain-back"></div>
+    <div class="cen-distant-lightning"></div>
+    <div class="cen-floating-motes"></div>
+
+    <!-- 50.5%中轴劈水基准虚线与涟漪 -->
+    <div class="cen-baishui-geo-base"></div>
+    <div class="cen-rain-splash-left"></div>
+
+    <!-- 折纸孤舟 -->
+    <div class="cen-origami-boat-stage">
+        <div class="cen-boat-water-ring"></div>
+        <div class="cen-origami-boat-shadow"></div>
+        <div class="cen-origami-boat-hull"></div>
+    </div>
+
+    <!-- 第二幕：四字主标题 -->
+    <div class="cen-text-track">
+        <div class="cen-window-mist-pane">
+          <div class="cen-window-mist-img"></div>
+          <div class="cen-glass-raindrop-streak"></div>
+        </div>
+
+        <div class="cen-char-block cen-char-bai">
+          <div class="cen-char-float-inner">
+          <div class="cen-char-feather">
+          <div class="cen-char-glyph">白</div>
+          <div class="cen-char-aura">白</div>
           </div>
-          <div class="pc-txt">
-            <div class="pc-kicker">profile</div>
-            <div class="pc-name">Me</div>
-            <div class="pc-id">ID · @MeToTio</div>
-            <div class="pc-status"><i></i><span>只是一个哥哥控&gt;ㅅ&lt;</span></div>
-            <div class="pc-tags"><span>🩶✩* iwish..★행복｡◍•)♡</span><span>작은우... 🖤🤍</span><span>𝟸𝚘𝚏𝚞𝚜˖✶ *</span><span>🩶🖇️Irreplicable</span></div>
+          <div class="cen-romaji-sub">HAKUSUI</div>
           </div>
         </div>
-      </div>
+
+        <div class="cen-divider-line cen-line-1"></div>
+
+        <div class="cen-char-block cen-char-shui">
+          <div class="cen-char-float-inner">
+          <div class="cen-char-glyph">水</div>
+          <div class="cen-char-aura">水</div>
+          <div class="cen-water-ripple"></div>
+          </div>
+        </div>
+
+        <div class="cen-divider-line cen-line-2"></div>
+
+        <div class="cen-char-block cen-char-jian">
+          <div class="cen-char-float-inner">
+          <div class="cen-char-feather">
+          <div class="cen-char-glyph">鉴</div>
+          <div class="cen-char-aura">鉴</div>
+          </div>
+          <div class="cen-romaji-sub">KANSHIN</div>
+          </div>
+        </div>
+
+        <div class="cen-char-block cen-char-xin">
+          <div class="cen-char-float-inner">
+          <div class="cen-char-glyph">心</div>
+          <div class="cen-char-aura">心</div>
+          </div>
+        </div>
+    </div>
+
+    <!-- 第四幕：秩序感杂志眉栏排版 + 零卡顿无缝连续心跳线 + 双行痛觉台词 -->
+    <div class="cen-sub-quote-box">
+        <div class="cen-quote-side-axis"></div>
+
+        <div class="cen-quote-left-art">
+          <div class="cen-quote-left-img"></div>
+        </div>
+
+        <!-- 水平对齐的杂志刊眉与无缝心跳脉冲波 -->
+        <div class="cen-quote-header-bar">
+          <div class="cen-quote-kicker">PULSE // 01-02</div>
+
+          <div class="cen-heartbeat-stage">
+          <svg class="cen-heartbeat-ruler" viewBox="0 0 120 22">
+          <line x1="4" y1="13" x2="112" y2="13" stroke="rgba(17,17,17,0.12)" stroke-width="0.5" stroke-dasharray="1.5 3" />
+          <line x1="30" y1="11" x2="30" y2="15" stroke="rgba(17,17,17,0.22)" stroke-width="0.45" />
+          <line x1="60" y1="10.5" x2="60" y2="15.5" stroke="rgba(17,17,17,0.26)" stroke-width="0.45" />
+          <line x1="90" y1="11" x2="90" y2="15" stroke="rgba(17,17,17,0.22)" stroke-width="0.45" />
+          </svg>
+
+          <div class="cen-heartbeat-viewport">
+          <svg class="cen-heartbeat-track" viewBox="0 0 240 22">
+          <path d="M 0,13 L 10,13 Q 13,10.5 16,13 L 20,13 L 22.2,16 L 25.5,2.5 L 29,19.2 L 31.8,10.5 L 34.2,13 L 41,13 Q 44.5,9.2 48,13 L 60,13 L 70,13 Q 73,10.5 76,13 L 80,13 L 82.2,16 L 85.5,2.5 L 89,19.2 L 91.8,10.5 L 94.2,13 L 101,13 Q 104.5,9.2 108,13 L 120,13 L 130,13 Q 133,10.5 136,13 L 140,13 L 142.2,16 L 145.5,2.5 L 149,19.2 L 151.8,10.5 L 154.2,13 L 161,13 Q 164.5,9.2 168,13 L 180,13 L 190,13 Q 193,10.5 196,13 L 200,13 L 202.2,16 L 205.5,2.5 L 209,19.2 L 211.8,10.5 L 214.2,13 L 221,13 Q 224.5,9.2 228,13 L 240,13" fill="none" stroke="rgba(40,40,40,0.22)" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 0,13 L 10,13 Q 13,10.5 16,13 L 20,13 L 22.2,16 L 25.5,2.5 L 29,19.2 L 31.8,10.5 L 34.2,13 L 41,13 Q 44.5,9.2 48,13 L 60,13 L 70,13 Q 73,10.5 76,13 L 80,13 L 82.2,16 L 85.5,2.5 L 89,19.2 L 91.8,10.5 L 94.2,13 L 101,13 Q 104.5,9.2 108,13 L 120,13 L 130,13 Q 133,10.5 136,13 L 140,13 L 142.2,16 L 145.5,2.5 L 149,19.2 L 151.8,10.5 L 154.2,13 L 161,13 Q 164.5,9.2 168,13 L 180,13 L 190,13 Q 193,10.5 196,13 L 200,13 L 202.2,16 L 205.5,2.5 L 209,19.2 L 211.8,10.5 L 214.2,13 L 221,13 Q 224.5,9.2 228,13 L 240,13" fill="none" stroke="rgba(40,40,40,0.92)" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="25.5" cy="2.5" r="1.05" fill="#111111" />
+          <circle cx="85.5" cy="2.5" r="1.05" fill="#111111" />
+          <circle cx="145.5" cy="2.5" r="1.05" fill="#111111" />
+          <circle cx="205.5" cy="2.5" r="1.05" fill="#111111" />
+          </svg>
+          </div>
+
+          <svg class="cen-heartbeat-beacon" viewBox="0 0 12 12">
+          <circle cx="6" cy="6" r="3.8" fill="none" stroke="rgba(17,17,17,0.26)" stroke-width="0.5" />
+          <path d="M 6,1.2 L 6.7,5.3 L 10.8,6 L 6.7,6.7 L 6,10.8 L 5.3,6.7 L 1.2,6 L 5.3,5.3 Z" fill="#111111" />
+          </svg>
+          </div>
+        </div>
+
+        <div class="cen-quote-text cen-quote-line1">
+          <div class="cen-quote-idx cen-q1-idx">01/</div>
+          <div class="cen-phrase-seg cen-q1-s1">人们靠</div>
+          <div class="cen-dashed-mark cen-q1-key">分开</div>
+          <div class="cen-phrase-seg cen-q1-s2">的痛觉</div>
+          <div class="cen-quote-ghost">人们靠分开的痛觉</div>
+        </div>
+
+        <div class="cen-quote-text cen-quote-line2">
+          <div class="cen-quote-idx cen-q2-idx">02/</div>
+          <div class="cen-phrase-seg cen-q2-s1">来辨别爱的</div>
+          <div class="cen-dashed-mark cen-q2-key">深浅</div>
+          <div class="cen-quote-ghost">来辨别爱的深浅</div>
+        </div>
+
+        <div class="cen-deco-note">// FRAGMENT · SILENT TIDE</div>
+    </div>
+
+    <!-- 近景斜雨层 -->
+    <div class="cen-rain-front"></div>
+</div>
+
+<!-- ========== 视口滚动侦测引擎 (划出屏幕立即重置，划入屏幕重新完整播放) ========== -->
+<script>
+(function() {
+    var initBaishuiScrollEngine = function() {
+        var stages = document.querySelectorAll('.cen-baishui-container:not([data-scroll-bound])');
+        if (!stages.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+          stages.forEach(function(el) { el.classList.add('is-inview'); });
+          return;
+        }
+
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+          var target = entry.target;
+          if (entry.isIntersecting) {
+          target.classList.remove('is-inview');
+          void target.offsetWidth;
+          target.classList.add('is-inview');
+          } else if (entry.intersectionRatio === 0) {
+          target.classList.remove('is-inview');
+          }
+          });
+        }, {
+          threshold: [0, 0.14]
+        });
+
+        stages.forEach(function(stage) {
+          stage.setAttribute('data-scroll-bound', 'true');
+          stage.classList.remove('is-inview');
+          observer.observe(stage);
+        });
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initBaishuiScrollEngine);
+    } else {
+        initBaishuiScrollEngine();
+    }
+})();
+</script>
       <label class="chat-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input id="chatSearch" type="text" placeholder="Search" autocomplete="off">
