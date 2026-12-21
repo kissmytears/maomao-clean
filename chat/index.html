@@ -56,14 +56,16 @@
   @media(min-width:500px){.phone{box-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 50px rgba(0,0,0,.12)}}
   /* 顶栏：微信式，标题居中 17px 半粗，左右小图标 */
   .topbar{flex:none;height:calc(44px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:var(--bar);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:5}
-  /* 四页无顶栏条：大标题放大加粗靠左直接在背景上，不要返回按钮，右上加号保留 */
-  .topbar.plain{height:calc(56px + env(safe-area-inset-top,0px));background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;box-shadow:none}
+  /* 四页标题统一照 Whatever 原数值：h1 52px/0.95/800/-1.8px，左20，
+     顶距原版 padding-top:58px（含状态栏）；咱家假状态栏34px在 iframe 外，
+     故标题 top 取 58-34=24px，四页同值不飘。副标 13px/1.2/#8E8E8E，
+     标题下 margin-top:4px（原版 chats header-foot），四页同位。 */
+  .topbar.plain{height:calc(103px + env(safe-area-inset-top,0px));background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;box-shadow:none}
   .topbar.plain .back{display:none}
-  .topbar.plain .title{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;left:18px;right:auto;top:calc(env(safe-area-inset-top,0px) + 13px);text-align:left;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
-  .topbar.plain .side{padding-right:18px}
-  /* 第一页大标题照参考图：Chats 约56px粗黑体紧字距靠左，副标在下 */
-  .topbar.plain.big{height:calc(86px + env(safe-area-inset-top,0px))}
-  .topbar.plain.big .title{left:22px;top:calc(env(safe-area-inset-top,0px) + 16px);font-size:56px;font-weight:700;letter-spacing:-.045em;line-height:1}
+  .topbar.plain .title{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;left:20px;right:auto;top:calc(env(safe-area-inset-top,0px) + 24px);text-align:left;font-size:52px;font-weight:800;letter-spacing:-1.8px;line-height:.95;white-space:nowrap}
+  .topbar.plain .side{position:absolute;right:0;bottom:10px;padding-right:20px}
+  .top-sub{position:absolute;left:20px;top:calc(env(safe-area-inset-top,0px) + 77.4px);font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;font-size:13px;line-height:1.2;color:#8e8e8e;pointer-events:none}
+  .topbar.conv-mode .top-sub{display:none}
   .topbar .title{position:absolute;left:0;right:0;text-align:center;font-size:15.5px;font-weight:600;letter-spacing:.01em;pointer-events:none}
   .topbar .side{margin-left:auto;display:flex;align-items:center;gap:4px;padding-right:12px;position:relative;z-index:1}
   .topbar .back{margin-right:auto;display:flex;align-items:center;gap:2px;padding-left:12px;background:none;border:0;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;position:relative;z-index:1}
@@ -79,16 +81,19 @@
   /* 底栏：悬浮白色胶囊四格，选中格整块浅灰药丸，黑白灰 */
   /* 底栏只有一层：胶囊本体直接白底圆角投影，悬浮在背景/列表内容上面，
      背景从胶囊两侧下方透出；不要伪元素叠层、不要遮罩切割 */
-  .tabwrap{position:fixed;left:50%;transform:translateX(-50%);width:min(352px,calc(100vw - 32px));bottom:calc(9px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;z-index:20}
+  /* 底栏胶囊与加号照 Whatever 玻璃底栏原数值对齐：同高56、加号直径56、
+     间距10、左右16，同白色 rgba(255,255,255,.72)+模糊、同边框同投影，底线齐 */
+  .tabwrap{position:fixed;left:16px;right:16px;max-width:398px;margin:0 auto;bottom:calc(9px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;z-index:20}
   .tabwrap.hide{display:none}
-  .tabbar{flex:1;min-width:0;height:61px;background:#f2f2f3;border:1px solid #eeeeee;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.09);display:flex;align-items:center;padding:7px 8px}
-  .tab-plus{flex:none;width:44px;height:44px;border:1px solid #e8e8e8;border-radius:50%;background:#ffffff;color:#161616;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.08);padding:0 0 2px}
+  .tabbar{flex:1;min-width:0;height:56px;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);border:.5px solid rgba(0,0,0,.12);border-top:1px solid rgba(0,0,0,.2);border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.06),inset 0 1px 1px rgba(255,255,255,.9);display:flex;align-items:center;padding:0 10px}
+  .tab-plus{flex:none;width:56px;height:56px;border:.5px solid rgba(0,0,0,.12);border-top:1px solid rgba(0,0,0,.2);border-radius:50%;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);color:#111111;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.06),inset 0 1px 1px rgba(255,255,255,.9);padding:0}
+  .tab-plus svg{width:20px;height:20px}
   .tab-plus:active{opacity:.75}
-  .tab{flex:1;border:0;background:none;cursor:pointer;padding:0;height:47px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink2);font-family:Georgia,serif;transition:background .18s ease,flex .18s ease}
-  .tab svg{width:20px;height:20px}
+  .tab{flex:1;border:0;background:none;cursor:pointer;padding:0;height:42px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink2);font-family:Georgia,serif;transition:background .18s ease,flex .18s ease}
+  .tab svg{width:18px;height:18px}
   .tab .lbl{display:none}
   .tab.on .lbl{display:inline;font-size:14.5px;font-style:italic;text-transform:lowercase}
-  .tab.on{background:#ffffff;color:var(--ink);flex:1.7;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .tab.on{background:rgba(0,0,0,.06);color:var(--ink);flex:1.7}
   .tab .badge{position:relative}
   /* 头像占位：灰白渐变圆 + 占位字 */
   .ava{flex:none;border-radius:50%;background:#f5f5f5;color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:600;position:relative}
@@ -109,7 +114,6 @@
   .cats button.on{color:var(--accent);font-weight:600;background:var(--pill)}
   /* 第一页照 Whatever Chats：副标灰小字、浅灰圆角 Search 框（左右无按钮）、
      列表行浅灰圆角20整列卡；不要账号选择/侧边栏/返回钮/档案账号胶囊 */
-  .chat-sub{padding:0 22px;font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;font-size:15px;color:#9a9a9a}
   /* 上半部分照参考图：左竖排标题+灰小字，右个人档案卡 */
   .profile-row{margin:26px 22px 0;display:flex;gap:14px;align-items:stretch;font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif}
   .profile-side{flex:none;width:62px;padding-top:8px}
@@ -224,11 +228,12 @@
   <main class="pages" id="pages">
 
   <!-- 顶栏 -->
-  <header class="topbar plain big" id="topbar">
+  <header class="topbar plain" id="topbar">
     <button class="back" id="backBtn" type="button" style="visibility:hidden" aria-label="返回">
       <svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>
     </button>
     <div class="title" id="topTitle">Chats</div>
+    <div class="top-sub" id="topSub">All caught up</div>
     <div class="conv-head" id="convHead">
       <span class="ava"><img id="convAva" src="../avatars/1797773291517.png" alt=""></span>
       <span class="ch-txt"><div class="ch-name" id="convName">He</div><div class="ch-status" id="convStatus">未知状态</div></span>
@@ -238,7 +243,6 @@
 
     <!-- 第一页 Chat：照 Whatever Chats，只留哥哥一个人 -->
     <section class="page on" id="page-chat">
-      <div class="chat-sub">All caught up</div>
       <div class="profile-row">
         <div class="profile-side">
           <div class="ps-title">我的<br>档案</div>
@@ -331,7 +335,7 @@
   <!-- 底栏：悬浮浅灰胶囊 + 黑色加号圆钮 -->
   <div class="tabwrap" id="tabwrap">
     <nav class="tabbar" id="tabbar"></nav>
-    <button class="tab-plus" id="tabPlus" type="button" aria-label="添加">+</button>
+    <button class="tab-plus" id="tabPlus" type="button" aria-label="添加"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg></button>
   </div>
 </div>
 
@@ -476,19 +480,20 @@
 
   /* 底栏四格：Chat / Contacts / Moments / Me */
   var TABS = [
-    {key:'chat', label:'Chat', title:'Chats',
+    {key:'chat', label:'Chat', title:'Chats', sub:'All caught up',
      svg:'<path d="M12 4.5c-4.7 0-8.5 3.2-8.5 7.2 0 2.3 1.3 4.3 3.3 5.6-.2 1-.7 2.2-1.5 3.1 1.6-.2 3.2-.9 4.3-1.6.8.2 1.6.3 2.4.3 4.7 0 8.5-3.2 8.5-7.2S16.7 4.5 12 4.5Z"/>'},
-    {key:'contacts', label:'Contacts', title:'Contacts',
+    {key:'contacts', label:'Contacts', title:'Contacts', sub:'Studio Noir',
      svg:'<circle cx="10" cy="8.5" r="3.8"/><path d="M3.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M18.5 5.5v6M15.5 8.5h6"/>'},
-    {key:'discover', label:'Moments', title:'Moments',
+    {key:'discover', label:'Moments', title:'Moments', sub:'Friends only',
      svg:'<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M3.8 9.5h16.4M3.8 14.5h16.4"/>'},
-    {key:'me', label:'Me', title:'Me',
+    {key:'me', label:'Me', title:'Me', sub:'Studio Noir',
      svg:'<circle cx="12" cy="8.5" r="3.8"/><path d="M5 20c.9-3.6 3.7-5.4 7-5.4s6.1 1.8 7 5.4"/>'}
   ];
   var tabbar = document.getElementById('tabbar');
   var tabwrap = document.getElementById('tabwrap');
   var pages = document.getElementById('pages');
   var topTitle = document.getElementById('topTitle');
+  var topSub = document.getElementById('topSub');
   var backBtn = document.getElementById('backBtn');
   var topSide = document.getElementById('topSide');
   var conv = document.getElementById('conv');
@@ -529,11 +534,10 @@
   }
   function showPage(key){
     current = key;
-    topbar.classList.toggle('big', key === 'chat');
     renderTopSide();
     TABS.forEach(function(t){
       document.getElementById('page-' + t.key).classList.toggle('on', t.key === key);
-      if(t.key === key) topTitle.textContent = t.title;
+      if(t.key === key){ topTitle.textContent = t.title; topSub.textContent = t.sub; }
     });
     tabbar.querySelectorAll('.tab').forEach(function(el){
       el.classList.toggle('on', el.dataset.key === key);
