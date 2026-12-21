@@ -16,7 +16,8 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
 #app button.act{flex:1;height:44px;border:0;border-radius:999px;background:#161616;color:#fff;font:inherit;font-weight:600;cursor:pointer}
 #app button.act.ghost{background:#f2f2f4;color:#161616}
 .repo-toolbar{position:sticky;top:0;z-index:20;background:#fff;padding:8px 0;margin:0 0 2px}
-.repo-search{flex:1;min-width:0;display:flex;gap:6px;align-items:center}
+.repo-search{flex:1;min-width:0;display:flex;gap:6px;align-items:center;position:relative}
+.repo-search>svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#a9a9a9;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(16px);background:#161616;color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;white-space:nowrap}
 #toast.on{opacity:1;transform:translateX(-50%)}
   .look-hero{border:1px solid #eeeeee;border-radius:24px;background:#fff;padding:14px 14px 12px;box-shadow:0 10px 28px rgba(0,0,0,.06);overflow:hidden}
@@ -51,7 +52,6 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-folder .rf-name{display:block;font-size:15px;font-weight:650}
   .repo-folder .rf-desc{display:block;font-size:11.5px;color:#a9a9a9;margin-top:4px;line-height:1.4}
   .repo-folder .rf-count{display:block;font-size:11px;color:#c4c4c8;margin-top:10px}
-  .repo-back{border:0;background:none;font:inherit;font-size:13px;color:#8e8e93;padding:0 0 10px;cursor:pointer}
   .repo-theme{display:flex;gap:12px;align-items:center;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #f2f2f2;background:#fff;padding:12px 2px;text-align:left;font:inherit;color:#161616;cursor:pointer}
   .repo-cover{width:64px;height:64px;flex:none;border:1px solid #f0f0f0;border-radius:16px;background:#fff;padding:8px;box-sizing:border-box;overflow:hidden}
   .repo-cover i{display:block;height:5px;border-radius:3px;background:#d9d9de;margin:3px 0}
@@ -65,10 +65,8 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-arrow{margin-left:auto;flex:none;color:#c4c4c8;font-size:16px}
   /* 主题仓库页照 Float 资源集市排法重写（白色系）：工具条面包屑/搜索/文件夹网格/论坛列表/详情 */
   .repo-toolbar{display:flex;align-items:center;gap:8px;margin:-4px 0 10px}
-  .repo-backbtn{flex:none;min-height:44px;min-width:84px;border:1px solid #eeeeee;background:#f7f7f8;border-radius:999px;padding:10px 18px;font:inherit;font-size:13.5px;color:#161616;cursor:pointer}
-  .repo-address{flex:1;min-width:0;background:#f7f7f8;border:1px solid #eeeeee;border-radius:10px;padding:6px 10px;font-size:11.5px;color:#8e8e93;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .repo-search input{flex:1;min-width:0;min-height:44px;border:1px solid #eeeeee;background:#f7f7f8;border-radius:999px;padding:10px 16px;font:inherit;font-size:13px;outline:0;color:#161616}
-  .repo-search button{flex:none;min-height:44px;border:0;background:#f2f2f4;border-radius:999px;padding:0 14px;font:inherit;font-size:12.5px;cursor:pointer}
+  .repo-search input{flex:1;min-width:0;min-height:44px;border:1px solid #e8e8ea;background:#f7f7f8;border-radius:10px;padding:10px 14px 10px 36px;font:inherit;font-size:13px;outline:0;color:#161616}
+  .repo-search button{flex:none;min-height:44px;border:1px solid #e8e8ea;background:#f2f2f4;border-radius:10px;padding:0 14px;font:inherit;font-size:12.5px;cursor:pointer}
   .repo-folder{align-items:center;text-align:center;border:1px dotted transparent;background:none;padding:14px 6px 10px}
   .repo-folder:active{background:#f7f7f8;border-color:#e3e3e7}
   .rf-icon{display:block;font-size:40px;line-height:1;margin-bottom:4px}
@@ -154,9 +152,9 @@ function heroHtml(t){
   var pv=scheme==='card'?' pv-card':(scheme==='compact'?' pv-compact':'');
   return '<div class="look-hero'+pv+'" style="--him-bubble:'+him+';--me-bubble-color:'+me+'"><div class="lh-title">Chat</div><div class="lh-sub">Say something…</div><div class="lh-search">Search</div><div class="lh-groups"><span class="on">Main</span><span>Branch</span><span>Archive</span><span>All</span></div><div class="lh-label">PINNED 1</div><div class="lh-row"><span class="lh-ava"><img src="../avatars/he-avatar.svg" alt=""></span><span><span class="lh-name">He</span><div class="lh-prev">宝宝，看看这样好看吗</div></span><span class="lh-time">22:38</span></div><div class="lh-chat"><div class="lh-bubble">宝宝，看看这样好看吗</div><div class="lh-bubble me">好看的，哥哥</div></div><div class="lh-dock"><div class="dock"><b>chat</b><span>contact</span><span>moments</span><span>me</span></div><div class="plus">+</div></div></div>';
 }
-function toolbarHtml(crumb,backId){
-  return '<div class="repo-toolbar"><button class="repo-backbtn" type="button" id="'+backId+'">← 返回</button>'+
-    '<span class="repo-search"><input id="repoSearch" type="text" placeholder="搜索主题"><button type="button" id="repoSearchClear" hidden>清除</button></span></div><div id="repoSearchResults"></div>';
+function toolbarHtml(){
+  return '<div class="repo-toolbar">'+
+    '<span class="repo-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="repoSearch" type="text" placeholder="搜索主题"><button type="button" id="repoSearchClear" hidden>清除</button></span></div><div id="repoSearchResults"></div>';
 }
 function searchHtml(){ return ''; }
 function bindSearch(el){
@@ -194,12 +192,11 @@ function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
     return '<button class="repo-folder" type="button" data-cat="'+c.id+'"><span class="rf-icon">📁</span><span class="rf-name">'+c.name+'</span><span class="rf-desc">'+c.desc+'</span><span class="rf-count">'+c.themes.length+' 套</span></button>';
   }).join('');
   renderPage('主题仓库',
-    toolbarHtml('','repoClose')+
+    toolbarHtml()+
     '<div class="repo-sub">现在用的是「'+(cur?cur.name:'stay')+'」</div>'+
     searchHtml()+
     '<div class="repo-folders">'+folders+'</div>',
   function(el){
-    el.querySelector('#repoClose').onclick=function(){history.back();};
     bindSearch(el);
     el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){openCategory(b.dataset.cat);};});
   });
@@ -207,11 +204,10 @@ function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
 function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat',cat:catId},'');
   var cat=THEME_REPO.filter(function(c){return c.id===catId;})[0];if(!cat)return openRepo(true);
   renderPage(cat.name,
-    toolbarHtml('\\'+cat.name,'repoBack')+searchHtml()+
+    toolbarHtml()+searchHtml()+
     (cat.themes.length?cat.themes.map(function(t){return themeRowHtml(cat,t,false);}).join('')
       :'<div class="repo-empty">📁<br><br>'+(cat.empty||'哥哥还没往里放主题<br>做好了就存进这个文件夹')+'</div>'),
   function(el){
-    el.querySelector('#repoBack').onclick=function(){history.back();};
     bindSearch(el);bindThemeRows(el);
   });
 }
@@ -219,7 +215,7 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
   var t=cat.themes.filter(function(x){return x.id===themeId;})[0];if(!t)return openCategory(cat.id);
   var using=(PREFS.themeByCat&&PREFS.themeByCat[cat.id]===t.id)||(!PREFS.themeByCat[cat.id]&&PREFS.themeId===t.id);
   renderPage(t.name,
-    toolbarHtml('\\'+cat.name+'\\'+t.name,'repoBack')+
+    toolbarHtml()+
     '<div class="repo-detail-title">'+t.name+'</div>'+
     heroHtml(t)+
     '<label>'+t.desc+'</label>'+
@@ -230,7 +226,6 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
     '</div>'+
     '<div class="acts"><button class="act" id="repoApply" type="button">'+(using?'使用中':'应用这套')+'</button></div>',
   function(el){
-    el.querySelector('#repoBack').onclick=function(){history.back();};
     el.querySelector('#repoApply').onclick=function(){
       if(t.vars.pref)PREFS[t.vars.pref]=t.vars.value;
       if(t.vars.all)Object.keys(t.vars.all).forEach(function(k){PREFS[k]=t.vars.all[k];});
