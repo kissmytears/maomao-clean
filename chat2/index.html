@@ -312,12 +312,17 @@
 (function(){
   var AV=['1797773291517','1797770544356','1797770560410','1797770645350','1797770534438','1797770539139','1797773251658'];
   function av(i){return '../avatars/'+AV[i%AV.length]+'.png';}
-  var people=[
-    {name:'He',mood:'今天也想黏着你',voice:'今天也想黏着你。\n下午路过窗边，风把帘子吹起来一点。\n晚点要不要一起散步？'},
-    {name:'测试人员2',mood:'帽子又歪了，不许笑',voice:'帽子又歪了。\n不许笑，帮我扶正。'},
-    {name:'测试人员3',mood:'窗台上的太阳刚刚好',voice:'窗台上的太阳刚刚好。\n想把今天的好天气分你一半。'},
-    {name:'测试人员4',mood:'楼下的猫又来蹭饭了',voice:'楼下的猫又来了。\n它今天多吃了一小块鱼干。'}
+  /* 统一数据源：好友一份数据，横排头像/竖排列表/Contacts 好友卡共用 */
+  var allPeople=[
+    {name:'He',ava:0,sig:'今天也想黏着你。',mood:'今天也想黏着你',voice:'今天也想黏着你。\n下午路过窗边，风把帘子吹起来一点。\n晚点要不要一起散步？'},
+    {name:'测试人员2',ava:1,sig:'帽子歪了也不许笑。',mood:'帽子又歪了，不许笑',voice:'帽子又歪了。\n不许笑，帮我扶正。'},
+    {name:'测试人员3',ava:2,sig:'窗台上的太阳刚刚好。',mood:'窗台上的太阳刚刚好',voice:'窗台上的太阳刚刚好。\n想把今天的好天气分你一半。'},
+    {name:'测试人员4',ava:3,sig:'楼下的猫又来了。',mood:'楼下的猫又来蹭饭了',voice:'楼下的猫又来了。\n它今天多吃了一小块鱼干。'},
+    {name:'测试人员5',ava:4,sig:'新来的，请多关照。',mood:'新来的，请多关照',voice:'新来的，请多关照。\n以后请多多指教。'},
+    {name:'测试人员6',ava:5,sig:'上次的话还没说完。',mood:'上次的话还没说完',voice:'上次的话还没说完。\n这次慢慢说给你听。'}
   ];
+  var friends=[allPeople[0],allPeople[1],allPeople[2],allPeople[3]];
+  function personByName(nm){return allPeople.filter(function(x){return x.name===nm;})[0];}
   var chats=[
     {name:'He、测试人员2、测试人员3',prev:'测试人员3：我带猫猫一起来！',time:'22:58',un:6,ava:0,group:true},
     {name:'测试人员4',prev:'楼下的猫又来了',time:'22:41',un:'99+',ava:3},
@@ -354,13 +359,13 @@
   var stories=document.getElementById('stories');
   function renderStories(){
     stories.innerHTML='';
-    people.forEach(function(p,i){
+    friends.forEach(function(p,i){
       var b=document.createElement('button');b.className='story';
       b.innerHTML='<span class="mood"></span><span class="ava"><img alt=""></span><div class="nm"></div><div class="td">TODAY</div>';
       b.querySelector('.mood').textContent=p.mood;
-      b.querySelector('img').src=av(i);
+      b.querySelector('img').src=av(p.ava);
       b.querySelector('.nm').textContent=p.name;
-      b.addEventListener('click',function(){openVoice(p,i);});
+      b.addEventListener('click',function(){openVoice(p,p.ava);});
       stories.appendChild(b);
     });
     var plus=document.createElement('button');plus.className='story';plus.id='plusBtn';
@@ -376,7 +381,8 @@
       var b=document.createElement('button');b.className='crow';
       b.innerHTML='<span class="no"></span><span class="ava"><img alt=""></span><span class="cm"><b></b><span></span></span><span class="cr"><time></time></span>';
       b.querySelector('.no').textContent=String(i+1).padStart(2,'0');
-      b.querySelector('img').src=av(c.ava);
+      var cp=c.group?null:personByName(c.name);
+      b.querySelector('img').src=av(cp?cp.ava:c.ava);
       b.querySelector('.cm b').textContent=c.name+(c.pinned?'':'');
       b.querySelector('.cm span').textContent=c.prev;
       b.querySelector('time').textContent=c.time;
@@ -457,10 +463,13 @@
       +'<div class="sub">'+(group?'选两个以上的角色，拉进同一个群':'选中的角色会出现在聊天顶部和聊天列表里')+'</div><div id="rosterRows"></div>'
       +'<button class="joinbtn" id="joinBtn" disabled>· '+(group?'建群':'加入')+' · 0</button>';
     var rows=sheetBox.querySelector('#rosterRows');
-    people.concat([{name:'测试人员5'}]).forEach(function(p,i){
+    allPeople.forEach(function(p,i){
       var b=document.createElement('button');b.className='rrow';
-      b.innerHTML='<span class="ava"><img alt=""></span><span class="rm"><b></b><span>好友 · 测试</span></span><span class="ck">✓</span>';
-      b.querySelector('img').src=av(i);b.querySelector('.rm b').textContent=p.name;
+      var already=friends.indexOf(p)>-1;
+      b.innerHTML='<span class="ava"><img alt=""></span><span class="rm"><b></b><span></span></span><span class="ck">✓</span>';
+      b.querySelector('img').src=av(p.ava);b.querySelector('.rm b').textContent=p.name;
+      b.querySelector('.rm span').textContent=already?'已是好友':p.sig;
+      if(already&&!group)b.classList.add('on');
       b.addEventListener('click',function(){
         picked[i]=!picked[i];b.classList.toggle('on',!!picked[i]);
         var n=Object.keys(picked).filter(function(k){return picked[k];}).length;
@@ -472,10 +481,10 @@
       rows.appendChild(b);
     });
     sheetBox.querySelector('#joinBtn').addEventListener('click',function(){
-      var names=Object.keys(picked).filter(function(k){return picked[k];}).map(function(k){return (people[k]||{name:'测试人员5'}).name;});
-      if(group){chats.unshift({name:names.join('、'),prev:'群聊刚建好',time:'now',un:0,ava:0,group:true});}
-      else{names.forEach(function(nm){if(!chats.some(function(c){return c.name===nm;}))chats.unshift({name:nm,prev:'刚加入，来打个招呼',time:'now',un:0,ava:0});});}
-      sheetMask.classList.remove('on');renderList();tip(group?'群聊建好了':'加入好了');
+      var sel=Object.keys(picked).filter(function(k){return picked[k];}).map(function(k){return allPeople[k];});
+      if(group){chats.unshift({name:sel.map(function(x){return x.name;}).join('、'),prev:'群聊刚建好',time:'now',un:0,ava:sel[0].ava,group:true});renderList();}
+      else{sel.forEach(function(p){addFriend(p);});}
+      sheetMask.classList.remove('on');tip(group?'群聊建好了':'加入好了');
     });
     sheetMask.classList.add('on');
   }
@@ -528,6 +537,23 @@
       b.addEventListener('click',function(){sp.classList.remove('on');if(window.__openConv)window.__openConv(c);});box.appendChild(b);
     });
   });
+  function addFriend(p){
+    if(friends.indexOf(p)<0)friends.push(p);
+    if(!chats.some(function(c){return !c.group&&c.name===p.name;}))
+      chats.unshift({name:p.name,prev:p.sig,time:'now',un:0,ava:p.ava});
+    renderStories();renderList();
+    if(window.__renderCards)window.__renderCards();
+  }
+  function removeFriends(names){
+    friends=friends.filter(function(p){return names.indexOf(p.name)<0;});
+    chats=chats.filter(function(c){return c.group||names.indexOf(c.name)<0;});
+    renderStories();renderList();
+    if(window.__renderCards)window.__renderCards();
+  }
+  window.__maomaoStore={allPeople:allPeople,
+    getFriends:function(){return friends;},
+    setFriends:function(f){friends=f;renderStories();},
+    addFriend:addFriend,removeFriends:removeFriends};
   renderStories();renderList();
 })();
 </script>
@@ -631,15 +657,9 @@
   });
 
   /* ===== Contacts 数据与渲染 ===== */
-  var roster=[
-    {name:'He',sig:'今天也想黏着你。',ava:0},
-    {name:'测试人员2',sig:'帽子歪了也不许笑。',ava:1},
-    {name:'测试人员3',sig:'窗台上的太阳刚刚好。',ava:2},
-    {name:'测试人员4',sig:'楼下的猫又来了。',ava:3},
-    {name:'测试人员5',sig:'新来的，请多关照。',ava:4},
-    {name:'测试人员6',sig:'上次的话还没说完。',ava:5}
-  ];
-  var friends=[roster[0],roster[1],roster[2],roster[3]];
+  var store=window.__maomaoStore;
+  var roster=store.allPeople;
+  var friends=store.getFriends();
   var requests=[{name:'测试人员6',note:'上次的话没说完，这次说。',ava:5},
                 {name:'测试人员5',note:'是朋友介绍来的。',ava:4}];
   var groups=[{name:'群聊占位',tm:'3 · 03:25',ava:4,first:'今天谁带零食？'},
@@ -668,7 +688,8 @@
     requestBox.querySelector('[data-a=accept]').addEventListener('click',function(){
       requests.shift();
       var p=roster.filter(function(x){return x.name===r.name;})[0];
-      if(p&&friends.indexOf(p)<0)friends.push(p);
+      if(p)store.addFriend(p);
+      friends=store.getFriends();
       renderRequest();renderCards();tip('已添加 '+r.name+'，小号成了好友');
     });
   }
@@ -693,6 +714,7 @@
   var cardsBox=document.getElementById('cardsBox');
   function cardData(){return mode==='roles'?friends:groups;}
   function renderCards(){
+    friends=store.getFriends();
     cardsBox.innerHTML='';cardsBox.classList.toggle('multi',multi);
     cardData().forEach(function(p,i){
       var b=document.createElement('button');b.className='ccard'+(picked[i]?' picked':'');
@@ -738,6 +760,7 @@
 
   /* 导入角色 */
   function openImport(){
+    friends=store.getFriends();
     var sel={};
     sheetBox.innerHTML='<span class="sel" id="impCount">0 SELECTED</span><h3>Import<small>from the roster</small></h3>'
       +'<div class="sub">选中的角色会出现在通讯录里</div><div id="impRows"></div>'
@@ -761,7 +784,8 @@
     sheetBox.querySelector('#impCancel').addEventListener('click',function(){sheetMask.classList.remove('on');});
     sheetBox.querySelector('#impGo').addEventListener('click',function(){
       var n=0;
-      Object.keys(sel).forEach(function(k){if(sel[k]&&friends.indexOf(roster[k])<0){friends.push(roster[k]);n++;}});
+      Object.keys(sel).forEach(function(k){if(sel[k]&&friends.indexOf(roster[k])<0){store.addFriend(roster[k]);n++;}});
+      friends=store.getFriends();
       sheetMask.classList.remove('on');renderCards();tip('已导入 '+n+' 位，一起成为好友');
     });
     sheetMask.classList.add('on');
@@ -795,6 +819,7 @@
       +'<div style="display:flex;gap:12px;margin-top:18px"><button class="joinbtn" id="sortCancel" style="background:#f4f3f6;color:var(--ink);margin-top:0">取消</button>'
       +'<button class="joinbtn" id="sortDone" style="margin-top:0">完成</button></div>';
     var rows=sheetBox.querySelector('#sortRows');
+    friends=store.getFriends();
     var order=friends.slice();
     function renderSort(){
       rows.innerHTML='';
@@ -823,7 +848,7 @@
     renderSort();
     sheetBox.querySelector('#sortCancel').addEventListener('click',function(){sheetMask.classList.remove('on');});
     sheetBox.querySelector('#sortDone').addEventListener('click',function(){
-      friends=order;sheetMask.classList.remove('on');renderCards();tip('排序已保存');
+      store.setFriends(order);friends=store.getFriends();sheetMask.classList.remove('on');renderCards();tip('排序已保存');
     });
     sheetMask.classList.add('on');
   }
@@ -853,7 +878,7 @@
         +'<button class="joinbtn" data-a="yes" style="margin-top:0">删除</button></div>';
       cardBox.querySelector('[data-a=no]').addEventListener('click',function(){cardMask.classList.remove('on');});
       cardBox.querySelector('[data-a=yes]').addEventListener('click',function(){
-        friends=friends.filter(function(_,i){return !picked[i];});
+        store.removeFriends(names);friends=store.getFriends();
         multi=false;picked={};cardMask.classList.remove('on');
         renderCards();renderMultiBar();tip('已删除，名册里的角色还在');
       });
@@ -924,6 +949,7 @@
     else location.href='../setting/';
   });
 
+  window.__renderCards=renderCards;
   renderRequest();renderPinned();renderCards();
 })();
 </script>
