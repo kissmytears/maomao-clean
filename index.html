@@ -144,6 +144,13 @@
   .drag-ghost { position:fixed; z-index:60; pointer-events:none; margin:0; opacity:.95; will-change:transform; }
   .drag-ghost .tile { animation:none !important; transform:scale(1.08); box-shadow:0 14px 34px rgba(0,0,0,.16); }
   body.editing .track, .page .app, .page .slot, .dock .app { touch-action:none; -webkit-touch-callout:none; }
+  /* 长按挪动不选中文字：桌面、页眉、小组件格子、quote 行、图标标签、拖影都关选字/长按菜单
+     （面板内部文字在 shadow 里，宿主样式穿不进去，另在宿主脚本注入） */
+  .viewport, .dock, .dots, .home-head, .home-head *, .page .slot, .page .slot *,
+  .app, .app *, .drag-ghost, .drag-ghost *, .edit-bar, .edit-bar * {
+    user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  }
+  .home-head img, .page .slot img, .app img { -webkit-user-drag:none; }
   .edit-bar { position:fixed; z-index:70; bottom:calc(env(safe-area-inset-bottom, 0px) + 122px); left:18px; right:18px;
     display:flex; justify-content:space-between; align-items:center; pointer-events:none;
     opacity:0; visibility:hidden; transform:translateY(10px);
@@ -487,6 +494,8 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   function enterEdit() {
     if (editing) return;
     editing = true;
+    /* 长按进整理：清掉长按途中浏览器选中的文字 */
+    try { const sel = window.getSelection(); if (sel) sel.removeAllRanges(); } catch (err) {}
     document.body.classList.add("editing");
     if (navigator.vibrate) navigator.vibrate(15);
   }
@@ -514,6 +523,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     return [Math.floor((x - left) / (cw + 10)), Math.floor((y - top) / (ch + 12)), cw, ch];
   }
   function startItemDrag(el, x, y) {
+    try { const sel = window.getSelection(); if (sel) sel.removeAllRanges(); } catch (err) {}
     const r = el.getBoundingClientRect(), sz = sizeOf(el);
     const cell = cellAt(r.left + 2, r.top + 2);
     const ghost = el.cloneNode(true);
@@ -633,6 +643,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         if (!el) return;
         /* 音乐岛触发条的点按交给小组件自己（不长按不捕获），横滑仍走翻页；整理模式下照常可拖 */
         if (!editing && el.classList.contains("rain-slot") && e.target.closest("#devil-rain-island")) return;
+        if (editing) e.preventDefault();
         target = el; sx = e.clientX; sy = e.clientY; pid = e.pointerId;
         try { el.setPointerCapture(e.pointerId); } catch (err) {}
         holdPending = true;
@@ -650,6 +661,14 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         if (e.target.closest(".app, .slot")) e.preventDefault();
       });
     });
+    /* 桌面区不许开始选字（输入框除外）；长按系统菜单一并拦下 */
+    document.addEventListener("selectstart", e => {
+      if (e.target.closest("input, textarea, [contenteditable='true']")) return;
+      if (e.target.closest(".viewport, .dock, .home-head, .app, .slot")) e.preventDefault();
+    });
+    document.addEventListener("contextmenu", e => {
+      if (e.target.closest(".viewport, .dock")) e.preventDefault();
+    });
     window.addEventListener("pointermove", e => {
       if (e.pointerId !== pid) return;
       if (itemDrag) { e.preventDefault(); moveItemDrag(e.clientX, e.clientY); return; }
@@ -657,6 +676,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       const far = Math.abs(e.clientX - sx) > 14 || Math.abs(e.clientY - sy) > 14;
       if (!far) return;
       if (editing) {
+        e.preventDefault();
         startItemDrag(target, sx, sy);
         moveItemDrag(e.clientX, e.clientY);
         target = null;
@@ -747,7 +767,7 @@ window.DEVIL_RAIN_CONFIG={
     island.style.setProperty("pointer-events", "none", "important");
     if (panel.shadowRoot) {
       var fix = document.createElement("style");
-      fix.textContent = ".ra-panel{animation:none!important;transition:none!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:0 6px 22px rgba(0,0,0,.05)!important}" + ".ra-panel .topline{display:flex!important}.ra-panel .main-grid{display:grid!important}" + ".ra-panel .statusrow{display:flex!important}.ra-panel .player-bottom{display:block!important}" + ".ra-panel .timeline{display:flex!important}.ra-panel .transport{display:flex!important}"
+      fix.textContent = ":host,.ra-panel,.ra-panel *:not(input):not(textarea):not([contenteditable=\"true\"]){user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none!important}.ra-panel img{-webkit-user-drag:none!important}" + ".ra-panel{animation:none!important;transition:none!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:0 6px 22px rgba(0,0,0,.05)!important}" + ".ra-panel .topline{display:flex!important}.ra-panel .main-grid{display:grid!important}" + ".ra-panel .statusrow{display:flex!important}.ra-panel .player-bottom{display:block!important}" + ".ra-panel .timeline{display:flex!important}.ra-panel .transport{display:flex!important}"
 ;
       panel.shadowRoot.appendChild(fix);
       panel.shadowRoot.querySelectorAll("button").forEach(function (b) {
