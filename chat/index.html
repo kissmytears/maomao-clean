@@ -1126,7 +1126,7 @@
     background-repeat: no-repeat;
     mix-blend-mode: multiply;
     filter: invert(1) grayscale(1);
-    opacity: 0.32; /* 黑色版静态淡底图,不做加深摆动 */
+    opacity: 0.15; /* 黑色版静态淡底图,不做加深摆动;她嫌太黑再调淡 */
     -webkit-mask-image:
         radial-gradient(ellipse 80% 74% at 50% 48%, black 32%, transparent 94%),
         linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,0.14) 76%, transparent 92%);
@@ -1371,9 +1371,9 @@
 
 @keyframes cenLeftArtFadeIn {
     0%   { opacity: 0; transform: translate3d(-5px, 4px, 0); }
-    100% { opacity: 0.45; transform: translate3d(0, 0, 0); }
+    100% { opacity: 0.22; transform: translate3d(0, 0, 0); }
 }
-/* 左下装饰图呼吸加深(0.78→0.94)已去掉,淡入后静态停在 0.45 */
+/* 左下装饰图呼吸加深(0.78→0.94)已去掉,淡入后静态停在 0.22 */
 
 /* ==========
    【第四幕 · 底部杂志台词舱 + 零卡顿持续无缝心跳线】
