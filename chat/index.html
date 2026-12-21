@@ -315,10 +315,10 @@
   .ava-wrap{flex:none;width:32px;display:flex;flex-direction:column;align-items:center;gap:3px}
   .msg.me{flex-direction:row-reverse}
   .bubble{max-width:65%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;word-break:break-word;background:#f4f4f5;color:#222222}
-  .msg-main{display:flex;flex-direction:column;gap:4px;max-width:65%;min-width:0}
+  .msg-main{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:65%;max-width:65%;min-width:0} /* 固定列宽：思考链展开不带动气泡 */
   .msg.me .msg-main{align-items:flex-end}
-  .msg-main .bubble{max-width:100%}
-  .think{max-width:100%}
+  .msg-main .bubble{width:fit-content;max-width:100%} /* 气泡按自身内容宽，与思考链分开渲染 */
+  .think{width:100%;max-width:100%}
   .think-toggle{display:inline-flex;align-items:center;gap:5px;border:0;background:#f3f3f4;color:#8f8f8f;font:inherit;font-size:11.5px;line-height:1;padding:6px 10px;border-radius:999px;cursor:pointer}
   .think-toggle svg{width:9px;height:9px;transition:transform .18s ease}
   .think.open .think-toggle svg{transform:rotate(90deg)}
@@ -2104,7 +2104,7 @@
       else g=inner.lastElementChild;
       var row=document.createElement('div');row.className='msg '+(m.me?'me':'him');
       var first=!prev||prev.me!==m.me||i===newFrom,last=!next||next.me!==m.me||i+1===newFrom;
-      row.innerHTML='<span class="ava-wrap"><span class="ava'+(last?'':' ghost')+'">'+(last?'<img src="'+(m.me?AVA_ME:AVA_HIM)+'" alt="">':'')+'</span>'+(last&&m.time?'<span class="msg-time">'+m.time+'</span>':'')+'</span><div class="msg-main">'+(m.thinking?'<div class="think"><button type="button" class="think-toggle" aria-expanded="false">思考链<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5 7 5l-3.5 3.5"/></svg></button><div class="think-body"></div></div>':'')+'<div class="bubble"></div></div>';
+      row.innerHTML='<span class="ava-wrap"><span class="ava'+(last?'':' ghost')+'">'+(last?'<img src="'+(m.me?AVA_ME:AVA_HIM)+'" alt="">':'')+'</span>'+(last&&m.time?'<span class="msg-time">'+m.time+'</span>':'')+'</span><div class="msg-main">'+(m.thinking?'<div class="think"><button type="button" class="think-toggle" aria-expanded="false">Thinking…<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5 7 5l-3.5 3.5"/></svg></button><div class="think-body"></div></div>':'')+'<div class="bubble"></div></div>';
       row.querySelector('.bubble').textContent=m.text;
       if(m.thinking)row.querySelector('.think-body').textContent=m.thinking;
       g.appendChild(row);
