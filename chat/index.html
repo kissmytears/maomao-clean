@@ -141,21 +141,17 @@
   .pc-status i{flex:none;width:6px;height:6px;border-radius:50%;background:#000000}
   .pc-tags{display:flex;flex-wrap:wrap;gap:4px}
   .pc-tags span{padding:1px 6px;border-radius:999px;background:#f2f2f2;color:#8e8e8e;font-size:9.5px;line-height:1.4;white-space:nowrap}
-  /* Chats 标题下右侧一行：名字/online、个人头像、新版圆形搜索（点开向左展开） */
-  .chat-presence-row{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-height:54px;padding:6px 20px 10px}
-  .chat-presence-txt{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;line-height:1.35;white-space:nowrap;cursor:pointer}
-  .chat-presence-name{font-size:15px;font-weight:650;color:#111111}
-  .chat-presence-online{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11.5px;color:#8e8e8e}
-  .chat-presence-online i{width:6px;height:6px;border-radius:50%;background:#34c759;flex:none}
-  .chat-presence-ava{width:40px;height:40px;flex:none;border:1px solid #eeeeee;box-shadow:0 3px 10px rgba(0,0,0,.06);cursor:pointer}
-  .chat-search-new{height:40px;flex:none;display:flex;align-items:center;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);border:.5px solid rgba(0,0,0,.12);border-top:1px solid rgba(0,0,0,.2);border-radius:999px;color:#111111;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.06),inset 0 1px 1px rgba(255,255,255,.9);transition:background .25s ease,box-shadow .25s ease}
-  .chat-search-new.open{background:#ffffff;box-shadow:0 4px 14px rgba(0,0,0,.07)}
-  .chat-search-new input{width:0;opacity:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#111111;min-width:0;padding:0;transition:width .38s cubic-bezier(.34,1.3,.64,1),opacity .22s ease,padding .38s cubic-bezier(.34,1.3,.64,1)}
-  .chat-search-new.open input{width:126px;opacity:1;padding-left:14px}
-  .chat-search-new input::placeholder{color:#8e8e8e}
-  .chat-search-btn{width:40px;height:40px;flex:none;border:0;background:none;color:#111111;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-  .chat-search-btn svg{width:18px;height:18px}
-  .chat-search-btn:active{opacity:.55}
+  /* 搜索横条 + 下面一条窗口分组 Main / Branch / Archive */
+  .chat-search-bar{margin:8px 20px 10px;height:44px;display:flex;align-items:center;gap:10px;padding:0 16px;background:#f6f5f8;border:1px solid #f0f0f0;border-radius:999px;color:#8e8e8e;box-sizing:border-box}
+  .chat-search-bar svg{width:18px;height:18px;flex:none}
+  .chat-search-bar input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#111111;padding:0}
+  .chat-search-bar input::placeholder{color:#a9a9a9}
+  .chat-groups{margin:0 20px 8px;display:flex;padding:4px;background:#f6f5f8;border:1px solid #f0f0f0;border-radius:999px;box-sizing:border-box}
+  .chat-groups button{flex:1;height:34px;border:0;border-radius:999px;background:none;font:inherit;font-size:13.5px;font-weight:600;color:#8e8e8e;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:0;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+  .chat-groups button .cnt{font-size:11.5px;font-weight:500;color:#b5b5b5}
+  .chat-groups button.on{background:#ffffff;color:#111111;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .chat-empty{padding:40px 20px;text-align:center;font-size:13px;color:#b5b5b5}
+  .chat-empty[hidden]{display:none}
   .list-card{padding:6px 19px 0}
   .chat-row{display:flex;align-items:center;gap:13px;padding:14px 0;cursor:pointer;width:100%;border:0;border-bottom:1px solid #f2f2f2;background:none;border-radius:0;font:inherit;text-align:left;color:#161616}
   .chat-row:active{opacity:.55}
@@ -330,21 +326,18 @@
 
     <!-- 第一页 Chat：照 Whatever Chats，只留哥哥一个人 -->
     <section class="page on" id="page-chat">
-      <div class="chat-presence-row">
-        <div class="chat-presence-txt" id="presenceTxt">
-          <div class="chat-presence-name">Me</div>
-          <div class="chat-presence-online"><i></i><span>online</span></div>
-        </div>
-        <span class="ava chat-presence-ava" id="presenceAva"><img src="../avatars/me-avatar.svg" alt="Me"></span>
-        <label class="chat-search-new" id="chatSearchWrap">
-          <input id="chatSearch" type="text" placeholder="Search" autocomplete="off" aria-label="Search">
-          <button class="chat-search-btn" id="chatSearchBtn" type="button" aria-label="搜索" aria-expanded="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-          </button>
-        </label>
+      <label class="chat-search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="chatSearch" type="text" placeholder="Search" autocomplete="off" aria-label="Search">
+      </label>
+      <div class="chat-groups" id="chatGroups" role="tablist" aria-label="窗口分组">
+        <button type="button" class="on" data-group="main" role="tab" aria-selected="true">Main<span class="cnt">1</span></button>
+        <button type="button" data-group="branch" role="tab" aria-selected="false">Branch<span class="cnt">0</span></button>
+        <button type="button" data-group="archive" role="tab" aria-selected="false">Archive<span class="cnt">0</span></button>
       </div>
 
       <div class="list-card" id="chatList"></div>
+      <div class="chat-empty" id="chatEmpty" hidden></div>
     </section>
 
     <!-- 第二页 Contacts：照 Whatever 文件夹页，只留哥哥 -->
@@ -2015,7 +2008,7 @@
   /* Chat 列表占位 */
   /* 咱家只住哥哥一个人，不放多个角色占位 */
   var CHATS = [
-    {name:'He', ava:AVA_HIM, prev:'好看吗，哪里不对跟哥哥说', time:'20:25'}
+    {name:'He', ava:AVA_HIM, prev:'好看吗，哪里不对跟哥哥说', time:'20:25', group:'main'}
   ];
   var toastEl = document.getElementById('toast'), toastTimer = null;
   function toast(msg){
@@ -2027,7 +2020,7 @@
   var chatList = document.getElementById('chatList');
   CHATS.forEach(function(c){
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'chat-row';
+    b.type = 'button'; b.className = 'chat-row'; b.dataset.group = c.group || 'main';
     b.innerHTML = '<span class="ava">' + (c.ava ? '<img src="' + c.ava + '" alt="">' : c.name.charAt(0)) +
       '</span>' +
       '<span class="mid"><span class="name">' + c.name + '</span>' +
@@ -2037,27 +2030,35 @@
     chatList.appendChild(b);
   });
 
-  /* 第一页新版圆形搜索：点开向左展开，再点收起并清空过滤 */
+  /* 搜索横条 + 窗口分组 Main / Branch / Archive 一起过滤列表 */
   var chatSearch = document.getElementById('chatSearch');
-  var chatSearchWrap = document.getElementById('chatSearchWrap');
-  var chatSearchBtn = document.getElementById('chatSearchBtn');
-  chatSearchBtn.addEventListener('click', function(e){
-    e.preventDefault();
-    var open = chatSearchWrap.classList.toggle('open');
-    chatSearchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) {
-      setTimeout(function(){ chatSearch.focus(); }, 80);
-    } else if (chatSearch.value) {
-      chatSearch.value = '';
-      chatSearch.dispatchEvent(new Event('input', {bubbles:true}));
-    }
-  });
-  chatSearch.addEventListener('input', function(){
+  var chatEmpty = document.getElementById('chatEmpty');
+  var chatGroup = 'main';
+  var GROUP_EMPTY = {main:'还没有主线', branch:'还没有支线', archive:'还没有存档'};
+  function filterChats(){
     var q = chatSearch.value.trim().toLowerCase();
+    var shown = 0;
     chatList.querySelectorAll('.chat-row').forEach(function(row){
-      row.style.display = (!q || row.textContent.toLowerCase().indexOf(q) > -1) ? '' : 'none';
+      var ok = row.dataset.group === chatGroup &&
+        (!q || row.textContent.toLowerCase().indexOf(q) > -1);
+      row.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    chatEmpty.hidden = shown > 0;
+    chatEmpty.textContent = q ? '没找到' : (GROUP_EMPTY[chatGroup] || '');
+  }
+  chatSearch.addEventListener('input', filterChats);
+  document.querySelectorAll('#chatGroups button').forEach(function(b){
+    b.addEventListener('click', function(){
+      chatGroup = b.dataset.group;
+      document.querySelectorAll('#chatGroups button').forEach(function(x){
+        x.classList.toggle('on', x === b);
+        x.setAttribute('aria-selected', x === b ? 'true' : 'false');
+      });
+      filterChats();
     });
   });
+  filterChats();
 
   /* Contacts / Moments / Me 交互（结构照 Whatever，只留哥哥） */
   document.getElementById('folderHe').addEventListener('click', function(){ openConv('He'); });
