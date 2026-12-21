@@ -141,10 +141,21 @@
   .pc-status i{flex:none;width:6px;height:6px;border-radius:50%;background:#000000}
   .pc-tags{display:flex;flex-wrap:wrap;gap:4px}
   .pc-tags span{padding:1px 6px;border-radius:999px;background:#f2f2f2;color:#8e8e8e;font-size:9.5px;line-height:1.4;white-space:nowrap}
-  .chat-search{margin:0 28px 8px;height:36px;display:flex;align-items:center;gap:8px;background:#f2f2f2;border-radius:10px;padding:0 10px;color:#8e8e8e}
-  .chat-search svg{width:14px;height:14px;flex:none}
-  .chat-search input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#000000;min-width:0}
-  .chat-search input::placeholder{color:#8e8e8e}
+  /* Chats 标题下右侧一行：名字/online、个人头像、新版圆形搜索（点开向左展开） */
+  .chat-presence-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:48px;padding:2px 20px 6px}
+  .chat-presence-txt{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;line-height:1.2;white-space:nowrap}
+  .chat-presence-name{font-size:15px;font-weight:650;color:#111111}
+  .chat-presence-online{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:11.5px;color:#8e8e8e}
+  .chat-presence-online i{width:6px;height:6px;border-radius:50%;background:#34c759;flex:none}
+  .chat-presence-ava{width:40px;height:40px;flex:none;border:1px solid #eeeeee;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+  .chat-search-new{height:40px;flex:none;display:flex;align-items:center;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);border:.5px solid rgba(0,0,0,.12);border-top:1px solid rgba(0,0,0,.2);border-radius:999px;color:#111111;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.06),inset 0 1px 1px rgba(255,255,255,.9);transition:background .25s ease,box-shadow .25s ease}
+  .chat-search-new.open{background:#ffffff;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+  .chat-search-new input{width:0;opacity:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#111111;min-width:0;padding:0;transition:width .38s cubic-bezier(.34,1.3,.64,1),opacity .22s ease,padding .38s cubic-bezier(.34,1.3,.64,1)}
+  .chat-search-new.open input{width:126px;opacity:1;padding-left:14px}
+  .chat-search-new input::placeholder{color:#8e8e8e}
+  .chat-search-btn{width:40px;height:40px;flex:none;border:0;background:none;color:#111111;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .chat-search-btn svg{width:18px;height:18px}
+  .chat-search-btn:active{opacity:.55}
   .list-card{padding-top:16px}
   .chat-row{display:flex;align-items:center;gap:12px;margin:0 20px 7px;padding:7px 11px;cursor:pointer;width:calc(100% - 40px);border:0;background:#f7f7f7;border-radius:18px;font:inherit;text-align:left}
   .chat-row:active{background:#efefef}
@@ -313,6 +324,19 @@
 
     <!-- 第一页 Chat：照 Whatever Chats，只留哥哥一个人 -->
     <section class="page on" id="page-chat">
+      <div class="chat-presence-row">
+        <div class="chat-presence-txt">
+          <div class="chat-presence-name">Me</div>
+          <div class="chat-presence-online"><i></i><span>online</span></div>
+        </div>
+        <span class="ava chat-presence-ava"><img src="../avatars/me-avatar.svg" alt="Me"></span>
+        <label class="chat-search-new" id="chatSearchWrap">
+          <input id="chatSearch" type="text" placeholder="Search" autocomplete="off" aria-label="Search">
+          <button class="chat-search-btn" id="chatSearchBtn" type="button" aria-label="搜索" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          </button>
+        </label>
+      </div>
 <!-- 戒指动态组件（用户截图代码，白色系换黑色版）试放 Chats 档案区 -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@200;300;400&display=swap');
@@ -413,10 +437,6 @@
 })();
 </script>
 
-            <label class="chat-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="chatSearch" type="text" placeholder="Search" autocomplete="off">
-      </label>
       <div class="list-card" id="chatList"></div>
     </section>
 
@@ -2148,8 +2168,21 @@
     chatList.appendChild(b);
   });
 
-  /* 第一页 Search 过滤（框左右无按钮） */
+  /* 第一页新版圆形搜索：点开向左展开，再点收起并清空过滤 */
   var chatSearch = document.getElementById('chatSearch');
+  var chatSearchWrap = document.getElementById('chatSearchWrap');
+  var chatSearchBtn = document.getElementById('chatSearchBtn');
+  chatSearchBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    var open = chatSearchWrap.classList.toggle('open');
+    chatSearchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      setTimeout(function(){ chatSearch.focus(); }, 80);
+    } else if (chatSearch.value) {
+      chatSearch.value = '';
+      chatSearch.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+  });
   chatSearch.addEventListener('input', function(){
     var q = chatSearch.value.trim().toLowerCase();
     chatList.querySelectorAll('.chat-row').forEach(function(row){
