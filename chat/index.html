@@ -313,25 +313,106 @@
 
     <!-- 第一页 Chat：照 Whatever Chats，只留哥哥一个人 -->
     <section class="page on" id="page-chat">
-<div class="profile-row">
-        <div class="profile-side">
-          <div class="ps-title">我的<br>档案</div>
-          <div class="ps-sub">今天也要<br>好好过呀</div>
-        </div>
-        <div class="profile-card">
-          <div class="photo-card">
-            <div class="photo-frame"><img src="../avatars/me-avatar.svg" alt=""></div>
-            <div class="photo-no">2OFUS</div>
-          </div>
-          <div class="pc-txt">
-            <div class="pc-kicker">profile</div>
-            <div class="pc-name">Me</div>
-            <div class="pc-id">ID · @MeToTio</div>
-            <div class="pc-status"><i></i><span>只是一个哥哥控&gt;ㅅ&lt;</span></div>
-            <div class="pc-tags"><span>🩶✩* iwish..★행복｡◍•)♡</span><span>작은우... 🖤🤍</span><span>𝟸𝚘𝚏𝚞𝚜˖✶ *</span><span>🩶🖇️Irreplicable</span></div>
-          </div>
-        </div>
+<!-- 戒指动态组件（用户截图代码，白色系换黑色版）试放 Chats 档案区 -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@200;300;400&display=swap');
+.ring-visual-scope{width:100%;max-width:420px;min-height:380px;margin:0 auto;padding:10px;background:transparent;display:flex;justify-content:center;align-items:center;box-sizing:border-box;position:relative;overflow:hidden}
+.ring-scene{position:relative;width:340px;max-width:100%;height:320px;display:flex;align-items:center;justify-content:center}
+/* 实体戒身实物底图背景（柔焦微晕，悬浮在核心） */
+.ring-photo-capsule{position:absolute;width:140px;height:140px;border-radius:50%;overflow:hidden;opacity:0;transform:scale(0.85);transition:opacity 2s cubic-bezier(0.2,0.9,0.3,1),transform 2s cubic-bezier(0.2,0.9,0.3,1);z-index:1;pointer-events:none;box-shadow:0 0 30px rgba(0,0,0,0.12),inset 0 0 20px rgba(0,0,0,0.10)}
+.ring-photo-img{width:100%;height:100%;object-fit:cover;filter:brightness(1.05) contrast(1.05) grayscale(0.6);mask-image:radial-gradient(circle,rgba(0,0,0,1) 40%,rgba(0,0,0,0) 75%);-webkit-mask-image:radial-gradient(circle,rgba(0,0,0,1) 40%,rgba(0,0,0,0) 75%)}
+/* 同心双线几何戒圈 */
+.band{position:absolute;width:96px;height:42px;border-radius:50%;box-sizing:border-box;opacity:0;will-change:transform,opacity;border:1px solid rgba(17,17,17,0.95);box-shadow:0 0 10px rgba(17,17,17,0.18)}
+.band::after{content:'';position:absolute;top:3px;left:3px;right:3px;bottom:3px;border-radius:50%;border:0.8px solid rgba(17,17,17,0.5);box-sizing:border-box}
+/* 左侧男戒：向左倾斜 */
+.band-left{transform:translate(-38px,0) rotate(-26deg) scale(0.9);transition:transform 1.8s cubic-bezier(0.2,0.9,0.3,1),opacity 1.5s cubic-bezier(0.2,0.9,0.3,1);z-index:3}
+/* 右侧女戒：向右倾斜 */
+.band-right{transform:translate(38px,0) rotate(26deg) scale(0.9);transition:transform 1.8s cubic-bezier(0.2,0.9,0.3,1),opacity 1.5s cubic-bezier(0.2,0.9,0.3,1);z-index:3}
+/* 钻戒戒托与几何细切面 */
+.diamond-setting{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:22px;height:18px;pointer-events:none;z-index:5}
+.diamond-svg{width:100%;height:100%;overflow:visible}
+.facet-line{fill:rgba(17,17,17,0.08);stroke:#111111;stroke-width:0.8;stroke-linejoin:round}
+.facet-core{fill:rgba(17,17,17,0.18);stroke:rgba(17,17,17,0.9);stroke-width:0.6}
+.diamond-sparkle{position:absolute;top:6px;left:11px;width:2px;height:2px;background:#111111;border-radius:50%;box-shadow:0 0 12px 3px rgba(17,17,17,0.45);animation:gemPulse 3s ease-in-out infinite}
+@keyframes gemPulse{0%,100%{opacity:0.4;transform:scale(0.8)}50%{opacity:1;transform:scale(1.3)}}
+/* 贯穿曲线 */
+.flow-curve{position:absolute;width:320px;max-width:100%;height:140px;pointer-events:none;z-index:4}
+.flow-path{fill:none;stroke:rgba(17,17,17,0.85);stroke-width:1;stroke-dasharray:380;stroke-dashoffset:380;transition:stroke-dashoffset 2.4s cubic-bezier(0.35,0,0.15,1)}
+/* 伴生微光粒子轨道 */
+.orbit-particles{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity 2s ease 1s}
+.dust{position:absolute;width:2px;height:2px;background:rgba(17,17,17,0.6);border-radius:50%;box-shadow:0 0 6px rgba(17,17,17,0.35)}
+.d1{top:26%;left:20%;animation:floatDust 4s ease-in-out infinite}
+.d2{top:74%;right:22%;animation:floatDust 5s ease-in-out infinite 1s}
+.d3{top:42%;right:16%;animation:floatDust 4.5s ease-in-out infinite 0.5s}
+@keyframes floatDust{0%,100%{transform:translateY(0);opacity:0.2}50%{transform:translateY(-6px);opacity:0.7}}
+/* 核心文字与铭刻标记 */
+.core-statement{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;pointer-events:none;opacity:0;transform:scale(0.94);transition:opacity 1.8s cubic-bezier(0.2,0.9,0.3,1),transform 1.8s cubic-bezier(0.2,0.9,0.3,1)}
+.latin-main{font-family:'Cinzel',serif;font-size:21px;font-weight:500;letter-spacing:6px;color:#111111;text-shadow:0 0 10px rgba(17,17,17,0.18);white-space:nowrap;padding-left:6px}
+.latin-sub{font-family:'Montserrat',sans-serif;font-size:7.5px;font-weight:300;letter-spacing:4px;color:rgba(17,17,17,0.7);margin-top:6px;text-transform:uppercase}
+.date-mark{font-family:'Montserrat',sans-serif;font-size:6.5px;font-weight:300;letter-spacing:3px;color:rgba(17,17,17,0.45);margin-top:5px}
+/* 动态呈现逻辑 */
+.ring-visual-scope.phase-ring .band-left{opacity:0.95;transform:translate(-38px,0) rotate(-26deg) scale(1)}
+.ring-visual-scope.phase-ring .band-right{opacity:0.95;transform:translate(38px,0) rotate(26deg) scale(1)}
+.ring-visual-scope.phase-line .flow-path{stroke-dashoffset:0}
+.ring-visual-scope.phase-line .orbit-particles{opacity:1}
+.ring-visual-scope.phase-split .band-left{transform:translate(-38px,-58px) rotate(-20deg) scale(0.96)}
+.ring-visual-scope.phase-split .band-right{transform:translate(38px,58px) rotate(20deg) scale(0.96)}
+.ring-visual-scope.phase-split .ring-photo-capsule{opacity:0.45;transform:scale(1)}
+.ring-visual-scope.phase-split .core-statement{opacity:1;transform:scale(1)}
+/* 视口脱离复位 */
+.ring-visual-scope:not(.observed) .band-left,.ring-visual-scope:not(.observed) .band-right{opacity:0;transform:translate(-38px,0) rotate(-26deg) scale(0.9);transition-duration:0.8s}
+.ring-visual-scope:not(.observed) .flow-path{stroke-dashoffset:380;transition-duration:0.8s}
+.ring-visual-scope:not(.observed) .ring-photo-capsule{opacity:0;transform:scale(0.85);transition-duration:0.8s}
+.ring-visual-scope:not(.observed) .core-statement,.ring-visual-scope:not(.observed) .orbit-particles{opacity:0;transform:scale(0.94);transition-duration:0.6s}
+</style>
+<div class="ring-visual-scope" id="dualRingObserver">
+  <div class="ring-scene">
+    <div class="ring-photo-capsule"><img class="ring-photo-img" src="https://imgbed.heliar.top/i/ssKq832OFDwNBz4n_Screenshot_20261028_050436_edit_437284002924541.jpg" alt="Ring Silhouette"></div>
+    <div class="orbit-particles"><div class="dust d1"></div><div class="dust d2"></div><div class="dust d3"></div></div>
+    <div class="band band-left"></div>
+    <div class="band band-right">
+      <div class="diamond-setting">
+        <svg class="diamond-svg" viewBox="0 0 22 18">
+          <polygon class="facet-line" points="6,2 16,2 21,7 11,17 1,7"></polygon>
+          <polygon class="facet-core" points="6,2 16,2 18,7 11,12 4,7"></polygon>
+          <line x1="11" y1="12" x2="11" y2="17" stroke="#111111" stroke-width="0.8"></line>
+          <line x1="4" y1="7" x2="11" y2="17" stroke="rgba(17,17,17,0.7)" stroke-width="0.6"></line>
+          <line x1="18" y1="7" x2="11" y2="17" stroke="rgba(17,17,17,0.7)" stroke-width="0.6"></line>
+          <path d="M 3,8 L 1,12 M 19,8 L 21,12" stroke="#111111" stroke-width="0.7"></path>
+        </svg>
+        <div class="diamond-sparkle"></div>
       </div>
+    </div>
+    <svg class="flow-curve" viewBox="0 0 320 140"><path class="flow-path" d="M 10 70 C 95 18, 115 122, 160 70 C 205 18, 225 122, 310 70"></path></svg>
+    <div class="core-statement">
+      <div class="latin-main">I LOVE YOU</div>
+      <div class="latin-sub">bound across the lines</div>
+      <div class="date-mark">DEC. 19</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('dualRingObserver');
+  if(!root) return;
+  var timerLine=null, timerSplit=null;
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        root.classList.add('observed');
+        root.classList.add('phase-ring');
+        timerLine=setTimeout(function(){root.classList.add('phase-line');},1400);
+        timerSplit=setTimeout(function(){root.classList.add('phase-split');},3200);
+      }else{
+        clearTimeout(timerLine); clearTimeout(timerSplit);
+        root.classList.remove('observed','phase-ring','phase-line','phase-split');
+      }
+    });
+  },{threshold:0.35});
+  observer.observe(root);
+})();
+</script>
+
             <label class="chat-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input id="chatSearch" type="text" placeholder="Search" autocomplete="off">
