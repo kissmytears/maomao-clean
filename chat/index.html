@@ -390,8 +390,8 @@
         <div class="fig2-headrow">
           <span class="ava fig2-ava"><img src="../avatars/me-avatar.svg" alt="Me"></span>
           <div class="fig2-actions">
-            <button class="fig2-btn send" id="fig2Send" type="button">send</button>
-            <button class="fig2-btn follow" id="fig2Follow" type="button">follow</button>
+            <button class="fig2-btn send" id="fig2Send" type="button">Send</button>
+            <button class="fig2-btn follow" id="fig2Follow" type="button">Follow</button>
           </div>
         </div>
         <div class="fig2-name">Me<svg class="fig2-verified" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#7d9b76"/><path d="m8.2 12.4 2.5 2.5 5.1-5.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -402,7 +402,7 @@
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.3-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.7 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.3"/></svg>你的心里</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>今天也要好好过呀</span>
         </div>
-        <div class="fig2-counts"><span><b>1</b>正在关注</span><span><b>999K</b>关注者</span></div>
+        <div class="fig2-counts"><span><b>1</b>Following</span><span><b>999K</b>Followers</span></div>
         <div class="fig2-filter" id="fig2Filter" role="tablist">
           <button type="button" class="on" data-f="all">All<i>1</i></button>
           <button type="button" data-f="unread">Unread<i>0</i></button>
@@ -411,7 +411,7 @@
         <div class="fig2-sec">PINNED<i>1</i></div>
         <div class="list-card" id="chatList"></div>
         <div class="fig2-sec">MESSAGES<i>0</i></div>
-        <div class="fig2-empty">no more messages</div>
+        <div class="fig2-empty">No more messages</div>
       </div>
     </section>
 
@@ -2108,7 +2108,7 @@
   document.getElementById('fig2Send').addEventListener('click', function(){ openConv('He'); });
   document.getElementById('fig2Follow').addEventListener('click', function(){
     var on = this.textContent === 'follow';
-    this.textContent = on ? 'following' : 'follow';
+    this.textContent = on ? 'Following' : 'Follow';
   });
   document.querySelectorAll('#fig2Filter button').forEach(function(b){
     b.addEventListener('click', function(){
@@ -2201,7 +2201,7 @@
       /* 第一行在 Chats 标题上面：原来 presence 行原样，只是挪位置 */
       topSide.innerHTML =
         '<span class="chat-presence-txt" id="presenceTxt"><span class="chat-presence-name">Me</span>' +
-        '<span class="chat-presence-online"><i></i>online</span></span>' +
+        '<span class="chat-presence-online"><i></i>Online</span></span>' +
         '<span class="ava chat-presence-ava" id="presenceAva"><img src="../avatars/me-avatar.svg" alt="Me"></span>' +
         '<label class="chat-search-new" id="topSearchWrap">' +
         '<input id="chatSearch" type="text" placeholder="Search" autocomplete="off" aria-label="Search">' +
