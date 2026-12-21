@@ -7,7 +7,8 @@
    失败立即解锁，下一次点按再试。 */
 (function () {
   var fsPending = false;
-  function tryFullscreen() {
+  function tryFullscreen(e) {
+    if (e && e.target && e.target.closest && e.target.closest('input,textarea,select')) return;
     if (fsPending) return;
     try {
       if (document.fullscreenElement || document.webkitFullscreenElement) return;
@@ -142,10 +143,15 @@
   .pc-tags{display:flex;flex-wrap:wrap;gap:4px}
   .pc-tags span{padding:1px 6px;border-radius:999px;background:#f2f2f2;color:#8e8e8e;font-size:9.5px;line-height:1.4;white-space:nowrap}
   /* 搜索横条 + 下面一条窗口分组 Main / Branch / Archive */
-  .chat-search-bar{margin:8px 20px 10px;height:44px;display:flex;align-items:center;gap:10px;padding:0 16px;background:#f6f5f8;border:1px solid #f0f0f0;border-radius:999px;color:#8e8e8e;box-sizing:border-box}
-  .chat-search-bar svg{width:18px;height:18px;flex:none}
-  .chat-search-bar input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#111111;padding:0}
+  .chat-search-bar{margin:8px 20px 10px;height:40px;display:flex;align-items:center;gap:8px;padding:0 8px 0 14px;background:#f7f7f8;border:1px solid transparent;border-radius:999px;color:#a9a9a9;box-sizing:border-box;transition:background .2s ease,border-color .2s ease}
+  .chat-search-bar:focus-within{background:#f2f2f4;border-color:#e8e8ea}
+  .chat-search-bar svg{width:16px;height:16px;flex:none}
+  .chat-search-bar input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-size:15px;line-height:1;color:#111111;padding:0 24px 0 0;text-align:center;-webkit-appearance:none;appearance:none}
+  .chat-search-bar input:focus,.chat-search-bar.has-value input{text-align:left;padding-right:0}
   .chat-search-bar input::placeholder{color:#a9a9a9}
+  .chat-search-bar input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .chat-search-clear{flex:none;width:24px;height:24px;border:0;border-radius:50%;background:#e3e3e6;color:#8e8e8e;font:inherit;font-size:14px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+  .chat-search-bar.has-value .chat-search-clear{display:flex}
   .chat-groups{margin:0 20px 8px;display:flex;padding:4px;background:#f6f5f8;border:1px solid #f0f0f0;border-radius:999px;box-sizing:border-box}
   .chat-groups button{flex:1;height:34px;border:0;border-radius:999px;background:none;font:inherit;font-size:13.5px;font-weight:600;color:#8e8e8e;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:0;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
   .chat-groups button.on{background:#ffffff;color:#111111;box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -330,7 +336,8 @@
     <section class="page on" id="page-chat">
       <label class="chat-search-bar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="chatSearch" type="text" placeholder="Search" autocomplete="off" aria-label="Search">
+        <input id="chatSearch" type="search" placeholder="Search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search">
+        <button class="chat-search-clear" id="chatSearchClear" type="button" aria-label="清除搜索">×</button>
       </label>
       <div class="chat-groups" id="chatGroups" role="tablist" aria-label="窗口分组">
         <button type="button" class="on" data-group="main" role="tab" aria-selected="true">Main</button>
@@ -2041,19 +2048,23 @@
   var GROUP_EMPTY = {main:'还没有主线', branch:'还没有支线', archive:'还没有存档'};
   function filterChats(){
     var q = chatSearch.value.trim().toLowerCase();
-    var shown = 0;
+    chatSearch.closest('.chat-search-bar').classList.toggle('has-value', !!chatSearch.value);
+    var shown = 0, shownGroup = chatGroup;
     chatList.querySelectorAll('.chat-row').forEach(function(row){
-      var ok = row.dataset.group === chatGroup &&
-        (!q || row.textContent.toLowerCase().indexOf(q) > -1);
+      var ok = q ? row.textContent.toLowerCase().indexOf(q) > -1
+                 : row.dataset.group === chatGroup;
       row.style.display = ok ? '' : 'none';
-      if (ok) shown++;
+      if (ok) { shown++; shownGroup = row.dataset.group; }
     });
     chatSecLabel.hidden = shown === 0;
-    chatSecLabel.innerHTML = (chatGroup==='main'?'PINNED':chatGroup.toUpperCase()) + '<span class="cnt">' + shown + '</span>';
+    chatSecLabel.innerHTML = (shownGroup==='main'?'PINNED':shownGroup.toUpperCase()) + '<span class="cnt">' + shown + '</span>';
     chatEmpty.hidden = shown > 0;
     chatEmpty.textContent = q ? '没找到' : (GROUP_EMPTY[chatGroup] || '');
   }
   chatSearch.addEventListener('input', filterChats);
+  document.getElementById('chatSearchClear').addEventListener('click', function(e){
+    e.preventDefault(); chatSearch.value = ''; filterChats(); chatSearch.focus();
+  });
   document.querySelectorAll('#chatGroups button').forEach(function(b){
     b.addEventListener('click', function(){
       chatGroup = b.dataset.group;
