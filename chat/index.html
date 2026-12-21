@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WeChat</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   :root{
@@ -404,6 +406,31 @@
   }
   sendBtn.addEventListener('click', send);
   input.addEventListener('keydown', function(e){ if(e.key === 'Enter') send(); });
+})();
+</script>
+<script>
+/* 子页全屏：和桌面一样，浏览器里首次点按任意处进全屏（只试一次） */
+(function () {
+  var tried = false;
+  function tryFullscreen() {
+    if (tried) return;
+    tried = true;
+    document.removeEventListener('click', tryFullscreen, true);
+    document.removeEventListener('touchend', tryFullscreen, true);
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      if (navigator.standalone) return;
+      if (window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches ||
+          matchMedia('(display-mode: standalone)').matches)) return;
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!req) return;
+      var p = req.call(el);
+      if (p && p.catch) p.catch(function () {});
+    } catch (err) {}
+  }
+  document.addEventListener('click', tryFullscreen, true);
+  document.addEventListener('touchend', tryFullscreen, { capture: true, passive: true });
 })();
 </script>
 </body>

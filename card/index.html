@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>名片</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--ink:#111112;--ink2:#5c5e62;--hair:rgba(0,0,0,.07)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -77,4 +79,29 @@ document.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=function(
  OPT[k].forEach(function(o){var btn=document.createElement('button');btn.textContent=o;if(stores[w].data[k]===o)btn.className='on';btn.onclick=function(){stores[w].data[k]=o;save(w);b.textContent=o;close()};grid.appendChild(btn)});
  mask.classList.add('open');sheet.classList.add('open');
 }});
-</script></body></html>
+</script><script>
+/* 子页全屏：和桌面一样，浏览器里首次点按任意处进全屏（只试一次） */
+(function () {
+  var tried = false;
+  function tryFullscreen() {
+    if (tried) return;
+    tried = true;
+    document.removeEventListener('click', tryFullscreen, true);
+    document.removeEventListener('touchend', tryFullscreen, true);
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      if (navigator.standalone) return;
+      if (window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches ||
+          matchMedia('(display-mode: standalone)').matches)) return;
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!req) return;
+      var p = req.call(el);
+      if (p && p.catch) p.catch(function () {});
+    } catch (err) {}
+  }
+  document.addEventListener('click', tryFullscreen, true);
+  document.addEventListener('touchend', tryFullscreen, { capture: true, passive: true });
+})();
+</script>
+</body></html>

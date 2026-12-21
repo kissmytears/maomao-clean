@@ -6,6 +6,8 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>设置</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
     <style>
       /* ===== Muse app 数值（见 ../MUSE-UI-SPEC.md） ===== */
       :root {
@@ -852,5 +854,30 @@
         });
       })();
     </script>
-  </body>
+  <script>
+/* 子页全屏：和桌面一样，浏览器里首次点按任意处进全屏（只试一次） */
+(function () {
+  var tried = false;
+  function tryFullscreen() {
+    if (tried) return;
+    tried = true;
+    document.removeEventListener('click', tryFullscreen, true);
+    document.removeEventListener('touchend', tryFullscreen, true);
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      if (navigator.standalone) return;
+      if (window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches ||
+          matchMedia('(display-mode: standalone)').matches)) return;
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!req) return;
+      var p = req.call(el);
+      if (p && p.catch) p.catch(function () {});
+    } catch (err) {}
+  }
+  document.addEventListener('click', tryFullscreen, true);
+  document.addEventListener('touchend', tryFullscreen, { capture: true, passive: true });
+})();
+</script>
+</body>
 </html>
