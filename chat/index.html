@@ -394,6 +394,7 @@
         <button type="button" class="on" data-group="main" role="tab" aria-selected="true">Main</button>
         <button type="button" data-group="branch" role="tab" aria-selected="false">Branch</button>
         <button type="button" data-group="archive" role="tab" aria-selected="false">Archive</button>
+        <button type="button" data-group="all" role="tab" aria-selected="false">All</button>
       </div>
 
       <div class="chat-sec-label" id="chatSecLabel">PINNED<span class="cnt">1</span></div>
@@ -2162,7 +2163,7 @@
   var chatResults = document.getElementById('chatSearchResults');
   var pageChat = document.getElementById('page-chat');
   var chatGroup = 'main';
-  var GROUP_EMPTY = {main:'还没有主线', branch:'还没有支线', archive:'还没有存档'};
+  var GROUP_EMPTY = {main:'还没有主线', branch:'还没有支线', archive:'还没有存档', all:'还没有窗口'};
   function escHtml(t){ return t.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function searching(){ return pageChat.classList.contains('searching'); }
   function filterChats(){
@@ -2204,7 +2205,7 @@
     chatList.style.display = '';
     var shown = 0;
     chatList.querySelectorAll('.chat-row').forEach(function(row){
-      var ok = row.dataset.group === chatGroup;
+      var ok = chatGroup === 'all' || row.dataset.group === chatGroup;
       row.style.display = ok ? '' : 'none';
       if (ok) shown++;
     });
