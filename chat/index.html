@@ -259,6 +259,80 @@
   .repo-tdesc{font-size:11.5px;color:#a9a9a9;margin-top:3px;line-height:1.4}
   .repo-using{margin-left:auto;flex:none;font-size:11px;font-weight:700;color:#161616;background:#f0eff2;border-radius:999px;padding:4px 9px}
   .repo-arrow{margin-left:auto;flex:none;color:#c4c4c8;font-size:16px}
+  /* 主题仓库页照 Float 资源集市排法重写（白色系）：工具条面包屑/搜索/文件夹网格/论坛列表/详情 */
+  .repo-toolbar{display:flex;align-items:center;gap:8px;margin:-4px 0 10px}
+  .repo-backbtn{flex:none;border:1px solid #eeeeee;background:#f7f7f8;border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;color:#161616;cursor:pointer}
+  .repo-address{flex:1;min-width:0;background:#f7f7f8;border:1px solid #eeeeee;border-radius:10px;padding:6px 10px;font-size:11.5px;color:#8e8e93;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .repo-search{display:flex;gap:8px;margin-bottom:12px}
+  .repo-search input{flex:1;min-width:0;border:1px solid #eeeeee;background:#f7f7f8;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;outline:0;color:#161616}
+  .repo-search button{flex:none;border:0;background:#f2f2f4;border-radius:999px;padding:0 14px;font:inherit;font-size:12.5px;cursor:pointer}
+  .repo-folder{align-items:center;text-align:center;border:1px dotted transparent;background:none;padding:14px 6px 10px}
+  .repo-folder:active{background:#f7f7f8;border-color:#e3e3e7}
+  .rf-icon{display:block;font-size:40px;line-height:1;margin-bottom:4px}
+  .repo-folder .rf-name{font-size:13px;font-weight:600}
+  .repo-folder .rf-desc{display:none}
+  .repo-folder .rf-count{margin-top:2px;font-size:10.5px}
+  .repo-theme{align-items:flex-start;padding:10px 2px;border-bottom:1px solid #f0f0f0}
+  .repo-cover{width:52px;height:52px;border-radius:10px;padding:6px}
+  .repo-tname{font-size:13.5px;text-decoration:underline;text-decoration-color:#e3e3e7;text-underline-offset:3px}
+  .repo-tmeta{font-size:10.5px;color:#b5b5ba;margin-top:3px}
+  .repo-detail-title{font-size:16px;font-weight:700;line-height:1.4;padding-bottom:8px;border-bottom:1px solid #f0f0f0;margin-bottom:10px}
+  .repo-file-strip{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px}
+  .repo-file-tile{flex:none;width:76px;border:1px solid #eeeeee;border-radius:14px;background:#fbfbfc;padding:10px 6px;text-align:center}
+  .repo-file-tile b{display:block;font-size:11px;color:#161616}
+  .repo-file-tile span{display:block;font-size:10px;color:#a9a9a9;margin-top:3px;line-height:1.4}
+  .repo-empty{padding:36px 16px;text-align:center;color:#a9a9a9;font-size:12.5px}
+
+  /* 主题仓库各位置变体（body dataset 切换，哥哥往仓库加主题时在这里加一套） */
+  body[data-online-theme="mist"] .conv{background:#f4f4f6}
+  body[data-online-theme="mist"] .inputbar{background:#f4f4f6}
+  body[data-online-theme="mist"] .composer{background:#e9e9ed}
+  body[data-online-theme="pink"] .conv{background:#fdf6f8}
+  body[data-online-theme="pink"] .inputbar{background:#fdf6f8}
+  body[data-online-theme="pink"] .composer{background:#fbe7ef}
+  body[data-online-theme="pink"] .send-btn{background:#e58bb0}
+  body[data-chat-bg="mist"] .msgs{background:linear-gradient(180deg,#f7f7f9,#ececf0)}
+  body[data-chat-bg="pinkdots"] .msgs{background-color:#fff7fa;background-image:radial-gradient(#f6c9da 1.6px,transparent 1.7px);background-size:22px 22px}
+  body[data-chat-bg="blue"] .msgs{background:linear-gradient(180deg,#f2f7fc,#e2edf7)}
+  body[data-moments-theme="mist"] #page-discover{background:#f4f4f6}
+  body[data-moments-theme="mist"] .mf-cover{background:linear-gradient(135deg,#c9ccd4,#e8e9ed)}
+  body[data-moments-theme="mist"] .mf-card{background:#fbfbfc;box-shadow:none;border:1px solid #ececee}
+  body[data-moments-theme="pink"] #page-discover{background:#fdf6f8}
+  body[data-moments-theme="pink"] .mf-cover{background:linear-gradient(135deg,#f6c9da,#fdeef4)}
+  body[data-moments-theme="pink"] .mf-name{background:rgba(255,240,246,.95)}
+  body[data-contact-theme="white"] #page-contacts{background:#ffffff}
+  body[data-contact-theme="white"] .pages[data-page="contacts"]{background:#ffffff}
+  body[data-contact-theme="white"] .phone:has(.pages[data-page="contacts"]){background:#ffffff}
+  body[data-contact-theme="white"] .topbar.plain[data-page="contacts"] .title{color:#111111}
+  body[data-contact-theme="white"] .topbar.plain[data-page="contacts"] .top-sub{color:#a9a9a9}
+  body[data-contact-theme="white"] .quick{background:#f2f2f4;border-color:#eeeeee;color:#161616}
+  body[data-contact-theme="white"] .folder-tile{background:#f7f7f8;border-color:#eeeeee;color:#161616}
+  body[data-contact-theme="white"] .ft-count{color:#a9a9a9}
+  body[data-contact-theme="white"] .folder-tile.add{border-color:#e3e3e7}
+  body[data-contact-theme="mist"] #page-contacts{background:#ececf0}
+  body[data-contact-theme="mist"] .pages[data-page="contacts"]{background:#ececf0}
+  body[data-contact-theme="mist"] .phone:has(.pages[data-page="contacts"]){background:#ececf0}
+  body[data-contact-theme="mist"] .topbar.plain[data-page="contacts"] .title{color:#161616}
+  body[data-contact-theme="mist"] .topbar.plain[data-page="contacts"] .top-sub{color:#8e8e93}
+  body[data-contact-theme="mist"] .quick{background:rgba(255,255,255,.75);border-color:#e0e0e5;color:#161616}
+  body[data-contact-theme="mist"] .folder-tile{background:#ffffff;border-color:#e6e6ea;color:#161616}
+  body[data-contact-theme="mist"] .ft-count{color:#a9a9a9}
+  body[data-contact-theme="mist"] .folder-tile.add{border-color:#cfcfd6}
+  body[data-me-theme="mist"] #page-me{background:#f4f4f6}
+  body[data-me-theme="mist"] .settings-item{background:#ffffff}
+  body[data-me-theme="pink"] #page-me{background:#fdf6f8}
+  body[data-me-theme="pink"] .settings-item{background:#fffafd}
+  body[data-dock-theme="black"] .tabbar{background:rgba(22,22,24,.92);border-color:rgba(0,0,0,.4)}
+  body[data-dock-theme="black"] .tabbar .tab{color:rgba(255,255,255,.55)}
+  body[data-dock-theme="black"] .tabbar .tab.on{color:#ffffff;background:rgba(255,255,255,.16)}
+  body[data-dock-theme="pink"] .tabbar{background:rgba(253,240,246,.85);border-color:rgba(229,139,176,.35)}
+  body[data-dock-theme="pink"] .tabbar .tab.on{color:#c45b8c;background:rgba(246,201,218,.55)}
+  body[data-status-theme="pill"] .ch-status{display:inline-block;background:#f0eff2;border-radius:999px;padding:2px 9px;color:#55555c}
+  body[data-status-theme="dot"] .ch-status{color:#8e8e93}
+  body[data-status-theme="dot"] .ch-status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7ed491;margin-right:5px;vertical-align:1px}
+  .emoji-panel.kaomoji{grid-template-columns:repeat(4,1fr)}
+  .emoji-panel.kaomoji button{font-size:13px;padding:9px 0;color:#44444a}
+
   .look-hero.pv-card .lh-row{background:#f7f7f8;border:0;border-radius:16px;padding:9px 10px}
   .look-hero.pv-compact .lh-row{padding:5px 2px}
   .look-hero.pv-compact .lh-ava{width:27px;height:27px}
@@ -2414,25 +2488,33 @@
   }
   applyProfile();
   var LIST_SCHEMES={current:'现在这个',card:'卡片',compact:'紧凑'};
-  var PREFS=Object.assign({hidePreview:false,hideTime:false,saveMsgs:true,font:14.5,bubble:'#f4f4f5',meBubble:'#f4f4f5',bubbleBorder:'transparent',listScheme:'current',themeId:''},storeGet('prefs',{}));
+  var PREFS=Object.assign({hidePreview:false,hideTime:false,saveMsgs:true,font:14.5,bubble:'#f4f4f5',meBubble:'#f4f4f5',bubbleBorder:'transparent',listScheme:'current',themeId:'',themeByCat:{},onlineTheme:'white',momentsTheme:'white',contactTheme:'black',meTheme:'white',dockTheme:'white',chatBg:'white',statusTheme:'now',emojiPack:'soft'},storeGet('prefs',{}));
   if(!PREFS.themeId)PREFS.themeId='list-'+(PREFS.listScheme||'current');
   /* 主题仓库数据：一套主题 = 名字 + 说明 + 作用域 + 样式变量。哥哥以后往仓库加主题，只往这里加一条，不用改页面。 */
   var THEME_REPO=[
+    {id:'global',name:'全局主题',desc:'每个位置一起换整套',themes:[
+      {id:'global-white',name:'白蓝色',desc:'照白蓝色全局蓝本调整 · 每处一起换',scope:'global',vars:{listScheme:'current',him:'#f4f4f5',me:'#f4f4f5',border:'transparent',all:{onlineTheme:'white',momentsTheme:'white',contactTheme:'black',meTheme:'white',dockTheme:'white',chatBg:'white',statusTheme:'now'}}},
+      {id:'global-mist',name:'灰度浪漫',desc:'照灰度浪漫/mistlove 蓝本调整 · 每处一起换',scope:'global',vars:{listScheme:'card',him:'#eef0f2',me:'#dde1e6',border:'transparent',all:{onlineTheme:'mist',momentsTheme:'mist',contactTheme:'mist',meTheme:'mist',dockTheme:'black',chatBg:'mist',statusTheme:'pill'}}},
+      {id:'global-pink',name:'粉色韩系',desc:'照粉色韩系全局蓝本调整 · 每处一起换',scope:'global',vars:{listScheme:'compact',him:'#fdf3f6',me:'#fbe0ec',border:'transparent',all:{onlineTheme:'pink',momentsTheme:'pink',contactTheme:'white',meTheme:'pink',dockTheme:'pink',chatBg:'pinkdots',statusTheme:'dot'}}}
+    ]},
     {id:'list',name:'消息列表美化',desc:'Chat 列表的样子',themes:[
       {id:'list-current',name:'现在这个',desc:'纯白 · 细分隔线',scope:'list',vars:{listScheme:'current'}},
-      {id:'list-card',name:'卡片',desc:'浅灰圆角卡片',scope:'list',vars:{listScheme:'card'}},
-      {id:'list-compact',name:'紧凑',desc:'小头像 · 更密',scope:'list',vars:{listScheme:'compact'}}
+      {id:'list-card',name:'仿 Threads 卡片',desc:'照仿 Threads 列表蓝本调整 · 浅灰圆角卡片',scope:'list',vars:{listScheme:'card'}},
+      {id:'list-compact',name:'简约紧凑',desc:'照简约列表蓝本调整 · 小头像更密',scope:'list',vars:{listScheme:'compact'}}
     ]},
     {id:'bubble',name:'气泡美化',desc:'对话气泡颜色',themes:[
-      {id:'bubble-white',name:'纯白',desc:'他纯白描边 · 你浅灰',scope:'bubble',vars:{him:'#ffffff',me:'#f4f4f5',border:'#ececee'}},
-      {id:'bubble-grey',name:'浅灰',desc:'他浅灰 · 你雾灰',scope:'bubble',vars:{him:'#f4f4f5',me:'#e7e7eb',border:'transparent'}},
-      {id:'bubble-pink',name:'浅粉',desc:'他粉白 · 你浅粉',scope:'bubble',vars:{him:'#fdf3f6',me:'#fbe0ec',border:'transparent'}}
+      {id:'bubble-white',name:'毛玻璃气泡',desc:'照毛玻璃气泡蓝本调整 · 他白透描边你浅灰',scope:'bubble',vars:{him:'#ffffff',me:'#f4f4f5',border:'#ececee'}},
+      {id:'bubble-grey',name:'晨雾棉花糖',desc:'照晨雾棉花糖蓝本调整 · 他浅灰你雾灰',scope:'bubble',vars:{him:'#f4f4f5',me:'#e7e7eb',border:'transparent'}},
+      {id:'bubble-pink',name:'粉白云朵',desc:'照粉白云朵蓝本调整 · 他粉白你浅粉',scope:'bubble',vars:{him:'#fdf3f6',me:'#fbe0ec',border:'transparent'}}
     ]},
-    {id:'global',name:'全局主题',desc:'列表和气泡一起换',themes:[
-      {id:'global-white',name:'纯白',desc:'现在这个列表 · 浅灰气泡',scope:'global',vars:{listScheme:'current',him:'#f4f4f5',me:'#f4f4f5',border:'transparent'}},
-      {id:'global-mist',name:'雾灰',desc:'卡片列表 · 雾灰气泡',scope:'global',vars:{listScheme:'card',him:'#eef0f2',me:'#dde1e6',border:'transparent'}},
-      {id:'global-pink',name:'浅粉',desc:'紧凑列表 · 浅粉气泡',scope:'global',vars:{listScheme:'compact',him:'#fdf3f6',me:'#fbe0ec',border:'transparent'}}
-    ]}
+    {id:'online',name:'线上美化',desc:'对话页整页样子',themes:[]},
+    {id:'moments',name:'朋友圈美化',desc:'Moments 页样子',themes:[]},
+    {id:'contact',name:'联系人美化',desc:'Contact 页样子',themes:[]},
+    {id:'me',name:'个人页美化',desc:'Me 页样子',themes:[]},
+    {id:'dock',name:'底栏美化',desc:'聊天室底栏胶囊',themes:[]},
+    {id:'chatbg',name:'聊天背景',desc:'对话页背景',themes:[]},
+    {id:'status',name:'状态栏美化',desc:'对话顶栏状态小字',themes:[]},
+    {id:'emoji',name:'表情包',desc:'点表情键选了插进输入框',themes:[]},
   ];
   function findTheme(id){for(var i=0;i<THEME_REPO.length;i++)for(var j=0;j<THEME_REPO[i].themes.length;j++)if(THEME_REPO[i].themes[j].id===id)return THEME_REPO[i].themes[j];return null;}
   if(!LIST_SCHEMES[PREFS.listScheme])PREFS.listScheme='current';
@@ -2440,6 +2522,14 @@
     document.body.classList.toggle('hide-preview',!!PREFS.hidePreview);
     document.body.classList.toggle('hide-time',!!PREFS.hideTime);
     document.body.dataset.listScheme=PREFS.listScheme;
+    document.body.dataset.onlineTheme=PREFS.onlineTheme||'white';
+    document.body.dataset.momentsTheme=PREFS.momentsTheme||'white';
+    document.body.dataset.contactTheme=PREFS.contactTheme||'black';
+    document.body.dataset.meTheme=PREFS.meTheme||'white';
+    document.body.dataset.dockTheme=PREFS.dockTheme||'white';
+    document.body.dataset.chatBg=PREFS.chatBg||'white';
+    document.body.dataset.statusTheme=PREFS.statusTheme||'now';
+    if(window.__renderEmojiPack)window.__renderEmojiPack();
     document.documentElement.style.setProperty('--bubble-font',PREFS.font+'px');
     document.documentElement.style.setProperty('--him-bubble',PREFS.bubble);
     document.documentElement.style.setProperty('--me-bubble-color',PREFS.meBubble||PREFS.bubble);
@@ -2474,53 +2564,99 @@
         var pv=scheme==='card'?' pv-card':(scheme==='compact'?' pv-compact':'');
         return '<div class="look-hero'+pv+'" style="--him-bubble:'+him+';--me-bubble-color:'+me+'"><div class="lh-title">Chat</div><div class="lh-sub">Say something…</div><div class="lh-search">Search</div><div class="lh-groups"><span class="on">Main</span><span>Branch</span><span>Archive</span><span>All</span></div><div class="lh-label">PINNED 1</div><div class="lh-row"><span class="lh-ava"><img src="../avatars/he-avatar.svg" alt=""></span><span><span class="lh-name">He</span><div class="lh-prev">宝宝，看看这样好看吗</div></span><span class="lh-time">22:38</span></div><div class="lh-chat"><div class="lh-bubble">宝宝，看看这样好看吗</div><div class="lh-bubble me">好看的，哥哥</div></div><div class="lh-dock"><div class="dock"><b>chat</b><span>contact</span><span>moments</span><span>me</span></div><div class="plus">+</div></div></div>';
       }
+      function toolbarHtml(crumb,backId){
+        return '<div class="repo-toolbar"><button class="repo-backbtn" type="button" id="'+backId+'">← 返回</button>'+
+          '<span class="repo-address">地址：主题仓库'+crumb+'</span></div>';
+      }
+      function searchHtml(){
+        return '<div class="repo-search"><input id="repoSearch" type="text" placeholder="搜索主题名称、说明..."><button type="button" id="repoSearchClear" hidden>清除</button></div><div id="repoSearchResults"></div>';
+      }
+      function bindSearch(el){
+        var inp=el.querySelector('#repoSearch'),clr=el.querySelector('#repoSearchClear'),box=el.querySelector('#repoSearchResults');
+        if(!inp)return;
+        inp.oninput=function(){
+          var q=inp.value.trim();clr.hidden=!q;
+          if(!q){box.innerHTML='';return;}
+          var hits=[];
+          THEME_REPO.forEach(function(c){c.themes.forEach(function(t){
+            if((t.name+' '+t.desc+' '+c.name).toLowerCase().indexOf(q.toLowerCase())>=0)hits.push([c,t]);
+          });});
+          box.innerHTML=hits.length?hits.map(function(h){return themeRowHtml(h[0],h[1],true);}).join('')
+            :'<div class="repo-empty">没有匹配「'+q+'」的主题</div>';
+          bindThemeRows(box);
+        };
+        clr.onclick=function(){inp.value='';inp.oninput();inp.focus();};
+      }
+      function themeRowHtml(cat,t,showCat){
+        var using=(PREFS.themeByCat&&PREFS.themeByCat[cat.id]===t.id)||(!PREFS.themeByCat[cat.id]&&PREFS.themeId===t.id);
+        return '<button class="repo-theme" type="button" data-theme="'+t.id+'" data-cat="'+cat.id+'">'+coverHtml(t)+
+          '<span><span class="repo-tname">'+t.name+'</span><div class="repo-tdesc">'+t.desc+'</div>'+
+          '<div class="repo-tmeta">'+(showCat?cat.name+' · ':'')+(using?'使用中':'哥哥备的主题')+'</div></span>'+
+          (using?'<span class="repo-using">使用中</span>':'<span class="repo-arrow">›</span>')+'</button>';
+      }
+      function bindThemeRows(el){
+        el.querySelectorAll('[data-theme]').forEach(function(b){b.onclick=function(){
+          var cat=THEME_REPO.filter(function(c){return c.id===b.dataset.cat;})[0];
+          if(cat)openTheme(cat,b.dataset.theme);
+        };});
+      }
       function openRepo(){
         var cur=findTheme(PREFS.themeId);
         var folders=THEME_REPO.map(function(c){
-          return '<button class="repo-folder" type="button" data-cat="'+c.id+'"><span class="rf-name">'+c.name+'</span><span class="rf-desc">'+c.desc+'</span><span class="rf-count">'+c.themes.length+' 套</span></button>';
+          return '<button class="repo-folder" type="button" data-cat="'+c.id+'"><span class="rf-icon">📁</span><span class="rf-name">'+c.name+'</span><span class="rf-count">'+c.themes.length+' 套</span></button>';
         }).join('');
         openSheet('主题仓库',
+          toolbarHtml('','repoClose')+
           '<div class="repo-sub">现在用的是「'+(cur?cur.name:'现在这个')+'」</div>'+
+          searchHtml()+
           '<div class="repo-folders">'+folders+'</div>'+
           '<label>气泡字号</label><div class="look-row"><input type="range" id="fontRange" min="13" max="17" step="0.5" style="flex:1"><span class="look-val" id="fontVal"></span></div>'+
           '<div class="acts"><button class="act ghost" id="lookReset" type="button">恢复默认</button><button class="act" id="lookDone" type="button">完成</button></div>',
         function(el){
+          el.querySelector('#repoClose').onclick=closeSheet;
+          bindSearch(el);
           el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){openCategory(b.dataset.cat);};});
           var r=el.querySelector('#fontRange'),fv=el.querySelector('#fontVal');r.value=PREFS.font;fv.textContent=PREFS.font+'px';
           r.oninput=function(){PREFS.font=+r.value;fv.textContent=PREFS.font+'px';savePrefs();};
-          el.querySelector('#lookReset').onclick=function(){PREFS.listScheme='current';PREFS.font=14.5;PREFS.bubble='#f4f4f5';PREFS.meBubble='#f4f4f5';PREFS.bubbleBorder='transparent';PREFS.themeId='list-current';savePrefs();openRepo();toast('已恢复默认');};
+          el.querySelector('#lookReset').onclick=function(){PREFS.listScheme='current';PREFS.font=14.5;PREFS.bubble='#f4f4f5';PREFS.meBubble='#f4f4f5';PREFS.bubbleBorder='transparent';PREFS.themeId='list-current';PREFS.themeByCat={};PREFS.onlineTheme='white';PREFS.momentsTheme='white';PREFS.contactTheme='black';PREFS.meTheme='white';PREFS.dockTheme='white';PREFS.chatBg='white';PREFS.statusTheme='now';PREFS.emojiPack='soft';savePrefs();openRepo();toast('已恢复默认');};
           el.querySelector('#lookDone').onclick=closeSheet;
         });
       }
       function openCategory(catId){
         var cat=THEME_REPO.filter(function(c){return c.id===catId;})[0];if(!cat)return openRepo();
-        var rows=cat.themes.map(function(t){
-          var using=PREFS.themeId===t.id;
-          return '<button class="repo-theme" type="button" data-theme="'+t.id+'">'+coverHtml(t)+'<span><span class="repo-tname">'+t.name+'</span><div class="repo-tdesc">'+t.desc+'</div></span>'+(using?'<span class="repo-using">使用中</span>':'<span class="repo-arrow">›</span>')+'</button>';
-        }).join('');
         openSheet(cat.name,
-          '<button class="repo-back" id="repoBack" type="button">‹ 主题仓库</button>'+rows,
+          toolbarHtml('\\'+cat.name,'repoBack')+searchHtml()+
+          (cat.themes.length?cat.themes.map(function(t){return themeRowHtml(cat,t,false);}).join('')
+            :'<div class="repo-empty">📁<br><br>哥哥还没往里放主题<br>做好了就存进这个文件夹</div>'),
         function(el){
           el.querySelector('#repoBack').onclick=openRepo;
-          el.querySelectorAll('[data-theme]').forEach(function(b){b.onclick=function(){openTheme(cat,b.dataset.theme);};});
+          bindSearch(el);bindThemeRows(el);
         });
       }
       function openTheme(cat,themeId){
         var t=cat.themes.filter(function(x){return x.id===themeId;})[0];if(!t)return openCategory(cat.id);
-        var using=PREFS.themeId===t.id;
+        var using=(PREFS.themeByCat&&PREFS.themeByCat[cat.id]===t.id)||(!PREFS.themeByCat[cat.id]&&PREFS.themeId===t.id);
         openSheet(t.name,
-          '<button class="repo-back" id="repoBack" type="button">‹ '+cat.name+'</button>'+
+          toolbarHtml('\\'+cat.name+'\\'+t.name,'repoBack')+
+          '<div class="repo-detail-title">'+t.name+'</div>'+
           heroHtml(t)+
           '<label>'+t.desc+'</label>'+
+          '<div class="repo-file-strip">'+
+            '<div class="repo-file-tile"><b>'+cat.name+'</b><span>贴的位置</span></div>'+
+            '<div class="repo-file-tile"><b>'+(using?'使用中':'未使用')+'</b><span>当前状态</span></div>'+
+            '<div class="repo-file-tile"><b>哥哥备的</b><span>照蓝本调整适配</span></div>'+
+          '</div>'+
           '<div class="acts"><button class="act" id="repoApply" type="button">'+(using?'使用中':'应用这套')+'</button></div>',
         function(el){
           el.querySelector('#repoBack').onclick=function(){openCategory(cat.id);};
           el.querySelector('#repoApply').onclick=function(){
+            if(t.vars.pref)PREFS[t.vars.pref]=t.vars.value;
+            if(t.vars.all)Object.keys(t.vars.all).forEach(function(k){PREFS[k]=t.vars.all[k];});
             if(t.vars.listScheme)PREFS.listScheme=t.vars.listScheme;
-            if(t.vars.him)PREFS.bubble=t.vars.him;
-            if(t.vars.me)PREFS.meBubble=t.vars.me;
+            if(t.vars.him&&(cat.id==='bubble'||cat.id==='global'))PREFS.bubble=t.vars.him;
+            if(t.vars.me&&(cat.id==='bubble'||cat.id==='global'))PREFS.meBubble=t.vars.me;
             if(t.vars.border!==undefined)PREFS.bubbleBorder=t.vars.border;
-            PREFS.themeId=t.id;savePrefs();
+            PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;savePrefs();
             toast('已换上「'+t.name+'」');
             openTheme(cat,t.id);
           };
@@ -2760,10 +2896,21 @@
     msgs.scrollTop = msgs.scrollHeight;
   }
   var emojiPanel=document.getElementById('emojiPanel');
-  ['🥺','😚','🥰','😽','🫶','💗','🌸','🐰','🐱','✨','🥹','😴','🍓','🧸','💌','🌙'].forEach(function(e){
-    var b=document.createElement('button');b.type='button';b.textContent=e;
-    b.onclick=function(){input.value+=e;input.focus();};emojiPanel.appendChild(b);
-  });
+  var EMOJI_PACKS={
+    soft:['🥺','😚','🥰','😽','🫶','💗','🌸','🐰','🐱','✨','🥹','😴','🍓','🧸','💌','🌙'],
+    cat:['(=^･ω･^=)','(ฅ^•ﻌ•^ฅ)','(=｀ω´=)','(ΦωΦ)','(=^‥^=)','(≚ᄌ≚)','(=˘ω˘=)','(ᓀ‸ᓂ)'],
+    rabbit:['(ᐢ..ᐢ)','(ᐢ ᵕ ᐢ)','(ᐢ•ﻌ•ᐢ)','(ᐢ⑅ᐢ)','(ᐢ. .ᐢ)','(ᐢᗜᐢ)','(ᐢ˶ᵔᵕᵔ˶ᐢ)','(ᐢ -ᐢ)']
+  };
+  window.__renderEmojiPack=function(){
+    var pack=EMOJI_PACKS[PREFS.emojiPack]||EMOJI_PACKS.soft;
+    emojiPanel.classList.toggle('kaomoji',PREFS.emojiPack!=='soft');
+    emojiPanel.innerHTML='';
+    pack.forEach(function(e){
+      var b=document.createElement('button');b.type='button';b.textContent=e;
+      b.onclick=function(){input.value+=e;input.focus();};emojiPanel.appendChild(b);
+    });
+  };
+  window.__renderEmojiPack();
   document.querySelectorAll('.composer .ib').forEach(function(btn){
     btn.addEventListener('click',function(){emojiPanel.classList.toggle('on');});
   });
