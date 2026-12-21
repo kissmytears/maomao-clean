@@ -260,8 +260,8 @@
   #page-chat{--chat-wallpaper:url(../avatars/chat-wallpaper.svg);--chat-banner:url(../avatars/chat-banner.svg);position:relative}
   /* 壁纸原图字在中段：按原比例 100% 宽不拉满，下移让雨天字落在列表下半部透出，透明度照图二调淡。
      固定背景层：钉在视口（宽与 .phone 同为 max 430 居中），下滑时不随内容滚、不被页面高度裁切；
-     纵向位置 = 原页面内 175px + 顶栏 157px，保持初始落点不变 */
-  .fig2-wallpaper{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;background:#ffffff;background-image:var(--chat-wallpaper);background-size:100% auto;background-position:center calc(env(safe-area-inset-top,0px) + 332px);background-repeat:no-repeat;opacity:.34;pointer-events:none;z-index:0}
+     纵向位置 = 原页面内 175px + 顶栏 103px，保持相对列表的初始落点不变 */
+  .fig2-wallpaper{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;background:#ffffff;background-image:var(--chat-wallpaper);background-size:100% auto;background-position:center calc(env(safe-area-inset-top,0px) + 278px);background-repeat:no-repeat;opacity:.34;pointer-events:none;z-index:0}
   .fig2{position:relative;z-index:1;padding:2px 24px 30px}
   /* 名片背景原图大字在图下半偏右：放大定位把大字送到头像上方偏右，伪元素单独调透明度 */
   .fig2-banner{position:relative;min-height:96px;margin:0 -24px;padding:6px 24px 0;overflow:hidden}
@@ -300,11 +300,14 @@
   .fig2 .chat-row .rtime{margin-top:4px;font-size:13px;color:#a8a8a8;font-family:inherit;font-style:normal}
   .fig2 .chat-row .prev{margin-top:5px;font-size:14px;color:#555555}
   .fig2-empty{padding:14px 2px 4px;font-size:13px;color:#b5b5b5;font-family:Georgia,serif;font-style:italic}
-  /* Chats 第一行在标题上面：原来 presence 行原样（名字/online、头像、搜索胶囊），只是挪到标题上方 */
-  .topbar.plain[data-page="chat"]{height:calc(157px + env(safe-area-inset-top,0px))}
-  .topbar.plain[data-page="chat"] .title{top:calc(env(safe-area-inset-top,0px) + 78px)}
-  .topbar.plain[data-page="chat"] .top-sub{top:calc(env(safe-area-inset-top,0px) + 131.4px)}
-  .topbar.plain[data-page="chat"] .side{right:20px;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 6px);padding-right:0;gap:14px;align-items:center}
+  /* Chats 在线头像+搜索置顶固定：presence 行原样（名字/online、头像、搜索胶囊）
+     用 fixed 钉在视口右上，下滑不随内容滚走；不再在顶栏里占一整行，
+     Chats 标题回到四页同高（top 24，不再被压到 78 靠下） */
+  .topbar.plain[data-page="chat"]{height:calc(103px + env(safe-area-inset-top,0px))}
+  .topbar.plain[data-page="chat"] .title{top:calc(env(safe-area-inset-top,0px) + 24px)}
+  .topbar.plain[data-page="chat"] .top-sub{top:calc(env(safe-area-inset-top,0px) + 77.4px)}
+  .topbar.plain[data-page="chat"] .side{position:fixed;right:max(20px,calc((100% - 430px)/2 + 20px));bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px);padding-right:0;gap:14px;align-items:center;z-index:30}
+  .topbar.plain[data-page="chat"] .chat-presence-txt{text-shadow:0 1px 8px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
   /* 对话页：照 Whatever 聊天室的样子自己写（学结构，不搬代码素材） */
   .conv{display:none;flex-direction:column;flex:1;min-height:0;background:#fdfdfd}
   .conv.on{display:flex}
