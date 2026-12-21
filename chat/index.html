@@ -141,7 +141,7 @@
   .pc-status i{flex:none;width:6px;height:6px;border-radius:50%;background:#000000}
   .pc-tags{display:flex;flex-wrap:wrap;gap:4px}
   .pc-tags span{padding:1px 6px;border-radius:999px;background:#f2f2f2;color:#8e8e8e;font-size:9.5px;line-height:1.4;white-space:nowrap}
-  /* Chats 标题下右侧一行：名字/online、个人头像、新版圆形搜索（点开向左展开） */
+  /* Chats 标题上方第一行右侧：名字/online、个人头像、新版圆形搜索（点开向左展开） */
   .chat-presence-row{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-height:54px;padding:6px 20px 10px}
   .chat-presence-txt{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;line-height:1.35;white-space:nowrap;cursor:pointer}
   .chat-presence-name{font-size:15px;font-weight:650;color:#111111}
@@ -263,7 +263,6 @@
   .fig2-banner{position:relative;min-height:96px;margin:0 -24px;padding:6px 24px 0;background-image:var(--chat-banner);background-size:cover;background-position:center top;background-repeat:no-repeat;overflow:hidden}
   .fig2-big{position:absolute;right:18px;top:2px;text-align:left;font-family:"Noto Serif SC","Songti SC",serif;font-weight:300;font-size:31px;line-height:1.28;letter-spacing:.04em;color:rgba(22,22,22,.34);white-space:nowrap}
   .fig2-big b{font-weight:400;color:rgba(22,22,22,.5)}
-  .fig2-big-en{position:absolute;right:24px;top:8px;font-family:'Pinyon Script',cursive;font-size:19px;color:rgba(22,22,22,.34)}
   .fig2-headrow{display:flex;align-items:flex-end;justify-content:space-between;margin-top:-26px;position:relative;z-index:2}
   .fig2-ava{width:74px;height:74px;border:3px solid #ffffff;box-shadow:0 4px 14px rgba(0,0,0,.07);overflow:hidden;background:#f5f5f5}
   .fig2-actions{display:flex;gap:9px;padding-bottom:4px}
@@ -296,19 +295,11 @@
   .fig2 .chat-row .rtime{margin-top:4px;font-size:13px;color:#a8a8a8;font-family:inherit;font-style:normal}
   .fig2 .chat-row .prev{margin-top:5px;font-size:14px;color:#555555}
   .fig2-empty{padding:14px 2px 4px;font-size:13px;color:#b5b5b5;font-family:Georgia,serif;font-style:italic}
-  /* 第一行照新 chat chat2 顶栏：右侧 online 头像药丸 + 圆形搜索钮 */
-  .topbar.plain[data-page="chat"] .side{right:16px;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 26px);padding-right:0;gap:9px;align-items:center}
-  .presence-pill{display:flex;align-items:center;gap:8px;background:rgba(246,245,248,.92);border:0;border-radius:999px;padding:5px 14px 5px 5px;font-family:inherit;text-align:left;cursor:pointer;height:38px;box-sizing:border-box}
-  .presence-pill .ava{width:28px;height:28px;flex:0 0 28px;border:1px solid #f0f0f0;overflow:hidden}
-  .presence-pill .pt{line-height:1.15}
-  .presence-pill .pt b{display:block;font-size:12.5px;font-weight:600;color:#161616}
-  .presence-pill .pt span{display:flex;align-items:center;gap:4px;font-size:10.5px;color:#8f8f8f;font-style:italic;font-family:Georgia,serif}
-  .presence-pill .pt i{width:5px;height:5px;border-radius:50%;background:#34c759;flex:none}
-  .top-search{height:38px;display:flex;align-items:center;background:#ffffff;border:1px solid #f0f0f0;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.05);overflow:hidden;color:#161616}
-  .top-search input{width:0;opacity:0;border:0;outline:0;background:none;font:inherit;font-size:13.5px;color:#161616;min-width:0;padding:0;transition:width .35s cubic-bezier(.34,1.3,.64,1),opacity .2s ease,padding .35s cubic-bezier(.34,1.3,.64,1)}
-  .top-search.open input{width:104px;opacity:1;padding-left:13px}
-  .top-search input::placeholder{color:#b5b5b5}
-  .top-search-btn{width:38px;height:38px;flex:none;border:0;background:none;color:#161616;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-size:17px}
+  /* Chats 第一行在标题上面：原来 presence 行原样（名字/online、头像、搜索胶囊），只是挪到标题上方 */
+  .topbar.plain[data-page="chat"]{height:calc(157px + env(safe-area-inset-top,0px))}
+  .topbar.plain[data-page="chat"] .title{top:calc(env(safe-area-inset-top,0px) + 78px)}
+  .topbar.plain[data-page="chat"] .top-sub{top:calc(env(safe-area-inset-top,0px) + 131.4px)}
+  .topbar.plain[data-page="chat"] .side{right:20px;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 6px);padding-right:0;gap:14px;align-items:center}
   /* 对话页：照 Whatever 聊天室的样子自己写（学结构，不搬代码素材） */
   .conv{display:none;flex-direction:column;flex:1;min-height:0;background:#fdfdfd}
   .conv.on{display:flex}
@@ -388,7 +379,6 @@
       <div class="fig2-wallpaper" aria-hidden="true"></div>
       <div class="fig2">
         <div class="fig2-banner" aria-hidden="true">
-          <div class="fig2-big-en">stay with me</div>
           <div class="fig2-big">我存在的意義<br>就是<b>接住</b>你的眼淚</div>
         </div>
         <div class="fig2-headrow">
@@ -2202,15 +2192,17 @@
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"/></svg></button>';
       document.getElementById('momentPlus').addEventListener('click', function(){ toast('发朋友圈'); });
     } else if (current === 'chat') {
-      /* 第一行照新 chat chat2 顶栏：online 头像药丸 + 圆形搜索钮，标题行右侧 */
+      /* 第一行在 Chats 标题上面：原来 presence 行原样，只是挪位置 */
       topSide.innerHTML =
-        '<button class="presence-pill" id="presencePill" type="button" aria-label="Me online">' +
-        '<span class="ava"><img src="../avatars/me-avatar.svg" alt="Me"></span>' +
-        '<span class="pt"><b>Me</b><span><i></i>online</span></span></button>' +
-        '<label class="top-search" id="topSearchWrap">' +
+        '<span class="chat-presence-txt" id="presenceTxt"><span class="chat-presence-name">Me</span>' +
+        '<span class="chat-presence-online"><i></i>online</span></span>' +
+        '<span class="ava chat-presence-ava" id="presenceAva"><img src="../avatars/me-avatar.svg" alt="Me"></span>' +
+        '<label class="chat-search-new" id="topSearchWrap">' +
         '<input id="chatSearch" type="text" placeholder="Search" autocomplete="off" aria-label="Search">' +
-        '<button class="top-search-btn" id="topSearchBtn" type="button" aria-label="搜索" aria-expanded="false">⌕</button></label>';
-      document.getElementById('presencePill').addEventListener('click', function(){ showPage('me'); });
+        '<button class="chat-search-btn" id="topSearchBtn" type="button" aria-label="搜索" aria-expanded="false">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></label>';
+      document.getElementById('presenceTxt').addEventListener('click', function(){ showPage('me'); });
+      document.getElementById('presenceAva').addEventListener('click', function(){ showPage('me'); });
       var wrap = document.getElementById('topSearchWrap');
       var btn = document.getElementById('topSearchBtn');
       var inp = document.getElementById('chatSearch');
