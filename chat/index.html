@@ -78,10 +78,11 @@
      背景从胶囊两侧下方透出；不要伪元素叠层、不要遮罩切割 */
   .tabbar{position:fixed;left:50%;transform:translateX(-50%);width:min(292px,calc(100vw - 96px));height:61px;bottom:calc(9px + env(safe-area-inset-bottom,0px));margin:0 auto;background:#fff;border:1px solid #f2f2f2;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.09);display:flex;align-items:center;padding:7px 8px;z-index:20}
   .tabbar.hide{display:none}
-  .tab{flex:1;border:0;background:none;cursor:pointer;padding:0;height:47px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink2);font:inherit;transition:background .18s ease}
+  .tab{flex:1;border:0;background:none;cursor:pointer;padding:0;height:47px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink2);font-family:Georgia,serif;transition:background .18s ease,flex .18s ease}
   .tab svg{width:20px;height:20px}
-  .tab span{font-size:9px;line-height:1}
-  .tab.on{background:var(--pill);color:var(--ink)}
+  .tab span{display:none}
+  .tab.on span{display:inline;font-size:14.5px;font-style:italic;text-transform:lowercase}
+  .tab.on{background:var(--pill);color:var(--ink);flex:1.7}
   .tab .badge{position:relative}
   .tab .dot{position:absolute;top:-2px;right:-6px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;background:#e35d5d;color:#fff;font-size:9px;line-height:14px;text-align:center;font-weight:600}
   /* 头像占位：灰白渐变圆 + 占位字 */
