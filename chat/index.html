@@ -76,11 +76,11 @@
   /* 底栏：悬浮白色胶囊四格，选中格整块浅灰药丸，黑白灰 */
   /* 底栏只有一层：胶囊本体直接白底圆角投影，悬浮在背景/列表内容上面，
      背景从胶囊两侧下方透出；不要伪元素叠层、不要遮罩切割 */
-  .tabbar{position:fixed;left:32px;right:32px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:366px;margin:0 auto;background:#fff;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.16),0 3px 10px rgba(0,0,0,.08);display:flex;padding:4px;z-index:20}
+  .tabbar{position:fixed;left:20px;right:20px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:400px;margin:0 auto;background:#fff;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.16),0 3px 10px rgba(0,0,0,.08);display:flex;padding:5px;z-index:20}
   .tabbar.hide{display:none}
-  .tab{flex:1;border:0;background:none;cursor:pointer;padding:5px 0 4px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#1a1a1c;font:inherit;transition:background .18s ease}
-  .tab svg{width:20px;height:20px}
-  .tab span{font-size:9.5px;line-height:1}
+  .tab{flex:1;border:0;background:none;cursor:pointer;padding:7px 0 6px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#1a1a1c;font:inherit;transition:background .18s ease}
+  .tab svg{width:23px;height:23px}
+  .tab span{font-size:10.5px;line-height:1}
   .tab.on{background:#e6e6e8;color:#1a1a1c}
   .tab .badge{position:relative}
   .tab .dot{position:absolute;top:-2px;right:-6px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;background:#e35d5d;color:#fff;font-size:9px;line-height:14px;text-align:center;font-weight:600}
