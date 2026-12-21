@@ -183,7 +183,7 @@
   .chat-sec-label{padding:16px 20px 2px;font-size:12px;font-weight:700;letter-spacing:2.5px;color:#b5b5b5;text-transform:uppercase}
   .chat-sec-label .cnt{font-weight:500;letter-spacing:1px;margin-left:6px}
   .chat-sec-label[hidden]{display:none}
-  /* Chat 列表方案：current=现在这个（纯白细分隔线，已存为方案一）；card=浅灰圆角卡片；compact=紧凑小头像 */
+  /* Chat 列表方案：current=stay（纯白细分隔线，消息列表美化第一套）；card=浅灰圆角卡片；compact=紧凑小头像 */
   body[data-list-scheme="card"] .list-card{padding:6px 16px 0}
   body[data-list-scheme="card"] .chat-row{background:#f7f7f8;border-bottom:0;border-radius:20px;padding:13px 14px;margin-bottom:8px}
   body[data-list-scheme="card"] .chat-row .ava{background:#ffffff}
@@ -2390,7 +2390,7 @@
     document.querySelector('.mf-name').textContent=PROFILE.name;
   }
   applyProfile();
-  var LIST_SCHEMES={current:'现在这个',card:'卡片',compact:'紧凑'};
+  var LIST_SCHEMES={current:'stay',card:'卡片',compact:'紧凑'};
   var PREFS=Object.assign({hidePreview:false,hideTime:false,saveMsgs:true,font:14.5,bubble:'#f4f4f5',meBubble:'#f4f4f5',bubbleBorder:'transparent',listScheme:'current',themeId:'',themeByCat:{},onlineTheme:'white',momentsTheme:'white',contactTheme:'black',meTheme:'white',dockTheme:'white',chatBg:'white',statusTheme:'now',emojiPack:'soft'},storeGet('prefs',{}));
   if(!PREFS.themeId)PREFS.themeId='list-'+(PREFS.listScheme||'current');
   if(!LIST_SCHEMES[PREFS.listScheme])PREFS.listScheme='current';
