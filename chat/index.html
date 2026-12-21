@@ -60,7 +60,12 @@
   .topbar.plain{height:calc(56px + env(safe-area-inset-top,0px));background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;box-shadow:none}
   .topbar.plain .back{display:none}
   .topbar.plain .title{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;left:18px;right:auto;top:calc(env(safe-area-inset-top,0px) + 13px);text-align:left;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
-  .topbar.plain .side{padding-right:13px}
+  .topbar.plain .side{padding-right:18px}
+  /* 第一页右上角头像栏：名字在左、圆形头像在右，白圈边（照参考图量：头像约40px、名字约15px粗黑体、右边距约18px） */
+  .me-bar{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:0;color:var(--ink)}
+  .me-bar .me-name{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .me-bar .me-ava{width:40px;height:40px;border-radius:50%;border:3px solid #ffffff;box-shadow:0 2px 10px rgba(0,0,0,.10),0 0 0 1px #eeeeee;overflow:hidden;flex:none;background:#f5f5f5}
+  .me-bar .me-ava img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
   .topbar .title{position:absolute;left:0;right:0;text-align:center;font-size:15.5px;font-weight:600;letter-spacing:.01em;pointer-events:none}
   .topbar .side{margin-left:auto;display:flex;align-items:center;gap:4px;padding-right:12px;position:relative;z-index:1}
   .topbar .back{margin-right:auto;display:flex;align-items:center;gap:2px;padding-left:12px;background:none;border:0;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;position:relative;z-index:1}
@@ -173,8 +178,9 @@
     </button>
     <div class="title" id="topTitle">Chat</div>
     <div class="side" id="topSide">
-      <button class="icon-btn" type="button" aria-label="添加">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      <button class="me-bar" type="button" aria-label="Me">
+        <span class="me-name">Me</span>
+        <span class="me-ava"><img src="../avatars/1797773251658.png" alt=""></span>
       </button>
     </div>
   </header>
@@ -439,8 +445,22 @@
     tabbar.appendChild(b);
   });
 
+  function renderTopSide(){
+    if (convOpen) {
+      topSide.innerHTML = '<button class="icon-btn" type="button" aria-label="更多">' +
+        '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>';
+    } else if (current === 'chat') {
+      topSide.innerHTML = '<button class="me-bar" type="button" aria-label="Me">' +
+        '<span class="me-name">Me</span>' +
+        '<span class="me-ava"><img src="../avatars/1797773251658.png" alt=""></span></button>';
+    } else {
+      topSide.innerHTML = '<button class="icon-btn" type="button" aria-label="添加">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>';
+    }
+  }
   function showPage(key){
     current = key;
+    renderTopSide();
     TABS.forEach(function(t){
       document.getElementById('page-' + t.key).classList.toggle('on', t.key === key);
       if(t.key === key) topTitle.textContent = t.title;
@@ -463,8 +483,7 @@
     tabbar.classList.add('hide');
     backBtn.style.visibility = 'visible';
     topTitle.textContent = name;
-    topSide.innerHTML = '<button class="icon-btn" type="button" aria-label="更多">' +
-      '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>';
+    renderTopSide();
     var msgs = document.getElementById('msgs');
     msgs.scrollTop = msgs.scrollHeight;
   }
@@ -477,13 +496,13 @@
     pages.style.display = '';
     tabbar.classList.remove('hide');
     backBtn.style.visibility = 'hidden';
-    topSide.innerHTML = '<button class="icon-btn" type="button" aria-label="添加">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>';
+    renderTopSide();
     showPage(convFrom);
   }
   backBtn.addEventListener('click', function(){ closeConv(false); });
   topSide.addEventListener('click', function(){
     if (convOpen) toast('聊天信息');
+    else if (current === 'chat') showPage('me');
     else showPage('contacts');
   });
   window.addEventListener('popstate', function(e){
