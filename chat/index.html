@@ -148,7 +148,6 @@
   .chat-search-bar input::placeholder{color:#a9a9a9}
   .chat-groups{margin:0 20px 8px;display:flex;padding:4px;background:#f6f5f8;border:1px solid #f0f0f0;border-radius:999px;box-sizing:border-box}
   .chat-groups button{flex:1;height:34px;border:0;border-radius:999px;background:none;font:inherit;font-size:13.5px;font-weight:600;color:#8e8e8e;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:0;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
-  .chat-groups button .cnt{font-size:11.5px;font-weight:500;color:#b5b5b5}
   .chat-groups button.on{background:#ffffff;color:#111111;box-shadow:0 1px 4px rgba(0,0,0,.08)}
   .chat-empty{padding:40px 20px;text-align:center;font-size:13px;color:#b5b5b5}
   .chat-empty[hidden]{display:none}
@@ -334,9 +333,9 @@
         <input id="chatSearch" type="text" placeholder="Search" autocomplete="off" aria-label="Search">
       </label>
       <div class="chat-groups" id="chatGroups" role="tablist" aria-label="窗口分组">
-        <button type="button" class="on" data-group="main" role="tab" aria-selected="true">Main<span class="cnt">1</span></button>
-        <button type="button" data-group="branch" role="tab" aria-selected="false">Branch<span class="cnt">0</span></button>
-        <button type="button" data-group="archive" role="tab" aria-selected="false">Archive<span class="cnt">0</span></button>
+        <button type="button" class="on" data-group="main" role="tab" aria-selected="true">Main</button>
+        <button type="button" data-group="branch" role="tab" aria-selected="false">Branch</button>
+        <button type="button" data-group="archive" role="tab" aria-selected="false">Archive</button>
       </div>
 
       <div class="chat-sec-label" id="chatSecLabel">PINNED<span class="cnt">1</span></div>
