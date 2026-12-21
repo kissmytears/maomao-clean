@@ -217,7 +217,7 @@
 (function () {
   var overlay = document.getElementById("appOverlay");
   var frame = document.getElementById("appFrame");
-  var APPS = { "chat/": "chat/?v=20261222repo", "chat2/": "chat2/?v=20261221n", "setting/": "setting/?v=20261221e", "card/": "card/?v=20261221e" };
+  var APPS = { "chat/": "chat/?v=20261222themes", "chat-themes/": "chat/?v=20261222themes&open=themes", "chat2/": "chat2/?v=20261221n", "setting/": "setting/?v=20261221e", "card/": "card/?v=20261221e" };
   function closeApp() {
     if (!overlay.classList.contains("open")) return;
     overlay.classList.remove("open");
@@ -372,6 +372,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       if (name === "名片") { window.__maomaoOpenApp("card/"); return; }
       if (name === "聊天") { window.__maomaoOpenApp("chat/"); return; }
       if (name === "chat") { window.__maomaoOpenApp("chat2/"); return; }
+      if (name === "主题仓库") { window.__maomaoOpenApp("chat-themes/"); return; }
       showSheet(name, icon);
     });
     items.push(b);
@@ -399,6 +400,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     putAt(rain, 0, 1, 0);
     HOME_APPS.forEach(([n, i], k) => putAt(appButton("p0-app-" + n, n, i), 0, 4, k));
     putAt(appButton("p0-app-chat", "chat", "message-circle"), 0, 5, 0);
+    putAt(appButton("p0-app-themes", "主题仓库", "store"), 0, 5, 1);
     APPS.forEach(([n, i], k) => putAt(appButton("p1-app-" + n, n, i), 1, Math.floor(k / 4), k % 4));
     PAGE3_APPS.forEach(([n, i], k) => putAt(appButton("p2-app-" + n, n, i), 2, 2, k));
     DOCK.forEach(([n, i], k) => putDock(appButton("dock-app-" + n, n, i), k));
@@ -461,7 +463,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       const v = L[el.dataset.key];
       if (!Array.isArray(v)) {
         /* 新加的小组件不在旧存档里：留在默认位，不因此清掉宝宝排好的布局 */
-        if (el.dataset.key === "p0-widget-rain" || el.dataset.key === "p0-app-chat") continue;
+        if (el.dataset.key === "p0-widget-rain" || el.dataset.key === "p0-app-chat" || el.dataset.key === "p0-app-themes") continue;
         restore(snap); return;
       }
       if (v[0] === "dock") {
@@ -491,6 +493,15 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         const spot = findSpot(4, 3, rainEl, 0);
         if (spot) putAt(rainEl, spot[0], spot[1], spot[2]);
       }
+    }
+    /* 新加的主题仓库不在旧存档里：默认位被宝宝排的东西占了就挪去第一页最近空位，不挤掉她的布局 */
+    const themesEl = items.find(el => el.dataset.key === "p0-app-themes");
+    if (themesEl && onDesk(themesEl) &&
+        items.some(o => o !== themesEl && overlaps(+themesEl.dataset.p, +themesEl.dataset.r, +themesEl.dataset.c, 1, 1, o))) {
+      let spot = null;
+      for (let c = 0; c < COLS && !spot; c++) if (okSpot(0, 5, c, 1, 1, themesEl)) spot = [0, 5, c];
+      if (!spot) spot = findSpot(1, 1, themesEl, 0);
+      if (spot) putAt(themesEl, spot[0], spot[1], spot[2]);
     }
     /* 校验不重叠，重叠就回默认 */
     for (const el of items) {

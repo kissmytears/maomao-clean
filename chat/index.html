@@ -2637,6 +2637,12 @@
     pages.scrollTop = 0;
   }
 
+  /* 桌面「主题仓库」深链：直达仓库（和 Me 页进的是同一份），关闭后落在 Me 页，系统返回回桌面 */
+  if (new URLSearchParams(location.search).get('open') === 'themes') {
+    showPage('me');
+    handleAct('主题仓库');
+  }
+
   /* 对话页进出：底栏收起，返回回 Chat */
   function openConv(name, fromHistory, windowId){
     if (!convOpen) convFrom = current;
