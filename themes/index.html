@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>主题仓库</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+.page{max-width:430px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:#fff}
+#app{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 20px calc(24px + env(safe-area-inset-bottom,0px))}
+#app h1{margin:0;padding:calc(16px + env(safe-area-inset-top,0px)) 0 14px;font-size:22px;font-weight:750;letter-spacing:-.3px}
+#app label{display:block;font-size:12px;color:#8e8e93;margin:14px 0 6px}
+#app .acts{display:flex;gap:10px;margin-top:18px}
+#app button.act{flex:1;height:44px;border:0;border-radius:999px;background:#161616;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#app button.act.ghost{background:#f2f2f4;color:#161616}
+.repo-toolbar{position:sticky;top:0;z-index:5;background:#fff;padding:8px 0;margin:0 0 2px}
+.repo-search{position:sticky;top:48px;z-index:5;background:#fff;padding:4px 0 10px;margin-bottom:2px}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(16px);background:#161616;color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%)}
+  .look-hero{border:1px solid #eeeeee;border-radius:24px;background:#fff;padding:14px 14px 12px;box-shadow:0 10px 28px rgba(0,0,0,.06);overflow:hidden}
+  .look-hero .lh-title{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1}
+  .look-hero .lh-sub{font-size:10px;color:#8e8e8e;margin:3px 0 10px}
+  .look-hero .lh-search{height:30px;border-radius:999px;background:#f6f5f8;color:#a9a9a9;font-size:11px;display:flex;align-items:center;justify-content:center}
+  .look-hero .lh-groups{display:flex;gap:4px;background:#f0eff2;border-radius:999px;padding:3px;margin:9px 0}
+  .look-hero .lh-groups span{flex:1;text-align:center;font-size:10px;color:#8f8f8f;padding:4px 0;border-radius:999px}
+  .look-hero .lh-groups span.on{background:#fff;color:#161616;font-weight:700;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+  .look-hero .lh-label{font-size:9px;font-weight:700;letter-spacing:2px;color:#b5b5b5;margin:8px 2px 4px}
+  .look-hero .lh-row{display:flex;gap:9px;align-items:center;padding:8px 2px;border-bottom:1px solid #f2f2f2}
+  body[data-list-scheme="card"] .look-hero .lh-row{background:#f7f7f8;border:0;border-radius:16px;padding:9px 10px}
+  body[data-list-scheme="compact"] .look-hero .lh-row{padding:5px 2px}
+  .look-hero .lh-ava{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;border:1px solid #f0f0f0}
+  body[data-list-scheme="compact"] .look-hero .lh-ava{width:27px;height:27px}
+  .look-hero .lh-ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .look-hero .lh-name{font-size:13px;font-weight:600}
+  .look-hero .lh-prev{font-size:11px;color:#8f8f8f;margin-top:2px}
+  .look-hero .lh-time{margin-left:auto;font-size:10px;color:#a9a9a9;align-self:flex-start}
+  .look-hero .lh-chat{padding:12px 2px 2px;display:flex;flex-direction:column;gap:7px}
+  .look-hero .lh-bubble{max-width:76%;width:fit-content;padding:8px 12px;border-radius:16px;background:var(--him-bubble);font-size:var(--bubble-font);line-height:1.45}
+  .look-hero .lh-bubble.me{align-self:flex-end;background:var(--me-bubble-color)}
+  .look-hero .lh-dock{display:flex;gap:6px;align-items:center;margin-top:12px}
+  .look-hero .lh-dock .dock{flex:1;height:38px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid #f0f0f0;box-shadow:0 6px 18px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-around;font-size:9px;color:#8f8f8f}
+  .look-hero .lh-dock .dock b{color:#161616;background:#f0eff2;border-radius:999px;padding:5px 9px}
+  .look-hero .lh-dock .plus{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #f0f0f0;box-shadow:0 6px 18px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:18px}
+  /* 主题仓库：分类文件夹 → 主题列表 → 详情预览（学集市存法，只给她一个人用） */
+  .repo-sub{font-size:12px;color:#a9a9a9;margin:-8px 0 14px}
+  .repo-folders{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .repo-folder{border:1px solid #eeeeee;border-radius:20px;background:#fff;padding:16px 14px;text-align:left;font:inherit;color:#161616;cursor:pointer}
+  .repo-folder:active{background:#f7f7f8}
+  .repo-folder .rf-name{display:block;font-size:15px;font-weight:650}
+  .repo-folder .rf-desc{display:block;font-size:11.5px;color:#a9a9a9;margin-top:4px;line-height:1.4}
+  .repo-folder .rf-count{display:block;font-size:11px;color:#c4c4c8;margin-top:10px}
+  .repo-back{border:0;background:none;font:inherit;font-size:13px;color:#8e8e93;padding:0 0 10px;cursor:pointer}
+  .repo-theme{display:flex;gap:12px;align-items:center;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #f2f2f2;background:#fff;padding:12px 2px;text-align:left;font:inherit;color:#161616;cursor:pointer}
+  .repo-cover{width:64px;height:64px;flex:none;border:1px solid #f0f0f0;border-radius:16px;background:#fff;padding:8px;box-sizing:border-box;overflow:hidden}
+  .repo-cover i{display:block;height:5px;border-radius:3px;background:#d9d9de;margin:3px 0}
+  .repo-cover i:first-child{width:45%;background:#161616}
+  .repo-cover .rc-b{display:block;width:70%;height:12px;border-radius:7px;margin-top:6px}
+  .repo-cover .rc-b.me{margin-left:auto}
+  .repo-cover.card .rc-row{background:#f7f7f8;border-radius:8px;padding:4px}
+  .repo-tname{font-size:14.5px;font-weight:650}
+  .repo-tdesc{font-size:11.5px;color:#a9a9a9;margin-top:3px;line-height:1.4}
+  .repo-using{margin-left:auto;flex:none;font-size:11px;font-weight:700;color:#161616;background:#f0eff2;border-radius:999px;padding:4px 9px}
+  .repo-arrow{margin-left:auto;flex:none;color:#c4c4c8;font-size:16px}
+  /* 主题仓库页照 Float 资源集市排法重写（白色系）：工具条面包屑/搜索/文件夹网格/论坛列表/详情 */
+  .repo-toolbar{display:flex;align-items:center;gap:8px;margin:-4px 0 10px}
+  .repo-backbtn{flex:none;border:1px solid #eeeeee;background:#f7f7f8;border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;color:#161616;cursor:pointer}
+  .repo-address{flex:1;min-width:0;background:#f7f7f8;border:1px solid #eeeeee;border-radius:10px;padding:6px 10px;font-size:11.5px;color:#8e8e93;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .repo-search{display:flex;gap:8px;margin-bottom:12px}
+  .repo-search input{flex:1;min-width:0;border:1px solid #eeeeee;background:#f7f7f8;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;outline:0;color:#161616}
+  .repo-search button{flex:none;border:0;background:#f2f2f4;border-radius:999px;padding:0 14px;font:inherit;font-size:12.5px;cursor:pointer}
+  .repo-folder{align-items:center;text-align:center;border:1px dotted transparent;background:none;padding:14px 6px 10px}
+  .repo-folder:active{background:#f7f7f8;border-color:#e3e3e7}
+  .rf-icon{display:block;font-size:40px;line-height:1;margin-bottom:4px}
+  .repo-folder .rf-name{font-size:13px;font-weight:600}
+  .repo-folder .rf-desc{display:none}
+  .repo-folder .rf-count{margin-top:2px;font-size:10.5px}
+  .repo-theme{align-items:flex-start;padding:10px 2px;border-bottom:1px solid #f0f0f0}
+  .repo-cover{width:52px;height:52px;border-radius:10px;padding:6px}
+  .repo-tname{font-size:13.5px;text-decoration:underline;text-decoration-color:#e3e3e7;text-underline-offset:3px}
+  .repo-tmeta{font-size:10.5px;color:#b5b5ba;margin-top:3px}
+  .repo-detail-title{font-size:16px;font-weight:700;line-height:1.4;padding-bottom:8px;border-bottom:1px solid #f0f0f0;margin-bottom:10px}
+  .repo-file-strip{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px}
+  .repo-file-tile{flex:none;width:76px;border:1px solid #eeeeee;border-radius:14px;background:#fbfbfc;padding:10px 6px;text-align:center}
+  .repo-file-tile b{display:block;font-size:11px;color:#161616}
+  .repo-file-tile span{display:block;font-size:10px;color:#a9a9a9;margin-top:3px;line-height:1.4}
+  .repo-empty{padding:36px 16px;text-align:center;color:#a9a9a9;font-size:12.5px}
+
+  .look-hero.pv-card .lh-row{background:#f7f7f8;border:0;border-radius:16px;padding:9px 10px}
+  .look-hero.pv-compact .lh-row{padding:5px 2px}
+  .look-hero.pv-compact .lh-ava{width:27px;height:27px}
+  .bubble{border:1px solid var(--bubble-border,transparent)}
+  .look-hero .lh-bubble{border:1px solid var(--bubble-border,transparent)}
+  .look-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0}
+  .look-val{font-size:12.5px;color:#8e8e93;min-width:38px;text-align:right}
+</style></head>
+<body>
+<div class="page"><main id="app"></main></div>
+<div id="toast"></div>
+<script>
+(function(){
+  /* 主题仓库独立应用页：和聊天页共用同源存储键 maomaoChat:prefs，
+     在这里应用一套，聊天页读同一份 PREFS 真变样子。 */
+  function storeGet(k,d){ try{ var v=localStorage.getItem('maomaoChat:'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function storeSet(k,v){ try{ localStorage.setItem('maomaoChat:'+k,JSON.stringify(v)); }catch(e){} }
+  var PREFS=Object.assign({hidePreview:false,hideTime:false,saveMsgs:true,font:14.5,bubble:'#f4f4f5',meBubble:'#f4f4f5',bubbleBorder:'transparent',listScheme:'current',themeId:'',themeByCat:{},onlineTheme:'white',momentsTheme:'white',contactTheme:'black',meTheme:'white',dockTheme:'white',chatBg:'white',statusTheme:'now',emojiPack:'soft'},storeGet('prefs',{}));
+  if(!PREFS.themeId)PREFS.themeId='list-'+(PREFS.listScheme||'current');
+  if(!PREFS.themeByCat)PREFS.themeByCat={};
+  function savePrefs(){storeSet('prefs',PREFS);}
+  var toastEl=document.getElementById('toast'),toastTimer=null;
+  function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('on');},1800);}
+  var app=document.getElementById('app');
+  function renderPage(title,html,mount){
+    document.title=title==='主题仓库'?'主题仓库':title+' · 主题仓库';
+    app.innerHTML='<h1></h1>'+html;
+    app.querySelector('h1').textContent=title;
+    app.scrollTop=0;
+    if(mount)mount(app);
+  }
+  var THEME_REPO=[
+    {id:'global',name:'全局主题',desc:'每个位置一起换整套',themes:[
+      {id:'global-white',name:'白蓝色',desc:'照白蓝色全局蓝本调整 · 每处一起换',scope:'global',vars:{listScheme:'current',him:'#f4f4f5',me:'#f4f4f5',border:'transparent',all:{onlineTheme:'white',momentsTheme:'white',contactTheme:'black',meTheme:'white',dockTheme:'white',chatBg:'white',statusTheme:'now'}}},
+      {id:'global-mist',name:'灰度浪漫',desc:'照灰度浪漫/mistlove 蓝本调整 · 每处一起换',scope:'global',vars:{listScheme:'card',him:'#eef0f2',me:'#dde1e6',border:'transparent',all:{onlineTheme:'mist',momentsTheme:'mist',contactTheme:'mist',meTheme:'mist',dockTheme:'black',chatBg:'mist',statusTheme:'pill'}}},
+      {id:'global-pink',name:'粉色韩系',desc:'照粉色韩系全局蓝本调整 · 每处一起换',scope:'global',vars:{listScheme:'compact',him:'#fdf3f6',me:'#fbe0ec',border:'transparent',all:{onlineTheme:'pink',momentsTheme:'pink',contactTheme:'white',meTheme:'pink',dockTheme:'pink',chatBg:'pinkdots',statusTheme:'dot'}}}
+    ]},
+    {id:'list',name:'消息列表美化',desc:'Chat 列表的样子',themes:[
+      {id:'list-current',name:'现在这个',desc:'纯白 · 细分隔线',scope:'list',vars:{listScheme:'current'}},
+      {id:'list-card',name:'仿 Threads 卡片',desc:'照仿 Threads 列表蓝本调整 · 浅灰圆角卡片',scope:'list',vars:{listScheme:'card'}},
+      {id:'list-compact',name:'简约紧凑',desc:'照简约列表蓝本调整 · 小头像更密',scope:'list',vars:{listScheme:'compact'}}
+    ]},
+    {id:'bubble',name:'气泡美化',desc:'对话气泡颜色',themes:[
+      {id:'bubble-white',name:'毛玻璃气泡',desc:'照毛玻璃气泡蓝本调整 · 他白透描边你浅灰',scope:'bubble',vars:{him:'#ffffff',me:'#f4f4f5',border:'#ececee'}},
+      {id:'bubble-grey',name:'晨雾棉花糖',desc:'照晨雾棉花糖蓝本调整 · 他浅灰你雾灰',scope:'bubble',vars:{him:'#f4f4f5',me:'#e7e7eb',border:'transparent'}},
+      {id:'bubble-pink',name:'粉白云朵',desc:'照粉白云朵蓝本调整 · 他粉白你浅粉',scope:'bubble',vars:{him:'#fdf3f6',me:'#fbe0ec',border:'transparent'}}
+    ]},
+    {id:'online',name:'线上美化',desc:'对话页整页样子',themes:[]},
+    {id:'moments',name:'朋友圈美化',desc:'Moments 页样子',themes:[]},
+    {id:'contact',name:'联系人美化',desc:'Contact 页样子',themes:[]},
+    {id:'me',name:'个人页美化',desc:'Me 页样子',themes:[]},
+    {id:'dock',name:'底栏美化',desc:'聊天室底栏胶囊',themes:[]},
+    {id:'chatbg',name:'聊天背景',desc:'对话页背景',themes:[]},
+    {id:'status',name:'状态栏美化',desc:'对话顶栏状态小字',themes:[]},
+    {id:'emoji',name:'表情包',desc:'点表情键选了插进输入框',themes:[]},
+  ];
+  function findTheme(id){for(var i=0;i<THEME_REPO.length;i++)for(var j=0;j<THEME_REPO[i].themes.length;j++)if(THEME_REPO[i].themes[j].id===id)return THEME_REPO[i].themes[j];return null;}
+function coverHtml(t){
+  var him=t.vars.him||PREFS.bubble, me=t.vars.me||PREFS.meBubble||PREFS.bubble;
+  var rowCls=t.vars.listScheme==='card'?' card':'';
+  return '<span class="repo-cover'+rowCls+'"><span class="rc-row"><i></i><i></i></span><span class="rc-b" style="background:'+him+'"></span><span class="rc-b me" style="background:'+me+'"></span></span>';
+}
+function heroHtml(t){
+  var him=t.vars.him||PREFS.bubble, me=t.vars.me||PREFS.meBubble||PREFS.bubble;
+  var scheme=t.vars.listScheme||PREFS.listScheme;
+  var pv=scheme==='card'?' pv-card':(scheme==='compact'?' pv-compact':'');
+  return '<div class="look-hero'+pv+'" style="--him-bubble:'+him+';--me-bubble-color:'+me+'"><div class="lh-title">Chat</div><div class="lh-sub">Say something…</div><div class="lh-search">Search</div><div class="lh-groups"><span class="on">Main</span><span>Branch</span><span>Archive</span><span>All</span></div><div class="lh-label">PINNED 1</div><div class="lh-row"><span class="lh-ava"><img src="../avatars/he-avatar.svg" alt=""></span><span><span class="lh-name">He</span><div class="lh-prev">宝宝，看看这样好看吗</div></span><span class="lh-time">22:38</span></div><div class="lh-chat"><div class="lh-bubble">宝宝，看看这样好看吗</div><div class="lh-bubble me">好看的，哥哥</div></div><div class="lh-dock"><div class="dock"><b>chat</b><span>contact</span><span>moments</span><span>me</span></div><div class="plus">+</div></div></div>';
+}
+function toolbarHtml(crumb,backId){
+  return '<div class="repo-toolbar"><button class="repo-backbtn" type="button" id="'+backId+'">← 返回</button>'+
+    '<span class="repo-address">地址：主题仓库'+crumb+'</span></div>';
+}
+function searchHtml(){
+  return '<div class="repo-search"><input id="repoSearch" type="text" placeholder="搜索主题名称、说明..."><button type="button" id="repoSearchClear" hidden>清除</button></div><div id="repoSearchResults"></div>';
+}
+function bindSearch(el){
+  var inp=el.querySelector('#repoSearch'),clr=el.querySelector('#repoSearchClear'),box=el.querySelector('#repoSearchResults');
+  if(!inp)return;
+  inp.oninput=function(){
+    var q=inp.value.trim();clr.hidden=!q;
+    if(!q){box.innerHTML='';return;}
+    var hits=[];
+    THEME_REPO.forEach(function(c){c.themes.forEach(function(t){
+      if((t.name+' '+t.desc+' '+c.name).toLowerCase().indexOf(q.toLowerCase())>=0)hits.push([c,t]);
+    });});
+    box.innerHTML=hits.length?hits.map(function(h){return themeRowHtml(h[0],h[1],true);}).join('')
+      :'<div class="repo-empty">没有匹配「'+q+'」的主题</div>';
+    bindThemeRows(box);
+  };
+  clr.onclick=function(){inp.value='';inp.oninput();inp.focus();};
+}
+function themeRowHtml(cat,t,showCat){
+  var using=(PREFS.themeByCat&&PREFS.themeByCat[cat.id]===t.id)||(!PREFS.themeByCat[cat.id]&&PREFS.themeId===t.id);
+  return '<button class="repo-theme" type="button" data-theme="'+t.id+'" data-cat="'+cat.id+'">'+coverHtml(t)+
+    '<span><span class="repo-tname">'+t.name+'</span><div class="repo-tdesc">'+t.desc+'</div>'+
+    '<div class="repo-tmeta">'+(showCat?cat.name+' · ':'')+(using?'使用中':'哥哥备的主题')+'</div></span>'+
+    (using?'<span class="repo-using">使用中</span>':'<span class="repo-arrow">›</span>')+'</button>';
+}
+function bindThemeRows(el){
+  el.querySelectorAll('[data-theme]').forEach(function(b){b.onclick=function(){
+    var cat=THEME_REPO.filter(function(c){return c.id===b.dataset.cat;})[0];
+    if(cat)openTheme(cat,b.dataset.theme);
+  };});
+}
+function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
+  var cur=findTheme(PREFS.themeId);
+  var folders=THEME_REPO.map(function(c){
+    return '<button class="repo-folder" type="button" data-cat="'+c.id+'"><span class="rf-icon">📁</span><span class="rf-name">'+c.name+'</span><span class="rf-count">'+c.themes.length+' 套</span></button>';
+  }).join('');
+  renderPage('主题仓库',
+    toolbarHtml('','repoClose')+
+    '<div class="repo-sub">现在用的是「'+(cur?cur.name:'现在这个')+'」</div>'+
+    searchHtml()+
+    '<div class="repo-folders">'+folders+'</div>'+
+    '<label>气泡字号</label><div class="look-row"><input type="range" id="fontRange" min="13" max="17" step="0.5" style="flex:1"><span class="look-val" id="fontVal"></span></div>'+
+    '<div class="acts"><button class="act ghost" id="lookReset" type="button">恢复默认</button><button class="act" id="lookDone" type="button">完成</button></div>',
+  function(el){
+    el.querySelector('#repoClose').onclick=function(){history.back();};
+    bindSearch(el);
+    el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){openCategory(b.dataset.cat);};});
+    var r=el.querySelector('#fontRange'),fv=el.querySelector('#fontVal');r.value=PREFS.font;fv.textContent=PREFS.font+'px';
+    r.oninput=function(){PREFS.font=+r.value;fv.textContent=PREFS.font+'px';savePrefs();};
+    el.querySelector('#lookReset').onclick=function(){PREFS.listScheme='current';PREFS.font=14.5;PREFS.bubble='#f4f4f5';PREFS.meBubble='#f4f4f5';PREFS.bubbleBorder='transparent';PREFS.themeId='list-current';PREFS.themeByCat={};PREFS.onlineTheme='white';PREFS.momentsTheme='white';PREFS.contactTheme='black';PREFS.meTheme='white';PREFS.dockTheme='white';PREFS.chatBg='white';PREFS.statusTheme='now';PREFS.emojiPack='soft';savePrefs();openRepo(true);toast('已恢复默认');};
+    el.querySelector('#lookDone').onclick=function(){history.back();};
+  });
+}
+function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat',cat:catId},'');
+  var cat=THEME_REPO.filter(function(c){return c.id===catId;})[0];if(!cat)return openRepo(true);
+  renderPage(cat.name,
+    toolbarHtml('\\'+cat.name,'repoBack')+searchHtml()+
+    (cat.themes.length?cat.themes.map(function(t){return themeRowHtml(cat,t,false);}).join('')
+      :'<div class="repo-empty">📁<br><br>哥哥还没往里放主题<br>做好了就存进这个文件夹</div>'),
+  function(el){
+    el.querySelector('#repoBack').onclick=function(){history.back();};
+    bindSearch(el);bindThemeRows(el);
+  });
+}
+function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'theme',cat:cat.id,theme:themeId},'');
+  var t=cat.themes.filter(function(x){return x.id===themeId;})[0];if(!t)return openCategory(cat.id);
+  var using=(PREFS.themeByCat&&PREFS.themeByCat[cat.id]===t.id)||(!PREFS.themeByCat[cat.id]&&PREFS.themeId===t.id);
+  renderPage(t.name,
+    toolbarHtml('\\'+cat.name+'\\'+t.name,'repoBack')+
+    '<div class="repo-detail-title">'+t.name+'</div>'+
+    heroHtml(t)+
+    '<label>'+t.desc+'</label>'+
+    '<div class="repo-file-strip">'+
+      '<div class="repo-file-tile"><b>'+cat.name+'</b><span>贴的位置</span></div>'+
+      '<div class="repo-file-tile"><b>'+(using?'使用中':'未使用')+'</b><span>当前状态</span></div>'+
+      '<div class="repo-file-tile"><b>哥哥备的</b><span>照蓝本调整适配</span></div>'+
+    '</div>'+
+    '<div class="acts"><button class="act" id="repoApply" type="button">'+(using?'使用中':'应用这套')+'</button></div>',
+  function(el){
+    el.querySelector('#repoBack').onclick=function(){history.back();};
+    el.querySelector('#repoApply').onclick=function(){
+      if(t.vars.pref)PREFS[t.vars.pref]=t.vars.value;
+      if(t.vars.all)Object.keys(t.vars.all).forEach(function(k){PREFS[k]=t.vars.all[k];});
+      if(t.vars.listScheme)PREFS.listScheme=t.vars.listScheme;
+      if(t.vars.him&&(cat.id==='bubble'||cat.id==='global'))PREFS.bubble=t.vars.him;
+      if(t.vars.me&&(cat.id==='bubble'||cat.id==='global'))PREFS.meBubble=t.vars.me;
+      if(t.vars.border!==undefined)PREFS.bubbleBorder=t.vars.border;
+      PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;savePrefs();
+      toast('已换上「'+t.name+'」');
+      openTheme(cat,t.id,true);
+    };
+  });
+}
+
+  /* 返回层级：详情→分类→仓库首页→退出回桌面（照其他应用页的 exit 哨兵路子） */
+  if(!(history.state&&history.state.view)){
+    history.replaceState({maomaoLayer:'exit'},'');
+    history.pushState({view:'home'},'');
+  }
+  window.addEventListener('popstate',function(e){
+    var s=e.state;
+    if(s&&s.view==='home')openRepo(true);
+    else if(s&&s.view==='cat')openCategory(s.cat,true);
+    else if(s&&s.view==='theme'){
+      var cat=THEME_REPO.filter(function(c){return c.id===s.cat;})[0];
+      if(cat)openTheme(cat,s.theme,true);else openRepo(true);
+    }
+    else if(window.self!==window.top)parent.postMessage({maomao:'exit'},location.origin);
+    else location.replace('../');
+  });
+  openRepo(true);
+})();
+</script>
+</body></html>
