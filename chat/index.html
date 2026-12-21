@@ -316,11 +316,11 @@
 <!-- 戒指动态组件（用户截图代码，白色系换黑色版）试放 Chats 档案区 -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@200;300;400&display=swap');
-.ring-visual-scope{width:100%;max-width:420px;min-height:380px;margin:0 auto;padding:10px;background:transparent;display:flex;justify-content:center;align-items:center;box-sizing:border-box;position:relative;overflow:hidden}
-.ring-scene{position:relative;width:340px;max-width:100%;height:320px;display:flex;align-items:center;justify-content:center}
+.ring-visual-scope{width:100%;max-width:420px;height:300px;margin:0 auto;padding:0 10px;background:transparent;display:flex;justify-content:center;align-items:center;box-sizing:border-box;position:relative;overflow:hidden}
+.ring-scene{position:relative;width:340px;max-width:100%;height:320px;flex:none;display:flex;align-items:center;justify-content:center;transform:scale(0.8);transform-origin:center}
 /* 实体戒身实物底图背景（柔焦微晕，悬浮在核心） */
-.ring-photo-capsule{position:absolute;width:140px;height:140px;border-radius:50%;overflow:hidden;opacity:0;transform:scale(0.85);transition:opacity 2s cubic-bezier(0.2,0.9,0.3,1),transform 2s cubic-bezier(0.2,0.9,0.3,1);z-index:1;pointer-events:none;box-shadow:0 0 30px rgba(0,0,0,0.12),inset 0 0 20px rgba(0,0,0,0.10)}
-.ring-photo-img{width:100%;height:100%;object-fit:cover;filter:brightness(1.05) contrast(1.05) grayscale(0.6);mask-image:radial-gradient(circle,rgba(0,0,0,1) 40%,rgba(0,0,0,0) 75%);-webkit-mask-image:radial-gradient(circle,rgba(0,0,0,1) 40%,rgba(0,0,0,0) 75%)}
+.ring-photo-capsule{position:absolute;width:140px;height:140px;border-radius:50%;overflow:hidden;opacity:0;transform:scale(0.85);transition:opacity 2s cubic-bezier(0.2,0.9,0.3,1),transform 2s cubic-bezier(0.2,0.9,0.3,1);z-index:1;pointer-events:none;box-shadow:0 0 30px rgba(0,0,0,0.04),inset 0 0 20px rgba(0,0,0,0.03)}
+.ring-photo-img{width:100%;height:100%;object-fit:cover;filter:brightness(1.35) contrast(0.75) grayscale(1);mask-image:radial-gradient(circle,rgba(0,0,0,1) 32%,rgba(0,0,0,0) 68%);-webkit-mask-image:radial-gradient(circle,rgba(0,0,0,1) 32%,rgba(0,0,0,0) 68%)}
 /* 同心双线几何戒圈 */
 .band{position:absolute;width:96px;height:42px;border-radius:50%;box-sizing:border-box;opacity:0;will-change:transform,opacity;border:1px solid rgba(17,17,17,0.95);box-shadow:0 0 10px rgba(17,17,17,0.18)}
 .band::after{content:'';position:absolute;top:3px;left:3px;right:3px;bottom:3px;border-radius:50%;border:0.8px solid rgba(17,17,17,0.5);box-sizing:border-box}
@@ -357,7 +357,7 @@
 .ring-visual-scope.phase-line .orbit-particles{opacity:1}
 .ring-visual-scope.phase-split .band-left{transform:translate(-38px,-58px) rotate(-20deg) scale(0.96)}
 .ring-visual-scope.phase-split .band-right{transform:translate(38px,58px) rotate(20deg) scale(0.96)}
-.ring-visual-scope.phase-split .ring-photo-capsule{opacity:0.45;transform:scale(1)}
+.ring-visual-scope.phase-split .ring-photo-capsule{opacity:0.12;transform:scale(1)}
 .ring-visual-scope.phase-split .core-statement{opacity:1;transform:scale(1)}
 /* 视口脱离复位 */
 .ring-visual-scope:not(.observed) .band-left,.ring-visual-scope:not(.observed) .band-right{opacity:0;transform:translate(-38px,0) rotate(-26deg) scale(0.9);transition-duration:0.8s}
