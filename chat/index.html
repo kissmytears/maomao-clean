@@ -257,7 +257,7 @@
   /* Chats 第一页照图二排版：原 Chats 大标题+注释保留在顶栏，
      图二个人主页排版接在标题下面。整页一张壁纸：换图改下面两个变量即可，
      现在纯白占位。--chat-wallpaper 整页壁纸，--chat-banner 头像上方背景图 */
-  #page-chat{--chat-wallpaper:url(../avatars/chat-wallpaper.svg);--chat-banner:none;position:relative}
+  #page-chat{--chat-wallpaper:url(../avatars/chat-wallpaper.svg);--chat-banner:url(../avatars/chat-banner.svg);position:relative}
   .fig2-wallpaper{position:absolute;inset:0;background:#ffffff;background-image:var(--chat-wallpaper);background-size:cover;background-position:center top;background-repeat:no-repeat;pointer-events:none;z-index:0}
   .fig2{position:relative;z-index:1;padding:2px 24px 30px}
   .fig2-banner{position:relative;min-height:96px;margin:0 -24px;padding:6px 24px 0;background-image:var(--chat-banner);background-size:cover;background-position:center top;background-repeat:no-repeat;overflow:hidden}
