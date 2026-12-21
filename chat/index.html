@@ -2056,6 +2056,24 @@
     b.addEventListener('click', function(){ openConv(c.name); });
     chatList.appendChild(b);
   });
+  /* 首页预览永远跟对话最后一条走，发送后同步更新预览和时间 */
+  function syncChatPreview(text, time){
+    if (!CHATS.length) return;
+    CHATS[0].prev = text;
+    CHATS[0].time = time;
+    var row = chatList.querySelector('.chat-row');
+    if (!row) return;
+    row.querySelector('.prev').textContent = text;
+    row.querySelector('.time').textContent = time;
+  }
+  (function(){
+    var msgs = document.querySelectorAll('#msgsInner .msg');
+    var last = msgs[msgs.length - 1];
+    if (!last) return;
+    var bubble = last.querySelector('.bubble');
+    var timeEl = last.querySelector('.msg-time');
+    if (bubble) syncChatPreview(bubble.textContent.trim(), timeEl ? timeEl.textContent.trim() : CHATS[0].time);
+  })();
 
   /* 搜索：能搜对话里发过的信息；搜索时藏分组胶囊，样子和平时不一样 */
   var chatSearch = document.getElementById('chatSearch');
@@ -2096,7 +2114,7 @@
       }
       var html = '<div class="chat-sec-label" style="margin-left:0;margin-right:0">RESULTS<span class="cnt">' + (hits.length + (nameHit?1:0)) + '</span></div>';
       if (nameHit) {
-        html += '<button type="button" class="chat-result" data-open="He"><span class="ava"><img src="' + AVA_HIM + '" alt=""></span><span class="mid"><span class="name">He</span><div class="text">好看吗，哪里不对跟哥哥说</div></span><span class="time">20:25</span></button>';
+        html += '<button type="button" class="chat-result" data-open="He"><span class="ava"><img src="' + AVA_HIM + '" alt=""></span><span class="mid"><span class="name">He</span><div class="text">' + escHtml(CHATS[0].prev) + '</div></span><span class="time">' + escHtml(CHATS[0].time) + '</span></button>';
       }
       hits.forEach(function(h){
         html += '<button type="button" class="chat-result" data-open="He"><span class="ava"><img src="' + (h.me ? AVA_ME : AVA_HIM) + '" alt=""></span><span class="mid"><span class="name">' + (h.me ? 'Me' : 'He') + '</span><div class="text">' + escHtml(h.text) + '</div></span>' + (h.time ? '<span class="time">' + escHtml(h.time) + '</span>' : '') + '</button>';
@@ -2309,6 +2327,7 @@
   function nowTime(){ var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
   function send(){
     var v = input.value.trim(); if(!v) return;
+    var sentTime = nowTime();
     var inner = document.getElementById('msgsInner');
     var groups = inner.querySelectorAll('.msg-group');
     var last = groups[groups.length - 1];
@@ -2318,17 +2337,18 @@
     if (lastMsg && lastMsg.classList.contains('me')) {
       var oldTime = last.querySelector('.msg-time');
       if (oldTime) oldTime.remove();
-      row.innerHTML = '<span class="ava ghost"></span><div class="bubble"></div><span class="msg-time">' + nowTime() + '</span>';
+      row.innerHTML = '<span class="ava ghost"></span><div class="bubble"></div><span class="msg-time">' + sentTime + '</span>';
       row.querySelector('.bubble').textContent = v;
       last.appendChild(row);
     } else {
       var g = document.createElement('div');
       g.className = 'msg-group';
-      row.innerHTML = '<span class="ava"><img src="' + AVA_ME + '" alt=""></span><div class="bubble"></div><span class="msg-time">' + nowTime() + '</span>';
+      row.innerHTML = '<span class="ava"><img src="' + AVA_ME + '" alt=""></span><div class="bubble"></div><span class="msg-time">' + sentTime + '</span>';
       row.querySelector('.bubble').textContent = v;
       g.appendChild(row);
       inner.appendChild(g);
     }
+    syncChatPreview(v, sentTime);
     input.value = '';
     var msgs = document.getElementById('msgs');
     msgs.scrollTop = msgs.scrollHeight;
