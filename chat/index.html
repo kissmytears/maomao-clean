@@ -51,7 +51,7 @@
     --bar:rgba(255,255,255,.92);
   }
   html,body{height:100%}
-  body{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;background:var(--bg);color:var(--ink)}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:#000}
   .phone{max-width:430px;height:100dvh;margin:0 auto;background:var(--bg);position:relative;display:flex;flex-direction:column;overflow:hidden}
   @media(min-width:500px){.phone{box-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 50px rgba(0,0,0,.12)}}
   /* 顶栏：微信式，标题居中 17px 半粗，左右小图标 */
@@ -62,9 +62,12 @@
      标题下 margin-top:4px（原版 chats header-foot），四页同位。 */
   .topbar.plain{height:calc(103px + env(safe-area-inset-top,0px));background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;box-shadow:none}
   .topbar.plain .back{display:none}
-  .topbar.plain .title{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;left:20px;right:auto;top:calc(env(safe-area-inset-top,0px) + 24px);text-align:left;font-size:52px;font-weight:800;letter-spacing:-1.8px;line-height:.95;white-space:nowrap}
+  .topbar.plain .title{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif;left:20px;right:auto;top:calc(env(safe-area-inset-top,0px) + 24px);text-align:left;font-size:52px;font-weight:800;letter-spacing:-1.8px;line-height:.95;white-space:nowrap;color:#000}
   .topbar.plain .side{position:absolute;right:0;bottom:10px;padding-right:20px}
-  .top-sub{position:absolute;left:20px;top:calc(env(safe-area-inset-top,0px) + 77.4px);font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;font-size:13px;line-height:1.2;color:#8e8e8e;pointer-events:none}
+  .top-sub{position:absolute;left:20px;top:calc(env(safe-area-inset-top,0px) + 77.4px);font-size:13px;line-height:1.2;color:#8e8e8e;pointer-events:none}
+  .topbar.plain[data-page="discover"] .top-sub{top:calc(env(safe-area-inset-top,0px) + 75.4px);font-size:12px}
+  .topbar.plain[data-page="me"] .title{left:22px;top:calc(env(safe-area-inset-top,0px) + 20px)}
+  .topbar.plain[data-page="me"] .top-sub{left:22px;top:calc(env(safe-area-inset-top,0px) + 75.4px);font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
   .topbar.conv-mode .top-sub{display:none}
   .topbar .title{position:absolute;left:0;right:0;text-align:center;font-size:15.5px;font-weight:600;letter-spacing:.01em;pointer-events:none}
   .topbar .side{margin-left:auto;display:flex;align-items:center;gap:4px;padding-right:12px;position:relative;z-index:1}
@@ -83,18 +86,16 @@
      背景从胶囊两侧下方透出；不要伪元素叠层、不要遮罩切割 */
   /* 底栏胶囊与加号照 Whatever 玻璃底栏原数值对齐：同高56、加号直径56、
      间距10、左右16，同白色 rgba(255,255,255,.72)+模糊、同边框同投影，底线齐 */
-  .tabwrap{position:fixed;left:16px;right:16px;max-width:398px;margin:0 auto;bottom:calc(9px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;z-index:20}
+  .tabwrap{position:fixed;left:16px;right:16px;max-width:398px;margin:0 auto;bottom:calc(22px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;z-index:20}
   .tabwrap.hide{display:none}
-  .tabbar{flex:1;min-width:0;height:56px;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);border:.5px solid rgba(0,0,0,.12);border-top:1px solid rgba(0,0,0,.2);border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.06),inset 0 1px 1px rgba(255,255,255,.9);display:flex;align-items:center;padding:0 10px}
+  .tabbar{flex:1;min-width:0;height:56px;justify-content:space-around;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);border:.5px solid rgba(0,0,0,.12);border-top:1px solid rgba(0,0,0,.2);border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.06),inset 0 1px 1px rgba(255,255,255,.9);display:flex;align-items:center;padding:0 10px}
   .tab-plus{flex:none;width:56px;height:56px;border:.5px solid rgba(0,0,0,.12);border-top:1px solid rgba(0,0,0,.2);border-radius:50%;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);color:#111111;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.06),inset 0 1px 1px rgba(255,255,255,.9);padding:0}
   .tab-plus svg{width:20px;height:20px}
   .tab-plus:active{opacity:.75}
-  .tab{flex:1;border:0;background:none;cursor:pointer;padding:0;height:42px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink2);font-family:Georgia,serif;transition:background .18s ease,flex .18s ease}
+  .tab{flex:none;width:42px;height:42px;border:0;background:transparent;cursor:pointer;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#111111;transition:background .2s ease,transform .15s ease}
+  .tab:active{transform:scale(.9);background:rgba(0,0,0,.06)}
   .tab svg{width:18px;height:18px}
-  .tab .lbl{display:none}
-  .tab.on .lbl{display:inline;font-size:14.5px;font-style:italic;text-transform:lowercase}
-  .tab.on{background:rgba(0,0,0,.06);color:var(--ink);flex:1.7}
-  .tab .badge{position:relative}
+  .tab.on{background:rgba(0,0,0,.06);color:#111111}
   /* 头像占位：灰白渐变圆 + 占位字 */
   .ava{flex:none;border-radius:50%;background:#f5f5f5;color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:600;position:relative}
   .ava.sq{border-radius:50%}
@@ -115,35 +116,35 @@
   /* 第一页照 Whatever Chats：副标灰小字、浅灰圆角 Search 框（左右无按钮）、
      列表行浅灰圆角20整列卡；不要账号选择/侧边栏/返回钮/档案账号胶囊 */
   /* 上半部分照参考图：左竖排标题+灰小字，右个人档案卡 */
-  .profile-row{margin:26px 22px 0;display:flex;gap:14px;align-items:stretch;font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif}
-  .profile-side{flex:none;width:62px;padding-top:8px}
-  .ps-title{font-size:20px;font-weight:700;line-height:1.4;color:#161616}
-  .ps-sub{margin-top:10px;font-size:14px;line-height:1.65;color:#9a9a9a}
-  .profile-card{flex:1;min-width:0;display:flex;gap:14px;align-items:center;border:1px solid #e8e8e8;border-radius:22px;padding:14px 16px 14px 12px;background:#ffffff;box-shadow:0 10px 28px rgba(0,0,0,.04)}
-  .photo-card{flex:none;width:86px;padding:10px 8px 9px;background:#ffffff;box-shadow:0 6px 18px rgba(0,0,0,.07);transform:rotate(-2deg);text-align:center}
-  .photo-frame{border:1px dashed #c9c9c9;padding:7px 5px}
-  .photo-frame img{width:100%;height:58px;object-fit:cover;display:block;filter:grayscale(1);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C6 16.5 2.5 13 2.5 9.3A4.9 4.9 0 0 1 12 6a4.9 4.9 0 0 1 9.5 3.3C21.5 13 18 16.5 12 21Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C6 16.5 2.5 13 2.5 9.3A4.9 4.9 0 0 1 12 6a4.9 4.4 0 0 1 9.5 3.3C21.5 13 18 16.5 12 21Z'/%3E%3C/svg%3E");-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
-  .photo-no{margin-top:8px;font-size:11px;letter-spacing:.14em;color:#8f8f8f}
-  .pc-txt{flex:1;min-width:0}
-  .pc-kicker{font-size:11px;letter-spacing:.18em;color:#b5b5b5;text-transform:uppercase}
-  .pc-name{margin-top:5px;font-size:21px;font-weight:700;color:#161616;line-height:1.2}
-  .pc-id{margin-top:4px;font-size:13.5px;color:#9a9a9a}
-  .pc-status{margin-top:8px;font-size:14.5px;color:#161616;display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pc-status i{flex:none;width:7px;height:7px;border-radius:50%;background:#161616}
-  .pc-tags{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px}
-  .pc-tags span{padding:3px 8px;border-radius:999px;background:#f0eff2;color:#8f8f8f;font-size:10.5px;line-height:1.4;white-space:nowrap}
-  .chat-search{margin:18px 22px 12px;height:48px;display:flex;align-items:center;gap:9px;background:#f3f3f4;border-radius:16px;padding:0 16px;color:var(--ink2)}
-  .chat-search svg{width:17px;height:17px;flex:none}
-  .chat-search input{flex:1;border:0;outline:0;background:none;font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;font-size:15px;color:var(--ink);min-width:0}
-  .chat-search input::placeholder{color:#a9a9a9}
-  .list-card{margin:0 22px 18px}
-  .chat-row{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;width:100%;border:0;background:#f3f3f4;border-radius:20px;font:inherit;text-align:left}
-  .chat-row:active{background:#ececee}
-  .chat-row .ava{width:52px;height:52px;font-size:18px;border:1px solid #ececec;background:#ffffff}
+  .profile-row{padding:4px 28px 14px;display:flex;gap:14px;align-items:flex-start}
+  .profile-side{flex:0 0 61px;width:61px;padding:2px 6px 0;box-sizing:border-box}
+  .ps-title{font-size:15px;font-weight:700;letter-spacing:-.3px;line-height:1.35;color:#000000}
+  .ps-sub{margin-top:3px;font-size:11.5px;line-height:1.45;color:#8e8e8e}
+  .profile-card{flex:0 0 auto;width:229px;max-width:calc(100% - 75px);display:flex;gap:12px;align-items:center;border:1px solid #e4e4e4;border-radius:16px;padding:10px;background:#ffffff}
+  .photo-card{flex:none;width:78px;padding:6px 6px 18px;background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,.06);transform:rotate(-3deg);text-align:center}
+  .photo-frame{border:1px dashed #c9c9c9;padding:4px}
+  .photo-frame img{width:100%;height:58px;aspect-ratio:1;object-fit:cover;display:block;filter:grayscale(1);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C6 16.5 2.5 13 2.5 9.3A4.9 4.9 0 0 1 12 6a4.9 4.9 0 0 1 9.5 3.3C21.5 13 18 16.5 12 21Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C6 16.5 2.5 13 2.5 9.3A4.9 4.9 0 0 1 12 6a4.9 4.4 0 0 1 9.5 3.3C21.5 13 18 16.5 12 21Z'/%3E%3C/svg%3E");-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+  .photo-no{margin-top:6px;font-size:8px;letter-spacing:1px;color:#555555;font-family:"SF Mono",Menlo,monospace}
+  .pc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .pc-kicker{font-size:8px;letter-spacing:1.5px;color:#a3a3a3;text-transform:uppercase}
+  .pc-name{font-size:13.5px;font-weight:700;color:#000000;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pc-id{font-size:10px;color:#8e8e8e;font-family:"SF Mono",Menlo,monospace}
+  .pc-status{font-size:10.5px;color:#000000;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pc-status i{flex:none;width:6px;height:6px;border-radius:50%;background:#000000}
+  .pc-tags{display:flex;flex-wrap:wrap;gap:4px}
+  .pc-tags span{padding:1px 6px;border-radius:999px;background:#f2f2f2;color:#8e8e8e;font-size:9.5px;line-height:1.4;white-space:nowrap}
+  .chat-search{margin:0 28px 8px;height:36px;display:flex;align-items:center;gap:8px;background:#f2f2f2;border-radius:10px;padding:0 10px;color:#8e8e8e}
+  .chat-search svg{width:14px;height:14px;flex:none}
+  .chat-search input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#000000;min-width:0}
+  .chat-search input::placeholder{color:#8e8e8e}
+  .list-card{padding-top:16px}
+  .chat-row{display:flex;align-items:center;gap:12px;margin:0 20px 7px;padding:7px 11px;cursor:pointer;width:calc(100% - 40px);border:0;background:#f7f7f7;border-radius:18px;font:inherit;text-align:left}
+  .chat-row:active{background:#efefef}
+  .chat-row .ava{width:46px;height:46px;font-size:15px;background:#1a1a1a;color:#ffffff}
   .chat-row .mid{flex:1;min-width:0}
-  .chat-row .name{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;font-size:16px;font-weight:700;color:#161616;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .chat-row .prev{margin-top:4px;font-size:14px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .chat-row .time{flex:none;font-size:13px;color:var(--ink2);align-self:flex-start;padding-top:3px}
+  .chat-row .name{font-size:15px;font-weight:600;color:#000000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;top:3px}
+  .chat-row .prev{margin-top:1px;font-size:13.5px;color:#8e8e8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-row .time{flex:none;font-size:12px;color:#8e8e8e;align-self:flex-start;padding-top:10px}
   /* 搜索药丸 */
   .search{margin:10px 19px;display:flex;align-items:center;gap:7px;background:#f6f5f8;border-radius:999px;padding:9px 14px;color:var(--ink2);font-size:13.5px}
   .search svg{width:15px;height:15px;flex:none}
@@ -169,6 +170,59 @@
   .me-hero .ava{width:72px;height:72px;font-size:26px;margin:0 auto 11px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
   .me-hero h1{font-size:21px;font-weight:700}
   .me-hero .at{margin-top:4px;font-size:13px;color:var(--ink2)}
+
+  /* Contacts 照 Whatever 文件夹页：黑底、quick 胶囊、文件夹砖；只留哥哥 */
+  #page-contacts{background:#000000;border-radius:26px 26px 0 0;min-height:calc(100dvh - 103px);padding-bottom:110px}
+  .contact-top{display:flex;gap:8px;padding:16px 16px 12px}
+  .quick{flex:1;height:36px;border-radius:999px;background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;color:#ffffff;cursor:pointer;font-family:inherit}
+  .quick:active{background:rgba(255,255,255,.24)}
+  .quick svg{width:14px;height:14px}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 16px 0}
+  .folder-tile{height:150px;border-radius:24px;background:#141414;border:1px solid #242424;padding:16px;display:flex;flex-direction:column;justify-content:space-between;color:#ffffff;cursor:pointer;text-align:left;font-family:inherit;transition:transform .15s ease,background .15s ease}
+  .folder-tile:active{transform:scale(.97);background:#1c1c1c}
+  .folder-tile svg{width:26px;height:26px}
+  .ft-name{font-size:15px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ft-count{margin-top:3px;font-size:11px;color:#8e8e8e}
+  .folder-tile.add{border:1px dashed #333333;background:transparent;align-items:center;justify-content:center;text-align:center}
+  .folder-tile.add span{font-size:30px;line-height:1;color:#8e8e8e;font-weight:300}
+  /* Moments 照 Whatever mf：外框/封面/头像名字胶囊/卡片 */
+  .mf-frame{width:94%;margin:6px auto 0;border:1px solid #e6e6e6;border-bottom:0;border-radius:26px 26px 0 0;overflow:visible;padding-bottom:120px;box-sizing:border-box}
+  .mf-cover{position:relative;height:170px;margin-top:-20px;border-radius:25px 25px 0 0;background:linear-gradient(135deg,#dcdce2,#f5f5f7);-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
+  .mf-me{position:relative;display:flex;flex-direction:column;align-items:center}
+  .mf-avatar{position:relative;z-index:2;margin-top:-42px;width:84px;height:84px;border-radius:50%;border:4px solid #ffffff;box-sizing:border-box;overflow:hidden;background:#1a1a1a;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+  .mf-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .mf-name{position:relative;z-index:1;margin-top:-16px;padding:22px 18px 7px;border-radius:999px;background:rgba(255,255,255,.92);color:#111111;font-size:13px;font-weight:650;box-shadow:0 4px 12px rgba(0,0,0,.06);text-align:center;white-space:nowrap}
+  .mf-posts{padding:44px 12px 0}
+  .mf-card{background:#ffffff;border-radius:20px;padding:14px 14px 12px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 20px rgba(0,0,0,.05)}
+  .mf-card-head{display:flex;align-items:center;gap:10px}
+  .mf-card-head .ava{width:36px;height:36px;font-size:13px;flex:none}
+  .mf-card-who{flex:1;min-width:0;display:flex;flex-direction:column}
+  .mf-card-who b{font-size:14px;font-weight:650;color:#111111}
+  .mf-card-who span{margin-top:2px;font-size:11px;color:#8e8e93}
+  .mf-card-text{margin-top:12px;font-size:15px;line-height:1.6;color:#111111;word-break:break-word}
+  .mf-card-foot{display:flex;gap:22px;margin-top:12px;padding-top:10px;border-top:1px solid #f0f0f3}
+  .mf-act{display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;cursor:pointer;color:#8e8e93;font-size:12px;font-weight:600;font-family:inherit}
+  .mf-act svg{width:18px;height:18px}
+  .mf-act.on{color:#111111}
+  .mf-act.on svg path{fill:#111111}
+  /* Me 照 Whatever Settings：大头像星星垫底/签名卡/居中胶囊行 */
+  .settings-profile{margin:10px 18px 22px;padding:24px 18px 22px;display:flex;flex-direction:column;align-items:center;border-radius:26px;position:relative}
+  .profile-deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .profile-bigstar{position:absolute;width:170px;height:170px;left:50%;top:-10px;transform:translateX(-50%);filter:drop-shadow(0 10px 18px rgba(0,0,0,.06))}
+  .big-avatar{position:relative;z-index:1;width:104px;height:104px;border-radius:50%;overflow:hidden;background:#111111;border:3.5px solid #ffffff;box-sizing:border-box;box-shadow:0 4px 16px rgba(0,0,0,.08);flex-shrink:0}
+  .big-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .profile-name{position:relative;z-index:1;margin-top:13px;font-size:22px;font-weight:700;line-height:1.2;color:#000000}
+  .profile-sub{position:relative;z-index:1;margin-top:4px;font-size:12px;color:#8e8e8e}
+  .contact-sig{margin:0 18px 16px;padding:18px 20px;border-radius:20px;background:#f3f3f3}
+  .sig-label{font-size:12px;font-weight:600;color:#8e8e8e;letter-spacing:.3px}
+  .sig-text{margin-top:8px;font-size:15px;line-height:1.5;color:#000000}
+  .sig-tags{margin-top:8px;font-size:12px;line-height:1.7;color:#8e8e8e}
+  .section-label{padding:0 22px 8px;font-size:12px;font-weight:600;color:#8e8e8e;letter-spacing:.3px;text-transform:uppercase;text-align:center}
+  .settings-group{margin:0 18px 6px;display:flex;flex-direction:column;gap:5px}
+  .settings-item{height:44px;padding:0 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px;border:0;border-radius:999px;background:#f5f5f5;box-shadow:0 2px 8px rgba(0,0,0,.025);cursor:pointer;font-family:inherit;transition:background .18s ease,transform .15s ease;width:100%}
+  .settings-item:active{background:#e8e8e8;transform:scale(.985)}
+  .si-title{font-size:13.5px;font-weight:600;color:#111111;line-height:1.2}
+  .si-sub{margin-top:1px;font-size:10.5px;color:#8e8e8e;line-height:1.2}
   /* 对话页：照 Whatever 聊天室的样子自己写（学结构，不搬代码素材） */
   .conv{display:none;flex-direction:column;flex:1;min-height:0;background:#fdfdfd}
   .conv.on{display:flex}
@@ -269,32 +323,71 @@
       <div class="list-card" id="chatList"></div>
     </section>
 
-    <!-- 第二页 Contacts -->
+    <!-- 第二页 Contacts：照 Whatever 文件夹页，只留哥哥 -->
     <section class="page" id="page-contacts">
-      <label class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="contactSearch" type="text" placeholder="搜索" autocomplete="off">
-      </label>
-      <div class="group" id="contactEntries"></div>
-      <div id="contactGroups"></div>
-    </section>
-
-    <!-- 第三页 Discover -->
-    <section class="page" id="page-discover">
-      <div style="height:12px"></div>
-      <div id="discoverGroups"></div>
-    </section>
-
-    <!-- 第四页 Me -->
-    <section class="page" id="page-me">
-      <div class="me-hero">
-        <div class="ava"><img src="../avatars/1797773251658.png" alt=""></div>
-        <h1>Me</h1>
-        <div class="at">@MeToTio</div>
-        <div class="tags"><span class="tag">🩶✩* iwish..★행복｡◍•)♡</span><span class="tag">작은우... 🖤🤍</span><span class="tag">𝟸𝚘𝚏𝚞𝚜˖✶ *</span><span class="tag">🩶🖇️Irreplicable</span></div>
-        <p class="sign">只是一个哥哥控&gt;ㅅ&lt;</p>
+      <div class="contact-top">
+        <button class="quick" type="button" data-act="New"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New</button>
+        <button class="quick" type="button" data-act="Folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Folder</button>
       </div>
-      <div id="meGroups"></div>
+      <div class="contact-grid">
+        <button class="folder-tile" type="button" id="folderHe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span><span class="ft-name">He</span><div class="ft-count">1 位联系人</div></span>
+        </button>
+        <button class="folder-tile add" type="button" data-act="新建文件夹"><span>+</span></button>
+      </div>
+    </section>
+
+    <!-- 第三页 Moments：照 Whatever mf 外框/封面/卡片 -->
+    <section class="page" id="page-discover">
+      <div class="mf-frame">
+        <div class="mf-cover"></div>
+        <div class="mf-me">
+          <div class="mf-avatar"><img src="../avatars/1797773251658.png" alt=""></div>
+          <div class="mf-name">Me</div>
+        </div>
+        <div class="mf-posts">
+          <article class="mf-card">
+            <div class="mf-card-head">
+              <span class="ava"><img src="../avatars/1797773291517.png" alt=""></span>
+              <span class="mf-card-who"><b>He</b><span>20:25</span></span>
+            </div>
+            <div class="mf-card-text">好看吗，哪里不对跟哥哥说</div>
+            <div class="mf-card-foot">
+              <button class="mf-act" type="button" id="mfLike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.8 3.8 13.6 3.8 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.2 2.9c0 3.7-3.2 6.9-8.2 10.6Z"/></svg>喜欢</button>
+              <button class="mf-act" type="button" data-act="评论"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>评论</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四页 Me：照 Whatever Settings -->
+    <section class="page" id="page-me">
+      <div class="settings-profile">
+        <div class="profile-deco" aria-hidden="true">
+          <svg class="profile-bigstar" viewBox="0 0 24 24"><defs><linearGradient id="bigStarG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D4D4D4"/></linearGradient></defs><path d="M12 2.5l2.9 6.2 6.7.8-5 4.6 1.4 6.7L12 17.4l-6 3.4 1.4-6.7-5-4.6 6.7-.8z" fill="url(#bigStarG)" stroke="#E2E2E2" stroke-width="0.3"/></svg>
+        </div>
+        <div class="big-avatar"><img src="../avatars/1797773251658.png" alt=""></div>
+        <div class="profile-name">Me</div>
+        <div class="profile-sub">@MeToTio</div>
+      </div>
+      <div class="contact-sig">
+        <div class="sig-label">个人签名</div>
+        <div class="sig-text">只是一个哥哥控&gt;ㅅ&lt;</div>
+        <div class="sig-tags">🩶✩* iwish..★행복｡◍•)♡　작은우... 🖤🤍　𝟸𝚘𝚏𝚞𝚜˖✶ *　🩶🖇️Irreplicable</div>
+      </div>
+      <div class="section-label">Account</div>
+      <div class="settings-group">
+        <button class="settings-item" type="button" data-act="管理我"><span class="si-title">管理我</span><span class="si-sub">我的默认人设</span></button>
+        <button class="settings-item" type="button" data-act="Privacy"><span class="si-title">Privacy</span><span class="si-sub">Security and visibility</span></button>
+      </div>
+      <div class="section-label">Preferences</div>
+      <div class="settings-group">
+        <button class="settings-item" type="button" data-act="外观设置"><span class="si-title">外观设置</span><span class="si-sub">默认 · 2</span></button>
+        <button class="settings-item" type="button" data-act="聊天软件设置"><span class="si-title">聊天软件设置</span><span class="si-sub">底栏样式与数据</span></button>
+        <button class="settings-item" type="button" data-act="About"><span class="si-title">About</span><span class="si-sub">Studio Noir OS</span></button>
+      </div>
     </section>
   </main>
 
@@ -332,7 +425,7 @@
   </section>
 
   <div class="toast" id="toast"></div>
-  <!-- 底栏：悬浮浅灰胶囊 + 黑色加号圆钮 -->
+  <!-- 底栏：白色玻璃胶囊 + 同高同白加号圆钮，选中浅灰圆底只图标 -->
   <div class="tabwrap" id="tabwrap">
     <nav class="tabbar" id="tabbar"></nav>
     <button class="tab-plus" id="tabPlus" type="button" aria-label="添加"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg></button>
@@ -401,93 +494,30 @@
     });
   });
 
-  /* Contacts */
-  function rowHTML(iconHTML, title, value){
-    return '<button type="button" class="row">' + iconHTML +
-      '<span class="rt">' + title + '</span>' +
-      (value ? '<span class="rv">' + value + '</span>' : '') + CHEV + '</button>';
-  }
-  document.getElementById('contactEntries').innerHTML =
-    rowHTML(ICONS.friend, '新的朋友') +
-    rowHTML(ICONS.group, '群聊') +
-    rowHTML(ICONS.tag, '标签') +
-    rowHTML(ICONS.pub, '公众号');
-  var CONTACTS = [
-    ['H', [['He', AVA_HIM]]],
-    ['M', [['Me', AVA_ME]]]
-  ];
-  document.getElementById('contactGroups').innerHTML = CONTACTS.map(function(g){
-    return '<div class="sec-label">' + g[0] + '</div><div class="group">' +
-      g[1].map(function(n){
-        return '<button type="button" class="row"><span class="ava sq">' + (n[1] ? '<img src="' + n[1] + '" alt="">' : n[0].charAt(0)) + '</span><span class="rt">' + n[0] + (n[2] ? '<span class="rsub">' + n[2] + '</span>' : '') + '</span></button>';
-      }).join('') + '</div>';
-  }).join('');
-
-  /* Discover：微信发现页分组 */
-  var DISCOVER = [
-    [['moments','朋友圈']],
-    [['video','视频号']],
-    [['scan','扫一扫'], ['shake','摇一摇']],
-    [['look','看一看'], ['search','搜一搜']],
-    [['near','附近']],
-    [['mini','小程序']]
-  ];
-  document.getElementById('discoverGroups').innerHTML = DISCOVER.map(function(g){
-    return '<div class="group">' + g.map(function(r){ return rowHTML(ICONS[r[0]], r[1]); }).join('') + '</div>';
-  }).join('');
-
-  /* Me */
-  var ME = [
-    [['service','服务']],
-    [['fav','收藏'], ['moments','朋友圈'], ['card','卡包'], ['emoji','表情']],
-    [['gear','设置']]
-  ];
-  document.getElementById('meGroups').innerHTML = ME.map(function(g){
-    return '<div class="group round">' + g.map(function(r){ return rowHTML(ICONS[r[0]], r[1]); }).join('') + '</div>';
-  }).join('');
-
-  document.querySelectorAll('#contactGroups .row').forEach(function(row){
-    row.addEventListener('click', function(){
-      openConv(row.querySelector('.rt').textContent.trim());
-    });
-  });
-  document.querySelectorAll('#contactEntries .row, #discoverGroups .row, #meGroups .row').forEach(function(row){
-    row.addEventListener('click', function(){
-      var name = row.querySelector('.rt').textContent.trim();
-      if (name === '设置' && window.self !== window.top) {
+  /* Contacts / Moments / Me 交互（结构照 Whatever，只留哥哥） */
+  document.getElementById('folderHe').addEventListener('click', function(){ openConv('He'); });
+  document.getElementById('mfLike').addEventListener('click', function(){ this.classList.toggle('on'); });
+  document.querySelectorAll('[data-act]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var name = el.dataset.act;
+      if (name === '聊天软件设置' && window.self !== window.top) {
         parent.postMessage({maomao:'open', app:'setting/'}, location.origin);
-      } else if (name === '朋友圈') {
-        showPage('discover');
       } else {
         toast(name);
       }
-    });
-  });
-  /* 联系人搜索过滤 */
-  var contactSearch = document.getElementById('contactSearch');
-  contactSearch.addEventListener('input', function(){
-    var q = contactSearch.value.trim();
-    document.querySelectorAll('#contactGroups .row').forEach(function(row){
-      row.style.display = (!q || row.textContent.indexOf(q) > -1) ? '' : 'none';
-    });
-    document.querySelectorAll('#contactGroups .sec-label').forEach(function(label){
-      var group = label.nextElementSibling, any = false;
-      group.querySelectorAll('.row').forEach(function(r){ if(r.style.display !== 'none') any = true; });
-      label.style.display = any ? '' : 'none';
-      group.style.display = any ? '' : 'none';
     });
   });
 
   /* 底栏四格：Chat / Contacts / Moments / Me */
   var TABS = [
     {key:'chat', label:'Chat', title:'Chats', sub:'All caught up',
-     svg:'<path d="M12 4.5c-4.7 0-8.5 3.2-8.5 7.2 0 2.3 1.3 4.3 3.3 5.6-.2 1-.7 2.2-1.5 3.1 1.6-.2 3.2-.9 4.3-1.6.8.2 1.6.3 2.4.3 4.7 0 8.5-3.2 8.5-7.2S16.7 4.5 12 4.5Z"/>'},
+     svg:'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>'},
     {key:'contacts', label:'Contacts', title:'Contacts', sub:'Studio Noir',
-     svg:'<circle cx="10" cy="8.5" r="3.8"/><path d="M3.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M18.5 5.5v6M15.5 8.5h6"/>'},
+     svg:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'},
     {key:'discover', label:'Moments', title:'Moments', sub:'Friends only',
-     svg:'<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M3.8 9.5h16.4M3.8 14.5h16.4"/>'},
+     svg:'<path d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13" r="3.6"/>'},
     {key:'me', label:'Me', title:'Me', sub:'Studio Noir',
-     svg:'<circle cx="12" cy="8.5" r="3.8"/><path d="M5 20c.9-3.6 3.7-5.4 7-5.4s6.1 1.8 7 5.4"/>'}
+     svg:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'}
   ];
   var tabbar = document.getElementById('tabbar');
   var tabwrap = document.getElementById('tabwrap');
@@ -512,8 +542,8 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'tab' + (t.key === 'chat' ? ' on' : '');
     b.dataset.key = t.key;
-    b.innerHTML = '<span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + t.svg + '</svg>' +
-      '</span><span class="lbl">' + t.label + '</span>';
+    b.setAttribute('aria-label', t.label);
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + t.svg + '</svg>';
     b.addEventListener('click', function(){ showPage(t.key); });
     tabbar.appendChild(b);
   });
@@ -525,15 +555,17 @@
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.8 3.8 13.6 3.8 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.2 2.9c0 3.7-3.2 6.9-8.2 10.6Z"/></svg></button>' +
         '<button class="conv-set" id="convSetBtn" type="button" aria-label="聊天设置">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button>';
-    } else if (current === 'chat') {
-      topSide.innerHTML = ''; /* 不要账号选择/侧边栏入口 */
+    } else if (current === 'discover') {
+      topSide.innerHTML = '<button class="icon-btn" id="momentPlus" type="button" aria-label="发朋友圈" style="width:34px;height:34px;border-radius:50%;background:#f2f2f2">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"/></svg></button>';
+      document.getElementById('momentPlus').addEventListener('click', function(){ toast('发朋友圈'); });
     } else {
-      topSide.innerHTML = '<button class="icon-btn" type="button" aria-label="添加">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>';
+      topSide.innerHTML = ''; /* 不要账号选择/侧边栏/返回入口 */
     }
   }
   function showPage(key){
     current = key;
+    topbar.dataset.page = key;
     renderTopSide();
     TABS.forEach(function(t){
       document.getElementById('page-' + t.key).classList.toggle('on', t.key === key);
