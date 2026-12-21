@@ -17,8 +17,11 @@
   @media(min-width:500px){.phone{box-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 50px rgba(0,0,0,.12)}}
   /* 顶栏：微信式，标题居中 17px 半粗，左右小图标 */
   .topbar{flex:none;height:calc(48px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:var(--bar);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:5}
-  /* 四页无顶栏条：标题和右上按钮直接在背景上 */
-  .topbar.plain{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;box-shadow:none}
+  /* 四页无顶栏条：大标题放大加粗靠左直接在背景上，不要返回按钮，右上加号保留 */
+  .topbar.plain{height:calc(64px + env(safe-area-inset-top,0px));background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;box-shadow:none}
+  .topbar.plain .back{display:none}
+  .topbar.plain .title{left:20px;right:auto;top:calc(env(safe-area-inset-top,0px) + 16px);text-align:left;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .topbar.plain .side{padding-right:16px}
   .topbar .title{position:absolute;left:0;right:0;text-align:center;font-size:17px;font-weight:600;letter-spacing:.01em;pointer-events:none}
   .topbar .side{margin-left:auto;display:flex;align-items:center;gap:4px;padding-right:12px;position:relative;z-index:1}
   .topbar .back{margin-right:auto;display:flex;align-items:center;gap:2px;padding-left:12px;background:none;border:0;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;position:relative;z-index:1}
@@ -122,7 +125,7 @@
     <button class="back" id="backBtn" type="button" style="visibility:hidden" aria-label="返回">
       <svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>
     </button>
-    <div class="title" id="topTitle">WeChat</div>
+    <div class="title" id="topTitle">Messages</div>
     <div class="side" id="topSide">
       <button class="icon-btn" type="button" aria-label="添加">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
@@ -313,11 +316,11 @@
 
   /* 底栏四格：Messages / Contacts / Moments / Me */
   var TABS = [
-    {key:'chat', label:'Messages', title:'WeChat', badge:'2',
+    {key:'chat', label:'Messages', title:'Messages', badge:'2',
      svg:'<path d="M12 4.5c-4.7 0-8.5 3.2-8.5 7.2 0 2.3 1.3 4.3 3.3 5.6-.2 1-.7 2.2-1.5 3.1 1.6-.2 3.2-.9 4.3-1.6.8.2 1.6.3 2.4.3 4.7 0 8.5-3.2 8.5-7.2S16.7 4.5 12 4.5Z"/>'},
     {key:'contacts', label:'Contacts', title:'Contacts',
      svg:'<circle cx="10" cy="8.5" r="3.8"/><path d="M3.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M18.5 5.5v6M15.5 8.5h6"/>'},
-    {key:'discover', label:'Moments', title:'Discover',
+    {key:'discover', label:'Moments', title:'Moments',
      svg:'<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M3.8 9.5h16.4M3.8 14.5h16.4"/>'},
     {key:'me', label:'Me', title:'Me',
      svg:'<circle cx="12" cy="8.5" r="3.8"/><path d="M5 20c.9-3.6 3.7-5.4 7-5.4s6.1 1.8 7 5.4"/>'}
