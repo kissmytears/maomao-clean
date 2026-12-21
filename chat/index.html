@@ -277,7 +277,7 @@
   /* 对话页：照 Whatever 聊天室的样子自己写（学结构，不搬代码素材） */
   .conv{display:none;flex-direction:column;flex:1;min-height:0;background:#fdfdfd}
   .conv.on{display:flex}
-  /* 顶栏对话态：左浅灰椭圆返回钮、圆头像36、名字16粗+状态12灰，右爱心+浅灰圆设置钮42 */
+  /* 顶栏对话态：左浅灰椭圆返回钮、圆头像36、名字16粗+状态12灰，右浅灰圆设置钮42 */
   .topbar.conv-mode{height:calc(60px + env(safe-area-inset-top,0px));background:#fdfdfd;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;padding-left:14px;padding-right:14px;gap:10px}
   .topbar.conv-mode .title{display:none}
   .topbar.conv-mode .back{flex:none;width:44px;height:36px;margin-right:0;padding:0;border-radius:999px;background:#f3f3f4;align-items:center;justify-content:center}
@@ -289,9 +289,6 @@
   .conv-head .ch-name{font-size:16px;font-weight:700;color:#161616;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .conv-head .ch-status{font-size:12px;color:#8f8f8f;white-space:nowrap}
   .topbar.conv-mode .side{padding-right:0;gap:8px}
-  .heart-btn{width:36px;height:36px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#161616;padding:0}
-  .heart-btn svg{width:21px;height:21px}
-  .heart-btn.on svg path{fill:#161616}
   .conv-set{width:42px;height:42px;border:0;border-radius:50%;background:#f3f3f4;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#161616;padding:0}
   .conv-set svg{width:20px;height:20px}
   /* 淡蕾丝波浪边分隔：顶栏下、输入区上各一条，自己画的波浪线 */
@@ -2441,8 +2438,6 @@
   function renderTopSide(){
     if (convOpen) {
       topSide.innerHTML =
-        '<button class="heart-btn" id="heartBtn" type="button" aria-label="线上线下">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.8 3.8 13.6 3.8 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.2 2.9c0 3.7-3.2 6.9-8.2 10.6Z"/></svg></button>' +
         '<button class="conv-set" id="convSetBtn" type="button" aria-label="聊天设置">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button>';
     } else if (current === 'discover') {
@@ -2513,16 +2508,9 @@
       el.querySelector('#plusMoment').onclick=function(){closeSheet();publishMoment();};
     });
   });
-  var onlineMode = false;
   topSide.addEventListener('click', function(e){
     if (convOpen) {
-      if (e.target.closest('#heartBtn')) {
-        onlineMode = !onlineMode;
-        var hb = document.getElementById('heartBtn');
-        if (hb) hb.classList.toggle('on', onlineMode);
-        document.getElementById('convStatus').textContent = onlineMode ? '在线' : '未知状态';
-        toast(onlineMode ? '线上模式' : '线下模式');
-      } else if (e.target.closest('#convSetBtn')) {
+      if (e.target.closest('#convSetBtn')) {
         openSheet('聊天设置','<button class="menu-btn" id="convArchive" type="button">存档当前窗口</button><button class="menu-btn" id="convClear" type="button">清空当前窗口</button><button class="menu-btn" id="convSearch" type="button">搜索聊天记录</button>',function(el){
           el.querySelector('#convArchive').onclick=function(){
             var src=WINDOWS[currentWindowId],id='archive-'+Date.now();
