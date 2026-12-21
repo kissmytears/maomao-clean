@@ -379,15 +379,15 @@
 .date-mark{font-family:'Montserrat',sans-serif;font-size:6.5px;font-weight:300;letter-spacing:3px;color:rgba(17,17,17,0.45);margin-top:5px}
 /* 两侧杂志页边忧郁英文细字（不抢戒指） */
 .ring-side{position:absolute;top:50%;transform:translateY(-50%);z-index:6;pointer-events:none;opacity:0;transition:opacity 1.8s cubic-bezier(0.2,0.9,0.3,1)}
-.ring-side-left{left:14px;bottom:8px;top:auto;transform:none;display:flex;flex-direction:column;align-items:center;gap:7px}
-.ring-side-left .ring-side-line{width:0.8px;height:18px;background:linear-gradient(to bottom,transparent,rgba(17,17,17,0.35),transparent)}
-.ring-side-left .ring-side-txt{writing-mode:vertical-rl;font-family:'Luxurious Script',cursive;font-size:21px;font-weight:400;letter-spacing:0;color:rgba(17,17,17,0.55);white-space:nowrap;line-height:1}
-.ring-side-right{right:14px;top:8px;transform:none;width:72px;display:flex;flex-direction:column;align-items:flex-end;gap:7px;text-align:right}
+.ring-side-left{left:14px;bottom:8px;top:auto;transform:none;display:flex;flex-direction:row;align-items:center;gap:7px}
+.ring-side-left .ring-side-line{width:18px;height:0.8px;background:linear-gradient(to right,transparent,rgba(17,17,17,0.35),transparent)}
+.ring-side-left .ring-side-txt{writing-mode:horizontal-tb;font-family:'Luxurious Script',cursive;font-size:21px;font-weight:400;letter-spacing:0;color:rgba(17,17,17,0.55);white-space:nowrap;line-height:1}
+.ring-side-right{right:14px;top:8px;transform:none;width:auto;display:flex;flex-direction:column;align-items:flex-end;gap:7px;text-align:right}
 .ring-side-stars{display:flex;gap:6px;align-items:center;color:rgba(17,17,17,0.55);font-size:8px;line-height:1}
 .ring-side-stars i{font-style:normal;animation:gemPulse 4s ease-in-out infinite}
 .ring-side-stars i:nth-child(2){font-size:6px;animation-delay:1.3s}
 .ring-side-stars i:nth-child(3){font-size:5px;animation-delay:2.1s}
-.ring-side-right .ring-side-txt{font-family:'Luxurious Script',cursive;font-size:21px;font-weight:400;letter-spacing:0;line-height:1.05;color:rgba(17,17,17,0.55)}
+.ring-side-right .ring-side-txt{font-family:'Luxurious Script',cursive;font-size:21px;font-weight:400;letter-spacing:0;line-height:1.05;color:rgba(17,17,17,0.55);white-space:nowrap}
 .ring-visual-scope.phase-split .ring-side{opacity:1}
 .ring-visual-scope:not(.observed) .ring-side{opacity:0;transition-duration:0.6s}
 /* 动态呈现逻辑 */
@@ -407,7 +407,7 @@
 </style>
 <div class="ring-visual-scope" id="dualRingObserver">
   <div class="ring-side ring-side-left"><div class="ring-side-line"></div><div class="ring-side-txt">stay with me</div><div class="ring-side-line"></div></div>
-  <div class="ring-side ring-side-right"><div class="ring-side-stars"><i>✦</i><i>✦</i><i>✦</i></div><div class="ring-side-txt">even<br>if it hurts</div></div>
+  <div class="ring-side ring-side-right"><div class="ring-side-stars"><i>✦</i><i>✦</i><i>✦</i></div><div class="ring-side-txt">even if it hurts</div></div>
   <div class="ring-scene">
     <div class="ring-photo-capsule"><img class="ring-photo-img" src="https://imgbed.heliar.top/i/ssKq832OFDwNBz4n_Screenshot_20261028_050436_edit_437284002924541.jpg" alt="Ring Silhouette"></div>
     <div class="orbit-particles"><div class="dust d1"></div><div class="dust d2"></div><div class="dust d3"></div></div>
