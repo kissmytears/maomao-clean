@@ -61,11 +61,6 @@
   .topbar.plain .back{display:none}
   .topbar.plain .title{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;left:18px;right:auto;top:calc(env(safe-area-inset-top,0px) + 13px);text-align:left;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
   .topbar.plain .side{padding-right:18px}
-  /* 第一页右上角头像栏：名字在左、圆形头像在右，白圈边（照参考图量：头像约40px、名字约15px粗黑体、右边距约18px） */
-  .me-bar{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:0;color:var(--ink)}
-  .me-bar .me-name{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;font-size:15px;font-weight:700;letter-spacing:-.01em}
-  .me-bar .me-ava{width:40px;height:40px;border-radius:50%;border:3px solid #ffffff;box-shadow:0 2px 10px rgba(0,0,0,.10),0 0 0 1px #eeeeee;overflow:hidden;flex:none;background:#f5f5f5}
-  .me-bar .me-ava img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
   .topbar .title{position:absolute;left:0;right:0;text-align:center;font-size:15.5px;font-weight:600;letter-spacing:.01em;pointer-events:none}
   .topbar .side{margin-left:auto;display:flex;align-items:center;gap:4px;padding-right:12px;position:relative;z-index:1}
   .topbar .back{margin-right:auto;display:flex;align-items:center;gap:2px;padding-left:12px;background:none;border:0;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;position:relative;z-index:1}
@@ -81,13 +76,16 @@
   /* 底栏：悬浮白色胶囊四格，选中格整块浅灰药丸，黑白灰 */
   /* 底栏只有一层：胶囊本体直接白底圆角投影，悬浮在背景/列表内容上面，
      背景从胶囊两侧下方透出；不要伪元素叠层、不要遮罩切割 */
-  .tabbar{position:fixed;left:50%;transform:translateX(-50%);width:min(292px,calc(100vw - 96px));height:61px;bottom:calc(9px + env(safe-area-inset-bottom,0px));margin:0 auto;background:#fff;border:1px solid #f2f2f2;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.09);display:flex;align-items:center;padding:7px 8px;z-index:20}
-  .tabbar.hide{display:none}
+  .tabwrap{position:fixed;left:50%;transform:translateX(-50%);width:min(352px,calc(100vw - 32px));bottom:calc(9px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;z-index:20}
+  .tabwrap.hide{display:none}
+  .tabbar{flex:1;min-width:0;height:61px;background:#f2f2f3;border:1px solid #eeeeee;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.09);display:flex;align-items:center;padding:7px 8px}
+  .tab-plus{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#161616;color:#fff;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.18);padding:0 0 2px}
+  .tab-plus:active{opacity:.75}
   .tab{flex:1;border:0;background:none;cursor:pointer;padding:0;height:47px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink2);font-family:Georgia,serif;transition:background .18s ease,flex .18s ease}
   .tab svg{width:20px;height:20px}
   .tab .lbl{display:none}
   .tab.on .lbl{display:inline;font-size:14.5px;font-style:italic;text-transform:lowercase}
-  .tab.on{background:var(--pill);color:var(--ink);flex:1.7}
+  .tab.on{background:#ffffff;color:var(--ink);flex:1.7;box-shadow:0 2px 10px rgba(0,0,0,.06)}
   .tab .badge{position:relative}
   /* 头像占位：灰白渐变圆 + 占位字 */
   .ava{flex:none;border-radius:50%;background:#f5f5f5;color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:600;position:relative}
@@ -106,15 +104,21 @@
   .cats{margin:3px 19px 12px;background:#f6f5f8;border-radius:999px;display:flex;padding:5px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
   .cats button{flex:1;border:0;background:none;font:inherit;font-size:13.5px;padding:7px 0;border-radius:999px;color:#3a3a3c;cursor:pointer}
   .cats button.on{color:var(--accent);font-weight:600;background:var(--pill)}
-  /* 聊天列表大白卡，行高照微信 */
-  .list-card{margin:0 19px 18px;background:var(--card);border:1px solid #f3f3f3;border-radius:21px;padding:4px 0;box-shadow:0 8px 24px rgba(0,0,0,.05);overflow:hidden}
-  .chat-row{display:flex;align-items:center;gap:13px;padding:14px 15px;cursor:pointer;width:100%;border:0;background:none;font:inherit;text-align:left}
-  .chat-row:active{background:#f6f5f8}
-  .chat-row .ava{width:46px;height:46px;font-size:17px;border:1px solid #f0f0f0}
+  /* 第一页照 Whatever Chats：副标灰小字、浅灰圆角 Search 框（左右无按钮）、
+     列表行浅灰圆角20整列卡；不要账号选择/侧边栏/返回钮/档案账号胶囊 */
+  .chat-sub{padding:2px 19px 0;font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;font-size:13.5px;color:var(--ink2)}
+  .chat-search{margin:14px 19px 12px;height:44px;display:flex;align-items:center;gap:8px;background:#f3f3f4;border-radius:16px;padding:0 15px;color:var(--ink2)}
+  .chat-search svg{width:16px;height:16px;flex:none}
+  .chat-search input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:14px;color:var(--ink);min-width:0}
+  .chat-search input::placeholder{color:#a9a9a9}
+  .list-card{margin:0 19px 18px}
+  .chat-row{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;width:100%;border:0;background:#f3f3f4;border-radius:20px;font:inherit;text-align:left}
+  .chat-row:active{background:#ececee}
+  .chat-row .ava{width:52px;height:52px;font-size:18px;border:1px solid #ececec;background:#ffffff}
   .chat-row .mid{flex:1;min-width:0}
-  .chat-row .name{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .chat-row .prev{margin-top:4px;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .chat-row .time{flex:none;font-size:11px;color:var(--ink3);align-self:flex-start;padding-top:3px}
+  .chat-row .name{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;font-size:16px;font-weight:700;color:#161616;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-row .prev{margin-top:4px;font-size:14px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-row .time{flex:none;font-size:13px;color:var(--ink2);align-self:flex-start;padding-top:3px}
   /* 搜索药丸 */
   .search{margin:10px 19px;display:flex;align-items:center;gap:7px;background:#f6f5f8;border-radius:999px;padding:9px 14px;color:var(--ink2);font-size:13.5px}
   .search svg{width:15px;height:15px;flex:none}
@@ -208,30 +212,16 @@
       <span class="ava"><img id="convAva" src="../avatars/1797773291517.png" alt=""></span>
       <span class="ch-txt"><div class="ch-name" id="convName">He</div><div class="ch-status" id="convStatus">未知状态</div></span>
     </div>
-    <div class="side" id="topSide">
-      <button class="me-bar" type="button" aria-label="Me">
-        <span class="me-name">Me</span>
-        <span class="me-ava"><img src="../avatars/1797773251658.png" alt=""></span>
-      </button>
-    </div>
+    <div class="side" id="topSide"></div>
   </header>
 
-    <!-- 第一页 Chat -->
+    <!-- 第一页 Chat：照 Whatever Chats，只留哥哥一个人 -->
     <section class="page on" id="page-chat">
-      <div class="hero">
-        <div class="ava"><img src="../avatars/1797773251658.png" alt=""></div>
-        <h1>Me</h1>
-        <div class="at">@MeToTio</div>
-        <div class="tags"><span class="tag">🩶✩* iwish..★행복｡◍•)♡</span><span class="tag">작은우... 🖤🤍</span><span class="tag">𝟸𝚘𝚏𝚞𝚜˖✶ *</span><span class="tag">🩶🖇️Irreplicable</span></div>
-        <p class="sign">只是一个哥哥控&gt;ㅅ&lt;</p>
-        <div class="meta"><span>城市</span><span>WeChat ID</span><span>520+</span></div>
-      </div>
-      <nav class="cats" id="cats">
-        <button type="button" class="on">Special</button>
-        <button type="button">DM</button>
-        <button type="button">Chat</button>
-        <button type="button">All</button>
-      </nav>
+      <div class="chat-sub">All caught up</div>
+      <label class="chat-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="chatSearch" type="text" placeholder="Search" autocomplete="off">
+      </label>
       <div class="list-card" id="chatList"></div>
     </section>
 
@@ -298,8 +288,11 @@
   </section>
 
   <div class="toast" id="toast"></div>
-  <!-- 底栏四格 -->
-  <nav class="tabbar" id="tabbar"></nav>
+  <!-- 底栏：悬浮浅灰胶囊 + 黑色加号圆钮 -->
+  <div class="tabwrap" id="tabwrap">
+    <nav class="tabbar" id="tabbar"></nav>
+    <button class="tab-plus" id="tabPlus" type="button" aria-label="添加">+</button>
+  </div>
 </div>
 
 <script>
@@ -355,14 +348,12 @@
     chatList.appendChild(b);
   });
 
-  /* 分类药丸切换 */
-  var cats = document.getElementById('cats');
-  cats.addEventListener('click', function(e){
-    var btn = e.target.closest('button'); if(!btn) return;
-    cats.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === btn); });
-    var special = btn.textContent.trim() === 'Special';
-    chatList.querySelectorAll('.chat-row').forEach(function(row, i){
-      row.style.display = (!special || i === 0) ? '' : 'none';
+  /* 第一页 Search 过滤（框左右无按钮） */
+  var chatSearch = document.getElementById('chatSearch');
+  chatSearch.addEventListener('input', function(){
+    var q = chatSearch.value.trim().toLowerCase();
+    chatList.querySelectorAll('.chat-row').forEach(function(row){
+      row.style.display = (!q || row.textContent.toLowerCase().indexOf(q) > -1) ? '' : 'none';
     });
   });
 
@@ -455,6 +446,7 @@
      svg:'<circle cx="12" cy="8.5" r="3.8"/><path d="M5 20c.9-3.6 3.7-5.4 7-5.4s6.1 1.8 7 5.4"/>'}
   ];
   var tabbar = document.getElementById('tabbar');
+  var tabwrap = document.getElementById('tabwrap');
   var pages = document.getElementById('pages');
   var topTitle = document.getElementById('topTitle');
   var backBtn = document.getElementById('backBtn');
@@ -489,9 +481,7 @@
         '<button class="conv-set" id="convSetBtn" type="button" aria-label="聊天设置">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button>';
     } else if (current === 'chat') {
-      topSide.innerHTML = '<button class="me-bar" type="button" aria-label="Me">' +
-        '<span class="me-name">Me</span>' +
-        '<span class="me-ava"><img src="../avatars/1797773251658.png" alt=""></span></button>';
+      topSide.innerHTML = ''; /* 不要账号选择/侧边栏入口 */
     } else {
       topSide.innerHTML = '<button class="icon-btn" type="button" aria-label="添加">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>';
@@ -524,7 +514,7 @@
     fillDayDate();
     pages.style.display = 'none';
     conv.classList.add('on');
-    tabbar.classList.add('hide');
+    tabwrap.classList.add('hide');
     backBtn.style.visibility = 'visible';
     topTitle.textContent = name;
     renderTopSide();
@@ -539,12 +529,13 @@
     topbar.classList.add('plain');
     conv.classList.remove('on');
     pages.style.display = '';
-    tabbar.classList.remove('hide');
+    tabwrap.classList.remove('hide');
     backBtn.style.visibility = 'hidden';
     renderTopSide();
     showPage(convFrom);
   }
   backBtn.addEventListener('click', function(){ closeConv(false); });
+  document.getElementById('tabPlus').addEventListener('click', function(){ showPage('contacts'); });
   var onlineMode = false;
   topSide.addEventListener('click', function(e){
     if (convOpen) {
@@ -558,7 +549,7 @@
         toast('聊天设置');
       }
     }
-    else if (current === 'chat') showPage('me');
+    else if (current === 'chat') { /* 第一页右上无按钮 */ }
     else showPage('contacts');
   });
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
