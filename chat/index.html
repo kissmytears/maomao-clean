@@ -431,6 +431,7 @@
     var st = e.state || {};
     if (st.maomaoLayer === 'conv') { openConv(st.name || 'He', true); }
     else if (st.maomaoLayer === 'list') { if (convOpen) closeConv(true); }
+    else if (window.self !== window.top) { parent.postMessage({maomao:'exit'}, location.origin); }
     else { location.replace('../'); }
   });
 

@@ -66,7 +66,7 @@ textarea{width:100%;border:0;outline:0;background:none;font:inherit;font-size:14
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.grid button{height:46px;border:0;border-radius:999px;background:#eff0f1;font:inherit;cursor:pointer}
 .grid button.on{background:#22242a;color:#fff}
 </style></head><body><div class="app">
-<div class="top"><button class="back" onclick="location.href='../'" aria-label="返回">‹</button><h1>名片</h1></div>
+<div class="top"><button class="back" onclick="if(window.self!==window.top){history.back()}else{location.href='../'}" aria-label="返回">‹</button><h1>名片</h1></div>
 <div class="seg"><button id="tabMe" class="on">我的名片</button><button id="tabHim">他的名片</button></div>
 <div id="views"></div>
 <p class="note">填完自动保存。</p>
@@ -123,7 +123,10 @@ document.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=function(
     history.pushState({maomaoLayer:'card'}, '');
   }
   window.addEventListener('popstate', function (e) {
-    if (!e.state || e.state.maomaoLayer === 'exit') location.replace('../');
+    if (!e.state || e.state.maomaoLayer === 'exit') {
+      if (window.self !== window.top) parent.postMessage({maomao:'exit'}, location.origin);
+      else location.replace('../');
+    }
   });
 })();
 </script>

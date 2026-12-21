@@ -677,8 +677,14 @@
         document.querySelectorAll('[data-nav]').forEach(function (el) {
           el.addEventListener('click', function () { var n = el.getAttribute('data-nav'); history.pushState({ view: n }, ''); show(n, false); });
         });
-        window.addEventListener('popstate', function (e) { var n = e.state && e.state.view; if (n) { show(n, true); } else { location.replace('../'); } });
-        backBtn.addEventListener('click', function () { if (current === 'home') { location.href = '../'; } else { history.back(); } });
+        window.addEventListener('popstate', function (e) { var n = e.state && e.state.view; if (n) { show(n, true); } else if (window.self !== window.top) { parent.postMessage({ maomao: 'exit' }, location.origin); } else { location.replace('../'); } });
+        backBtn.addEventListener('click', function () { if (current === 'home') { if (window.self !== window.top) { history.back(); } else { location.href = '../'; } } else { history.back(); } });
+        /* 覆盖层里点「打开名片」：通知桌面换 iframe 内容，不在 iframe 里再套一层桌面 */
+        if (window.self !== window.top) {
+          document.querySelectorAll('a[href="../card/"]').forEach(function (a) {
+            a.addEventListener('click', function (e) { e.preventDefault(); parent.postMessage({ maomao: 'open', app: 'card/' }, location.origin); });
+          });
+        }
 
         /* 颜色模式药丸 */
         var pills = document.getElementById('colorPills');

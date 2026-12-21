@@ -198,9 +198,58 @@
     box-shadow:0 8px 22px rgba(70,58,64,.22); }
   body.editing .edit-bar button { pointer-events:auto; }
   .edit-bar button:active { transform:scale(.95); }
+  /* app 覆盖层：桌面文档内 iframe 打开子页，桌面已进的全屏不退出 */
+  .app-overlay { position:fixed; inset:0; z-index:90; background:#ffffff; display:none; }
+  .app-overlay.open { display:block; }
+  .app-overlay iframe { display:block; width:100%; height:100%; height:100dvh; border:0; background:#ffffff; }
 </style>
 </head>
 <body>
+
+<div class="app-overlay" id="appOverlay"><iframe id="appFrame" title="应用"></iframe></div>
+<script>
+/* app 覆盖层：点图标在桌面文档内 iframe 打开子页（同源），不整页跳转，
+   桌面已进的全屏保持不退出，app 直接全屏显示。
+   返回层级靠联合历史：iframe 导航本身占一层，子页再 push 自己的层
+   （对话/子页）；系统返回逐层退，退到子页 exit 哨兵时子页 postMessage
+   通知桌面关覆盖层。桌面不额外 pushState，避免多一层空返回。 */
+(function () {
+  var overlay = document.getElementById("appOverlay");
+  var frame = document.getElementById("appFrame");
+  var APPS = { "chat/": 1, "setting/": 1, "card/": 1 };
+  function closeApp() {
+    if (!overlay.classList.contains("open")) return;
+    overlay.classList.remove("open");
+    try { frame.contentWindow.location.replace("about:blank"); } catch (e) {}
+  }
+  window.__maomaoOpenApp = function (url) {
+    if (!APPS[url]) return;
+    overlay.classList.add("open");
+    frame.src = url;
+  };
+  window.__maomaoCloseApp = closeApp;
+  window.addEventListener("message", function (e) {
+    if (!e.data || (e.origin && e.origin !== location.origin)) return;
+    if (e.data.maomao === "exit") closeApp();
+    else if (e.data.maomao === "open" && APPS[e.data.app]) {
+      /* 子页里跳另一个 app（如设置里打开名片）：换 iframe 内容，不叠覆盖层 */
+      try { frame.contentWindow.location.replace(e.data.app); }
+      catch (err) { frame.src = e.data.app; }
+    }
+  });
+  /* 兜底：子页还没来得及挂 exit 哨兵就按了返回，iframe 会退回 about:blank，
+     这时把覆盖层关掉，别留一块白屏 */
+  window.addEventListener("popstate", function () {
+    if (!overlay.classList.contains("open")) return;
+    setTimeout(function () {
+      try {
+        if (overlay.classList.contains("open") &&
+            frame.contentWindow.location.href === "about:blank") closeApp();
+      } catch (e) {}
+    }, 60);
+  });
+})();
+</script>
 
 <main class="viewport" id="viewport"><div class="track" id="track"></div></main>
 <nav class="dots" id="dots"></nav>
@@ -318,9 +367,9 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     b.innerHTML = '<span class="tile">' + glyph + '</span><span class="name">' + name + "</span>";
     b.addEventListener("click", () => {
       if (editing || suppressClick || lpFired) return;
-      if (name === "设置") { location.href = "setting/"; return; }
-      if (name === "名片") { location.href = "card/"; return; }
-      if (name === "聊天") { location.href = "chat/"; return; }
+      if (name === "设置") { window.__maomaoOpenApp("setting/"); return; }
+      if (name === "名片") { window.__maomaoOpenApp("card/"); return; }
+      if (name === "聊天") { window.__maomaoOpenApp("chat/"); return; }
       showSheet(name, icon);
     });
     items.push(b);
