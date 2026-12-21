@@ -310,8 +310,8 @@
 
 <script>
 (function(){
-  var AV=['1797773291517','1797770544356','1797770560410','1797770645350','1797770534438','1797770539139','1797773251658'];
-  function av(i){return '../avatars/'+AV[i%AV.length]+'.png';}
+  var AV=['1797773291517.png','test-avatar-1.svg','test-avatar-2.svg','test-avatar-3.svg','test-avatar-4.svg','test-avatar-1.svg','1797773251658.png'];
+  function av(i){return '../avatars/'+AV[i%AV.length];}
   /* 统一数据源：好友一份数据，横排头像/竖排列表/Contacts 好友卡共用 */
   var allPeople=[
     {name:'He',ava:0,sig:'今天也想黏着你。',mood:'今天也想黏着你',voice:'今天也想黏着你。\n下午路过窗边，风把帘子吹起来一点。\n晚点要不要一起散步？'},
@@ -607,8 +607,8 @@
 
 <script>
 (function(){
-  var AV=['1797773291517','1797770544356','1797770560410','1797770645350','1797770534438','1797770539139','1797773251658'];
-  function av(i){return '../avatars/'+AV[i%AV.length]+'.png';}
+  var AV=['1797773291517.png','test-avatar-1.svg','test-avatar-2.svg','test-avatar-3.svg','test-avatar-4.svg','test-avatar-1.svg','1797773251658.png'];
+  function av(i){return '../avatars/'+AV[i%AV.length];}
   var toast=document.getElementById('toast'),tt=null;
   function tip(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},1800);}
   var sheetMask=document.getElementById('sheetMask'),sheetBox=document.getElementById('sheetBox');
