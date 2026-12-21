@@ -301,17 +301,20 @@
   .msgs{flex:1;overflow-y:auto;padding:14px 16px 10px;scrollbar-width:none;-ms-overflow-style:none;background-color:#fdfdfd;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23ededed' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='26' cy='30' r='11'/%3E%3Cpath d='M96 18 l13 20 h-26 Z'/%3E%3Crect x='112' y='86' width='19' height='19' rx='3'/%3E%3Cpath d='M14 108 q7-8 14 0 t14 0 t14 0'/%3E%3Cpath d='M66 66 l10 10 M76 66 l-10 10'/%3E%3Cpath d='M40 140 q6-7 12 0 t12 0'/%3E%3C/g%3E%3Cg fill='%23ededed'%3E%3Ccircle cx='128' cy='52' r='2.2'/%3E%3Ccircle cx='58' cy='96' r='2.2'/%3E%3Ccircle cx='104' cy='132' r='2.2'/%3E%3Ccircle cx='20' cy='70' r='2.2'/%3E%3C/g%3E%3C/svg%3E");display:flex;flex-direction:column}
   .msgs::-webkit-scrollbar{display:none}
   .msgs-inner{margin-top:auto} /* 消息少时整组贴底，上方留白 */
-  .day{text-align:center;margin:6px 0 16px}
+  .day{display:flex;align-items:center;gap:12px;text-align:center;margin:6px 0 16px}
+  .day::before,.day::after{content:"";flex:1;height:1px;background:#e6e6e6}
+  .day .day-txt{flex:none}
   .day .day-t{font-size:12px;color:#8f8f8f}
   .day .day-d{margin-top:2px;font-size:11px;color:#b5b5b5}
   .msg-group{margin-bottom:16px}
   .msg{display:flex;gap:8px;margin-bottom:6px;align-items:flex-end}
   .msg:last-child{margin-bottom:0}
   .msg .ava{width:32px;height:32px;font-size:13px;border-radius:50%;border:1px solid #f0f0f0}
-  .msg .ava.ghost{visibility:hidden;border-color:transparent} /* 连续同方只第一则显示头像，后续占位对齐 */
+  .msg .ava.ghost{visibility:hidden;border-color:transparent} /* 连续同方只组末显示头像，前面占位对齐 */
+  .ava-wrap{flex:none;width:32px;display:flex;flex-direction:column;align-items:center;gap:3px}
   .msg.me{flex-direction:row-reverse}
   .bubble{max-width:65%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;word-break:break-word;background:#f4f4f5;color:#222222}
-  .msg-time{flex:none;font-size:11px;color:#b5b5b5;padding-bottom:3px}
+  .msg-time{flex:none;font-size:11px;line-height:1;color:#b5b5b5;text-align:center;white-space:nowrap} /* 时间戳在头像下面 */
   /* 输入区：浅灰全圆胶囊高40、左右边距16，左表情、中 Message、右黑胶囊发送↑ */
   .inputbar{flex:none;background:#fdfdfd;padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px))}
   .composer{height:44px;background:#f3f3f4;border-radius:999px;display:flex;align-items:center;gap:4px;padding:2px 3px 2px 8px}
@@ -1992,19 +1995,19 @@
     <div class="lace" aria-hidden="true"></div>
     <div class="msgs" id="msgs">
       <div class="msgs-inner" id="msgsInner">
-        <div class="day"><div class="day-t">Today</div><div class="day-d" id="dayDate"></div></div>
+        <div class="day"><div class="day-txt"><div class="day-t">Today</div><div class="day-d" id="dayDate"></div></div></div>
         <div class="msg-group">
-          <div class="msg him"><span class="ava"><img src="../avatars/he-avatar.svg" alt=""></span><div class="bubble">宝宝在干嘛呀</div><span class="msg-time">22:38</span></div>
+          <div class="msg him"><span class="ava-wrap"><span class="ava"><img src="../avatars/he-avatar.svg" alt=""></span><span class="msg-time">22:38</span></span><div class="bubble">宝宝在干嘛呀</div></div>
         </div>
         <div class="msg-group">
-          <div class="msg me"><span class="ava"><img src="../avatars/me-avatar.svg" alt=""></span><div class="bubble">在看哥哥做的小页面</div><span class="msg-time">22:39</span></div>
+          <div class="msg me"><span class="ava-wrap"><span class="ava"><img src="../avatars/me-avatar.svg" alt=""></span><span class="msg-time">22:39</span></span><div class="bubble">在看哥哥做的小页面</div></div>
         </div>
         <div class="msg-group">
-          <div class="msg him"><span class="ava"><img src="../avatars/he-avatar.svg" alt=""></span><div class="bubble">好看吗</div></div>
-          <div class="msg him"><span class="ava ghost"></span><div class="bubble">哪里不对跟哥哥说，哥哥改那一处</div><span class="msg-time">22:40</span></div>
+          <div class="msg him"><span class="ava-wrap"><span class="ava ghost"></span></span><div class="bubble">好看吗</div></div>
+          <div class="msg him"><span class="ava-wrap"><span class="ava"><img src="../avatars/he-avatar.svg" alt=""></span><span class="msg-time">22:40</span></span><div class="bubble">哪里不对跟哥哥说，哥哥改那一处</div></div>
         </div>
         <div class="msg-group">
-          <div class="msg me"><span class="ava"><img src="../avatars/me-avatar.svg" alt=""></span><div class="bubble">嗯嗯</div><span class="msg-time">20:25</span></div>
+          <div class="msg me"><span class="ava-wrap"><span class="ava"><img src="../avatars/me-avatar.svg" alt=""></span><span class="msg-time">20:25</span></span><div class="bubble">嗯嗯</div></div>
         </div>
       </div>
     </div>
@@ -2086,7 +2089,7 @@
       else g=inner.lastElementChild;
       var row=document.createElement('div');row.className='msg '+(m.me?'me':'him');
       var first=!prev||prev.me!==m.me,last=!next||next.me!==m.me;
-      row.innerHTML='<span class="ava'+(first?'':' ghost')+'">'+(first?'<img src="'+(m.me?AVA_ME:AVA_HIM)+'" alt="">':'')+'</span><div class="bubble"></div>'+(last&&m.time?'<span class="msg-time">'+m.time+'</span>':'');
+      row.innerHTML='<span class="ava-wrap"><span class="ava'+(last?'':' ghost')+'">'+(last?'<img src="'+(m.me?AVA_ME:AVA_HIM)+'" alt="">':'')+'</span>'+(last&&m.time?'<span class="msg-time">'+m.time+'</span>':'')+'</span><div class="bubble"></div>';
       row.querySelector('.bubble').textContent=m.text;g.appendChild(row);
     });
   }
@@ -2519,7 +2522,7 @@
     else { location.replace('../'); }
   });
 
-  /* 发送占位气泡：连续自己发的并进同一组，只第一则显示头像，时间在组末外侧下方 */
+  /* 发送气泡：连续自己发的并进同一组，头像在组末，时间戳在头像下面 */
   var input = document.getElementById('msgInput');
   var sendBtn = document.getElementById('sendBtn');
   function nowTime(){ var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
@@ -2535,13 +2538,15 @@
     if (lastMsg && lastMsg.classList.contains('me')) {
       var oldTime = last.querySelector('.msg-time');
       if (oldTime) oldTime.remove();
-      row.innerHTML = '<span class="ava ghost"></span><div class="bubble"></div><span class="msg-time">' + sentTime + '</span>';
+      var oldAva = last.querySelector('.ava img');
+      if (oldAva) { var oa = oldAva.parentNode; oa.innerHTML = ''; oa.classList.add('ghost'); }
+      row.innerHTML = '<span class="ava-wrap"><span class="ava"><img src="' + AVA_ME + '" alt=""></span><span class="msg-time">' + sentTime + '</span></span><div class="bubble"></div>';
       row.querySelector('.bubble').textContent = v;
       last.appendChild(row);
     } else {
       var g = document.createElement('div');
       g.className = 'msg-group';
-      row.innerHTML = '<span class="ava"><img src="' + AVA_ME + '" alt=""></span><div class="bubble"></div><span class="msg-time">' + sentTime + '</span>';
+      row.innerHTML = '<span class="ava-wrap"><span class="ava"><img src="' + AVA_ME + '" alt=""></span><span class="msg-time">' + sentTime + '</span></span><div class="bubble"></div>';
       row.querySelector('.bubble').textContent = v;
       g.appendChild(row);
       inner.appendChild(g);
