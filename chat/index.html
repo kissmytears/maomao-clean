@@ -2112,7 +2112,7 @@
         for(var j=i;j<msgs.length&&msgs[j].me===m.me;j++){ if(msgs[j].thinking)parts.push(msgs[j].thinking); }
         groupThink=parts.join('\n\n');
       }
-      row.innerHTML='<span class="ava-wrap"><span class="ava'+(last?'':' ghost')+'">'+(last?'<img src="'+(m.me?AVA_ME:AVA_HIM)+'" alt="">':'')+'</span>'+(last&&m.time?'<span class="msg-time">'+m.time+'</span>':'')+'</span><div class="msg-main">'+(groupThink?'<div class="think"><button type="button" class="think-toggle" aria-expanded="false">Thinking…<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5 7 5l-3.5 3.5"/></svg></button><div class="think-body"></div></div>':'')+'<div class="bubble"></div></div>';
+      row.innerHTML='<span class="ava-wrap"><span class="ava'+(last?'':' ghost')+'">'+(last?'<img src="'+(m.me?AVA_ME:AVA_HIM)+'" alt="">':'')+'</span>'+(last&&m.time?'<span class="msg-time">'+m.time+'</span>':'')+'</span><div class="msg-main">'+(groupThink?'<div class="think"><button type="button" class="think-toggle" aria-expanded="false"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5 7 5l-3.5 3.5"/></svg>Thinking…</button><div class="think-body"></div></div>':'')+'<div class="bubble"></div></div>';
       row.querySelector('.bubble').textContent=m.text;
       if(groupThink)row.querySelector('.think-body').textContent=groupThink;
       g.appendChild(row);
