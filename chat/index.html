@@ -198,6 +198,9 @@
   /* Contacts 黑底铺满滚动区到底：去掉滚动容器底部白留白，overscroll 也不露白 */
   .pages[data-page="contacts"]{background:#000000;padding-bottom:0}
   .phone:has(.pages[data-page="contacts"]){background:#000000}
+  /* Contacts 黑底铺到顶：标题改白色、副标调亮，黑底上看得见 */
+  .topbar.plain[data-page="contacts"] .title{color:#ffffff}
+  .topbar.plain[data-page="contacts"] .top-sub{color:rgba(255,255,255,.62)}
   .contact-top{display:flex;gap:8px;padding:16px 16px 12px}
   .quick{flex:1;height:36px;border-radius:999px;background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;color:#ffffff;cursor:pointer;font-family:inherit}
   .quick:active{background:rgba(255,255,255,.24)}
