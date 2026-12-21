@@ -155,6 +155,21 @@
   .chat-groups{margin:0 20px 8px;display:flex;padding:4px;background:#f6f5f8;border:1px solid #f0f0f0;border-radius:999px;box-sizing:border-box}
   .chat-groups button{flex:1;height:34px;border:0;border-radius:999px;background:none;font:inherit;font-size:13.5px;font-weight:600;color:#8e8e8e;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:0;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
   .chat-groups button.on{background:#ffffff;color:#111111;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .chat-search-wrap{display:flex;align-items:center;gap:10px;margin:8px 20px 10px}
+  .chat-search-wrap .chat-search-bar{flex:1;margin:0}
+  .chat-search-cancel{display:none;border:0;background:none;font:inherit;font-size:15px;color:#111111;padding:0;cursor:pointer;flex:none}
+  #page-chat.searching .chat-search-cancel{display:block}
+  #page-chat.searching .chat-groups{display:none}
+  .chat-search-results{margin:2px 20px 0}
+  .chat-search-results[hidden]{display:none}
+  .chat-result{display:flex;gap:13px;width:100%;align-items:flex-start;padding:13px 0;border:0;border-bottom:1px solid #f2f2f2;background:none;font:inherit;text-align:left;cursor:pointer;box-sizing:border-box}
+  .chat-result .ava{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none;background:#fff;border:1px solid #f0f0f0}
+  .chat-result .ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .chat-result .mid{flex:1;min-width:0}
+  .chat-result .name{font-size:14px;font-weight:600;color:#161616}
+  .chat-result .text{font-size:14px;line-height:1.45;color:#555;margin-top:2px;word-break:break-word}
+  .chat-result .time{font-size:11.5px;color:#b5b5b5;flex:none;padding-top:3px}
+  .chat-search-hint{padding:28px 0;text-align:center;font-size:13.5px;color:#a9a9a9}
   .chat-empty{padding:40px 20px;text-align:center;font-size:13px;color:#b5b5b5}
   .chat-empty[hidden]{display:none}
   .list-card{padding:6px 19px 0}
@@ -334,11 +349,14 @@
 
     <!-- 第一页 Chat：照 Whatever Chats，只留哥哥一个人 -->
     <section class="page on" id="page-chat">
+      <div class="chat-search-wrap">
       <label class="chat-search-bar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input id="chatSearch" type="search" placeholder="Search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search">
         <button class="chat-search-clear" id="chatSearchClear" type="button" aria-label="清除搜索">×</button>
       </label>
+      <button class="chat-search-cancel" id="chatSearchCancel" type="button">Cancel</button>
+      </div>
       <div class="chat-groups" id="chatGroups" role="tablist" aria-label="窗口分组">
         <button type="button" class="on" data-group="main" role="tab" aria-selected="true">Main</button>
         <button type="button" data-group="branch" role="tab" aria-selected="false">Branch</button>
@@ -348,6 +366,7 @@
       <div class="chat-sec-label" id="chatSecLabel">PINNED<span class="cnt">1</span></div>
       <div class="list-card" id="chatList"></div>
       <div class="chat-empty" id="chatEmpty" hidden></div>
+      <div class="chat-search-results" id="chatSearchResults" hidden></div>
     </section>
 
     <!-- 第二页 Contacts：照 Whatever 文件夹页，只留哥哥 -->
@@ -2040,30 +2059,76 @@
     chatList.appendChild(b);
   });
 
-  /* 搜索横条 + 窗口分组 Main / Branch / Archive 一起过滤列表 */
+  /* 搜索：能搜对话里发过的信息；搜索时藏分组胶囊，样子和平时不一样 */
   var chatSearch = document.getElementById('chatSearch');
   var chatEmpty = document.getElementById('chatEmpty');
   var chatSecLabel = document.getElementById('chatSecLabel');
+  var chatResults = document.getElementById('chatSearchResults');
+  var pageChat = document.getElementById('page-chat');
   var chatGroup = 'main';
   var GROUP_EMPTY = {main:'还没有主线', branch:'还没有支线', archive:'还没有存档'};
+  function escHtml(t){ return t.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function searching(){ return pageChat.classList.contains('searching'); }
   function filterChats(){
     var q = chatSearch.value.trim().toLowerCase();
     chatSearch.closest('.chat-search-bar').classList.toggle('has-value', !!chatSearch.value);
-    var shown = 0, shownGroup = chatGroup;
+    if (searching()) {
+      chatSecLabel.hidden = true;
+      chatList.style.display = 'none';
+      chatEmpty.hidden = true;
+      chatResults.hidden = false;
+      if (!q) {
+        chatResults.innerHTML = '<div class="chat-search-hint">搜对话里发过的信息</div>';
+        return;
+      }
+      var hits = [];
+      document.querySelectorAll('#msgsInner .msg').forEach(function(m){
+        var bubble = m.querySelector('.bubble');
+        if (!bubble) return;
+        var text = bubble.textContent.trim();
+        if (text.toLowerCase().indexOf(q) < 0) return;
+        var timeEl = m.querySelector('.msg-time');
+        hits.push({me:m.classList.contains('me'), text:text, time:timeEl ? timeEl.textContent.trim() : ''});
+      });
+      /* 名字也算一条结果，排最前 */
+      var nameHit = 'he'.indexOf(q) > -1;
+      if (!hits.length && !nameHit) {
+        chatResults.innerHTML = '<div class="chat-search-hint">没找到</div>';
+        return;
+      }
+      var html = '<div class="chat-sec-label" style="margin-left:0;margin-right:0">RESULTS<span class="cnt">' + (hits.length + (nameHit?1:0)) + '</span></div>';
+      if (nameHit) {
+        html += '<button type="button" class="chat-result" data-open="He"><span class="ava"><img src="' + AVA_HIM + '" alt=""></span><span class="mid"><span class="name">He</span><div class="text">好看吗，哪里不对跟哥哥说</div></span><span class="time">20:25</span></button>';
+      }
+      hits.forEach(function(h){
+        html += '<button type="button" class="chat-result" data-open="He"><span class="ava"><img src="' + (h.me ? AVA_ME : AVA_HIM) + '" alt=""></span><span class="mid"><span class="name">' + (h.me ? 'Me' : 'He') + '</span><div class="text">' + escHtml(h.text) + '</div></span>' + (h.time ? '<span class="time">' + escHtml(h.time) + '</span>' : '') + '</button>';
+      });
+      chatResults.innerHTML = html;
+      chatResults.querySelectorAll('[data-open]').forEach(function(b){
+        b.addEventListener('click', function(){ openConv(b.dataset.open); });
+      });
+      return;
+    }
+    chatResults.hidden = true;
+    chatList.style.display = '';
+    var shown = 0;
     chatList.querySelectorAll('.chat-row').forEach(function(row){
-      var ok = q ? row.textContent.toLowerCase().indexOf(q) > -1
-                 : row.dataset.group === chatGroup;
+      var ok = row.dataset.group === chatGroup;
       row.style.display = ok ? '' : 'none';
-      if (ok) { shown++; shownGroup = row.dataset.group; }
+      if (ok) shown++;
     });
     chatSecLabel.hidden = shown === 0;
-    chatSecLabel.innerHTML = (shownGroup==='main'?'PINNED':shownGroup.toUpperCase()) + '<span class="cnt">' + shown + '</span>';
+    chatSecLabel.innerHTML = (chatGroup==='main'?'PINNED':chatGroup.toUpperCase()) + '<span class="cnt">' + shown + '</span>';
     chatEmpty.hidden = shown > 0;
-    chatEmpty.textContent = q ? '没找到' : (GROUP_EMPTY[chatGroup] || '');
+    chatEmpty.textContent = GROUP_EMPTY[chatGroup] || '';
   }
-  chatSearch.addEventListener('input', filterChats);
+  chatSearch.addEventListener('focus', function(){ pageChat.classList.add('searching'); filterChats(); });
+  chatSearch.addEventListener('input', function(){ pageChat.classList.add('searching'); filterChats(); });
   document.getElementById('chatSearchClear').addEventListener('click', function(e){
     e.preventDefault(); chatSearch.value = ''; filterChats(); chatSearch.focus();
+  });
+  document.getElementById('chatSearchCancel').addEventListener('click', function(){
+    chatSearch.value = ''; pageChat.classList.remove('searching'); chatSearch.blur(); filterChats();
   });
   document.querySelectorAll('#chatGroups button').forEach(function(b){
     b.addEventListener('click', function(){
