@@ -46,12 +46,12 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   :root{
-    --bg:#ffffff; --card:#fff; --ink:#1a1a1c; --ink2:#8a8a8e; --ink3:#b9b9be;
-    --line:rgba(0,0,0,.06); --accent:#1a1a1c; --me-bubble:#f0f0f2;
+    --bg:#ffffff; --card:#ffffff; --ink:#161616; --ink2:#8f8f8f; --ink3:#b5b5b5;
+    --line:#eeeeee; --accent:#161616; --pill:#f0eff2; --me-bubble:#161616;
     --bar:rgba(255,255,255,.92);
   }
   html,body{height:100%}
-  body{font-family:-apple-system,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+  body{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;background:var(--bg);color:var(--ink)}
   .phone{max-width:430px;height:100dvh;margin:0 auto;background:var(--bg);position:relative;display:flex;flex-direction:column;overflow:hidden}
   @media(min-width:500px){.phone{box-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 50px rgba(0,0,0,.12)}}
   /* 顶栏：微信式，标题居中 17px 半粗，左右小图标 */
@@ -59,7 +59,7 @@
   /* 四页无顶栏条：大标题放大加粗靠左直接在背景上，不要返回按钮，右上加号保留 */
   .topbar.plain{height:calc(56px + env(safe-area-inset-top,0px));background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;box-shadow:none}
   .topbar.plain .back{display:none}
-  .topbar.plain .title{left:18px;right:auto;top:calc(env(safe-area-inset-top,0px) + 13px);text-align:left;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .topbar.plain .title{font-family:-apple-system,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;left:18px;right:auto;top:calc(env(safe-area-inset-top,0px) + 13px);text-align:left;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
   .topbar.plain .side{padding-right:13px}
   .topbar .title{position:absolute;left:0;right:0;text-align:center;font-size:15.5px;font-weight:600;letter-spacing:.01em;pointer-events:none}
   .topbar .side{margin-left:auto;display:flex;align-items:center;gap:4px;padding-right:12px;position:relative;z-index:1}
@@ -69,92 +69,90 @@
   .icon-btn svg{width:20px;height:20px}
   .icon-btn:active{opacity:.5}
   /* 页面滚动区，隐藏滚动条保留滑动 */
-  .pages{flex:1;overflow-y:auto;padding-bottom:84px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+  .pages{flex:1;overflow-y:auto;padding-bottom:96px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
   .pages::-webkit-scrollbar{display:none}
   .page{display:none}
   .page.on{display:block}
   /* 底栏：悬浮白色胶囊四格，选中格整块浅灰药丸，黑白灰 */
   /* 底栏只有一层：胶囊本体直接白底圆角投影，悬浮在背景/列表内容上面，
      背景从胶囊两侧下方透出；不要伪元素叠层、不要遮罩切割 */
-  .tabbar{position:fixed;left:50%;transform:translateX(-50%);width:min(320px,calc(100vw - 72px));bottom:calc(9px + env(safe-area-inset-bottom,0px));margin:0 auto;background:#fff;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.16),0 3px 10px rgba(0,0,0,.08);display:flex;padding:5px;z-index:20}
+  .tabbar{position:fixed;left:50%;transform:translateX(-50%);width:min(292px,calc(100vw - 96px));height:61px;bottom:calc(9px + env(safe-area-inset-bottom,0px));margin:0 auto;background:#fff;border:1px solid #f2f2f2;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.09);display:flex;align-items:center;padding:7px 8px;z-index:20}
   .tabbar.hide{display:none}
-  .tab{flex:1;border:0;background:none;cursor:pointer;padding:8px 0 7px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#1a1a1c;font:inherit;transition:background .18s ease}
+  .tab{flex:1;border:0;background:none;cursor:pointer;padding:0;height:47px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink2);font:inherit;transition:background .18s ease}
   .tab svg{width:20px;height:20px}
   .tab span{font-size:9px;line-height:1}
-  .tab.on{background:#e6e6e8;color:#1a1a1c}
+  .tab.on{background:var(--pill);color:var(--ink)}
   .tab .badge{position:relative}
   .tab .dot{position:absolute;top:-2px;right:-6px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;background:#e35d5d;color:#fff;font-size:9px;line-height:14px;text-align:center;font-weight:600}
   /* 头像占位：灰白渐变圆 + 占位字 */
-  .ava{flex:none;border-radius:50%;background:linear-gradient(145deg,#ececee,#dcdce0);color:#9a9aa0;display:flex;align-items:center;justify-content:center;font-weight:600;position:relative}
-  .ava.sq{border-radius:9px}
+  .ava{flex:none;border-radius:50%;background:#f5f5f5;color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:600;position:relative}
+  .ava.sq{border-radius:50%}
   .ava img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
   /* Chat 页头：借定制微信感觉，大头像居中+大字+@+药丸标签+签名 */
-  .hero{padding:22px 20px 16px;text-align:center}
-  .hero .ava{width:76px;height:76px;font-size:27px;margin:0 auto 12px;box-shadow:0 10px 26px rgba(0,0,0,.10)}
+  .hero{padding:22px 19px 16px;text-align:center}
+  .hero .ava{width:76px;height:76px;font-size:27px;margin:0 auto 12px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
   .hero h1{font-size:23px;font-weight:700;letter-spacing:.01em}
   .hero .at{margin-top:4px;font-size:13px;color:var(--ink2)}
   .tags{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
-  .tag{padding:5px 10px;border-radius:999px;background:#e7e7ea;color:#55555a;font-size:12px;line-height:1.35}
-  .hero .sign,.me-hero .sign{margin-top:13px;font-size:13.5px;line-height:1.6;color:#44444a;padding:0 6px}
-  .hero .meta{margin-top:11px;display:flex;justify-content:center;gap:16px;font-size:12.5px;color:#55555a}
+  .tag{padding:5px 10px;border-radius:999px;background:var(--pill);color:var(--ink2);font-size:12px;line-height:1.35}
+  .hero .sign,.me-hero .sign{margin-top:13px;font-size:13.5px;line-height:1.6;color:#333333;padding:0 6px}
+  .hero .meta{margin-top:11px;display:flex;justify-content:center;gap:16px;font-size:12.5px;color:var(--ink2)}
   /* 分类药丸条 */
-  .cats{margin:3px 12px 12px;background:#f5f5f7;border-radius:999px;display:flex;padding:5px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+  .cats{margin:3px 19px 12px;background:#f6f5f8;border-radius:999px;display:flex;padding:5px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
   .cats button{flex:1;border:0;background:none;font:inherit;font-size:13.5px;padding:7px 0;border-radius:999px;color:#3a3a3c;cursor:pointer}
-  .cats button.on{color:var(--accent);font-weight:600;background:#ececee}
+  .cats button.on{color:var(--accent);font-weight:600;background:var(--pill)}
   /* 聊天列表大白卡，行高照微信 */
-  .list-card{margin:0 12px 18px;background:var(--card);border:1px solid rgba(0,0,0,.05);border-radius:18px;padding:4px 0;box-shadow:0 4px 18px rgba(0,0,0,.04);overflow:hidden}
-  .chat-row{display:flex;align-items:center;gap:11px;padding:10px 15px;cursor:pointer;width:100%;border:0;background:none;font:inherit;text-align:left}
-  .chat-row:active{background:#f5f5f7}
-  .chat-row .ava{width:44px;height:44px;font-size:17px}
+  .list-card{margin:0 19px 18px;background:var(--card);border:1px solid #f3f3f3;border-radius:21px;padding:4px 0;box-shadow:0 8px 24px rgba(0,0,0,.05);overflow:hidden}
+  .chat-row{display:flex;align-items:center;gap:13px;padding:14px 15px;cursor:pointer;width:100%;border:0;background:none;font:inherit;text-align:left}
+  .chat-row:active{background:#f6f5f8}
+  .chat-row .ava{width:46px;height:46px;font-size:17px;border:1px solid #f0f0f0}
   .chat-row .unread{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#e35d5d;color:#fff;font-size:10.5px;line-height:16px;text-align:center;font-weight:600;border:2px solid #fff}
   .chat-row .mid{flex:1;min-width:0}
   .chat-row .name{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .chat-row .prev{margin-top:2px;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-row .prev{margin-top:4px;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .chat-row .time{flex:none;font-size:11px;color:var(--ink3);align-self:flex-start;padding-top:3px}
   /* 搜索药丸 */
-  .search{margin:10px 12px;display:flex;align-items:center;gap:7px;background:#f5f5f7;border-radius:9px;padding:8px 12px;color:var(--ink2);font-size:13.5px}
+  .search{margin:10px 19px;display:flex;align-items:center;gap:7px;background:#f6f5f8;border-radius:999px;padding:9px 14px;color:var(--ink2);font-size:13.5px}
   .search svg{width:15px;height:15px}
   /* 通用白卡行（联系人入口/发现/Me），行高照微信 */
   .group{margin:0 0 8px;background:var(--card)}
-  .group.round{margin:0 12px 12px;border-radius:17px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.04)}
-  .row{display:flex;align-items:center;gap:11px;padding:0 15px;min-height:50px;cursor:pointer;width:100%;border:0;background:none;font:inherit;text-align:left;position:relative}
-  .row:active{background:#f5f5f7}
-  .row + .row::before{content:"";position:absolute;left:57px;right:0;top:0;height:1px;background:var(--line)}
+  .group.round{margin:0 19px 12px;border:1px solid #f3f3f3;border-radius:21px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+  .row{display:flex;align-items:center;gap:13px;padding:0 15px;min-height:54px;cursor:pointer;width:100%;border:0;background:none;font:inherit;text-align:left;position:relative}
+  .row:active{background:#f6f5f8}
+  .row + .row::before{content:"";position:absolute;left:70px;right:0;top:0;height:1px;background:var(--line)}
   .row.no-ico + .row.no-ico::before{left:15px}
-  .row .ava{width:36px;height:36px;font-size:14.5px}
+  .row .ava{width:42px;height:42px;font-size:15px;border:1px solid #f0f0f0}
   .row .ric{flex:none;width:23px;height:23px;display:flex;align-items:center;justify-content:center}
   .row .ric svg{width:21px;height:21px}
   .row .rt{flex:1;font-size:14.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .row .rv{font-size:12.5px;color:var(--ink2)}
   .row .chev{flex:none;color:var(--ink3);display:flex}
   .row .chev svg{width:8px;height:14px}
-  .sec-label{padding:13px 15px 6px;font-size:12px;color:var(--ink2)}
+  .sec-label{padding:13px 19px 6px;font-size:12px;color:var(--ink2)}
   /* Me 页头 */
-  .me-hero{padding:24px 20px 18px;text-align:center}
-  .me-hero .ava{width:72px;height:72px;font-size:26px;margin:0 auto 11px;box-shadow:0 10px 26px rgba(0,0,0,.10)}
+  .me-hero{padding:24px 19px 18px;text-align:center}
+  .me-hero .ava{width:72px;height:72px;font-size:26px;margin:0 auto 11px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
   .me-hero h1{font-size:21px;font-weight:700}
   .me-hero .at{margin-top:4px;font-size:13px;color:var(--ink2)}
   /* 对话页 */
   .conv{display:none;flex-direction:column;height:100%}
   .conv.on{display:flex}
-  .msgs{flex:1;overflow-y:auto;padding:13px 12px 16px;scrollbar-width:none;-ms-overflow-style:none;background:#ffffff}
+  .msgs{flex:1;overflow-y:auto;padding:18px 16px;scrollbar-width:none;-ms-overflow-style:none;background:#ffffff}
   .msgs::-webkit-scrollbar{display:none}
-  .msg-time{text-align:center;font-size:11px;color:#a6a6ac;margin:11px 0 13px}
-  .msg{display:flex;gap:8px;margin-bottom:15px;align-items:flex-start}
-  .msg .ava{width:34px;height:34px;font-size:14px;border-radius:7px}
+  .msg-time{text-align:center;font-size:11px;color:var(--ink3);margin:11px 0 13px}
+  .msg{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start}
+  .msg .ava{width:34px;height:34px;font-size:14px;border-radius:50%;border:1px solid #f0f0f0}
   .msg.me{flex-direction:row-reverse}
-  .bubble{max-width:70%;padding:8px 11px;border-radius:7px;font-size:14.5px;line-height:1.5;position:relative;word-break:break-word}
-  .msg.him .bubble{background:#f5f5f7}
-  .msg.him .bubble::before{content:"";position:absolute;left:-5px;top:14px;border:6px solid transparent;border-right-color:#f5f5f7;border-left:0}
-  .msg.me .bubble{background:var(--me-bubble)}
-  .msg.me .bubble::before{content:"";position:absolute;right:-5px;top:14px;border:6px solid transparent;border-left-color:var(--me-bubble);border-right:0}
-  /* 输入区：微信式浅灰条，语音圆钮+白输入框+表情+加号 */
-  .inputbar{flex:none;background:#ffffff;border-top:1px solid var(--line);display:flex;align-items:flex-end;gap:7px;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px))}
-  .inputbar .ib{flex:none;width:30px;height:30px;border:0;background:none;cursor:pointer;color:#2c2c2e;display:flex;align-items:center;justify-content:center;padding:0}
+  .bubble{max-width:76%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.6;position:relative;word-break:break-word}
+  .msg.him .bubble{background:#f4f3f6;border-bottom-left-radius:6px}
+    .msg.me .bubble{background:var(--me-bubble);color:#fff;border-bottom-right-radius:6px}
+    /* 输入区：微信式浅灰条，语音圆钮+白输入框+表情+加号 */
+  .inputbar{flex:none;background:#ffffff;border-top:1px solid #f4f4f4;display:flex;align-items:center;gap:10px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+  .inputbar .ib{flex:none;width:32px;height:32px;border:0;background:none;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
   .inputbar .ib svg{width:25px;height:25px}
-  .inputbar .field{flex:1;min-height:34px;background:#f5f5f7;border-radius:7px;display:flex;align-items:center;padding:0 10px}
-  .inputbar input{flex:1;border:0;outline:0;font:inherit;font-size:14.5px;background:none;min-width:0}
-  .send-btn{flex:none;border:0;border-radius:7px;background:var(--accent);color:#fff;font:inherit;font-size:13.5px;padding:7px 12px;cursor:pointer;display:none}
+  .inputbar .field{flex:1;height:40px;background:#f6f5f8;border-radius:999px;display:flex;align-items:center;padding:0 16px}
+  .inputbar input{flex:1;border:0;outline:0;font:inherit;font-size:14px;background:none;min-width:0}
+  .send-btn{flex:none;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:13.5px;padding:9px 16px;cursor:pointer;display:none}
   .send-btn.show{display:block}
 </style>
 </head>
