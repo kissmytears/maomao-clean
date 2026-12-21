@@ -191,7 +191,10 @@
   .me-hero .at{margin-top:4px;font-size:13px;color:var(--ink2)}
 
   /* Contacts 照 Whatever 文件夹页：黑底、quick 胶囊、文件夹砖；只留哥哥 */
-  #page-contacts{background:#000000;border-radius:26px 26px 0 0;min-height:calc(100dvh - 103px);padding-bottom:110px}
+  #page-contacts{background:#000000;border-radius:26px 26px 0 0;min-height:calc(100dvh - 103px - env(safe-area-inset-top,0px));padding-bottom:110px}
+  /* Contacts 黑底铺满滚动区到底：去掉滚动容器底部白留白，overscroll 也不露白 */
+  .pages[data-page="contacts"]{background:#000000;padding-bottom:0}
+  .phone:has(.pages[data-page="contacts"]){background:#000000}
   .contact-top{display:flex;gap:8px;padding:16px 16px 12px}
   .quick{flex:1;height:36px;border-radius:999px;background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;color:#ffffff;cursor:pointer;font-family:inherit}
   .quick:active{background:rgba(255,255,255,.24)}
@@ -340,7 +343,7 @@
 <!-- 戒指动态组件（用户截图代码，白色系换黑色版）试放 Chats 档案区 -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@200;300;400&display=swap');
-.ring-visual-scope{width:100%;max-width:420px;height:300px;margin:0 auto;padding:0 10px;background:transparent;display:flex;justify-content:center;align-items:center;box-sizing:border-box;position:relative;overflow:hidden}
+.ring-visual-scope{width:100%;max-width:420px;height:205px;margin:-8px auto -6px;padding:0 10px;background:transparent;display:flex;justify-content:center;align-items:center;box-sizing:border-box;position:relative;overflow:hidden}
 .ring-scene{position:relative;width:340px;max-width:100%;height:320px;flex:none;display:flex;align-items:center;justify-content:center;transform:scale(0.8);transform-origin:center}
 /* 实体戒身实物底图背景（柔焦微晕，悬浮在核心） */
 .ring-photo-capsule{position:absolute;width:140px;height:140px;border-radius:50%;overflow:hidden;opacity:0;transform:scale(0.85);transition:opacity 2s cubic-bezier(0.2,0.9,0.3,1),transform 2s cubic-bezier(0.2,0.9,0.3,1);z-index:1;pointer-events:none;box-shadow:0 0 30px rgba(0,0,0,0.04),inset 0 0 20px rgba(0,0,0,0.03)}
@@ -2275,6 +2278,7 @@
   function showPage(key){
     current = key;
     topbar.dataset.page = key;
+    pages.dataset.page = key;
     renderTopSide();
     TABS.forEach(function(t){
       document.getElementById('page-' + t.key).classList.toggle('on', t.key === key);
