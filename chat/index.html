@@ -502,7 +502,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-top-crown {
-    animation: cenTopCrownIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.65s;
+    animation: cenTopCrownIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.42s;
 }
 
 @keyframes cenTopCrownIn {
@@ -537,7 +537,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-crown-moon-svg {
-    animation: cenPureOpacityBreath 5.6s ease-in-out infinite 2.6s;
+    animation: cenPureOpacityBreath 5.6s ease-in-out infinite 1.37s;
 }
 
 @keyframes cenPureOpacityBreath {
@@ -579,7 +579,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-side-margin-left {
-    animation: cenSimpleOpacityIn 1.4s ease forwards 2.9s;
+    animation: cenSimpleOpacityIn 1.4s ease forwards 1.67s;
 }
 
 .cen-side-margin-svg {
@@ -610,8 +610,8 @@
 
 .cen-baishui-container.is-inview .cen-side-margin-right {
     animation:
-        cenSimpleOpacityIn 1.4s ease forwards 3.3s,
-        cenPureOpacityBreath 4.8s ease-in-out infinite 4.8s;
+        cenSimpleOpacityIn 1.4s ease forwards 2.07s,
+        cenPureOpacityBreath 4.8s ease-in-out infinite 3.57s;
 }
 
 .cen-underwater-mark {
@@ -627,7 +627,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-underwater-mark {
-    animation: cenSimpleOpacityIn 1.5s ease forwards 4.6s;
+    animation: cenSimpleOpacityIn 1.5s ease forwards 3.37s;
 }
 
 .cen-underwater-svg {
@@ -670,11 +670,11 @@
 }
 
 .cen-baishui-container.is-inview .cen-sparkle-1 {
-    animation: cenStarTwinkle 4.2s ease-in-out infinite 2.8s;
+    animation: cenStarTwinkle 4.2s ease-in-out infinite 1.57s;
 }
 
 .cen-baishui-container.is-inview .cen-sparkle-2 {
-    animation: cenStarTwinkle 5.0s ease-in-out infinite 3.9s;
+    animation: cenStarTwinkle 5.0s ease-in-out infinite 2.67s;
 }
 
 @keyframes cenStarTwinkle {
@@ -683,47 +683,8 @@
 }
 
 /* ==========
-   【第一幕：孤滴坠落 + 撞水横澜铺展 (纯transform加速)】
+   【第一幕：撞水横澜铺展 (纯transform加速)】
    ========== */
-.cen-hero-drop {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 1.5px;
-    height: 42px;
-    margin-left: -0.75px;
-    pointer-events: none;
-    z-index: 7;
-    background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(235,245,255,0.58) 64%, #ffffff 100%);
-    border-radius: 99px;
-    opacity: 0;
-    will-change: transform, opacity;
-}
-
-.cen-baishui-container.is-inview .cen-hero-drop {
-    animation: cenHeroDropPlunge 1.25s cubic-bezier(0.45, 0.02, 0.85, 0.98) forwards 0.08s;
-}
-
-.cen-hero-drop::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 50%;
-    width: 3.8px;
-    height: 5px;
-    transform: translate3d(-50%, 0, 0);
-    border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
-}
-
-@keyframes cenHeroDropPlunge {
-    0%   { opacity: 0; transform: translate3d(0, -44px, 0) scaleY(0.45); }
-    16%  { opacity: 1; }
-    88%  { opacity: 1; transform: translate3d(0, 114px, 0) scaleY(1.28); }
-    100% { opacity: 0; transform: translate3d(0, 122px, 0) scale3d(2.8, 0.12, 1); }
-}
-
 .cen-impact-flash {
     position: absolute;
     top: 50.5%;
@@ -739,7 +700,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-impact-flash {
-    animation: cenImpactBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.28s;
+    animation: cenImpactBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.05s;
 }
 
 @keyframes cenImpactBurst {
@@ -772,11 +733,11 @@
 }
 
 .cen-baishui-container.is-inview .cen-impact-wave-main {
-    animation: cenWaveShockExpand 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.30s;
+    animation: cenWaveShockExpand 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.07s;
 }
 
 .cen-baishui-container.is-inview .cen-impact-wave-echo {
-    animation: cenWaveShockExpand 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.50s;
+    animation: cenWaveShockExpand 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.27s;
 }
 
 @keyframes cenWaveShockExpand {
@@ -799,7 +760,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-distant-lightning {
-    animation: cenSilentLightning 9.6s linear infinite 8.2s;
+    animation: cenSilentLightning 9.6s linear infinite 6.97s;
 }
 
 @keyframes cenSilentLightning {
@@ -828,8 +789,8 @@
 
 .cen-baishui-container.is-inview .cen-floating-motes {
     animation:
-        cenMotesFadeIn 2.2s ease forwards 2.0s,
-        cenMotesGpuFloat 12s ease-in-out infinite alternate 2.0s;
+        cenMotesFadeIn 2.2s ease forwards 0.77s,
+        cenMotesGpuFloat 12s ease-in-out infinite alternate 0.77s;
 }
 
 @keyframes cenMotesFadeIn {
@@ -857,7 +818,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-rain-back {
-    animation: cenSimpleOpacityIn 2.2s ease-out forwards 1.5s;
+    animation: cenSimpleOpacityIn 2.2s ease-out forwards 0.27s;
 }
 
 .cen-rain-back::before {
@@ -902,7 +863,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-rain-front {
-    animation: cenSimpleOpacityIn 2.4s ease-out forwards 2.3s;
+    animation: cenSimpleOpacityIn 2.4s ease-out forwards 1.07s;
 }
 
 .cen-rain-front::before {
@@ -946,7 +907,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-baishui-geo-base {
-    animation: cenHorizonShockSplit 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.29s;
+    animation: cenHorizonShockSplit 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.06s;
 }
 
 @keyframes cenHorizonShockSplit {
@@ -968,7 +929,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-baishui-geo-base::after {
-    animation: cenWaterGlint 6.4s ease-in-out infinite alternate 2.8s;
+    animation: cenWaterGlint 6.4s ease-in-out infinite alternate 1.57s;
 }
 
 @keyframes cenWaterGlint {
@@ -992,7 +953,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-rain-splash-left {
-    animation: cenRainSplash 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite 3.4s;
+    animation: cenRainSplash 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite 2.17s;
 }
 
 @keyframes cenRainSplash {
@@ -1015,7 +976,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-origami-boat-stage {
-    animation: cenBoatSmoothEnter 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 4.2s;
+    animation: cenBoatSmoothEnter 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.97s;
 }
 
 @keyframes cenBoatSmoothEnter {
@@ -1035,7 +996,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-boat-water-ring {
-    animation: cenBoatRingPulse 4.2s ease-in-out infinite 4.8s;
+    animation: cenBoatRingPulse 4.2s ease-in-out infinite 3.57s;
 }
 
 .cen-origami-boat-hull {
@@ -1052,7 +1013,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-origami-boat-hull {
-    animation: cenSmoothBoatSway 5.2s ease-in-out infinite 4.2s;
+    animation: cenSmoothBoatSway 5.2s ease-in-out infinite 2.97s;
 }
 
 .cen-origami-boat-shadow {
@@ -1071,7 +1032,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-origami-boat-shadow {
-    animation: cenSmoothShadowSway 5.2s ease-in-out infinite 4.2s;
+    animation: cenSmoothShadowSway 5.2s ease-in-out infinite 2.97s;
 }
 
 @keyframes cenSmoothBoatSway {
@@ -1122,16 +1083,16 @@
 }
 
 .cen-baishui-container.is-inview .cen-char-bai {
-    animation: cenEnterBai 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.55s;
+    animation: cenEnterBai 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.32s;
 }
 .cen-baishui-container.is-inview .cen-char-shui {
-    animation: cenEnterShui 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.85s;
+    animation: cenEnterShui 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.62s;
 }
 .cen-baishui-container.is-inview .cen-char-jian {
-    animation: cenEnterJian 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.75s;
+    animation: cenEnterJian 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.52s;
 }
 .cen-baishui-container.is-inview .cen-char-xin {
-    animation: cenEnterXin 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards 3.05s;
+    animation: cenEnterXin 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.82s;
 }
 
 @keyframes cenEnterBai {
@@ -1159,16 +1120,16 @@
 }
 
 .cen-baishui-container.is-inview .cen-char-bai .cen-char-float-inner {
-    animation: cenSilkyFloat 4.8s ease-in-out infinite 2.90s;
+    animation: cenSilkyFloat 4.8s ease-in-out infinite 1.67s;
 }
 .cen-baishui-container.is-inview .cen-char-shui .cen-char-float-inner {
-    animation: cenSilkyFloat 5.2s ease-in-out infinite 3.20s;
+    animation: cenSilkyFloat 5.2s ease-in-out infinite 1.97s;
 }
 .cen-baishui-container.is-inview .cen-char-jian .cen-char-float-inner {
-    animation: cenSilkyFloat 5.0s ease-in-out infinite 4.20s;
+    animation: cenSilkyFloat 5.0s ease-in-out infinite 2.97s;
 }
 .cen-baishui-container.is-inview .cen-char-xin .cen-char-float-inner {
-    animation: cenSilkyFloat 5.4s ease-in-out infinite 4.50s;
+    animation: cenSilkyFloat 5.4s ease-in-out infinite 3.27s;
 }
 
 @keyframes cenSilkyFloat {
@@ -1195,16 +1156,16 @@
 }
 
 .cen-baishui-container.is-inview .cen-char-bai .cen-char-aura {
-    animation: cenAuraSilkBreath 4.8s ease-in-out infinite 2.90s;
+    animation: cenAuraSilkBreath 4.8s ease-in-out infinite 1.67s;
 }
 .cen-baishui-container.is-inview .cen-char-shui .cen-char-aura {
-    animation: cenAuraSilkBreath 5.2s ease-in-out infinite 3.50s;
+    animation: cenAuraSilkBreath 5.2s ease-in-out infinite 2.27s;
 }
 .cen-baishui-container.is-inview .cen-char-jian .cen-char-aura {
-    animation: cenAuraSilkBreath 5.0s ease-in-out infinite 4.20s;
+    animation: cenAuraSilkBreath 5.0s ease-in-out infinite 2.97s;
 }
 .cen-baishui-container.is-inview .cen-char-xin .cen-char-aura {
-    animation: cenAuraSilkBreath 5.4s ease-in-out infinite 4.80s;
+    animation: cenAuraSilkBreath 5.4s ease-in-out infinite 3.57s;
 }
 
 @keyframes cenAuraSilkBreath {
@@ -1237,7 +1198,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-window-mist-pane {
-    animation: cenPaneMistCondense 1.6s ease-out forwards 2.55s;
+    animation: cenPaneMistCondense 1.6s ease-out forwards 1.32s;
 }
 
 @keyframes cenPaneMistCondense {
@@ -1269,7 +1230,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-window-mist-img {
-    animation: cenBgSwayGpuLoop 9.0s ease-in-out infinite 2.6s;
+    animation: cenBgSwayGpuLoop 9.0s ease-in-out infinite 1.37s;
 }
 
 @keyframes cenBgSwayGpuLoop {
@@ -1292,7 +1253,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-glass-raindrop-streak {
-    animation: cenGlassBeadSlide 4.4s cubic-bezier(0.35, 0, 0.25, 1) infinite 3.8s;
+    animation: cenGlassBeadSlide 4.4s cubic-bezier(0.35, 0, 0.25, 1) infinite 2.57s;
 }
 
 .cen-glass-raindrop-streak::after {
@@ -1344,23 +1305,23 @@
 
 .cen-baishui-container.is-inview .cen-char-bai::after {
     animation:
-        cenMirrorSinkIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.05s,
-        cenMirrorSilkWave 4.8s ease-in-out infinite 3.30s;
+        cenMirrorSinkIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.82s,
+        cenMirrorSilkWave 4.8s ease-in-out infinite 2.07s;
 }
 .cen-baishui-container.is-inview .cen-char-shui::after {
     animation:
-        cenMirrorSinkIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.35s,
-        cenMirrorSilkWave 5.2s ease-in-out infinite 3.60s;
+        cenMirrorSinkIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.12s,
+        cenMirrorSilkWave 5.2s ease-in-out infinite 2.37s;
 }
 .cen-baishui-container.is-inview .cen-char-jian::after {
     animation:
-        cenMirrorSinkIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards 3.35s,
-        cenMirrorSilkWave 5.0s ease-in-out infinite 4.60s;
+        cenMirrorSinkIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.12s,
+        cenMirrorSilkWave 5.0s ease-in-out infinite 3.37s;
 }
 .cen-baishui-container.is-inview .cen-char-xin::after {
     animation:
-        cenMirrorSinkIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards 3.65s,
-        cenMirrorSilkWave 5.4s ease-in-out infinite 4.90s;
+        cenMirrorSinkIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.42s,
+        cenMirrorSilkWave 5.4s ease-in-out infinite 3.67s;
 }
 
 @keyframes cenMirrorSinkIn {
@@ -1402,7 +1363,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-water-ripple {
-    animation: cenRippleSway 3.2s ease-in-out infinite 2.2s;
+    animation: cenRippleSway 3.2s ease-in-out infinite 0.97s;
 }
 
 @keyframes cenRippleSway {
@@ -1426,13 +1387,13 @@
 
 .cen-baishui-container.is-inview .cen-char-bai .cen-romaji-sub {
     animation:
-        cenRomajiIn 0.85s ease forwards 2.25s,
-        cenPureOpacityBreath 4.8s ease-in-out infinite 3.2s;
+        cenRomajiIn 0.85s ease forwards 1.02s,
+        cenPureOpacityBreath 4.8s ease-in-out infinite 1.97s;
 }
 .cen-baishui-container.is-inview .cen-char-jian .cen-romaji-sub {
     animation:
-        cenRomajiIn 0.85s ease forwards 3.45s,
-        cenPureOpacityBreath 4.8s ease-in-out infinite 4.4s;
+        cenRomajiIn 0.85s ease forwards 2.22s,
+        cenPureOpacityBreath 4.8s ease-in-out infinite 3.17s;
 }
 
 @keyframes cenRomajiIn {
@@ -1453,10 +1414,10 @@
 .cen-line-2 { height: 50px; --rot-y: 4px; }
 
 .cen-baishui-container.is-inview .cen-line-1 {
-    animation: cenSlashGrowIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.72s;
+    animation: cenSlashGrowIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.49s;
 }
 .cen-baishui-container.is-inview .cen-line-2 {
-    animation: cenSlashGrowIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.60s;
+    animation: cenSlashGrowIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.37s;
 }
 
 @keyframes cenSlashGrowIn {
@@ -1481,8 +1442,8 @@
 
 .cen-baishui-container.is-inview .cen-quote-left-art {
     animation:
-        cenLeftArtFadeIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 4.85s,
-        cenLeftArtBreath 7.2s ease-in-out infinite 6.4s;
+        cenLeftArtFadeIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 3.62s,
+        cenLeftArtBreath 7.2s ease-in-out infinite 5.17s;
 }
 
 .cen-quote-left-img {
@@ -1555,7 +1516,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-quote-kicker {
-    animation: cenSimpleOpacityIn 0.8s ease forwards 4.95s;
+    animation: cenSimpleOpacityIn 0.8s ease forwards 3.72s;
 }
 
 .cen-quote-side-axis {
@@ -1572,7 +1533,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-quote-side-axis {
-    animation: cenAxisDropIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards 4.85s;
+    animation: cenAxisDropIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards 3.62s;
 }
 
 @keyframes cenAxisDropIn {
@@ -1592,7 +1553,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-heartbeat-stage {
-    animation: cenSimpleOpacityIn 1.0s ease forwards 4.90s;
+    animation: cenSimpleOpacityIn 1.0s ease forwards 3.67s;
 }
 
 .cen-heartbeat-ruler {
@@ -1696,21 +1657,21 @@
     will-change: transform, opacity;
 }
 
-.cen-baishui-container.is-inview .cen-q1-idx { animation: cenSimpleOpacityIn 0.6s ease forwards 5.05s; }
-.cen-baishui-container.is-inview .cen-q1-s1  { animation: cenSegSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards 5.12s; }
+.cen-baishui-container.is-inview .cen-q1-idx { animation: cenSimpleOpacityIn 0.6s ease forwards 3.82s; }
+.cen-baishui-container.is-inview .cen-q1-s1  { animation: cenSegSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards 3.89s; }
 .cen-baishui-container.is-inview .cen-q1-key {
     animation:
-        cenSegSlideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 5.36s,
-        cenKeyWordSilkPulse 2.8s ease-in-out infinite 6.2s;
+        cenSegSlideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 4.13s,
+        cenKeyWordSilkPulse 2.8s ease-in-out infinite 4.97s;
 }
-.cen-baishui-container.is-inview .cen-q1-s2  { animation: cenSegSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards 5.58s; }
+.cen-baishui-container.is-inview .cen-q1-s2  { animation: cenSegSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards 4.35s; }
 
-.cen-baishui-container.is-inview .cen-q2-idx { animation: cenSimpleOpacityIn 0.6s ease forwards 5.82s; }
-.cen-baishui-container.is-inview .cen-q2-s1  { animation: cenSegSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards 5.90s; }
+.cen-baishui-container.is-inview .cen-q2-idx { animation: cenSimpleOpacityIn 0.6s ease forwards 4.59s; }
+.cen-baishui-container.is-inview .cen-q2-s1  { animation: cenSegSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards 4.67s; }
 .cen-baishui-container.is-inview .cen-q2-key {
     animation:
-        cenSegSlideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 6.14s,
-        cenKeyWordSilkPulse 2.8s ease-in-out infinite 6.9s;
+        cenSegSlideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 4.91s,
+        cenKeyWordSilkPulse 2.8s ease-in-out infinite 5.67s;
 }
 
 @keyframes cenSegSlideIn {
@@ -1748,7 +1709,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-quote-ghost {
-    animation: cenGhostSilk 4.4s ease-in-out infinite 6.4s;
+    animation: cenGhostSilk 4.4s ease-in-out infinite 5.17s;
 }
 
 @keyframes cenGhostSilk {
@@ -1769,7 +1730,7 @@
 }
 
 .cen-baishui-container.is-inview .cen-deco-note {
-    animation: cenSimpleOpacityIn 0.8s ease forwards 6.45s;
+    animation: cenSimpleOpacityIn 0.8s ease forwards 5.22s;
 }
 
 .evan-credit {
@@ -1844,7 +1805,6 @@
     </svg>
 
     <!-- 第一幕：高空孤滴 + 破水光闪 + 双层慢扩散水环 -->
-    <div class="cen-hero-drop"></div>
     <div class="cen-impact-flash"></div>
     <div class="cen-impact-wave-main"></div>
     <div class="cen-impact-wave-echo"></div>
