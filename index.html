@@ -217,7 +217,7 @@
 (function () {
   var overlay = document.getElementById("appOverlay");
   var frame = document.getElementById("appFrame");
-  var APPS = { "chat/": 1, "setting/": 1, "card/": 1 };
+  var APPS = { "chat/": "chat/?v=20261221c", "setting/": "setting/?v=20261221c", "card/": "card/?v=20261221c" };
   function closeApp() {
     if (!overlay.classList.contains("open")) return;
     overlay.classList.remove("open");
@@ -226,7 +226,7 @@
   window.__maomaoOpenApp = function (url) {
     if (!APPS[url]) return;
     overlay.classList.add("open");
-    frame.src = url;
+    frame.src = APPS[url];
   };
   window.__maomaoCloseApp = closeApp;
   window.addEventListener("message", function (e) {
@@ -234,8 +234,8 @@
     if (e.data.maomao === "exit") closeApp();
     else if (e.data.maomao === "open" && APPS[e.data.app]) {
       /* 子页里跳另一个 app（如设置里打开名片）：换 iframe 内容，不叠覆盖层 */
-      try { frame.contentWindow.location.replace(e.data.app); }
-      catch (err) { frame.src = e.data.app; }
+      try { frame.contentWindow.location.replace(APPS[e.data.app]); }
+      catch (err) { frame.src = APPS[e.data.app]; }
     }
   });
   /* 兜底：子页还没来得及挂 exit 哨兵就按了返回，iframe 会退回 about:blank，
@@ -959,7 +959,7 @@ window.DEVIL_RAIN_CONFIG={
 </script>
 <script>
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {}));
   }
 </script>
 
