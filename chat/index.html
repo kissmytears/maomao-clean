@@ -481,8 +481,12 @@ html.maomao-fs .fake-status{display:flex}
 <script>
 (function(){
   function updFs(){
-    var fs = !!(document.fullscreenElement || document.webkitFullscreenElement) ||
-      (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches);
+    /* 在桌面覆盖层 iframe 里时，桌面已有一条假状态栏盖在上面，
+       子页自己的这条不显示、内容也不下移，避免两条叠在一起；
+       直达打开（不在 iframe 里）才显示。 */
+    var embedded = window.self !== window.top;
+    var fs = !embedded && (!!(document.fullscreenElement || document.webkitFullscreenElement) ||
+      (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches));
     document.documentElement.classList.toggle('maomao-fs', fs);
   }
   document.addEventListener('fullscreenchange', updFs);
