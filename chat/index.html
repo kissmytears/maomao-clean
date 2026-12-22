@@ -143,6 +143,23 @@
   .pc-status i{flex:none;width:6px;height:6px;border-radius:50%;background:#000000}
   .pc-tags{display:flex;flex-wrap:wrap;gap:4px}
   .pc-tags span{padding:1px 6px;border-radius:999px;background:#f2f2f2;color:#8e8e8e;font-size:9.5px;line-height:1.4;white-space:nowrap}
+  /* Chat 名片：哥哥的信息，照参考图上半个人主页布局、咱家白色；
+     横幅浅灰占位，头像压横幅左下角，Send 白钮 + Follow 黑药丸 */
+  .he-card{margin:2px 20px 4px}
+  .he-card-banner{height:86px;border-radius:18px;background:linear-gradient(135deg,#f4f4f6,#ececef);border:1px solid #f0f0f0}
+  .he-card-row{display:flex;align-items:flex-end;gap:10px;margin-top:-34px;padding:0 4px}
+  .he-card-ava{flex:none;width:72px;height:72px;border-radius:50%;overflow:hidden;background:#fff;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .he-card-ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .he-card-actions{margin-left:auto;display:flex;gap:8px;padding-bottom:2px}
+  .he-card-actions button{height:36px;padding:0 18px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .he-send{background:#fff;border:1px solid #e3e3e6;color:#161616}
+  .he-follow{background:#161616;border:1px solid #161616;color:#fff}
+  .he-follow.on{background:#fff;color:#161616}
+  .he-card-actions button:active{opacity:.6}
+  .he-card-name{margin-top:8px;padding:0 4px;font-size:21px;font-weight:800;letter-spacing:-.3px;color:#111}
+  .he-card-id{margin-top:2px;padding:0 4px;font-size:13px;color:#8e8e8e}
+  .he-card-status{margin-top:5px;padding:0 4px;font-size:13px;color:#555;display:flex;align-items:center;gap:6px}
+  .he-card-status i{flex:none;width:7px;height:7px;border-radius:50%;background:#7ed491}
   /* 搜索横条 + 下面一条窗口分组 Main / Branch / Archive */
   .chat-search-bar{margin:8px 20px 10px;height:40px;display:flex;align-items:center;gap:8px;padding:0 8px 0 14px;background:#f7f7f8;border:1px solid transparent;border-radius:999px;color:#a9a9a9;box-sizing:border-box;transition:background .2s ease,border-color .2s ease}
   .chat-search-bar:focus-within{background:#f2f2f4;border-color:#e8e8ea}
@@ -449,6 +466,19 @@
 
     <!-- 第一页 Chat：照 Whatever Chats，只留哥哥一个人 -->
     <section class="page on" id="page-chat">
+      <div class="he-card">
+        <div class="he-card-banner"></div>
+        <div class="he-card-row">
+          <span class="he-card-ava"><img src="../avatars/he-avatar.svg" alt=""></span>
+          <span class="he-card-actions">
+            <button type="button" class="he-send" id="heSend">Send</button>
+            <button type="button" class="he-follow" id="heFollow">Follow</button>
+          </span>
+        </div>
+        <div class="he-card-name">He</div>
+        <div class="he-card-id">@missu…πㅅπ</div>
+        <div class="he-card-status"><i></i>online</div>
+      </div>
       <div class="chat-search-wrap">
       <label class="chat-search-bar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -2298,6 +2328,12 @@
     });
   });
   filterChats();
+  /* 名片：Send 进哥哥主线对话，Follow 切换并记住 */
+  document.getElementById('heSend').addEventListener('click',function(){ openConv('He',false,'main'); });
+  var heFollow=document.getElementById('heFollow');
+  function paintFollow(){ var on=!!storeGet('heFollow',false); heFollow.textContent=on?'Following':'Follow'; heFollow.classList.toggle('on',on); }
+  heFollow.addEventListener('click',function(){ storeSet('heFollow',!storeGet('heFollow',false)); paintFollow(); });
+  paintFollow();
 
   /* 通用底部面板：所有原摆设按键都接本机可保存的实际操作 */
   var sheetMask=document.getElementById('sheetMask'),sheetEl=document.getElementById('sheet');
