@@ -372,6 +372,9 @@
   /* 对话页：照 Whatever 聊天室的样子自己写（学结构，不搬代码素材） */
   .conv{display:none;flex-direction:column;flex:1;min-height:0;background:#fdfdfd}
   .conv.on{display:flex}
+  /* 对话页背景图：念念选的白条纹星星图，整屏 cover 居中铺满（含顶栏后），只对话页 */
+  .phone:has(.conv.on){background:#fdfdfd url(../avatars/chat-conv-bg.svg) center/cover no-repeat}
+  .phone:has(.conv.on) .conv,.phone:has(.conv.on) .msgs,.phone:has(.conv.on) .inputbar{background:transparent;background-image:none}
   /* 顶栏对话态：玻璃悬浮药丸（照参考图）——左玻璃圆钮、头像名字状态，右文件玻璃圆圈+日历星星玻璃药丸 */
   .topbar.conv-mode{height:calc(62px + env(safe-area-inset-top,0px));background:rgba(253,253,253,.35);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom:0;padding-left:14px;padding-right:14px;gap:9px}
   .topbar.conv-mode .title{display:none}
