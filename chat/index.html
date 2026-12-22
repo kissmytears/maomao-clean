@@ -163,8 +163,8 @@
   .he-card-counts{margin-top:7px;padding:0 20px;font-size:13.5px;color:#8e8e8e;display:flex;gap:18px}
   .he-card-counts b{color:#111;font-weight:800}
   /* 搜索横条 + 下面一条窗口分组 Main / Branch / Archive */
-  .chat-search-bar{margin:8px 20px 10px;height:40px;display:flex;align-items:center;gap:8px;padding:0 8px 0 14px;background:#f7f7f8;border:1px solid transparent;border-radius:999px;color:#a9a9a9;box-sizing:border-box;transition:background .2s ease,border-color .2s ease}
-  .chat-search-bar:focus-within{background:#f2f2f4;border-color:#e8e8ea}
+  .chat-search-bar{margin:8px 20px 10px;height:40px;display:flex;align-items:center;gap:8px;padding:0 8px 0 14px;background:#fbfbfc;border:1px solid #f2f2f3;border-radius:999px;color:#a9a9a9;box-sizing:border-box;transition:background .2s ease,border-color .2s ease}
+  .chat-search-bar:focus-within{background:#ffffff;border-color:#eeeeef}
   .chat-search-bar svg{width:16px;height:16px;flex:none}
   .chat-search-bar input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-size:15px;line-height:1;color:#111111;padding:0 24px 0 0;text-align:center;-webkit-appearance:none;appearance:none}
   .chat-search-bar input:focus,.chat-search-bar.has-value input{text-align:left;padding-right:0}
@@ -490,10 +490,10 @@
       </label>
       </div>
       <div class="chat-groups" id="chatGroups" role="tablist" aria-label="窗口分组">
+        <button type="button" data-group="all" role="tab" aria-selected="false">All</button>
         <button type="button" class="on" data-group="main" role="tab" aria-selected="true">Main</button>
         <button type="button" data-group="branch" role="tab" aria-selected="false">Branch</button>
         <button type="button" data-group="archive" role="tab" aria-selected="false">Archive</button>
-        <button type="button" data-group="all" role="tab" aria-selected="false">All</button>
       </div>
 
       <div class="chat-sec-label" id="chatSecLabel">PINNED<span class="cnt">1</span></div>
