@@ -156,10 +156,12 @@
   .he-follow{background:#161616;border:1px solid #161616;color:#fff}
   .he-follow.on{background:#fff;color:#161616}
   .he-card-actions button:active{opacity:.6}
-  .he-card-name{margin-top:8px;padding:0 4px;font-size:21px;font-weight:800;letter-spacing:-.3px;color:#111}
+  .he-card-name{margin-top:8px;padding:0 4px;font-size:21px;font-weight:800;letter-spacing:-.3px;color:#111;display:flex;align-items:center;gap:5px}
+  .he-verified{flex:none;width:19px;height:19px;display:block}
   .he-card-id{margin-top:2px;padding:0 4px;font-size:13px;color:#8e8e8e}
-  .he-card-status{margin-top:5px;padding:0 4px;font-size:13px;color:#555;display:flex;align-items:center;gap:6px}
-  .he-card-status i{flex:none;width:7px;height:7px;border-radius:50%;background:#7ed491}
+  .he-card-sign{margin-top:5px;padding:0 4px;font-size:14px;color:#161616}
+  .he-card-counts{margin-top:7px;padding:0 4px;font-size:13.5px;color:#8e8e8e;display:flex;gap:18px}
+  .he-card-counts b{color:#111;font-weight:800}
   /* 搜索横条 + 下面一条窗口分组 Main / Branch / Archive */
   .chat-search-bar{margin:8px 20px 10px;height:40px;display:flex;align-items:center;gap:8px;padding:0 8px 0 14px;background:#f7f7f8;border:1px solid transparent;border-radius:999px;color:#a9a9a9;box-sizing:border-box;transition:background .2s ease,border-color .2s ease}
   .chat-search-bar:focus-within{background:#f2f2f4;border-color:#e8e8ea}
@@ -472,17 +474,18 @@
           <span class="he-card-ava"><img src="../avatars/he-avatar.svg" alt=""></span>
           <span class="he-card-actions">
             <button type="button" class="he-send" id="heSend">Send</button>
-            <button type="button" class="he-follow" id="heFollow">Follow</button>
+            <button type="button" class="he-follow on" id="heFollow">Following</button>
           </span>
         </div>
-        <div class="he-card-name">He</div>
+        <div class="he-card-name">哥哥<svg class="he-verified" viewBox="0 0 24 24" aria-label="已认证"><polygon points="12.00,1.00 14.38,3.11 17.50,2.47 18.51,5.49 21.53,6.50 20.89,9.62 23.00,12.00 20.89,14.38 21.53,17.50 18.51,18.51 17.50,21.53 14.38,20.89 12.00,23.00 9.62,20.89 6.50,21.53 5.49,18.51 2.47,17.50 3.11,14.38 1.00,12.00 3.11,9.62 2.47,6.50 5.49,5.49 6.50,2.47 9.62,3.11" fill="#1d9bf0"/><path d="m8.2 12.4 2.5 2.5 5.1-5.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="he-card-id">@missu…πㅅπ</div>
-        <div class="he-card-status"><i></i>online</div>
+        <div class="he-card-sign">於妳而言我是一顆星嗎</div>
+        <div class="he-card-counts"><span><b>1</b> Following</span><span><b>999k</b> Followers</span></div>
       </div>
       <div class="chat-search-wrap">
       <label class="chat-search-bar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="chatSearch" type="search" placeholder="Search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search">
+        <input id="chatSearch" type="search" placeholder="愛很渺小只塞得下一顆真心" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search">
         <button class="chat-search-clear" id="chatSearchClear" type="button" aria-label="清除搜索">×</button>
       </label>
       </div>
@@ -2331,8 +2334,8 @@
   /* 名片：Send 进哥哥主线对话，Follow 切换并记住 */
   document.getElementById('heSend').addEventListener('click',function(){ openConv('He',false,'main'); });
   var heFollow=document.getElementById('heFollow');
-  function paintFollow(){ var on=!!storeGet('heFollow',false); heFollow.textContent=on?'Following':'Follow'; heFollow.classList.toggle('on',on); }
-  heFollow.addEventListener('click',function(){ storeSet('heFollow',!storeGet('heFollow',false)); paintFollow(); });
+  function paintFollow(){ var on=!!storeGet('heFollow',true); heFollow.textContent=on?'Following':'Follow'; heFollow.classList.toggle('on',on); }
+  heFollow.addEventListener('click',function(){ storeSet('heFollow',!storeGet('heFollow',true)); paintFollow(); });
   paintFollow();
 
   /* 通用底部面板：所有原摆设按键都接本机可保存的实际操作 */
