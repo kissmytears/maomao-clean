@@ -466,6 +466,60 @@
   .mf-comment-form button{border:0;background:#161616;color:#fff;border-radius:999px;padding:0 14px;font:inherit;font-size:13px;cursor:pointer}
   body.hide-preview .chat-row .prev{filter:blur(5px)}
   body.hide-time .chat-row .time{visibility:hidden}
+  /* ===== 对话页主题二选一：glass=上一套玻璃悬浮（原样保留）；kakao=KakaoTalk 白色简约复刻（默认） ===== */
+  .back .back-arrow{display:none}
+  body[data-conv-theme="kakao"] .back .back-menu{display:none}
+  body[data-conv-theme="kakao"] .back .back-arrow{display:block}
+  /* Kakao 白色简约：纯白底，去掉白条纹背景图与涂鸦纹、蕾丝边 */
+  body[data-conv-theme="kakao"] .phone:has(.conv.on){background:#ffffff}
+  body[data-conv-theme="kakao"] .conv,body[data-conv-theme="kakao"] .msgs,body[data-conv-theme="kakao"] .inputbar{background:#ffffff;background-image:none}
+  body[data-conv-theme="kakao"] .lace{display:none}
+  /* 顶栏：白底、左返回箭头+粗黑标题、右细线图标，无玻璃无药丸 */
+  body[data-conv-theme="kakao"] .topbar.conv-mode{height:calc(54px + env(safe-area-inset-top,0px));background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #f2f2f2;padding-left:6px;padding-right:10px;gap:2px}
+  body[data-conv-theme="kakao"] .topbar.conv-mode .glass{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;color:#161616}
+  body[data-conv-theme="kakao"] .topbar.conv-mode .back{width:38px;height:38px}
+  body[data-conv-theme="kakao"] .topbar.conv-mode .back svg{width:22px;height:22px}
+  body[data-conv-theme="kakao"] .conv-head .ava,body[data-conv-theme="kakao"] .conv-head .ch-status{display:none}
+  body[data-conv-theme="kakao"] .conv-head .ch-name{font-size:17px;font-weight:700;color:#161616}
+  body[data-conv-theme="kakao"] .topbar.conv-mode .side{gap:0}
+  body[data-conv-theme="kakao"] .conv-file{width:38px;height:38px;border-radius:0}
+  body[data-conv-theme="kakao"] .conv-pill{height:38px;padding:0;gap:0}
+  body[data-conv-theme="kakao"] .conv-pill .glass-btn{width:38px;height:38px}
+  body[data-conv-theme="kakao"] .glass-btn svg{width:21px;height:21px}
+  /* 日期：居中浅灰胶囊白字 */
+  body[data-conv-theme="kakao"] .day::before,body[data-conv-theme="kakao"] .day::after,body[data-conv-theme="kakao"] .new-divider::before,body[data-conv-theme="kakao"] .new-divider::after{display:none}
+  body[data-conv-theme="kakao"] .day{justify-content:center}
+  body[data-conv-theme="kakao"] .day .day-txt{background:#dfdfdf;border-radius:999px;padding:4px 14px;display:flex;align-items:center;gap:6px}
+  body[data-conv-theme="kakao"] .day .day-t{font-size:11px;color:#ffffff}
+  body[data-conv-theme="kakao"] .day .day-d{margin-top:0;font-size:11px;color:#ffffff}
+  body[data-conv-theme="kakao"] .new-divider{justify-content:center;color:#b5b5b5}
+  /* 消息排布：对方圆头像+名字在气泡上方、时间贴气泡下角外侧；我方无头像无名字 */
+  body[data-conv-theme="kakao"] .msgs{padding:14px 14px 10px}
+  body[data-conv-theme="kakao"] .msg{gap:8px;margin-bottom:7px}
+  body[data-conv-theme="kakao"] .msg .ava{width:38px;height:38px;border:0}
+  body[data-conv-theme="kakao"] .ava-wrap{width:38px}
+  body[data-conv-theme="kakao"] .msg.me .ava-wrap{display:none}
+  body[data-conv-theme="kakao"] .msg-main{display:grid;grid-template-columns:auto auto;column-gap:6px;row-gap:3px;width:auto;max-width:78%}
+  body[data-conv-theme="kakao"] .msg.me .msg-main{justify-content:end}
+  body[data-conv-theme="kakao"] .msg-meta{display:contents}
+  body[data-conv-theme="kakao"] .msg-meta .m-name{grid-row:1;grid-column:1/-1;font-size:12.5px;font-weight:400;color:#555555;margin-left:2px}
+  body[data-conv-theme="kakao"] .msg.me .msg-meta .m-name{display:none}
+  body[data-conv-theme="kakao"] .think{grid-row:2;grid-column:1/-1;width:auto}
+  body[data-conv-theme="kakao"] .msg .bubble{grid-row:3;grid-column:1;position:relative;max-width:100%;padding:8px 12px;border-radius:14px;background:#ffffff;border:1px solid #d9d9d9;color:#222222;line-height:1.45}
+  body[data-conv-theme="kakao"] .msg.me .bubble{grid-column:2;background:#ffffff}
+  body[data-conv-theme="kakao"] .msg-meta .m-time{grid-row:3;grid-column:2;align-self:end;font-size:10.5px;color:#a8a8a8;padding-bottom:2px;white-space:nowrap}
+  body[data-conv-theme="kakao"] .msg.me .msg-meta .m-time{grid-column:1}
+  /* 气泡小尾巴：外侧上角小尖 */
+  body[data-conv-theme="kakao"] .msg .bubble::before{content:"";position:absolute;top:7px;width:8px;height:8px;background:#ffffff;transform:rotate(45deg)}
+  body[data-conv-theme="kakao"] .msg.him .bubble::before{left:-5px;border-left:1px solid #d9d9d9;border-bottom:1px solid #d9d9d9}
+  body[data-conv-theme="kakao"] .msg.me .bubble::before{right:-5px;border-right:1px solid #d9d9d9;border-top:1px solid #d9d9d9}
+  body[data-conv-theme="kakao"] .think-toggle{color:#c4c4c4}
+  /* 输入栏：白底细线，表情灰图标，发送无黑胶囊 */
+  body[data-conv-theme="kakao"] .inputbar{border-top:1px solid #f0f0f0;padding:6px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+  body[data-conv-theme="kakao"] .composer{height:42px;background:#ffffff;border-radius:0;padding:0;gap:2px}
+  body[data-conv-theme="kakao"] .composer .ib{color:#8a8a8a}
+  body[data-conv-theme="kakao"] .composer input::placeholder{color:#bdbdbd}
+  body[data-conv-theme="kakao"] .send-btn{width:40px;height:38px;background:none;color:#161616;font-size:19px}
 </style>
 </head>
 <body>
@@ -478,7 +532,8 @@
   <!-- 顶栏 -->
   <header class="topbar plain" id="topbar">
     <button class="back glass" id="backBtn" type="button" style="visibility:hidden" aria-label="返回列表">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="back-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>
     </button>
     <div class="title" id="topTitle">Chat</div>
     <div class="top-sub" id="topSub"></div>
@@ -2477,7 +2532,7 @@
   }
   applyProfile();
   var LIST_SCHEMES={current:'stay',card:'卡片',compact:'紧凑'};
-  var PREFS=Object.assign({hidePreview:false,hideTime:false,saveMsgs:true,font:14.5,bubble:'#f4f4f5',meBubble:'#f4f4f5',bubbleBorder:'transparent',listScheme:'current',themeId:'',themeByCat:{},onlineTheme:'white',momentsTheme:'white',contactTheme:'black',meTheme:'white',dockTheme:'white',chatBg:'white',statusTheme:'now',emojiPack:'soft'},storeGet('prefs',{}));
+  var PREFS=Object.assign({hidePreview:false,hideTime:false,saveMsgs:true,font:14.5,bubble:'#f4f4f5',meBubble:'#f4f4f5',bubbleBorder:'transparent',listScheme:'current',themeId:'',themeByCat:{},onlineTheme:'white',momentsTheme:'white',contactTheme:'black',meTheme:'white',dockTheme:'white',chatBg:'white',statusTheme:'now',emojiPack:'soft',convTheme:'kakao'},storeGet('prefs',{}));
   if(!PREFS.themeId)PREFS.themeId='list-'+(PREFS.listScheme||'current');
   if(!LIST_SCHEMES[PREFS.listScheme])PREFS.listScheme='current';
   function applyPrefs(){
@@ -2491,6 +2546,7 @@
     document.body.dataset.dockTheme=PREFS.dockTheme||'white';
     document.body.dataset.chatBg=PREFS.chatBg||'white';
     document.body.dataset.statusTheme=PREFS.statusTheme||'now';
+    document.body.dataset.convTheme=(PREFS.convTheme==='glass')?'glass':'kakao';
     if(window.__renderEmojiPack)window.__renderEmojiPack();
     document.documentElement.style.setProperty('--bubble-font',PREFS.font+'px');
     document.documentElement.style.setProperty('--him-bubble',PREFS.bubble);
@@ -2678,7 +2734,10 @@
       if (e.target.closest('#convFileBtn')) { toast('文件还没接好，先占个位置'); }
       else if (e.target.closest('#convCalBtn')) { toast('日历还没接好，先占个位置'); }
       else if (e.target.closest('#convSetBtn')) {
-        openSheet('聊天设置','<button class="menu-btn" id="convArchive" type="button">存档当前窗口</button><button class="menu-btn" id="convClear" type="button">清空当前窗口</button><button class="menu-btn" id="convSearch" type="button">搜索聊天记录</button>',function(el){
+        var curTheme=(PREFS.convTheme==='glass')?'glass':'kakao';
+        openSheet('聊天设置','<button class="menu-btn" id="convThemeKakao" type="button">主题 · Kakao 白色简约'+(curTheme==='kakao'?' ✓':'')+'</button><button class="menu-btn" id="convThemeGlass" type="button">主题 · 玻璃悬浮'+(curTheme==='glass'?' ✓':'')+'</button><button class="menu-btn" id="convArchive" type="button">存档当前窗口</button><button class="menu-btn" id="convClear" type="button">清空当前窗口</button><button class="menu-btn" id="convSearch" type="button">搜索聊天记录</button>',function(el){
+          el.querySelector('#convThemeKakao').onclick=function(){PREFS.convTheme='kakao';savePrefs();closeSheet();toast('已切换 Kakao 白色简约');};
+          el.querySelector('#convThemeGlass').onclick=function(){PREFS.convTheme='glass';savePrefs();closeSheet();toast('已切换玻璃悬浮');};
           el.querySelector('#convArchive').onclick=function(){
             var src=WINDOWS[currentWindowId],id='archive-'+Date.now();
             WINDOWS[id]={id:id,name:src.name+' · 存档',group:'archive',seenCount:src.msgs.length,msgs:JSON.parse(JSON.stringify(src.msgs))};
