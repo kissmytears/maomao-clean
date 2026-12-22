@@ -61,6 +61,14 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-file-tile span{display:block;font-size:10px;color:#a9a9a9;margin-top:3px;line-height:1.4}
   .repo-empty{padding:36px 16px;text-align:center;color:#a9a9a9;font-size:12.5px}
 
+
+  .repo-import{margin-top:16px;border:1px solid #f0d5c4;border-radius:16px;background:#fffaf6;padding:14px}
+  .repo-import h4{margin:0 0 4px;font-size:14px;color:#7a4a35}
+  .repo-import p{margin:0 0 10px;font-size:11.5px;color:#b98a72;line-height:1.5}
+  .repo-import .imp-row{display:flex;gap:8px;margin-top:8px}
+  .repo-import label.imp-btn{flex:1;display:block;margin:0;text-align:center;height:40px;line-height:40px;border-radius:999px;background:#fbdce8;color:#a85d7d;font-size:13px;font-weight:600;cursor:pointer}
+  .repo-import button.imp-clear{flex:1;height:40px;border:0;border-radius:999px;background:#f2f2f4;color:#161616;font:inherit;font-size:13px;cursor:pointer}
+  .repo-import .imp-status{font-size:11.5px;color:#a85d7d;margin-top:8px}
 </style></head>
 <body>
 <div class="page"><main id="app"></main></div>
@@ -93,7 +101,8 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
     {id:'bubble',name:'气泡美化',desc:'对话气泡颜色',themes:[]},
     {id:'online',name:'线上美化',desc:'聊天室整套 · 对话页顶栏气泡背景一起换',themes:[
       {id:'online-kakao',name:'Kakao 白色简约',desc:'对话页+四页+底栏整套 · 纯白底 · 白气泡灰描边小尾巴',scope:'online',vars:{pref:'convTheme',value:'kakao'},preview:'previews/online-kakao.svg'},
-      {id:'online-glass',name:'玻璃悬浮',desc:'对话页+四页+底栏整套旧样式 · 玻璃药丸 · 白条纹背景图',scope:'online',vars:{pref:'convTheme',value:'glass'},preview:'previews/online-glass.svg'}
+      {id:'online-glass',name:'玻璃悬浮',desc:'对话页+四页+底栏整套旧样式 · 玻璃药丸 · 白条纹背景图',scope:'online',vars:{pref:'convTheme',value:'glass'},preview:'previews/online-glass.svg'},
+      {id:'online-sugarbunnies',name:'糖兔子甜点',desc:'对话页+四页+底栏整套 · 粉棕甜点风 · 可导入自己的主题图（只存手机本地）',scope:'online',vars:{pref:'convTheme',value:'sugar'},preview:'previews/online-sugarbunnies.svg'}
     ]},
     {id:'moments',name:'朋友圈美化',desc:'Moments 页样子',themes:[]},
     {id:'contact',name:'联系人美化',desc:'Contact 页样子',themes:[]},
@@ -132,7 +141,7 @@ function bindSearch(el){
   clr.onclick=function(){inp.value='';inp.oninput();inp.focus();};
 }
 function isUsing(cat,t){
-  if(t.vars&&t.vars.pref==='convTheme')return ((PREFS.convTheme==='glass')?'glass':'kakao')===t.vars.value;
+  if(t.vars&&t.vars.pref==='convTheme')return (PREFS.convTheme||'kakao')===t.vars.value;
   return (PREFS.themeByCat&&PREFS.themeByCat[cat.id]===t.id)||(!PREFS.themeByCat[cat.id]&&PREFS.themeId===t.id);
 }
 function themeRowHtml(cat,t,showCat){
@@ -173,6 +182,13 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
     bindSearch(el);bindThemeRows(el);
   });
 }
+
+  /* 本地导入图：IndexedDB，只存这台手机浏览器 */
+  function sugarDb(cb){try{var r=indexedDB.open('maomaoSugar',1);r.onupgradeneeded=function(){r.result.createObjectStore('imgs');};r.onsuccess=function(){cb(r.result);};r.onerror=function(){toast('这台手机存不了导入图');};}catch(e){toast('这台手机存不了导入图');}}
+  function sugarStamp(){try{localStorage.setItem('maomaoSugar:stamp',String(Date.now()));}catch(e){}}
+  function sugarPut(k,file,done){sugarDb(function(db){var tx=db.transaction('imgs','readwrite');tx.objectStore('imgs').put(file,k);tx.oncomplete=function(){sugarStamp();done&&done();};tx.onerror=function(){toast('导入失败，换张小一点的图试试');};});}
+  function sugarClear(done){sugarDb(function(db){var tx=db.transaction('imgs','readwrite');tx.objectStore('imgs').clear();tx.oncomplete=function(){sugarStamp();done&&done();};});}
+  function sugarStatus(el){var st=el.querySelector('#impStatus');if(!st)return;sugarDb(function(db){var got={};['bg','deco'].forEach(function(k){var g=db.transaction('imgs').objectStore('imgs').get(k);g.onsuccess=function(){got[k]=!!g.result;st.textContent='背景图：'+(got.bg?'已导入':'未导入')+' · 装饰图：'+(got.deco?'已导入':'未导入');};});});}
 function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'theme',cat:cat.id,theme:themeId},'');
   var t=cat.themes.filter(function(x){return x.id===themeId;})[0];if(!t)return openCategory(cat.id);
   var using=isUsing(cat,t);
@@ -186,7 +202,7 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
       '<div class="repo-file-tile"><b>'+(using?'使用中':'未使用')+'</b><span>当前状态</span></div>'+
       '<div class="repo-file-tile"><b>哥哥备的</b><span>照蓝本调整适配</span></div>'+
     '</div>'+
-    '<div class="acts"><button class="act" id="repoApply" type="button">'+(using?'使用中':'应用这套')+'</button></div>',
+    '<div class="acts"><button class="act" id="repoApply" type="button">'+(using?'使用中':'应用这套')+'</button></div>'+(t.id==='online-sugarbunnies'?'<div class="repo-import"><h4>导入我的主题图</h4><p>选你喜欢的主题图放进来当背景和底栏装饰。只存在你的手机里，不上传、不进仓库。</p><div class="imp-row"><label class="imp-btn">导入背景图<input type="file" accept="image/*" id="impBg" hidden></label><label class="imp-btn">导入装饰图<input type="file" accept="image/*" id="impDeco" hidden></label></div><div class="imp-row"><button class="imp-clear" id="impClear" type="button">清除导入图</button></div><div class="imp-status" id="impStatus"></div></div>':''),
   function(el){
     el.querySelector('#repoPreview').onclick=function(){
       var box=document.createElement('div');box.className='repo-lightbox';
@@ -205,6 +221,17 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
       toast('已换上「'+t.name+'」');
       openTheme(cat,t.id,true);
     };
+    if(t.id==='online-sugarbunnies'){
+      sugarStatus(el);
+      [['#impBg','bg','背景图'],['#impDeco','deco','装饰图']].forEach(function(pair){
+        var inp=el.querySelector(pair[0]);if(!inp)return;
+        inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;
+          sugarPut(pair[1],f,function(){PREFS.convTheme='sugar';PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;savePrefs();toast(pair[2]+'已存进你的手机');openTheme(cat,t.id,true);});
+        };
+      });
+      var clr=el.querySelector('#impClear');
+      if(clr)clr.onclick=function(){sugarClear(function(){toast('导入图已清除');sugarStatus(el);});};
+    }
   });
 }
 

@@ -625,6 +625,56 @@
   body[data-conv-theme="kakao"] .tab.on{flex-grow:1;background:none;color:#161616}
   body[data-conv-theme="kakao"] .tab:active{background:none;transform:none}
   body[data-conv-theme="kakao"] .tab-plus{width:52px;height:calc(54px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border:0;border-radius:0;background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#161616}
+
+  /* ===== 糖兔子甜点套：粉棕甜点风（学公开预览的粉棕+波点感觉，装饰自画通用蛋糕/蝴蝶结，不搬原图） ===== */
+  body[data-sugar="1"] .phone{background-color:#fff6f0;background-image:var(--sugar-bg,radial-gradient(#f6d3de 1.6px,transparent 1.7px),radial-gradient(#f3e2d3 1.6px,transparent 1.7px));background-size:cover,26px 26px,26px 26px;background-position:center,0 0,13px 13px;color:#7a4a35}
+  body[data-sugar="1"] .pages,body[data-sugar="1"] .conv,body[data-sugar="1"] .msgs{background:transparent;background-image:none}
+  body[data-sugar="1"] .topbar.plain,body[data-sugar="1"] .topbar.conv-mode{background:rgba(255,246,240,.92)}
+  body[data-sugar="1"] .topbar.plain .title,body[data-sugar="1"] .conv-head .ch-name{color:#7a4a35}
+  body[data-sugar="1"] .topbar.plain .title::after{content:"";display:inline-block;width:20px;height:16px;margin-left:7px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M12 9 3 3v12zM12 9l9-6v12z' fill='%23f2a9c4'/%3E%3Ccircle cx='12' cy='9' r='3' fill='%23e58bb0'/%3E%3C/svg%3E") center/contain no-repeat}
+  body[data-sugar="1"] .top-sub{color:#b98a72}
+  body[data-sugar="1"] .conv-kakao-btns .glass-btn,body[data-sugar="1"] .topbar.conv-mode .glass{color:#a85d7d}
+  body[data-sugar="1"] .chat-search-bar{background:#fdeef3}
+  body[data-sugar="1"] .chat-groups button{background:#fdeef3;color:#b98a72}
+  body[data-sugar="1"] .chat-groups button.on{background:#e58bb0;color:#fff}
+  body[data-sugar="1"] .chat-row{border-bottom:1px solid #f3ddd2}
+  body[data-sugar="1"] .chat-row .name,body[data-sugar="1"] .he-card-name{color:#7a4a35}
+  body[data-sugar="1"] .chat-row .prev,body[data-sugar="1"] .chat-row .time,body[data-sugar="1"] .he-card-id,body[data-sugar="1"] .he-card-sign,body[data-sugar="1"] .he-card-counts{color:#b98a72}
+  body[data-sugar="1"] .chat-row .ava,body[data-sugar="1"] .he-card-ava,body[data-sugar="1"] .msg .ava{border:2px solid #f3c6d8}
+  body[data-sugar="1"] .he-card-actions button{background:#fffdf8;border:1px solid #eec9b8;color:#a85d7d}
+  body[data-sugar="1"] #page-contacts,body[data-sugar="1"] .pages[data-page="contacts"]{background:transparent}
+  body[data-sugar="1"] .quick{background:#fdeef3;color:#7a4a35}
+  body[data-sugar="1"] .folder-tile{background:rgba(255,241,232,.92);border:1px solid #f0d5c4;color:#7a4a35}
+  body[data-sugar="1"] .mf-cover{background:linear-gradient(135deg,#fbdce8,#f7e3d3)}
+  body[data-sugar="1"] .mf-name{background:#fdeef3;color:#7a4a35}
+  body[data-sugar="1"] .mf-card{background:rgba(255,253,248,.94);border:1px solid #f0d5c4;color:#7a4a35}
+  body[data-sugar="1"] .profile-name{color:#7a4a35}
+  body[data-sugar="1"] .profile-sub,body[data-sugar="1"] .profile-sig{color:#b98a72}
+  body[data-sugar="1"] .big-avatar{border:2px solid #f3c6d8}
+  body[data-sugar="1"] .st-cap{background:#fdeef3}
+  body[data-sugar="1"] .settings-item{background:rgba(255,250,246,.9);border-bottom:1px solid #f3ddd2;color:#7a4a35}
+  body[data-sugar="1"] .tabwrap{background:#fff3ea;border-top:1px solid #f0d5c4}
+  body[data-sugar="1"] .tabbar,body[data-sugar="1"] .tab-plus{background-color:#fff3ea;background-image:var(--sugar-deco,none);background-size:auto 100%;background-repeat:repeat-x;background-position:center}
+  body[data-sugar="1"] .tab{color:#c9a189}
+  body[data-sugar="1"] .tab.on{color:#a85d7d}
+  body[data-sugar="1"] .tab-plus{color:#a85d7d}
+  body[data-sugar="1"] .day .day-txt{background:#f3b8cf}
+  body[data-sugar="1"] .new-divider{color:#c9a189}
+  body[data-sugar="1"] .msg-meta .m-name{color:#a85d7d;font-weight:600}
+  body[data-sugar="1"] .k-time{color:#c9a189}
+  body[data-sugar="1"] .think-toggle{color:#e58bb0}
+  body[data-sugar="1"] .msg .bubble{padding:7px 11px;border-radius:16px;background:#fffdf8;border:1.5px solid #e8c4ae;color:#7a4a35;font-size:14px;line-height:1.45}
+  body[data-sugar="1"] .msg.me .bubble{background:#fbdce8;border-color:#eaa9c4}
+  body[data-sugar="1"] .msg .bubble::before{background:#fffdf8}
+  body[data-sugar="1"] .msg.him .bubble::before{border-left:1.5px solid #e8c4ae;border-top:1.5px solid #e8c4ae}
+  body[data-sugar="1"] .msg.me .bubble::before{background:#fbdce8;border-right:1.5px solid #eaa9c4;border-top:1.5px solid #eaa9c4}
+  body[data-sugar="1"] .inputbar{background:rgba(255,243,234,.95);border-top:1px solid #f0d5c4}
+  body[data-sugar="1"] .composer{background:#fffdf8;border:1.5px solid #f0c9d8;border-radius:999px;padding:0 6px}
+  body[data-sugar="1"] .composer .k-plus,body[data-sugar="1"] .composer .ib,body[data-sugar="1"] .composer .k-hash{color:#c98aa5}
+  body[data-sugar="1"] .composer .send-btn{color:#e58bb0}
+  body[data-sugar="1"] .sheet.think-sheet{background:#fffaf6;border:1px solid #f0d5c4}
+  body[data-sugar="1"] .think-head .think-title{color:#7a4a35}
+  body[data-sugar="1"] .think-modal-body{color:#a97c63}
 </style>
 </head>
 <body>
@@ -2663,13 +2713,20 @@
     document.body.dataset.dockTheme=PREFS.dockTheme||'white';
     document.body.dataset.chatBg=PREFS.chatBg||'white';
     document.body.dataset.statusTheme=PREFS.statusTheme||'now';
-    document.body.dataset.convTheme=(PREFS.convTheme==='glass')?'glass':'kakao';
+    document.body.dataset.convTheme=(PREFS.convTheme==='glass')?'glass':'kakao';document.body.dataset.sugar=(PREFS.convTheme==='sugar')?'1':'0';if(PREFS.convTheme==='sugar')loadSugarImgs();
     if(window.__renderEmojiPack)window.__renderEmojiPack();
     document.documentElement.style.setProperty('--bubble-font',PREFS.font+'px');
     document.documentElement.style.setProperty('--him-bubble',PREFS.bubble);
     document.documentElement.style.setProperty('--me-bubble-color',PREFS.meBubble||PREFS.bubble);
     document.documentElement.style.setProperty('--bubble-border',PREFS.bubbleBorder||'transparent');
   }
+
+  /* 糖兔子本地导入图：只存浏览器 IndexedDB，不进仓库、不上传 */
+  var sugarUrls={};
+  function sugarDb(cb){try{var r=indexedDB.open('maomaoSugar',1);r.onupgradeneeded=function(){r.result.createObjectStore('imgs');};r.onsuccess=function(){cb(r.result);};r.onerror=function(){};}catch(e){}}
+  function loadSugarImgs(){sugarDb(function(db){['bg','deco'].forEach(function(k){try{var g=db.transaction('imgs').objectStore('imgs').get(k);g.onsuccess=function(){var v=g.result;if(sugarUrls[k])URL.revokeObjectURL(sugarUrls[k]);if(v){sugarUrls[k]=URL.createObjectURL(v);document.documentElement.style.setProperty('--sugar-'+k,'url("'+sugarUrls[k]+'")');}else{document.documentElement.style.removeProperty('--sugar-'+k);}};}catch(e){}});});}
+  window.addEventListener('storage',function(e){if(e.key==='maomaoChat:prefs'||e.key==='maomaoSugar:stamp'){try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem('maomaoChat:prefs')||'{}'));}catch(err){}applyPrefs();}});
+  window.addEventListener('focus',function(){if(PREFS.convTheme==='sugar')loadSugarImgs();});
   function savePrefs(){storeSet('prefs',PREFS);applyPrefs();}
   function switchSheet(title,rows){
     openSheet(title,rows.map(function(r){return '<div class="switch-row"><span>'+r.label+'</span><input type="checkbox" id="sw-'+r.id+'" '+(PREFS[r.id]?'checked':'')+'></div>';}).join('')+
@@ -2855,10 +2912,11 @@
       else if (e.target.closest('#convCalBtn')) { toast('日历还没接好，先占个位置'); }
       else if (e.target.closest('#convSearchBtn')) { closeConv(false); setTimeout(function(){showPage('chat');chatSearch.focus();},260); }
       else if (e.target.closest('#convSetBtn') || e.target.closest('#convMenuBtn')) {
-        var curTheme=(PREFS.convTheme==='glass')?'glass':'kakao';
+        var curTheme=PREFS.convTheme||'kakao';
         openSheet('聊天设置','<button class="menu-btn" id="convThemeKakao" type="button">主题 · Kakao 白色简约'+(curTheme==='kakao'?' ✓':'')+'</button><button class="menu-btn" id="convThemeGlass" type="button">主题 · 玻璃悬浮'+(curTheme==='glass'?' ✓':'')+'</button><button class="menu-btn" id="convArchive" type="button">存档当前窗口</button><button class="menu-btn" id="convClear" type="button">清空当前窗口</button><button class="menu-btn" id="convSearch" type="button">搜索聊天记录</button>',function(el){
           el.querySelector('#convThemeKakao').onclick=function(){PREFS.convTheme='kakao';savePrefs();closeSheet();toast('已切换 Kakao 白色简约');};
           el.querySelector('#convThemeGlass').onclick=function(){PREFS.convTheme='glass';savePrefs();closeSheet();toast('已切换玻璃悬浮');};
+          el.querySelector('#convThemeSugar').onclick=function(){PREFS.convTheme='sugar';savePrefs();closeSheet();toast('已切换糖兔子甜点');};
           el.querySelector('#convArchive').onclick=function(){
             var src=WINDOWS[currentWindowId],id='archive-'+Date.now();
             WINDOWS[id]={id:id,name:src.name+' · 存档',group:'archive',seenCount:src.msgs.length,msgs:JSON.parse(JSON.stringify(src.msgs))};
