@@ -471,16 +471,17 @@
   .conv-kakao-btns,.composer .k-only{display:none}
   .k-time{display:none}
   /* 思考链弹窗：居中、背景轻暗+模糊，样式跟随当前主题 */
-  .sheet-mask.center{background:rgba(0,0,0,.32)}
-  .sheet.think-sheet{border-radius:24px 24px 0 0;max-height:72dvh;animation:thinkUp .28s cubic-bezier(.32,.72,.24,1)}
-  @keyframes thinkUp{from{transform:translateY(48px);opacity:.6}to{transform:none;opacity:1}}
+  /* Claude app Thought process sheet: full-width, min46/max84dvh, r32, centered title, large serif body */
+  .sheet-mask.center{background:rgba(52,48,40,.38)}
+  .sheet.think-sheet{width:min(430px,100%);min-height:46dvh;max-height:84dvh;border-radius:32px 32px 0 0;padding:12px 24px calc(28px + env(safe-area-inset-bottom,0px));background:#faf9f5;box-shadow:0 -12px 44px rgba(40,36,28,.18);animation:thinkUp .32s cubic-bezier(.32,.72,.24,1);overflow:hidden;display:flex;flex-direction:column}
+  @keyframes thinkUp{from{transform:translateY(100%)}to{transform:none}}
   .sheet.think-sheet h3{display:none}
-  .think-grab{width:38px;height:4.5px;border-radius:999px;background:#d9d9d9;margin:-6px auto 12px;cursor:grab;touch-action:none}
-  .think-head{display:flex;align-items:center;margin-bottom:10px}
-  .think-head .think-title{font-size:15px;font-weight:600;color:#333333}
-  .think-modal-body{font-size:13px;line-height:1.75;color:#8a8a8a;white-space:pre-wrap;word-break:break-word;overflow-y:auto;max-height:56dvh}
-  body[data-conv-theme="kakao"] .sheet.think-sheet{background:#ffffff;border:1px solid #e6e6e6;box-shadow:0 16px 40px rgba(0,0,0,.10)}
-  body[data-conv-theme="glass"] .sheet.think-sheet{background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 40px rgba(0,0,0,.12)}
+  .think-grab{flex:none;width:36px;height:5px;border-radius:999px;background:#d8d2c6;margin:0 auto 16px;cursor:grab;touch-action:none}
+  .think-head{flex:none;display:flex;align-items:center;justify-content:center;margin:0}
+  .think-head .think-title{font-size:17px;font-weight:650;letter-spacing:.1px;color:#2b2925;text-align:center}
+  .think-modal-body{flex:1;min-height:0;margin-top:20px;font-family:Georgia,'Times New Roman','Noto Serif SC',serif;font-size:17.5px;line-height:1.55;color:#3d3a34;white-space:pre-wrap;word-break:break-word;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+  body[data-conv-theme="kakao"] .sheet.think-sheet{background:#faf9f5;border:0}
+  body[data-conv-theme="glass"] .sheet.think-sheet{background:rgba(250,249,245,.86);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:0}
   .msg-head{display:contents}
   body[data-conv-theme="kakao"] .msg-head{display:flex;align-items:center;gap:5px;grid-row:1;grid-column:1/-1}
   body[data-conv-theme="kakao"] .back .back-menu{display:none}
@@ -680,9 +681,9 @@
   body[data-sugar="1"] .composer{background:#fffdf8;border:1.5px solid #f0c9d8;border-radius:999px;padding:0 6px}
   body[data-sugar="1"] .composer .k-plus,body[data-sugar="1"] .composer .ib,body[data-sugar="1"] .composer .k-hash{color:#c98aa5}
   body[data-sugar="1"] .composer .send-btn{color:#e58bb0}
-  body[data-sugar="1"] .sheet.think-sheet{background:#fffaf6;border:1px solid #f0d5c4}
+  body[data-sugar="1"] .sheet.think-sheet{background:#fffaf6;border:0}
   body[data-sugar="1"] .think-head .think-title{color:#7a4a35}
-  body[data-sugar="1"] .think-modal-body{color:#a97c63}
+  body[data-sugar="1"] .think-modal-body{color:#5f4436}
 </style>
 </head>
 <body>
@@ -2475,7 +2476,7 @@
   document.getElementById('msgsInner').addEventListener('click',function(e){
     var t=e.target.closest('.think-toggle'); if(!t)return;
     var body=t.closest('.think').querySelector('.think-body');
-    openSheet('Thinking','<div class="think-grab" id="thinkGrab"></div><div class="think-head"><span class="think-title">Thinking</span></div><div class="think-modal-body"></div>',function(el){
+    openSheet('Thought process','<div class="think-grab" id="thinkGrab"></div><div class="think-head"><span class="think-title">Thought process</span></div><div class="think-modal-body"></div>',function(el){
       el.querySelector('.think-modal-body').textContent=body?body.textContent:'';
       var grab=el.querySelector('#thinkGrab'),startY=null,dy=0;
       function down(e){startY=(e.touches?e.touches[0].clientY:e.clientY);dy=0;el.style.transition='none';}
