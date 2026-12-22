@@ -153,8 +153,8 @@
   .he-card-actions{margin-left:auto;display:flex;gap:30px;padding-bottom:2px}
   .he-card-actions button{height:36px;padding:0 18px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
   .he-send{background:#fff;border:1px solid #e3e3e6;color:#161616}
-  .he-follow{background:#161616;border:1px solid #161616;color:#fff}
-  .he-follow.on{background:#fff;color:#161616}
+  .he-follow{background:#fff;border:1px solid #e3e3e6;color:#161616}
+  .he-follow.on{background:#161616;border-color:#161616;color:#fff}
   .he-card-actions button:active{opacity:.6}
   .he-card-name{margin-top:8px;padding:0 20px;font-size:21px;font-weight:800;letter-spacing:-.3px;color:#111;display:flex;align-items:center;gap:5px}
   .he-verified{flex:none;width:19px;height:19px;display:block}
@@ -195,6 +195,17 @@
   .chat-row{display:flex;align-items:center;gap:13px;padding:14px 0;cursor:pointer;width:100%;border:0;border-bottom:1px solid #f2f2f2;background:none;border-radius:0;font:inherit;text-align:left;color:#161616}
   .chat-row:active{opacity:.55}
   .chat-row .ava{width:46px;height:46px;flex:0 0 46px;font-size:15px;background:#ffffff;border:1px solid #f0f0f0;color:#161616;overflow:hidden}
+  .chat-sec{margin:0}
+  .chat-sec .chat-sec-label{padding-left:1px;padding-right:1px}
+  .ava-frame{position:relative;flex:none;width:52px;height:52px;border-radius:50%;padding:2px;box-sizing:border-box;background:#fff;border:1.5px solid #d8d8de;box-shadow:inset 0 0 0 2px #fff}
+  .ava-frame .ava{width:100%;height:100%;border-radius:50%;display:block}
+  .ava-frame .ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .ava-badge{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#161616;color:#fff;border:2px solid #fff;box-sizing:border-box;font-size:10.5px;font-weight:700;line-height:14px;text-align:center}
+  .chat-row.pinned .name{font-weight:800;display:flex;align-items:center;gap:4px}
+  .chat-row .name .he-verified{width:16px;height:16px}
+  .chat-row.archived{color:#a9a9a9}
+  .chat-row.archived .name,.chat-row.archived .prev,.chat-row.archived .time{color:#b5b5b5}
+  .chat-row.archived .ava-frame{border-color:#e6e6e9;opacity:.62;filter:grayscale(1)}
   .chat-row .mid{flex:1;min-width:0}
   .chat-row .name{display:block;font-size:15px;font-weight:500;color:#161616;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .chat-row .prev{margin-top:4px;font-size:12.5px;color:#8f8f8f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -458,7 +469,7 @@
       <svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>
     </button>
     <div class="title" id="topTitle">Chat</div>
-    <div class="top-sub" id="topSub">Say something…</div>
+    <div class="top-sub" id="topSub"></div>
     <div class="conv-head" id="convHead">
       <span class="ava"><img id="convAva" src="../avatars/he-avatar.svg" alt=""></span>
       <span class="ch-txt"><div class="ch-name" id="convName">He</div><div class="ch-status" id="convStatus">未知状态</div></span>
@@ -496,7 +507,7 @@
         <button type="button" data-group="archive" role="tab" aria-selected="false">Archive</button>
       </div>
 
-      <div class="chat-sec-label" id="chatSecLabel">PINNED<span class="cnt">1</span></div>
+      <div class="chat-sec-label" id="chatSecLabel" hidden></div>
       <div class="list-card" id="chatList"></div>
       <div class="chat-empty" id="chatEmpty" hidden></div>
       <div class="chat-search-results" id="chatSearchResults" hidden></div>
@@ -2182,11 +2193,22 @@
     WINDOWS={main:{id:'main',name:'He',group:'main',msgs:SEED_MSGS}};
     storeSet('windows',WINDOWS);
   }
+  /* 普通/存档占位窗口（名字预览照她原文，头像用仓库 avatars/ 里的） */
+  var PLACEHOLDERS={
+    'ph-ka':{id:'ph-ka',name:"ka'ω'ayiiii",group:'branch',ava:'../avatars/test-avatar-1.svg',unread:2,msgs:[{me:false,text:'可是、、我只想依靠你呀',time:''}]},
+    'ph-yuil':{id:'ph-yuil',name:'유일 하다',group:'branch',ava:'../avatars/test-avatar-2.svg',unread:1,msgs:[{me:false,text:'独一无二',time:''}]},
+    'ph-unusual':{id:'ph-unusual',name:'Unusual',group:'archive',ava:'../avatars/test-avatar-3.svg',unread:0,msgs:[{me:false,text:'与众不同，于我而言特别',time:''}]}
+  };
+  Object.keys(PLACEHOLDERS).forEach(function(id){ if(!WINDOWS[id])WINDOWS[id]=PLACEHOLDERS[id]; });
+  if(WINDOWS.main&&WINDOWS.main.name==='He')WINDOWS.main.name='哥哥';
+  saveWindowsSeed();
+  function saveWindowsSeed(){ storeSet('windows',WINDOWS); }
   Object.keys(WINDOWS).forEach(function(id){ (WINDOWS[id].msgs||[]).forEach(function(m){ if(!m.me&&!m.thinking&&SEED_THINK[m.text])m.thinking=SEED_THINK[m.text]; }); });
   var currentWindowId='main';
   var CHATS=Object.keys(WINDOWS).map(function(id){ var w=WINDOWS[id],last=w.msgs[w.msgs.length-1]||{};
-    return {id:id,name:w.name,ava:AVA_HIM,prev:last.text||'还没有消息',time:last.time||'',group:w.group}; });
-  CHATS.sort(function(a,b){ return (a.group==='main'?0:1)-(b.group==='main'?0:1); });
+    return {id:id,name:w.name,ava:w.ava||AVA_HIM,prev:last.text||'还没有消息',time:last.time||'',group:w.group,unread:w.unread||0}; });
+  var GROUP_ORDER={main:0,branch:1,archive:2};
+  CHATS.sort(function(a,b){ return (GROUP_ORDER[a.group]||1)-(GROUP_ORDER[b.group]||1); });
   function saveWindows(){ storeSet('windows',WINDOWS); }
   function renderMsgs(){
     var inner=document.getElementById('msgsInner'); if(!inner)return;
@@ -2208,7 +2230,7 @@
         for(var j=i;j<msgs.length&&msgs[j].me===m.me;j++){ if(msgs[j].thinking)parts.push(msgs[j].thinking); }
         groupThink=parts.join('\n\n');
       }
-      row.innerHTML='<span class="ava-wrap"><span class="ava'+(last?'':' ghost')+'">'+(last?'<img src="'+(m.me?AVA_ME:AVA_HIM)+'" alt="">':'')+'</span>'+(last&&m.time?'<span class="msg-time">'+m.time+'</span>':'')+'</span><div class="msg-main">'+(groupThink?'<div class="think"><button type="button" class="think-toggle" aria-expanded="false"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5 7 5l-3.5 3.5"/></svg>Thinking…</button><div class="think-body"></div></div>':'')+'<div class="bubble"></div></div>';
+      row.innerHTML='<span class="ava-wrap"><span class="ava'+(last?'':' ghost')+'">'+(last?'<img src="'+(m.me?AVA_ME:(win.ava||AVA_HIM))+'" alt="">':'')+'</span>'+(last&&m.time?'<span class="msg-time">'+m.time+'</span>':'')+'</span><div class="msg-main">'+(groupThink?'<div class="think"><button type="button" class="think-toggle" aria-expanded="false"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5 7 5l-3.5 3.5"/></svg>Thinking…</button><div class="think-body"></div></div>':'')+'<div class="bubble"></div></div>';
       row.querySelector('.bubble').textContent=m.text;
       if(groupThink)row.querySelector('.think-body').textContent=groupThink;
       g.appendChild(row);
@@ -2228,22 +2250,31 @@
     toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1600);
   }
   var chatList = document.getElementById('chatList');
+  var VERIFIED_SVG='<svg class="he-verified" viewBox="0 0 24 24" aria-label="已认证"><polygon points="12.00,1.00 14.38,3.11 17.50,2.47 18.51,5.49 21.53,6.50 20.89,9.62 23.00,12.00 20.89,14.38 21.53,17.50 18.51,18.51 17.50,21.53 14.38,20.89 12.00,23.00 9.62,20.89 6.50,21.53 5.49,18.51 2.47,17.50 3.11,14.38 1.00,12.00 3.11,9.62 2.47,6.50 5.49,5.49 6.50,2.47 9.62,3.11" fill="#1d9bf0"/><path d="m8.2 12.4 2.5 2.5 5.1-5.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var SECTIONS=[{group:'main',label:'PINNED'},{group:'branch',label:'MESSAGE'},{group:'archive',label:'ARCHIVED'}];
   function renderChatRows(){
     chatList.innerHTML='';
-    CHATS.forEach(function(c){
-      var b=document.createElement('button');
-      b.type='button';b.className='chat-row';b.dataset.group=c.group||'main';b.dataset.id=c.id;
-      b.innerHTML='<span class="ava"><img src="'+c.ava+'" alt=""></span><span class="mid"><span class="name"></span><div class="prev"></div></span><span class="time"></span>';
-      b.querySelector('.name').textContent=c.name;b.querySelector('.prev').textContent=c.prev;b.querySelector('.time').textContent=c.time;
-      b.addEventListener('click',function(){ openConv(c.name,false,c.id); });
-      chatList.appendChild(b);
+    SECTIONS.forEach(function(sec){
+      var rows=CHATS.filter(function(c){return (c.group||'main')===sec.group;});
+      var wrap=document.createElement('div');wrap.className='chat-sec';wrap.dataset.group=sec.group;
+      wrap.innerHTML='<div class="chat-sec-label">'+sec.label+'<span class="cnt">'+rows.length+'</span></div>';
+      rows.forEach(function(c){
+        var b=document.createElement('button');
+        b.type='button';b.className='chat-row'+(sec.group==='main'?' pinned':'')+(sec.group==='archive'?' archived':'');
+        b.dataset.group=c.group||'main';b.dataset.id=c.id;
+        b.innerHTML='<span class="ava-frame"><span class="ava"><img src="'+c.ava+'" alt=""></span>'+(c.unread?'<span class="ava-badge">'+c.unread+'</span>':'')+'</span><span class="mid"><span class="name"><span class="name-txt"></span>'+(sec.group==='main'?VERIFIED_SVG:'')+'</span><div class="prev"></div></span><span class="time"></span>';
+        b.querySelector('.name-txt').textContent=c.name;b.querySelector('.prev').textContent=c.prev;b.querySelector('.time').textContent=c.time;
+        b.addEventListener('click',function(){ openConv(c.name,false,c.id); });
+        wrap.appendChild(b);
+      });
+      chatList.appendChild(wrap);
     });
   }
   renderChatRows();
   function refreshChatMeta(id){
     var w=WINDOWS[id];if(!w)return;var last=w.msgs[w.msgs.length-1]||{};
     var c=CHATS.filter(function(x){return x.id===id;})[0];
-    if(!c){c={id:id,name:w.name,ava:AVA_HIM,group:w.group};CHATS.push(c);}
+    if(!c){c={id:id,name:w.name,ava:w.ava||AVA_HIM,group:w.group,unread:w.unread||0};CHATS.push(c);}
     c.name=w.name;c.group=w.group;c.prev=last.text||'还没有消息';c.time=last.time||'';
     renderChatRows(); if(typeof filterChats==='function')filterChats();
   }
@@ -2280,18 +2311,20 @@
       Object.keys(WINDOWS).forEach(function(id){ WINDOWS[id].msgs.forEach(function(m){
         if(m.text.toLowerCase().indexOf(q)>-1)hits.push({id:id,me:m.me,text:m.text,time:m.time||''});
       }); });
-      /* 名字也算一条结果，排最前 */
-      var nameHit = 'he'.indexOf(q) > -1;
+      /* 名字和预览也算结果，排最前 */
+      var nameHits=CHATS.filter(function(c){return c.name.toLowerCase().indexOf(q)>-1||c.prev.toLowerCase().indexOf(q)>-1;});
+      var nameHit = nameHits.length>0;
       if (!hits.length && !nameHit) {
         chatResults.innerHTML = '<div class="chat-search-hint">没找到</div>';
         return;
       }
-      var html = '<div class="chat-sec-label" style="margin-left:0;margin-right:0">RESULTS<span class="cnt">' + (hits.length + (nameHit?1:0)) + '</span></div>';
-      if (nameHit) {
-        html += '<button type="button" class="chat-result" data-open="He"><span class="ava"><img src="' + AVA_HIM + '" alt=""></span><span class="mid"><span class="name">He</span><div class="text">' + escHtml(CHATS[0].prev) + '</div></span><span class="time">' + escHtml(CHATS[0].time) + '</span></button>';
-      }
+      var html = '<div class="chat-sec-label" style="margin-left:0;margin-right:0">RESULTS<span class="cnt">' + (hits.length + nameHits.length) + '</span></div>';
+      nameHits.forEach(function(c){
+        html += '<button type="button" class="chat-result" data-open="'+escHtml(c.name)+'" data-id="'+c.id+'"><span class="ava"><img src="' + c.ava + '" alt=""></span><span class="mid"><span class="name">' + escHtml(c.name) + '</span><div class="text">' + escHtml(c.prev) + '</div></span><span class="time">' + escHtml(c.time) + '</span></button>';
+      });
       hits.forEach(function(h){
-        html += '<button type="button" class="chat-result" data-open="He" data-id="' + h.id + '"><span class="ava"><img src="' + (h.me ? AVA_ME : AVA_HIM) + '" alt=""></span><span class="mid"><span class="name">' + (h.me ? 'Me' : 'He') + '</span><div class="text">' + escHtml(h.text) + '</div></span>' + (h.time ? '<span class="time">' + escHtml(h.time) + '</span>' : '') + '</button>';
+        var hw=WINDOWS[h.id]||{};
+        html += '<button type="button" class="chat-result" data-open="'+escHtml(hw.name||'哥哥')+'" data-id="' + h.id + '"><span class="ava"><img src="' + (h.me ? AVA_ME : (hw.ava||AVA_HIM)) + '" alt=""></span><span class="mid"><span class="name">' + (h.me ? 'Me' : escHtml(hw.name||'哥哥')) + '</span><div class="text">' + escHtml(h.text) + '</div></span>' + (h.time ? '<span class="time">' + escHtml(h.time) + '</span>' : '') + '</button>';
       });
       chatResults.innerHTML = html;
       chatResults.querySelectorAll('[data-open]').forEach(function(b){
@@ -2302,13 +2335,13 @@
     chatResults.hidden = true;
     chatList.style.display = '';
     var shown = 0;
-    chatList.querySelectorAll('.chat-row').forEach(function(row){
-      var ok = chatGroup === 'all' || row.dataset.group === chatGroup;
-      row.style.display = ok ? '' : 'none';
-      if (ok) shown++;
+    chatList.querySelectorAll('.chat-sec').forEach(function(sec){
+      var ok = chatGroup === 'all' || sec.dataset.group === chatGroup;
+      var n = sec.querySelectorAll('.chat-row').length;
+      sec.style.display = (ok && n) ? '' : 'none';
+      if (ok) shown += n;
     });
-    chatSecLabel.hidden = shown === 0;
-    chatSecLabel.innerHTML = (chatGroup==='main'?'PINNED':chatGroup.toUpperCase()) + '<span class="cnt">' + shown + '</span>';
+    chatSecLabel.hidden = true;
     chatEmpty.hidden = shown > 0;
     chatEmpty.textContent = GROUP_EMPTY[chatGroup] || '';
   }
@@ -2508,7 +2541,7 @@
 
   /* 底栏四格：Chat / Contacts / Moments / Me */
   var TABS = [
-    {key:'chat', label:'Chat', title:'Chat', sub:'Say something…',
+    {key:'chat', label:'Chat', title:'Chat', sub:'',
      svg:'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>'},
     {key:'contacts', label:'Contact', title:'Contact', sub:'Only you',
      svg:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'},
@@ -2586,7 +2619,8 @@
     topbar.classList.remove('plain');
     topbar.classList.add('conv-mode');
     document.getElementById('convName').textContent = name;
-    document.getElementById('convAva').src = (name === 'Me') ? AVA_ME : AVA_HIM;
+    document.getElementById('convAva').src = (name === 'Me') ? AVA_ME : ((WINDOWS[currentWindowId]&&WINDOWS[currentWindowId].ava)||AVA_HIM);
+    if(WINDOWS[currentWindowId]&&WINDOWS[currentWindowId].unread){WINDOWS[currentWindowId].unread=0;var cc=CHATS.filter(function(x){return x.id===currentWindowId;})[0];if(cc)cc.unread=0;renderChatRows();filterChats();}
     document.getElementById('convStatus').textContent = '未知状态';
     fillDayDate();
     pages.style.display = 'none';
