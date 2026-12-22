@@ -626,6 +626,14 @@
   body[data-conv-theme="kakao"] .tab:active{background:none;transform:none}
   body[data-conv-theme="kakao"] .tab-plus{width:52px;height:calc(54px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border:0;border-radius:0;background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#161616}
 
+  /* Kakao 套本地导入图（作者主题文件/手动选图，只存手机 IndexedDB）：没导入保持上面 CSS 气泡 */
+  body[data-conv-theme="kakao"][data-kakao-bg="1"] .phone{background-image:var(--kakao-bg);background-size:cover;background-position:center}
+  body[data-conv-theme="kakao"][data-kakao-bg="1"] .conv,body[data-conv-theme="kakao"][data-kakao-bg="1"] .msgs{background:transparent;background-image:none}
+  body[data-conv-theme="kakao"][data-kakao-bg="1"] .topbar.conv-mode,body[data-conv-theme="kakao"][data-kakao-bg="1"] .inputbar{background:rgba(255,255,255,.92)}
+  body[data-conv-theme="kakao"][data-kakao-bubble="1"] .msg .bubble{background:transparent;border:10px solid transparent;border-width:10px 14px;padding:1px 3px;border-radius:0;border-image:var(--kakao-bubble-him) 38% fill / 10px 14px stretch}
+  body[data-conv-theme="kakao"][data-kakao-bubble="1"] .msg.me .bubble{border-image-source:var(--kakao-bubble-me)}
+  body[data-conv-theme="kakao"][data-kakao-bubble="1"] .msg .bubble::before{display:none}
+
   /* ===== 糖兔子甜点套：粉棕甜点风（学公开预览的粉棕+波点感觉，装饰自画通用蛋糕/蝴蝶结，不搬原图） ===== */
   body[data-sugar="1"] .phone{background-color:#fff6f0;background-image:var(--sugar-bg,none);background-size:cover;background-position:center;color:#7a4a35}
   body[data-sugar="1"] .pages,body[data-sugar="1"] .conv,body[data-sugar="1"] .msgs{background:transparent;background-image:none}
@@ -2713,7 +2721,7 @@
     document.body.dataset.dockTheme=PREFS.dockTheme||'white';
     document.body.dataset.chatBg=PREFS.chatBg||'white';
     document.body.dataset.statusTheme=PREFS.statusTheme||'now';
-    document.body.dataset.convTheme=(PREFS.convTheme==='glass')?'glass':'kakao';document.body.dataset.sugar=(PREFS.convTheme==='sugar')?'1':'0';if(PREFS.convTheme==='sugar')loadSugarImgs();
+    document.body.dataset.convTheme=(PREFS.convTheme==='glass')?'glass':'kakao';document.body.dataset.sugar=(PREFS.convTheme==='sugar')?'1':'0';if(PREFS.convTheme==='sugar')loadSugarImgs();if(document.body.dataset.convTheme==='kakao'&&PREFS.convTheme!=='sugar')loadKakaoImgs();
     if(window.__renderEmojiPack)window.__renderEmojiPack();
     document.documentElement.style.setProperty('--bubble-font',PREFS.font+'px');
     document.documentElement.style.setProperty('--him-bubble',PREFS.bubble);
@@ -2725,8 +2733,26 @@
   var sugarUrls={};
   function sugarDb(cb){try{var r=indexedDB.open('maomaoSugar',1);r.onupgradeneeded=function(){r.result.createObjectStore('imgs');};r.onsuccess=function(){cb(r.result);};r.onerror=function(){};}catch(e){}}
   function loadSugarImgs(){sugarDb(function(db){['bg','deco','bubble'].forEach(function(k){try{var g=db.transaction('imgs').objectStore('imgs').get(k);g.onsuccess=function(){var v=g.result;if(sugarUrls[k])URL.revokeObjectURL(sugarUrls[k]);if(v){sugarUrls[k]=URL.createObjectURL(v);document.documentElement.style.setProperty('--sugar-'+k,'url("'+sugarUrls[k]+'")');}else{document.documentElement.style.removeProperty('--sugar-'+k);}};}catch(e){}});});}
-  window.addEventListener('storage',function(e){if(e.key==='maomaoChat:prefs'||e.key==='maomaoSugar:stamp'){try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem('maomaoChat:prefs')||'{}'));}catch(err){}applyPrefs();}});
-  window.addEventListener('focus',function(){if(PREFS.convTheme==='sugar')loadSugarImgs();});
+  /* Kakao 套本地导入图：背景+左右气泡，只存浏览器 IndexedDB；只有一张气泡图时镜像出另一边（尾巴方向对调） */
+  var kakaoUrls={};
+  function kakaoDb(cb){try{var r=indexedDB.open('maomaoKakao',1);r.onupgradeneeded=function(){r.result.createObjectStore('imgs');};r.onsuccess=function(){cb(r.result);};r.onerror=function(){};}catch(e){}}
+  function flipImgUrl(blob,cb){try{var url=URL.createObjectURL(blob),img=new Image();img.onload=function(){try{var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;var x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(img,0,0);c.toBlob(function(b){URL.revokeObjectURL(url);cb(b?URL.createObjectURL(b):null);},'image/png');}catch(e){cb(null);}};img.onerror=function(){cb(null);};img.src=url;}catch(e){cb(null);}}
+  function loadKakaoImgs(){kakaoDb(function(db){var got={},left=3;['bg','bubbleHim','bubbleMe'].forEach(function(k){try{var g=db.transaction('imgs').objectStore('imgs').get(k);g.onsuccess=function(){got[k]=g.result||null;if(--left===0)applyKakaoImgs(got);};g.onerror=function(){if(--left===0)applyKakaoImgs(got);};}catch(e){if(--left===0)applyKakaoImgs(got);}});});}
+  function applyKakaoImgs(got){
+    var root=document.documentElement;
+    ['bg','bubbleHim','bubbleMe','flip'].forEach(function(k){if(kakaoUrls[k]){URL.revokeObjectURL(kakaoUrls[k]);delete kakaoUrls[k];}});
+    if(got.bg){kakaoUrls.bg=URL.createObjectURL(got.bg);root.style.setProperty('--kakao-bg','url("'+kakaoUrls.bg+'")');document.body.dataset.kakaoBg='1';}
+    else{root.style.removeProperty('--kakao-bg');document.body.dataset.kakaoBg='0';}
+    var him=got.bubbleHim,me=got.bubbleMe;
+    if(him){kakaoUrls.bubbleHim=URL.createObjectURL(him);root.style.setProperty('--kakao-bubble-him','url("'+kakaoUrls.bubbleHim+'")');}
+    if(me){kakaoUrls.bubbleMe=URL.createObjectURL(me);root.style.setProperty('--kakao-bubble-me','url("'+kakaoUrls.bubbleMe+'")');}
+    if(him&&me){document.body.dataset.kakaoBubble='1';return;}
+    if(him&&!me){document.body.dataset.kakaoBubble='1';flipImgUrl(him,function(u){if(u){kakaoUrls.flip=u;root.style.setProperty('--kakao-bubble-me','url("'+u+'")');}else root.style.setProperty('--kakao-bubble-me','url("'+kakaoUrls.bubbleHim+'")');});return;}
+    if(me&&!him){document.body.dataset.kakaoBubble='1';flipImgUrl(me,function(u){if(u){kakaoUrls.flip=u;root.style.setProperty('--kakao-bubble-him','url("'+u+'")');}else root.style.setProperty('--kakao-bubble-him','url("'+kakaoUrls.bubbleMe+'")');});return;}
+    document.body.dataset.kakaoBubble='0';root.style.removeProperty('--kakao-bubble-him');root.style.removeProperty('--kakao-bubble-me');
+  }
+  window.addEventListener('storage',function(e){if(e.key==='maomaoChat:prefs'||e.key==='maomaoSugar:stamp'||e.key==='maomaoKakao:stamp'){try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem('maomaoChat:prefs')||'{}'));}catch(err){}applyPrefs();}});
+  window.addEventListener('focus',function(){if(PREFS.convTheme==='sugar')loadSugarImgs();else if(PREFS.convTheme!=='glass')loadKakaoImgs();});
   function savePrefs(){storeSet('prefs',PREFS);applyPrefs();}
   function switchSheet(title,rows){
     openSheet(title,rows.map(function(r){return '<div class="switch-row"><span>'+r.label+'</span><input type="checkbox" id="sw-'+r.id+'" '+(PREFS[r.id]?'checked':'')+'></div>';}).join('')+
