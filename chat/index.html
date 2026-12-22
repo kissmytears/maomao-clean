@@ -627,11 +627,10 @@
   body[data-conv-theme="kakao"] .tab-plus{width:52px;height:calc(54px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border:0;border-radius:0;background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#161616}
 
   /* ===== 糖兔子甜点套：粉棕甜点风（学公开预览的粉棕+波点感觉，装饰自画通用蛋糕/蝴蝶结，不搬原图） ===== */
-  body[data-sugar="1"] .phone{background-color:#fff6f0;background-image:var(--sugar-bg,radial-gradient(#f6d3de 1.6px,transparent 1.7px),radial-gradient(#f3e2d3 1.6px,transparent 1.7px));background-size:cover,26px 26px,26px 26px;background-position:center,0 0,13px 13px;color:#7a4a35}
+  body[data-sugar="1"] .phone{background-color:#fff6f0;background-image:var(--sugar-bg,none);background-size:cover;background-position:center;color:#7a4a35}
   body[data-sugar="1"] .pages,body[data-sugar="1"] .conv,body[data-sugar="1"] .msgs{background:transparent;background-image:none}
   body[data-sugar="1"] .topbar.plain,body[data-sugar="1"] .topbar.conv-mode{background:rgba(255,246,240,.92)}
   body[data-sugar="1"] .topbar.plain .title,body[data-sugar="1"] .conv-head .ch-name{color:#7a4a35}
-  body[data-sugar="1"] .topbar.plain .title::after{content:"";display:inline-block;width:20px;height:16px;margin-left:7px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M12 9 3 3v12zM12 9l9-6v12z' fill='%23f2a9c4'/%3E%3Ccircle cx='12' cy='9' r='3' fill='%23e58bb0'/%3E%3C/svg%3E") center/contain no-repeat}
   body[data-sugar="1"] .top-sub{color:#b98a72}
   body[data-sugar="1"] .conv-kakao-btns .glass-btn,body[data-sugar="1"] .topbar.conv-mode .glass{color:#a85d7d}
   body[data-sugar="1"] .chat-search-bar{background:#fdeef3}
@@ -665,6 +664,7 @@
   body[data-sugar="1"] .think-toggle{color:#e58bb0}
   body[data-sugar="1"] .msg .bubble{padding:7px 11px;border-radius:16px;background:#fffdf8;border:1.5px solid #e8c4ae;color:#7a4a35;font-size:14px;line-height:1.45}
   body[data-sugar="1"] .msg.me .bubble{background:#fbdce8;border-color:#eaa9c4}
+  body[data-sugar="1"] .msg .bubble{background-image:var(--sugar-bubble,none);background-size:100% 100%}
   body[data-sugar="1"] .msg .bubble::before{background:#fffdf8}
   body[data-sugar="1"] .msg.him .bubble::before{border-left:1.5px solid #e8c4ae;border-top:1.5px solid #e8c4ae}
   body[data-sugar="1"] .msg.me .bubble::before{background:#fbdce8;border-right:1.5px solid #eaa9c4;border-top:1.5px solid #eaa9c4}
@@ -2724,7 +2724,7 @@
   /* 糖兔子本地导入图：只存浏览器 IndexedDB，不进仓库、不上传 */
   var sugarUrls={};
   function sugarDb(cb){try{var r=indexedDB.open('maomaoSugar',1);r.onupgradeneeded=function(){r.result.createObjectStore('imgs');};r.onsuccess=function(){cb(r.result);};r.onerror=function(){};}catch(e){}}
-  function loadSugarImgs(){sugarDb(function(db){['bg','deco'].forEach(function(k){try{var g=db.transaction('imgs').objectStore('imgs').get(k);g.onsuccess=function(){var v=g.result;if(sugarUrls[k])URL.revokeObjectURL(sugarUrls[k]);if(v){sugarUrls[k]=URL.createObjectURL(v);document.documentElement.style.setProperty('--sugar-'+k,'url("'+sugarUrls[k]+'")');}else{document.documentElement.style.removeProperty('--sugar-'+k);}};}catch(e){}});});}
+  function loadSugarImgs(){sugarDb(function(db){['bg','deco','bubble'].forEach(function(k){try{var g=db.transaction('imgs').objectStore('imgs').get(k);g.onsuccess=function(){var v=g.result;if(sugarUrls[k])URL.revokeObjectURL(sugarUrls[k]);if(v){sugarUrls[k]=URL.createObjectURL(v);document.documentElement.style.setProperty('--sugar-'+k,'url("'+sugarUrls[k]+'")');}else{document.documentElement.style.removeProperty('--sugar-'+k);}};}catch(e){}});});}
   window.addEventListener('storage',function(e){if(e.key==='maomaoChat:prefs'||e.key==='maomaoSugar:stamp'){try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem('maomaoChat:prefs')||'{}'));}catch(err){}applyPrefs();}});
   window.addEventListener('focus',function(){if(PREFS.convTheme==='sugar')loadSugarImgs();});
   function savePrefs(){storeSet('prefs',PREFS);applyPrefs();}

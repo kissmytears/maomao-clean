@@ -188,7 +188,64 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
   function sugarStamp(){try{localStorage.setItem('maomaoSugar:stamp',String(Date.now()));}catch(e){}}
   function sugarPut(k,file,done){sugarDb(function(db){var tx=db.transaction('imgs','readwrite');tx.objectStore('imgs').put(file,k);tx.oncomplete=function(){sugarStamp();done&&done();};tx.onerror=function(){toast('导入失败，换张小一点的图试试');};});}
   function sugarClear(done){sugarDb(function(db){var tx=db.transaction('imgs','readwrite');tx.objectStore('imgs').clear();tx.oncomplete=function(){sugarStamp();done&&done();};});}
-  function sugarStatus(el){var st=el.querySelector('#impStatus');if(!st)return;sugarDb(function(db){var got={};['bg','deco'].forEach(function(k){var g=db.transaction('imgs').objectStore('imgs').get(k);g.onsuccess=function(){got[k]=!!g.result;st.textContent='背景图：'+(got.bg?'已导入':'未导入')+' · 装饰图：'+(got.deco?'已导入':'未导入');};});});}
+  function sugarStatus(el){var st=el.querySelector('#impStatus');if(!st)return;sugarDb(function(db){var got={};['bg','deco','bubble'].forEach(function(k){var g=db.transaction('imgs').objectStore('imgs').get(k);g.onsuccess=function(){got[k]=!!g.result;st.textContent='背景图：'+(got.bg?'已导入':'未导入')+' · 装饰图：'+(got.deco?'已导入':'未导入')+' · 气泡图：'+(got.bubble?'已导入':'未导入');};});});}
+
+  /* 作者主题文件本地解包：zip 中央目录解析 + 原生 DecompressionStream，不上传 */
+  function unzipEntries(buf){
+    var dv=new DataView(buf),u8=new Uint8Array(buf),eocd=-1;
+    for(var i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+    if(eocd<0)throw new Error('不是主题文件');
+    var count=dv.getUint16(eocd+10,true),off=dv.getUint32(eocd+16,true),entries=[];
+    for(var n=0;n<count;n++){
+      if(dv.getUint32(off,true)!==0x02014b50)break;
+      var method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true),usize=dv.getUint32(off+24,true),
+          nlen=dv.getUint16(off+28,true),elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true),
+          lho=dv.getUint32(off+42,true);
+      var name=new TextDecoder().decode(u8.subarray(off+46,off+46+nlen));
+      entries.push({name:name,method:method,csize:csize,usize:usize,lho:lho});
+      off+=46+nlen+elen+clen;
+    }
+    return entries.map(function(e){
+      var lnlen=dv.getUint16(e.lho+26,true),lelen=dv.getUint16(e.lho+28,true);
+      e.data=u8.subarray(e.lho+30+lnlen+lelen,e.lho+30+lnlen+lelen+e.csize);
+      return e;
+    });
+  }
+  function entryBlob(e){
+    var type=/\.png$/i.test(e.name)?'image/png':/\.jpe?g$/i.test(e.name)?'image/jpeg':'image/png';
+    if(e.method===0)return Promise.resolve(new Blob([e.data],{type:type}));
+    if(e.method!==8||typeof DecompressionStream==='undefined')return Promise.reject(new Error('解不开'));
+    var ds=new DecompressionStream('deflate-raw');
+    return new Response(new Blob([e.data]).stream().pipeThrough(ds)).blob().then(function(b){return new Blob([b],{type:type});});
+  }
+  function pickEntry(entries,keys,avoid){
+    var imgs=entries.filter(function(e){return /\.(png|jpe?g)$/i.test(e.name)&&e.usize>800;});
+    for(var i=0;i<keys.length;i++){
+      var hits=imgs.filter(function(e){var n=e.name.toLowerCase();return n.indexOf(keys[i])>=0&&!(avoid&&avoid.some(function(a){return n.indexOf(a)>=0;}));});
+      if(hits.length)return hits.sort(function(a,b){return b.csize-a.csize;})[0];
+    }
+    return null;
+  }
+  function importThemeFile(file,cat,t,el){
+    file.arrayBuffer().then(function(buf){
+      var entries=unzipEntries(buf);
+      var jobs=[
+        ['bg',pickEntry(entries,['chatroom_bg','chat_bg','background','main_bg','bg_image','_bg.','bg.'],['tab','icon','bubble','button'])],
+        ['bubble',pickEntry(entries,['bubble_me','bubble','chat_bubble','balloon'],['icon'])],
+        ['deco',pickEntry(entries,['tab_bg','bottom','tabbar','menu_bg','tab_','maintab'],['icon_'])]
+      ].filter(function(j){return j[1];});
+      if(!jobs.length){toast('这个文件里没找到能用的图，手动选图放吧');return;}
+      var done=0,names=[];
+      jobs.forEach(function(j){
+        entryBlob(j[1]).then(function(blob){
+          sugarPut(j[0],blob,function(){names.push(j[0]);if(++done===jobs.length){
+            PREFS.convTheme='sugar';PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;savePrefs();
+            toast('作者主题图已存进你的手机（'+names.length+' 处）');openTheme(cat,t.id,true);
+          }});
+        }).catch(function(){if(++done===jobs.length)toast('有图没解开，手动选图放吧');});
+      });
+    }).catch(function(){toast('这个文件解不开，手动选图放吧');});
+  }
 function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'theme',cat:cat.id,theme:themeId},'');
   var t=cat.themes.filter(function(x){return x.id===themeId;})[0];if(!t)return openCategory(cat.id);
   var using=isUsing(cat,t);
@@ -202,7 +259,7 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
       '<div class="repo-file-tile"><b>'+(using?'使用中':'未使用')+'</b><span>当前状态</span></div>'+
       '<div class="repo-file-tile"><b>哥哥备的</b><span>照蓝本调整适配</span></div>'+
     '</div>'+
-    '<div class="acts"><button class="act" id="repoApply" type="button">'+(using?'使用中':'应用这套')+'</button></div>'+(t.id==='online-sugarbunnies'?'<div class="repo-import"><h4>导入我的主题图</h4><p>选你喜欢的主题图放进来当背景和底栏装饰。只存在你的手机里，不上传、不进仓库。</p><div class="imp-row"><label class="imp-btn">导入背景图<input type="file" accept="image/*" id="impBg" hidden></label><label class="imp-btn">导入装饰图<input type="file" accept="image/*" id="impDeco" hidden></label></div><div class="imp-row"><button class="imp-clear" id="impClear" type="button">清除导入图</button></div><div class="imp-status" id="impStatus"></div></div>':''),
+    '<div class="acts"><button class="act" id="repoApply" type="button">'+(using?'使用中':'应用这套')+'</button></div>'+(t.id==='online-sugarbunnies'?'<div class="repo-import"><h4>导入我的主题图</h4><p>导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取图当背景、气泡和底栏装饰；也可以手动选图。只存在你的手机里，不上传、不进仓库。</p><div class="imp-row"><label class="imp-btn">导入作者主题文件<input type="file" accept=".ktheme,.apk,.zip" id="impTheme" hidden></label></div><div class="imp-row"><label class="imp-btn">导入背景图<input type="file" accept="image/*" id="impBg" hidden></label><label class="imp-btn">导入装饰图<input type="file" accept="image/*" id="impDeco" hidden></label></div><div class="imp-row"><button class="imp-clear" id="impClear" type="button">清除导入图</button></div><div class="imp-status" id="impStatus"></div></div>':''),
   function(el){
     el.querySelector('#repoPreview').onclick=function(){
       var box=document.createElement('div');box.className='repo-lightbox';
@@ -229,6 +286,8 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
           sugarPut(pair[1],f,function(){PREFS.convTheme='sugar';PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;savePrefs();toast(pair[2]+'已存进你的手机');openTheme(cat,t.id,true);});
         };
       });
+      var tf=el.querySelector('#impTheme');
+      if(tf)tf.onchange=function(){var f=tf.files&&tf.files[0];if(f)importThemeFile(f,cat,t,el);};
       var clr=el.querySelector('#impClear');
       if(clr)clr.onclick=function(){sugarClear(function(){toast('导入图已清除');sugarStatus(el);});};
     }
