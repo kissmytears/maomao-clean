@@ -429,7 +429,7 @@
   .think-toggle svg{width:22px;height:15px;transition:color .18s ease}
   .think.open .think-toggle{color:#8a8a90}
   .think-body{display:none;margin:4px 0 0;padding:2px 0 2px 10px;border-left:1px solid #eeeeee;color:#a8a8a8;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;text-align:left}
-  .think.open .think-body{display:block}
+  .think.open .think-body{display:none}
   .msg-time{flex:none;font-size:11px;line-height:1;color:#b5b5b5;text-align:center;white-space:nowrap} /* 时间戳在头像下面 */
   /* 输入区：浅灰全圆胶囊高40、左右边距16，左表情、中 Message、右黑胶囊发送↑ */
   .inputbar{flex:none;background:#fdfdfd;padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px))}
@@ -468,58 +468,87 @@
   body.hide-time .chat-row .time{visibility:hidden}
   /* ===== 对话页主题二选一：glass=上一套玻璃悬浮（原样保留）；kakao=KakaoTalk 白色简约复刻（默认） ===== */
   .back .back-arrow{display:none}
+  .conv-kakao-btns,.composer .k-only{display:none}
+  .k-time{display:none}
+  /* 思考链弹窗：居中、背景轻暗+模糊，样式跟随当前主题 */
+  .sheet-mask.center{background:rgba(0,0,0,.32)}
+  .sheet.think-sheet{border-radius:24px 24px 0 0;max-height:72dvh;animation:thinkUp .28s cubic-bezier(.32,.72,.24,1)}
+  @keyframes thinkUp{from{transform:translateY(48px);opacity:.6}to{transform:none;opacity:1}}
+  .sheet.think-sheet h3{display:none}
+  .think-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .think-head .think-title{font-size:15px;font-weight:600;color:#333333}
+  .think-head .think-x{width:30px;height:30px;border:0;border-radius:50%;background:#f2f2f2;color:#666666;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .think-modal-body{font-size:13px;line-height:1.75;color:#8a8a8a;white-space:pre-wrap;word-break:break-word;overflow-y:auto;max-height:56dvh}
+  body[data-conv-theme="kakao"] .sheet.think-sheet{background:#ffffff;border:1px solid #e6e6e6;box-shadow:0 16px 40px rgba(0,0,0,.10)}
+  body[data-conv-theme="glass"] .sheet.think-sheet{background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 40px rgba(0,0,0,.12)}
+  .msg-head{display:contents}
+  body[data-conv-theme="kakao"] .msg-head{display:flex;align-items:center;gap:5px;grid-row:1;grid-column:1/-1}
   body[data-conv-theme="kakao"] .back .back-menu{display:none}
   body[data-conv-theme="kakao"] .back .back-arrow{display:block}
-  /* Kakao 白色简约：纯白底，去掉白条纹背景图与涂鸦纹、蕾丝边 */
+  /* Kakao 白色简约：纯白底，去掉白条纹背景图与涂鸦纹、蕾丝边（照主题预览原图量：底#fff、气泡边#dbdbdb、日期胶囊#e0e0e0） */
   body[data-conv-theme="kakao"] .phone:has(.conv.on){background:#ffffff}
   body[data-conv-theme="kakao"] .conv,body[data-conv-theme="kakao"] .msgs,body[data-conv-theme="kakao"] .inputbar{background:#ffffff;background-image:none}
   body[data-conv-theme="kakao"] .lace{display:none}
-  /* 顶栏：白底、左返回箭头+粗黑标题、右细线图标，无玻璃无药丸 */
-  body[data-conv-theme="kakao"] .topbar.conv-mode{height:calc(54px + env(safe-area-inset-top,0px));background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #f2f2f2;padding-left:6px;padding-right:10px;gap:2px}
+  /* 顶栏：左返回箭头+粗标题，右搜索+三条线（文件/日历/星星只在玻璃套） */
+  body[data-conv-theme="kakao"] .topbar.conv-mode{height:calc(50px + env(safe-area-inset-top,0px));background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;padding-left:4px;padding-right:8px;gap:0}
   body[data-conv-theme="kakao"] .topbar.conv-mode .glass{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;color:#161616}
-  body[data-conv-theme="kakao"] .topbar.conv-mode .back{width:38px;height:38px}
-  body[data-conv-theme="kakao"] .topbar.conv-mode .back svg{width:22px;height:22px}
+  body[data-conv-theme="kakao"] .topbar.conv-mode .back{width:36px;height:36px}
+  body[data-conv-theme="kakao"] .topbar.conv-mode .back svg{width:21px;height:21px}
   body[data-conv-theme="kakao"] .conv-head .ava,body[data-conv-theme="kakao"] .conv-head .ch-status{display:none}
-  body[data-conv-theme="kakao"] .conv-head .ch-name{font-size:17px;font-weight:700;color:#161616}
-  body[data-conv-theme="kakao"] .topbar.conv-mode .side{gap:0}
-  body[data-conv-theme="kakao"] .conv-file{width:38px;height:38px;border-radius:0}
-  body[data-conv-theme="kakao"] .conv-pill{height:38px;padding:0;gap:0}
-  body[data-conv-theme="kakao"] .conv-pill .glass-btn{width:38px;height:38px}
-  body[data-conv-theme="kakao"] .glass-btn svg{width:21px;height:21px}
-  /* 日期：居中浅灰胶囊白字 */
+  body[data-conv-theme="kakao"] .conv-head .ch-name{font-size:16.5px;font-weight:700;color:#161616}
+  body[data-conv-theme="kakao"] .conv-file,body[data-conv-theme="kakao"] .conv-pill{display:none}
+  body[data-conv-theme="kakao"] .conv-kakao-btns{display:flex;align-items:center}
+  .conv-kakao-btns .glass-btn{width:38px;height:38px;border:0;background:none;box-shadow:none;color:#161616}
+  .conv-kakao-btns .glass-btn svg{width:21px;height:21px}
+  /* 日期：居中浅灰小胶囊白字，无横线 */
   body[data-conv-theme="kakao"] .day::before,body[data-conv-theme="kakao"] .day::after,body[data-conv-theme="kakao"] .new-divider::before,body[data-conv-theme="kakao"] .new-divider::after{display:none}
-  body[data-conv-theme="kakao"] .day{justify-content:center}
-  body[data-conv-theme="kakao"] .day .day-txt{background:#dfdfdf;border-radius:999px;padding:4px 14px;display:flex;align-items:center;gap:6px}
-  body[data-conv-theme="kakao"] .day .day-t{font-size:11px;color:#ffffff}
-  body[data-conv-theme="kakao"] .day .day-d{margin-top:0;font-size:11px;color:#ffffff}
-  body[data-conv-theme="kakao"] .new-divider{justify-content:center;color:#b5b5b5}
-  /* 消息排布：对方圆头像+名字在气泡上方、时间贴气泡下角外侧；我方无头像无名字 */
-  body[data-conv-theme="kakao"] .msgs{padding:14px 14px 10px}
-  body[data-conv-theme="kakao"] .msg{gap:8px;margin-bottom:7px}
-  body[data-conv-theme="kakao"] .msg .ava{width:38px;height:38px;border:0}
-  body[data-conv-theme="kakao"] .ava-wrap{width:38px}
+  body[data-conv-theme="kakao"] .day{justify-content:center;margin:4px 0 14px}
+  body[data-conv-theme="kakao"] .day .day-txt{background:#e0e0e0;border-radius:999px;padding:3px 12px;display:flex;align-items:center;gap:5px}
+  body[data-conv-theme="kakao"] .day .day-t{font-size:10.5px;color:#ffffff}
+  body[data-conv-theme="kakao"] .day .day-d{margin-top:0;font-size:10.5px;color:#ffffff}
+  body[data-conv-theme="kakao"] .new-divider{justify-content:center;color:#b5b5b5;font-size:10.5px;margin:2px 0 10px}
+  /* 消息排布照原图：边距小、组距紧；对方圆角方形头像，名字小字紧贴其右上，气泡紧跟名字下 */
+  body[data-conv-theme="kakao"] .msgs{padding:8px 12px 8px}
+  body[data-conv-theme="kakao"] .msg-group{margin-bottom:13px}
+  body[data-conv-theme="kakao"] .msg{gap:7px;margin-bottom:5px}
+  body[data-conv-theme="kakao"] .msg .ava{width:39px;height:39px;border:0;border-radius:14px}
+  body[data-conv-theme="kakao"] .msg .ava img{border-radius:14px}
+  body[data-conv-theme="kakao"] .ava-wrap{width:39px}
   body[data-conv-theme="kakao"] .msg.me .ava-wrap{display:none}
-  body[data-conv-theme="kakao"] .msg-main{display:grid;grid-template-columns:auto auto;column-gap:6px;row-gap:3px;width:auto;max-width:78%}
-  body[data-conv-theme="kakao"] .msg.me .msg-main{justify-content:end}
+  body[data-conv-theme="kakao"] .msg-main{display:grid;grid-template-columns:auto auto;column-gap:5px;row-gap:2px;width:auto;max-width:80%}
+  body[data-conv-theme="kakao"] .msg.me .msg-main{justify-content:end;margin-left:auto}
   body[data-conv-theme="kakao"] .msg-meta{display:contents}
-  body[data-conv-theme="kakao"] .msg-meta .m-name{grid-row:1;grid-column:1/-1;font-size:12.5px;font-weight:400;color:#555555;margin-left:2px}
+  body[data-conv-theme="kakao"] .msg-meta .m-name{grid-row:1;grid-column:1;font-size:12px;font-weight:400;color:#333333;margin:1px 0 1px 2px;line-height:1.25}
   body[data-conv-theme="kakao"] .msg.me .msg-meta .m-name{display:none}
-  body[data-conv-theme="kakao"] .think{grid-row:2;grid-column:1/-1;width:auto}
-  body[data-conv-theme="kakao"] .msg .bubble{grid-row:3;grid-column:1;position:relative;max-width:100%;padding:8px 12px;border-radius:14px;background:#ffffff;border:1px solid #d9d9d9;color:#222222;line-height:1.45}
+  body[data-conv-theme="kakao"] .msg-meta .m-time{display:none}
+  /* 小云贴在名字右边，不撑排布 */
+  body[data-conv-theme="kakao"] .think{width:auto}
+  body[data-conv-theme="kakao"] .think-toggle{padding:0 2px;margin:0;color:#c9c9c9}
+  body[data-conv-theme="kakao"] .think-toggle svg{width:17px;height:12px;display:block}
+  body[data-conv-theme="kakao"] .think-body{display:none}
+  /* 气泡紧凑：小字号小内边距小圆角，尾巴在外侧上角小翘 */
+  body[data-conv-theme="kakao"] .msg .bubble{grid-row:2;grid-column:1;position:relative;max-width:100%;padding:5px 9px;border-radius:12px;background:#ffffff;border:1px solid #dbdbdb;color:#222222;font-size:13.5px;line-height:1.35}
   body[data-conv-theme="kakao"] .msg.me .bubble{grid-column:2;background:#ffffff}
-  body[data-conv-theme="kakao"] .msg-meta .m-time{grid-row:3;grid-column:2;align-self:end;font-size:10.5px;color:#a8a8a8;padding-bottom:2px;white-space:nowrap}
-  body[data-conv-theme="kakao"] .msg.me .msg-meta .m-time{grid-column:1}
-  /* 气泡小尾巴：外侧上角小尖 */
-  body[data-conv-theme="kakao"] .msg .bubble::before{content:"";position:absolute;top:7px;width:8px;height:8px;background:#ffffff;transform:rotate(45deg)}
-  body[data-conv-theme="kakao"] .msg.him .bubble::before{left:-5px;border-left:1px solid #d9d9d9;border-bottom:1px solid #d9d9d9}
-  body[data-conv-theme="kakao"] .msg.me .bubble::before{right:-5px;border-right:1px solid #d9d9d9;border-top:1px solid #d9d9d9}
-  body[data-conv-theme="kakao"] .think-toggle{color:#c4c4c4}
-  /* 输入栏：白底细线，表情灰图标，发送无黑胶囊 */
-  body[data-conv-theme="kakao"] .inputbar{border-top:1px solid #f0f0f0;padding:6px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+  body[data-conv-theme="kakao"] .msg .bubble::before{content:"";position:absolute;top:0;width:7px;height:7px;background:#ffffff;transform:rotate(45deg)}
+  body[data-conv-theme="kakao"] .msg.him .bubble::before{left:-4px;border-left:1px solid #dbdbdb;border-top:1px solid #dbdbdb;border-top-left-radius:2px}
+  body[data-conv-theme="kakao"] .msg.me .bubble::before{right:-4px;border-right:1px solid #dbdbdb;border-top:1px solid #dbdbdb;border-top-right-radius:2px}
+  /* 时间：每组末条、贴气泡下角外侧小灰字 */
+  body[data-conv-theme="kakao"] .k-time{display:block;grid-row:2;grid-column:2;align-self:end;font-size:10px;color:#a6a6a6;padding-bottom:1px;white-space:nowrap}
+  body[data-conv-theme="kakao"] .msg.me .k-time{grid-column:1}
+  /* 输入栏照原图：左加号方框、中间无边框、右表情+井号；打字后井号换发送↑ */
+  body[data-conv-theme="kakao"] .inputbar{border-top:1px solid #f2f2f2;padding:4px 8px calc(8px + env(safe-area-inset-bottom,0px))}
   body[data-conv-theme="kakao"] .composer{height:42px;background:#ffffff;border-radius:0;padding:0;gap:2px}
-  body[data-conv-theme="kakao"] .composer .ib{color:#8a8a8a}
-  body[data-conv-theme="kakao"] .composer input::placeholder{color:#bdbdbd}
-  body[data-conv-theme="kakao"] .send-btn{width:40px;height:38px;background:none;color:#161616;font-size:19px}
+  body[data-conv-theme="kakao"] .composer .k-only{display:flex}
+  body[data-conv-theme="kakao"] .composer .ib-emoji-left{display:none}
+  body[data-conv-theme="kakao"] .composer .k-plus{width:34px;height:38px;color:#8a8a8a}
+  body[data-conv-theme="kakao"] .composer .k-plus svg{width:25px;height:25px}
+  body[data-conv-theme="kakao"] .composer .ib{color:#8a8a8a;width:34px}
+  body[data-conv-theme="kakao"] .composer input{font-size:14px;padding-left:4px}
+  body[data-conv-theme="kakao"] .composer input::placeholder{color:transparent}
+  body[data-conv-theme="kakao"] .composer .k-hash{width:32px;height:38px;border:0;background:none;cursor:pointer;color:#8a8a8a;font:inherit;font-size:19px;align-items:center;justify-content:center;padding:0}
+  body[data-conv-theme="kakao"] .composer .send-btn{display:none;width:36px;height:38px;background:none;color:#161616;font-size:19px}
+  body[data-conv-theme="kakao"] .composer.has-text .send-btn{display:flex}
+  body[data-conv-theme="kakao"] .composer.has-text .k-hash{display:none}
 </style>
 </head>
 <body>
@@ -2199,10 +2228,13 @@
     <div class="lace flip" aria-hidden="true"></div>
     <div class="inputbar">
       <div class="composer">
-        <button class="ib" type="button" aria-label="表情">
+        <button class="ib k-only k-plus" id="kPlusBtn" type="button" aria-label="添加"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg></button>
+        <button class="ib ib-emoji-left" type="button" aria-label="表情">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><circle cx="8.6" cy="9.8" r=".6" fill="currentColor"/><circle cx="15.4" cy="9.8" r=".6" fill="currentColor"/><path d="M7.8 14.2a5.4 5.4 0 0 0 8.4 0"/></svg>
         </button>
         <input id="msgInput" type="text" placeholder="Message" autocomplete="off">
+        <button class="ib k-only" type="button" aria-label="表情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><circle cx="8.6" cy="9.8" r=".6" fill="currentColor"/><circle cx="15.4" cy="9.8" r=".6" fill="currentColor"/><path d="M7.8 14.2a5.4 5.4 0 0 0 8.4 0"/></svg></button>
+        <button class="k-only k-hash" id="kHashBtn" type="button" aria-label="话题">#</button>
         <button class="send-btn" id="sendBtn" type="button" aria-label="发送">↑</button>
       </div>
       <div class="emoji-panel" id="emojiPanel"></div>
@@ -2298,7 +2330,7 @@
         groupThink=parts.join('\n\n');
       }
       var metaName=m.me?'Me':(win.name||'哥哥');
-      row.innerHTML='<span class="ava-wrap"><span class="ava'+(first?'':' ghost')+'">'+(first?'<img src="'+(m.me?AVA_ME:(win.ava||AVA_HIM))+'" alt="">':'')+'</span></span><div class="msg-main">'+(first?'<div class="msg-meta"><span class="m-name"></span>'+(m.time?'<span class="m-time">'+m.time+'</span>':'')+'</div>':'')+(groupThink?'<div class="think"><button type="button" class="think-toggle" aria-expanded="false" aria-label="展开思考"><svg viewBox="0 0 28 19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 16.5h11a5 5 0 0 0 .9-9.9A7 7 0 0 0 7 8.6 4.6 4.6 0 0 0 8.5 16.5Z"/></svg></button><div class="think-body"></div></div>':'')+'<div class="bubble"></div></div>';
+      row.innerHTML='<span class="ava-wrap"><span class="ava'+(first?'':' ghost')+'">'+(first?'<img src="'+(m.me?AVA_ME:(win.ava||AVA_HIM))+'" alt="">':'')+'</span></span><div class="msg-main"><div class="msg-head">'+(first?'<div class="msg-meta"><span class="m-name"></span>'+(m.time?'<span class="m-time">'+m.time+'</span>':'')+'</div>':'')+(groupThink?'<div class="think"><button type="button" class="think-toggle" aria-expanded="false" aria-label="展开思考"><svg viewBox="0 0 28 19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 16.5h11a5 5 0 0 0 .9-9.9A7 7 0 0 0 7 8.6 4.6 4.6 0 0 0 8.5 16.5Z"/></svg></button><div class="think-body"></div></div>':'')+'</div><div class="bubble"></div>'+(last&&m.time?'<span class="k-time">'+m.time+'</span>':'')+'</div>';
       if(first)row.querySelector('.m-name').textContent=metaName;
       row.querySelector('.bubble').textContent=m.text;
       if(groupThink)row.querySelector('.think-body').textContent=groupThink;
@@ -2308,8 +2340,12 @@
   renderMsgs();
   document.getElementById('msgsInner').addEventListener('click',function(e){
     var t=e.target.closest('.think-toggle'); if(!t)return;
-    var box=t.closest('.think'),open=box.classList.toggle('open');
-    t.setAttribute('aria-expanded',open?'true':'false');
+    var body=t.closest('.think').querySelector('.think-body');
+    openSheet('Thinking','<div class="think-head"><span class="think-title">Thinking</span><button class="think-x" id="thinkClose" type="button" aria-label="关闭">×</button></div><div class="think-modal-body"></div>',function(el){
+      el.querySelector('.think-modal-body').textContent=body?body.textContent:'';
+      el.querySelector('#thinkClose').onclick=closeSheet;
+    });
+    sheetMask.classList.add('center'); sheetEl.classList.add('think-sheet');
   });
   var toastEl = document.getElementById('toast'), toastTimer = null;
   function toast(msg){
@@ -2442,7 +2478,7 @@
 
   /* 通用底部面板：所有原摆设按键都接本机可保存的实际操作 */
   var sheetMask=document.getElementById('sheetMask'),sheetEl=document.getElementById('sheet');
-  function closeSheet(){sheetMask.classList.remove('on');sheetEl.innerHTML='';}
+  function closeSheet(){sheetMask.classList.remove('on');sheetMask.classList.remove('center');sheetEl.classList.remove('think-sheet');sheetEl.innerHTML='';}
   sheetMask.addEventListener('click',function(e){if(e.target===sheetMask)closeSheet();});
   function openSheet(title,html,mount){
     sheetEl.innerHTML='<h3></h3>'+html;sheetEl.querySelector('h3').textContent=title;
@@ -2658,7 +2694,10 @@
         '<button class="glass-btn" id="convCalBtn" type="button" aria-label="日历">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>' +
         '<button class="glass-btn" id="convSetBtn" type="button" aria-label="外观与聊天设置">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5c.7 4.8 2.7 6.8 7.5 7.5-4.8.7-6.8 2.7-7.5 7.5-.7-4.8-2.7-6.8-7.5-7.5C9.3 10.3 11.3 8.3 12 3.5Z"/></svg></button></span>';
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5c.7 4.8 2.7 6.8 7.5 7.5-4.8.7-6.8 2.7-7.5 7.5-.7-4.8-2.7-6.8-7.5-7.5C9.3 10.3 11.3 8.3 12 3.5Z"/></svg></button></span>' +
+        '<span class="conv-kakao-btns">' +
+        '<button class="glass-btn" id="convSearchBtn" type="button" aria-label="搜索聊天记录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>' +
+        '<button class="glass-btn" id="convMenuBtn" type="button" aria-label="聊天设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></span>';
     } else if (current === 'discover') {
       topSide.innerHTML = '<button class="icon-btn" id="momentPlus" type="button" aria-label="发朋友圈" style="width:34px;height:34px;border-radius:50%;background:#f2f2f2">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"/></svg></button>';
@@ -2733,7 +2772,8 @@
     if (convOpen) {
       if (e.target.closest('#convFileBtn')) { toast('文件还没接好，先占个位置'); }
       else if (e.target.closest('#convCalBtn')) { toast('日历还没接好，先占个位置'); }
-      else if (e.target.closest('#convSetBtn')) {
+      else if (e.target.closest('#convSearchBtn')) { closeConv(false); setTimeout(function(){showPage('chat');chatSearch.focus();},260); }
+      else if (e.target.closest('#convSetBtn') || e.target.closest('#convMenuBtn')) {
         var curTheme=(PREFS.convTheme==='glass')?'glass':'kakao';
         openSheet('聊天设置','<button class="menu-btn" id="convThemeKakao" type="button">主题 · Kakao 白色简约'+(curTheme==='kakao'?' ✓':'')+'</button><button class="menu-btn" id="convThemeGlass" type="button">主题 · 玻璃悬浮'+(curTheme==='glass'?' ✓':'')+'</button><button class="menu-btn" id="convArchive" type="button">存档当前窗口</button><button class="menu-btn" id="convClear" type="button">清空当前窗口</button><button class="menu-btn" id="convSearch" type="button">搜索聊天记录</button>',function(el){
           el.querySelector('#convThemeKakao').onclick=function(){PREFS.convTheme='kakao';savePrefs();closeSheet();toast('已切换 Kakao 白色简约');};
@@ -2801,7 +2841,7 @@
     if(PREFS.saveMsgs)saveWindows();
     syncChatPreview(v,sentTime,currentWindowId);
     applyPrefs();
-    input.value = '';
+    input.value = ''; input.closest('.composer').classList.remove('has-text'); if(document.body.dataset.convTheme==='kakao')renderMsgs();
     var msgs = document.getElementById('msgs');
     msgs.scrollTop = msgs.scrollHeight;
   }
@@ -2826,6 +2866,10 @@
   });
   applyPrefs();
   sendBtn.addEventListener('click', send);
+  input.addEventListener('input', function(){ input.closest('.composer').classList.toggle('has-text', !!input.value.trim()); });
+  var kPlus=document.getElementById('kPlusBtn'), kHash=document.getElementById('kHashBtn');
+  if(kPlus)kPlus.addEventListener('click',function(){toast('添加还没接好，先占个位置');});
+  if(kHash)kHash.addEventListener('click',function(){toast('话题还没接好，先占个位置');});
   input.addEventListener('keydown', function(e){ if(e.key === 'Enter') send(); });
 })();
 </script>
