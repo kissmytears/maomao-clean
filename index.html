@@ -398,10 +398,10 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     const rain = slotEl("p0-widget-rain", "hero rain-slot", 4, 3);
     rain.removeAttribute("aria-hidden");
     rain.innerHTML = '<div data-rain-island-slot></div>';
-    putAt(rain, 0, 1, 0);
-    HOME_APPS.forEach(([n, i], k) => putAt(appButton("p0-app-" + n, n, i), 0, 4, k));
-    putAt(appButton("p0-app-chat", "chat", "message-circle"), 0, 5, 0);
-    putAt(appButton("p0-app-themes", "主题仓库", "store"), 0, 5, 1);
+    putAt(rain, 0, 0, 0);
+    HOME_APPS.forEach(([n, i], k) => putAt(appButton("p0-app-" + n, n, i), 0, 3, k));
+    putAt(appButton("p0-app-chat", "chat", "message-circle"), 0, 4, 0);
+    putAt(appButton("p0-app-themes", "主题仓库", "store"), 0, 4, 1);
     APPS.forEach(([n, i], k) => putAt(appButton("p1-app-" + n, n, i), 1, Math.floor(k / 4), k % 4));
     PAGE3_APPS.forEach(([n, i], k) => putAt(appButton("p2-app-" + n, n, i), 2, 2, k));
     DOCK.forEach(([n, i], k) => putDock(appButton("dock-app-" + n, n, i), k));
@@ -419,7 +419,6 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   }
   function okSpot(p, r, c, w, h, exclude) {
     if (p < 0 || p >= PAGES || r < 0 || c < 0 || r + h > ROWS || c + w > COLS) return false;
-    if (p === 0 && r === 0) return false; /* 第一页第一行是 Home 页眉 */
     return !items.some(el => el !== exclude && overlaps(p, r, c, w, h, el));
   }
   function findSpot(w, h, exclude, preferPage) {
@@ -500,7 +499,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     if (themesEl && onDesk(themesEl) &&
         items.some(o => o !== themesEl && overlaps(+themesEl.dataset.p, +themesEl.dataset.r, +themesEl.dataset.c, 1, 1, o))) {
       let spot = null;
-      for (let c = 0; c < COLS && !spot; c++) if (okSpot(0, 5, c, 1, 1, themesEl)) spot = [0, 5, c];
+      for (let c = 0; c < COLS && !spot; c++) if (okSpot(0, 4, c, 1, 1, themesEl)) spot = [0, 4, c];
       if (!spot) spot = findSpot(1, 1, themesEl, 0);
       if (spot) putAt(themesEl, spot[0], spot[1], spot[2]);
     }
@@ -512,16 +511,20 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     }
   }
   restoreLayout();
-  /* 一次性迁移：页眉占第一行后，音乐岛归到上半部分、第一页四应用归到小组件下一行；
-     只跑一次，之后宝宝自己整理的位置照常保存；其他页布局不动 */
+  /* 一次性迁移：Home 页眉挪到分页区外最顶后，卡片跟着上移贴合页眉（第一行起），
+     四应用紧跟卡片下一行、chat/主题仓库再下一行；只跑一次，之后宝宝自己整理的位置照常保存 */
   (function migrateHomeHead() {
-    const FLAG = "maomao-clean-home-head-v5";
+    const FLAG = "maomao-clean-home-head-v6";
     try { if (localStorage.getItem(FLAG)) return; } catch (e) {}
     const rainEl = items.find(el => el.dataset.key === "p0-widget-rain");
-    if (rainEl) putAt(rainEl, 0, 1, 0);
+    if (rainEl) putAt(rainEl, 0, 0, 0);
     HOME_APPS.forEach(([n], k) => {
       const el = items.find(o => o.dataset.key === "p0-app-" + n);
-      if (el) putAt(el, 0, 4, k);
+      if (el) putAt(el, 0, 3, k);
+    });
+    [["p0-app-chat", 0], ["p0-app-themes", 1]].forEach(([key, c]) => {
+      const el = items.find(o => o.dataset.key === key);
+      if (el) putAt(el, 0, 4, c);
     });
     /* 被顶到的其他物件挪去最近空位，不挤掉 */
     for (const el of items) {
