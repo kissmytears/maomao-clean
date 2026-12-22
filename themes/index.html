@@ -71,7 +71,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
      在这里应用一套，聊天页读同一份 PREFS 真变样子。 */
   function storeGet(k,d){ try{ var v=localStorage.getItem('maomaoChat:'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }
   function storeSet(k,v){ try{ localStorage.setItem('maomaoChat:'+k,JSON.stringify(v)); }catch(e){} }
-  var PREFS=Object.assign({hidePreview:false,hideTime:false,saveMsgs:true,font:14.5,bubble:'#f4f4f5',meBubble:'#f4f4f5',bubbleBorder:'transparent',listScheme:'current',themeId:'',themeByCat:{},onlineTheme:'white',momentsTheme:'white',contactTheme:'black',meTheme:'white',dockTheme:'white',chatBg:'white',statusTheme:'now',emojiPack:'soft'},storeGet('prefs',{}));
+  var PREFS=Object.assign({hidePreview:false,hideTime:false,saveMsgs:true,font:14.5,bubble:'#f4f4f5',meBubble:'#f4f4f5',bubbleBorder:'transparent',listScheme:'current',themeId:'',themeByCat:{},onlineTheme:'white',momentsTheme:'white',contactTheme:'black',meTheme:'white',dockTheme:'white',chatBg:'white',statusTheme:'now',emojiPack:'soft',convTheme:'kakao'},storeGet('prefs',{}));
   if(!PREFS.themeId)PREFS.themeId='list-'+(PREFS.listScheme||'current');
   if(!PREFS.themeByCat)PREFS.themeByCat={};
   function savePrefs(){storeSet('prefs',PREFS);}
@@ -91,7 +91,10 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
       {id:'list-current',name:'stay',desc:'纯白 · 细分隔线',scope:'list',vars:{listScheme:'current'},preview:'previews/list-current.svg'}
     ]},
     {id:'bubble',name:'气泡美化',desc:'对话气泡颜色',themes:[]},
-    {id:'online',name:'线上美化',desc:'聊天室整套 · 列表和气泡一起换',themes:[]},
+    {id:'online',name:'线上美化',desc:'聊天室整套 · 对话页顶栏气泡背景一起换',themes:[
+      {id:'online-kakao',name:'Kakao 白色简约',desc:'纯白底 · 白气泡灰描边小尾巴 · 时间贴气泡下角',scope:'online',vars:{pref:'convTheme',value:'kakao'},preview:'previews/online-kakao.svg'},
+      {id:'online-glass',name:'玻璃悬浮',desc:'玻璃药丸顶栏 · 白条纹背景图 · Today 横线',scope:'online',vars:{pref:'convTheme',value:'glass'},preview:'previews/online-glass.svg'}
+    ]},
     {id:'moments',name:'朋友圈美化',desc:'Moments 页样子',themes:[]},
     {id:'contact',name:'联系人美化',desc:'Contact 页样子',themes:[]},
     {id:'me',name:'个人页美化',desc:'Me 页样子',themes:[]},
@@ -128,8 +131,12 @@ function bindSearch(el){
   };
   clr.onclick=function(){inp.value='';inp.oninput();inp.focus();};
 }
+function isUsing(cat,t){
+  if(t.vars&&t.vars.pref==='convTheme')return ((PREFS.convTheme==='glass')?'glass':'kakao')===t.vars.value;
+  return (PREFS.themeByCat&&PREFS.themeByCat[cat.id]===t.id)||(!PREFS.themeByCat[cat.id]&&PREFS.themeId===t.id);
+}
 function themeRowHtml(cat,t,showCat){
-  var using=(PREFS.themeByCat&&PREFS.themeByCat[cat.id]===t.id)||(!PREFS.themeByCat[cat.id]&&PREFS.themeId===t.id);
+  var using=isUsing(cat,t);
   return '<button class="repo-theme" type="button" data-theme="'+t.id+'" data-cat="'+cat.id+'">'+thumbHtml(cat,t)+
     '<span><span class="repo-tname">'+t.name+'</span><div class="repo-tdesc">'+t.desc+'</div>'+
     '<div class="repo-tmeta">'+(showCat?cat.name+' · ':'')+(using?'使用中':'哥哥备的主题')+'</div></span>'+
@@ -168,7 +175,7 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
 }
 function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'theme',cat:cat.id,theme:themeId},'');
   var t=cat.themes.filter(function(x){return x.id===themeId;})[0];if(!t)return openCategory(cat.id);
-  var using=(PREFS.themeByCat&&PREFS.themeByCat[cat.id]===t.id)||(!PREFS.themeByCat[cat.id]&&PREFS.themeId===t.id);
+  var using=isUsing(cat,t);
   renderPage(t.name,
     toolbarHtml()+
     '<div class="repo-detail-title">'+t.name+'</div>'+
