@@ -793,6 +793,9 @@
   body[data-pinkcat="1"] .composer .k-hash{display:none}
   body[data-pinkcat="1"] .composer .send-btn{order:5;color:#c45b8c;align-self:center}
   body[data-pinkcat="1"] .sheet.think-sheet{background:#fff7fa}
+  /* 元气泡泡本地导入字体：只存手机 IndexedDB，不进仓库；导入后粉雾整套生效 */
+  body[data-pinkcat="1"][data-pc-font="1"]{--pc-font:'MaomaoYuanqi',ui-rounded,'PingFang SC','Microsoft YaHei',sans-serif}
+  body[data-pinkcat="1"][data-pc-font="1"] .phone,body[data-pinkcat="1"][data-pc-font="1"] button,body[data-pinkcat="1"][data-pc-font="1"] input,body[data-pinkcat="1"][data-pc-font="1"] textarea{font-family:'MaomaoYuanqi',ui-rounded,'PingFang SC','Microsoft YaHei',sans-serif}
 </style>
 </head>
 <body>
@@ -2839,7 +2842,7 @@
     document.body.dataset.dockTheme=PREFS.dockTheme||'white';
     document.body.dataset.chatBg=PREFS.chatBg||'white';
     document.body.dataset.statusTheme=PREFS.statusTheme||'now';
-    document.body.dataset.convTheme=(PREFS.convTheme==='glass')?'glass':'kakao';document.body.dataset.sugar=(PREFS.convTheme==='sugar')?'1':'0';document.body.dataset.pinkcat=(PREFS.convTheme==='pinkcat')?'1':'0';if(PREFS.convTheme==='sugar')loadSugarImgs();if(document.body.dataset.convTheme==='kakao'&&PREFS.convTheme!=='sugar'&&PREFS.convTheme!=='pinkcat')loadKakaoImgs();applyTabIcons();
+    document.body.dataset.convTheme=(PREFS.convTheme==='glass')?'glass':'kakao';document.body.dataset.sugar=(PREFS.convTheme==='sugar')?'1':'0';document.body.dataset.pinkcat=(PREFS.convTheme==='pinkcat')?'1':'0';if(PREFS.convTheme==='pinkcat')loadPinkFont();if(PREFS.convTheme==='sugar')loadSugarImgs();if(document.body.dataset.convTheme==='kakao'&&PREFS.convTheme!=='sugar'&&PREFS.convTheme!=='pinkcat')loadKakaoImgs();applyTabIcons();
     if(window.__renderEmojiPack)window.__renderEmojiPack();
     document.documentElement.style.setProperty('--bubble-font',PREFS.font+'px');
     document.documentElement.style.setProperty('--him-bubble',PREFS.bubble);
@@ -2869,8 +2872,13 @@
     if(me&&!him){document.body.dataset.kakaoBubble='1';flipImgUrl(me,function(u){if(u){kakaoUrls.flip=u;root.style.setProperty('--kakao-bubble-him','url("'+u+'")');}else root.style.setProperty('--kakao-bubble-him','url("'+kakaoUrls.bubbleMe+'")');});return;}
     document.body.dataset.kakaoBubble='0';root.style.removeProperty('--kakao-bubble-him');root.style.removeProperty('--kakao-bubble-me');
   }
-  window.addEventListener('storage',function(e){if(e.key==='maomaoChat:prefs'||e.key==='maomaoSugar:stamp'||e.key==='maomaoKakao:stamp'){try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem('maomaoChat:prefs')||'{}'));}catch(err){}applyPrefs();}});
-  window.addEventListener('focus',function(){if(PREFS.convTheme==='sugar')loadSugarImgs();else if(PREFS.convTheme!=='glass'&&PREFS.convTheme!=='pinkcat')loadKakaoImgs();});
+  /* 粉雾元气泡泡字体：本地导入，只存 IndexedDB，FontFace 加载 */
+  var pinkFontLoaded=false;
+  function pinkFontDb(cb){try{var r=indexedDB.open('maomaoPinkFont',1);r.onupgradeneeded=function(){r.result.createObjectStore('fonts');};r.onsuccess=function(){cb(r.result);};r.onerror=function(){};}catch(e){}}
+  function loadPinkFont(){pinkFontDb(function(db){try{var g=db.transaction('fonts').objectStore('fonts').get('font');g.onsuccess=function(){var v=g.result;var blob=v&&(v.blob||v);if(!blob){document.body.dataset.pcFont='0';return;}
+    blob.arrayBuffer().then(function(buf){return new FontFace('MaomaoYuanqi',buf).load();}).then(function(ff){document.fonts.add(ff);pinkFontLoaded=true;document.body.dataset.pcFont='1';}).catch(function(){document.body.dataset.pcFont='0';});};}catch(e){}});}
+  window.addEventListener('storage',function(e){if(e.key==='maomaoChat:prefs'||e.key==='maomaoSugar:stamp'||e.key==='maomaoKakao:stamp'||e.key==='maomaoPinkFont:stamp'){try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem('maomaoChat:prefs')||'{}'));}catch(err){}applyPrefs();}});
+  window.addEventListener('focus',function(){if(PREFS.convTheme==='pinkcat')loadPinkFont();if(PREFS.convTheme==='sugar')loadSugarImgs();else if(PREFS.convTheme!=='glass'&&PREFS.convTheme!=='pinkcat')loadKakaoImgs();});
   function savePrefs(){storeSet('prefs',PREFS);applyPrefs();}
   function switchSheet(title,rows){
     openSheet(title,rows.map(function(r){return '<div class="switch-row"><span>'+r.label+'</span><input type="checkbox" id="sw-'+r.id+'" '+(PREFS[r.id]?'checked':'')+'></div>';}).join('')+

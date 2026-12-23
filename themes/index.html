@@ -125,7 +125,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
     {id:'online',name:'线上美化',desc:'聊天室整套 · 对话页顶栏气泡背景一起换',themes:[
       {id:'online-kakao',name:'Kakao 白色简约',desc:'对话页+四页+底栏整套 · 纯白底 · 可导入作者主题图（只存手机本地）',scope:'online',vars:{pref:'convTheme',value:'kakao'},preview:'previews/online-kakao.svg'},
       {id:'online-glass',name:'玻璃悬浮',desc:'对话页+四页+底栏整套旧样式 · 玻璃药丸 · 白条纹背景图',scope:'online',vars:{pref:'convTheme',value:'glass'},preview:'previews/online-glass.svg'},
-      {id:'online-pinkcat',name:'粉雾猫猫',desc:'对话页+四页+底栏整套 · 浅粉波点 · 白猫大图 · 粉卡列表 · 他白她粉气泡',scope:'online',vars:{pref:'convTheme',value:'pinkcat'},preview:'previews/online-pinkcat.svg'},
+      {id:'online-pinkcat',name:'粉雾猫猫',desc:'对话页+四页+底栏整套 · 浅粉波点 · 白猫大图 · 粉卡列表 · 他白她粉气泡 · 可导入元气泡泡字体（只存手机）',scope:'online',vars:{pref:'convTheme',value:'pinkcat'},preview:'previews/online-pinkcat.svg'},
       {id:'online-sugarbunnies',name:'糖兔子甜点',desc:'对话页+四页+底栏整套 · 粉棕甜点风 · 可导入自己的主题图（只存手机本地）',scope:'online',vars:{pref:'convTheme',value:'sugar'},preview:'previews/online-sugarbunnies.svg'}
     ]},
     {id:'moments',name:'朋友圈美化',desc:'Moments 页样子',themes:[]},
@@ -284,6 +284,27 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
       });
     }).catch(function(){toast('这个文件解不开，手动选图放吧');});
   }
+  /* 粉雾元气泡泡字体本地导入：授权为个人非商用，字体文件不进仓库，只存手机 IndexedDB */
+  function pinkFontDb(cb){try{var r=indexedDB.open('maomaoPinkFont',1);r.onupgradeneeded=function(){r.result.createObjectStore('fonts');};r.onsuccess=function(){cb(r.result);};r.onerror=function(){toast('这台手机存不了导入字体');};}catch(e){toast('这台手机存不了导入字体');}}
+  function pinkFontStamp(){try{localStorage.setItem('maomaoPinkFont:stamp',String(Date.now()));}catch(e){}}
+  function pinkFontStatus(el){var st=el.querySelector('#fontStatus');if(!st)return;pinkFontDb(function(db){var g=db.transaction('fonts').objectStore('fonts').get('font');g.onsuccess=function(){st.textContent=g.result?('元气泡泡：已导入'+(g.result.name?'（'+g.result.name+'）':'')+'，粉雾整套生效'):'元气泡泡：未导入，现在是干净圆润字';};});}
+  function pinkFontSave(blob,name,cat,t,el){
+    blob.arrayBuffer().then(function(buf){return new FontFace('MaomaoYuanqiCheck',buf).load();}).then(function(){
+      pinkFontDb(function(db){var tx=db.transaction('fonts','readwrite');tx.objectStore('fonts').put({blob:blob,name:name},'font');
+        tx.oncomplete=function(){pinkFontStamp();PREFS.convTheme='pinkcat';PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;savePrefs();toast('元气泡泡已存进你的手机，粉雾整套换上了');openTheme(cat,t.id,true);};
+        tx.onerror=function(){toast('字体存不进去，换个文件试试');};});
+    }).catch(function(){toast('这个文件不是能用的字体，选解压出来的 .ttf 或 .otf 文件');});
+  }
+  function pinkFontImport(file,cat,t,el){
+    if(/\.zip$/i.test(file.name)){
+      file.arrayBuffer().then(function(buf){
+        var entries=unzipEntries(buf).filter(function(e){return /\.(ttf|otf|woff2?)$/i.test(e.name);});
+        if(!entries.length){toast('压缩包里没找到字体文件，先解压再选 .ttf 文件');return;}
+        var e=entries.sort(function(a,b){return b.usize-a.usize;})[0];
+        entryBlob(e).then(function(b){pinkFontSave(b,e.name.split('/').pop(),cat,t,el);}).catch(function(){toast('压缩包解不开，先解压再选字体文件');});
+      }).catch(function(){toast('压缩包解不开，先解压再选字体文件');});
+    }else pinkFontSave(file,file.name,cat,t,el);
+  }
 function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'theme',cat:cat.id,theme:themeId},'');
   var t=cat.themes.filter(function(x){return x.id===themeId;})[0];if(!t)return openCategory(cat.id);
   var using=isUsing(cat,t);
@@ -292,7 +313,7 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
     '<div class="repo-detail-desc">'+t.desc+'</div>'+
     previewHtml(cat,t)+
     '<div class="repo-meta-line">'+cat.name+' · '+(using?'使用中':'未使用')+'</div>'+
-    '<div class="acts"><button class="act" id="repoApply" type="button">'+(using?'使用中':'应用这套')+'</button></div>'+(IMP_CFG[t.id]?'<div class="repo-import"><h4>导入我的主题图</h4><p>'+(t.id==='online-kakao'?'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取背景图和气泡图铺上；也可以手动选图。没导入就是现在这套样子。':'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取图当背景、气泡和底栏装饰；也可以手动选图。')+'只存在你的手机里，不上传、不进仓库。</p><div class="imp-row"><label class="imp-btn">导入作者主题文件<input type="file" accept=".ktheme,.apk,.zip" id="impTheme" hidden></label></div><div class="imp-row"><label class="imp-btn">导入背景图<input type="file" accept="image/*" id="impBg" hidden></label>'+(t.id==='online-kakao'?'<label class="imp-btn">导入哥哥气泡图<input type="file" accept="image/*" id="impBubbleHim" hidden></label></div><div class="imp-row"><label class="imp-btn">导入我的气泡图<input type="file" accept="image/*" id="impBubbleMe" hidden></label>':'<label class="imp-btn">导入装饰图<input type="file" accept="image/*" id="impDeco" hidden></label>')+'</div><div class="imp-row"><button class="imp-clear" id="impClear" type="button">清除导入图</button></div><div class="imp-status" id="impStatus"></div></div>':''),
+    '<div class="acts"><button class="act" id="repoApply" type="button">'+(using?'使用中':'应用这套')+'</button></div>'+(IMP_CFG[t.id]?'<div class="repo-import"><h4>导入我的主题图</h4><p>'+(t.id==='online-kakao'?'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取背景图和气泡图铺上；也可以手动选图。没导入就是现在这套样子。':'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取图当背景、气泡和底栏装饰；也可以手动选图。')+'只存在你的手机里，不上传、不进仓库。</p><div class="imp-row"><label class="imp-btn">导入作者主题文件<input type="file" accept=".ktheme,.apk,.zip" id="impTheme" hidden></label></div><div class="imp-row"><label class="imp-btn">导入背景图<input type="file" accept="image/*" id="impBg" hidden></label>'+(t.id==='online-kakao'?'<label class="imp-btn">导入哥哥气泡图<input type="file" accept="image/*" id="impBubbleHim" hidden></label></div><div class="imp-row"><label class="imp-btn">导入我的气泡图<input type="file" accept="image/*" id="impBubbleMe" hidden></label>':'<label class="imp-btn">导入装饰图<input type="file" accept="image/*" id="impDeco" hidden></label>')+'</div><div class="imp-row"><button class="imp-clear" id="impClear" type="button">清除导入图</button></div><div class="imp-status" id="impStatus"></div></div>':'')+(t.id==='online-pinkcat'?'<div class="repo-import"><h4>导入元气泡泡字体</h4><p>这款是个人非商用字体，哥哥不能把字体文件放进公开仓库，你自己下载导入，只存在你的手机里，粉雾整套（列表、四页、对话、底栏）一起生效。<br>1. 点下面链接下载造字工房元气泡泡；2. 下载完回来点「导入元气泡泡」，选下载的压缩包，或解压出来的 .ttf / .otf 文件；3. 导入好就自动换上，不想要了点清除。</p><div class="imp-row"><a class="imp-btn" style="flex:1;display:block;text-align:center;height:40px;line-height:40px;border-radius:999px;background:#fff;border:1px solid #f0d5c4;color:#a85d7d;font-size:13px;font-weight:600;text-decoration:none" href="https://m.font.chinaz.com/24052404336.html" target="_blank" rel="noopener">打开下载页</a></div><div class="imp-row"><label class="imp-btn">导入元气泡泡<input type="file" accept=".ttf,.otf,.woff,.woff2,.zip" id="impFont" hidden></label></div><div class="imp-row"><button class="imp-clear" id="fontClear" type="button">清除导入字体</button></div><div class="imp-status" id="fontStatus">元气泡泡：未导入，现在是干净圆润字</div></div>':''),
   function(el){
     el.querySelector('#repoPreview').onclick=function(){
       var box=document.createElement('div');box.className='repo-lightbox';
@@ -324,6 +345,13 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
       if(tf)tf.onchange=function(){var f=tf.files&&tf.files[0];if(f)importThemeFile(f,cat,t,el,cfg);};
       var clr=el.querySelector('#impClear');
       if(clr)clr.onclick=function(){sugarClear(function(){toast('导入图已清除');sugarStatus(el,cfg);},cfg);};
+    }
+    if(t.id==='online-pinkcat'){
+      pinkFontStatus(el);
+      var finp=el.querySelector('#impFont');
+      if(finp)finp.onchange=function(){var f=finp.files&&finp.files[0];if(f)pinkFontImport(f,cat,t,el);};
+      var fclr=el.querySelector('#fontClear');
+      if(fclr)fclr.onclick=function(){pinkFontDb(function(db){var tx=db.transaction('fonts','readwrite');tx.objectStore('fonts').clear();tx.oncomplete=function(){pinkFontStamp();toast('导入字体已清除');pinkFontStatus(el);};});};
     }
   });
 }
