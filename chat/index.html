@@ -951,6 +951,33 @@ body[data-default-theme="1"] .he-card-name,body[data-default-theme="1"] .he-card
 body[data-default-theme="1"] #heFollowers{display:inline-block}
 body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bezier(.34,1.6,.64,1)}
 @keyframes heFansPop{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
+.sys-msg-mask{backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.sheet-mask.blur-bg{background:rgba(15,20,25,.45);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.sheet-mask.on .sheet{animation:sysMsgUp .32s cubic-bezier(.32,.72,.24,1)}
+/* 头像自定义：资料弹窗里换头像，圆形裁剪 */
+.hp-ava-row{display:flex;align-items:center;gap:14px;margin:2px 0 6px}
+.hp-ava-preview{width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none;background:#f2f4f6}
+.hp-ava-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.hp-ava-btns{display:flex;flex-direction:column;gap:8px}
+.hp-ava-btns button{height:34px;padding:0 16px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.hp-ava-change{background:#0f1419;border:1px solid #0f1419;color:#fff}
+.hp-ava-reset{background:#fff;border:1px solid #cfd9de;color:#0f1419}
+.hp-ava-btns button:active{opacity:.7}
+.ava-crop-mask{position:fixed;inset:0;z-index:130;background:rgba(10,12,14,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:flex-end;justify-content:center}
+.ava-crop{width:min(430px,100%);background:#fff;border-radius:22px 22px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));box-sizing:border-box;color:#0f1419;animation:sysMsgUp .32s cubic-bezier(.32,.72,.24,1)}
+.ava-crop .sm-grab{width:38px;height:4.5px;border-radius:99px;background:#d8dde1;margin:2px auto 14px}
+.ava-crop h3{margin:0;font-size:17px;font-weight:800}
+.ava-crop p{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:#536471}
+.ava-crop-frame{position:relative;width:min(280px,78vw);aspect-ratio:1;margin:18px auto 0;overflow:hidden;border-radius:50%;background:#222;touch-action:none;cursor:grab}
+.ava-crop-frame:active{cursor:grabbing}
+.ava-crop-frame img{position:absolute;left:0;top:0;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.ava-crop-frame::after{content:"";position:absolute;inset:0;border:1.5px solid rgba(255,255,255,.85);border-radius:50%;box-sizing:border-box;pointer-events:none}
+.ava-zoom{display:flex;align-items:center;gap:12px;margin:16px 2px 0;font-size:12.5px;color:#536471}
+.ava-zoom input{flex:1;accent-color:#0f1419}
+.ava-crop .acts{display:flex;gap:10px;margin-top:18px}
+.ava-crop .acts button{flex:1;height:46px;border-radius:999px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.ava-crop .ava-ok{background:#0f1419;border:1px solid #0f1419;color:#fff}
+.ava-crop .ava-cancel{background:#fff;border:1px solid #cfd9de;color:#0f1419}
 </style>
 </head>
 <body>
@@ -2681,7 +2708,9 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
     pub:     ic('<circle cx="12" cy="12" r="8.5"/><path d="M8.5 15.5c2-4.5 5-7 8-8-1 3-3.5 6-8 8Z"/>', '#3a3a3c')
   };
 
-  var AVA_HIM = '../avatars/he-avatar.svg', AVA_ME = '../avatars/me-avatar.svg';
+  var AVA_HIM_DEFAULT = '../avatars/he-avatar.svg';
+  var AVA_HIM = AVA_HIM_DEFAULT, AVA_ME = '../avatars/me-avatar.svg';
+  try{ var savedHeAva=JSON.parse(localStorage.getItem('maomaoChat:heAvatar')||'null'); if(savedHeAva)AVA_HIM=savedHeAva; }catch(e){}
   /* Chat 列表占位 */
   /* 咱家只住哥哥一个人，不放多个角色占位 */
   function storeGet(k,d){ try{ var v=localStorage.getItem('maomaoChat:'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }
@@ -2946,7 +2975,11 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
     metaEl.appendChild(edit);
   }
   function openHeProfileForm(){
-    var html='<label>名字</label><input type="text" id="hp-name">'
+    sheetMask.classList.add('blur-bg');
+    var html='<div class="hp-ava-row"><span class="hp-ava-preview"><img id="hp-ava-img" alt=""></span>'
+      +'<span class="hp-ava-btns"><button type="button" class="hp-ava-change" id="hpAvaChange">换头像</button>'
+      +'<button type="button" class="hp-ava-reset" id="hpAvaReset">恢复默认</button></span></div>'
+      +'<label>名字</label><input type="text" id="hp-name">'
       +'<label>ID</label><input type="text" id="hp-id">'
       +'<label>签名</label><input type="text" id="hp-sign">'
       +'<label>Tag（多个用逗号或空格隔开）</label><input type="text" id="hp-tags" placeholder="比如：哥哥控, 2ofus">'
@@ -2961,6 +2994,9 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
       nameI.value=HE_PROFILE.name||'';idI.value=HE_PROFILE.id||'';signI.value=HE_PROFILE.sign||'';
       tagsI.value=(HE_PROFILE.tags||[]).join(', ');ipI.value=HE_PROFILE.ip||'';joinedI.value=HE_PROFILE.joined||heToday();
       linkI.value=heLinkFromId(idI.value);
+      el.querySelector('#hp-ava-img').src=AVA_HIM;
+      el.querySelector('#hpAvaChange').onclick=function(){ pickHeAvatar(function(){ var im=el.querySelector('#hp-ava-img'); if(im)im.src=AVA_HIM; }); };
+      el.querySelector('#hpAvaReset').onclick=function(){ resetHeAvatar(); var im=el.querySelector('#hp-ava-img'); if(im)im.src=AVA_HIM; };
       idI.addEventListener('input',function(){linkI.value=heLinkFromId(idI.value);});
       el.querySelector('#hpCancel').onclick=closeSheet;
       el.querySelector('#hpOk').onclick=function(){
@@ -2979,11 +3015,82 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
   document.querySelectorAll('[data-edit-profile]').forEach(function(el){
     el.addEventListener('click',function(){openHeProfileForm();});
   });
+  function paintHeAvatar(){
+    document.querySelectorAll('img').forEach(function(im){
+      if(im.dataset.heAva==='1'||(im.getAttribute('src')||'').indexOf('he-avatar.svg')>-1){
+        im.dataset.heAva='1'; im.src=AVA_HIM;
+      }
+    });
+  }
+  function applyHeAvatar(dataUrl){
+    AVA_HIM=dataUrl||AVA_HIM_DEFAULT;
+    if(dataUrl)storeSet('heAvatar',dataUrl);else{try{localStorage.removeItem('maomaoChat:heAvatar');}catch(e){}}
+    paintHeAvatar();
+    if(typeof filterChats==='function')filterChats();
+    if(typeof renderMsgs==='function')renderMsgs();
+    if(typeof renderMoments==='function')try{renderMoments();}catch(e){}
+    paintHeAvatar();
+  }
+  function resetHeAvatar(){ applyHeAvatar(null); toast('头像已恢复默认'); }
+  function pickHeAvatar(done){
+    var input=document.createElement('input');input.type='file';input.accept='image/*';input.style.display='none';
+    document.body.appendChild(input);
+    input.addEventListener('change',function(){
+      var f=input.files&&input.files[0];input.remove();if(!f)return;
+      var url=URL.createObjectURL(f),img=new Image();
+      img.onload=function(){ openAvatarCrop(img,url,done); };
+      img.onerror=function(){ URL.revokeObjectURL(url); toast('这张图打不开，换一张试试'); };
+      img.src=url;
+    });
+    input.click();
+  }
+  function openAvatarCrop(img,objectUrl,done){
+    var mask=document.createElement('div');mask.className='ava-crop-mask';
+    mask.innerHTML='<div class="ava-crop" role="dialog" aria-modal="true"><div class="sm-grab"></div>'
+      +'<h3>裁剪头像</h3><p>拖动图片挪位置，滑杆或双指捏合缩放，圆圈里看到的就是头像的样子。只存在这台手机里。</p>'
+      +'<div class="ava-crop-frame"><img alt=""></div>'
+      +'<label class="ava-zoom">缩放<input type="range" min="1" max="3" step="0.01" value="1"></label>'
+      +'<div class="acts"><button type="button" class="ava-cancel">取消</button><button type="button" class="ava-ok">就用这张</button></div></div>';
+    document.body.appendChild(mask);
+    var frame=mask.querySelector('.ava-crop-frame'),view=frame.querySelector('img'),zoomInput=mask.querySelector('.ava-zoom input');
+    view.src=objectUrl;
+    var W=0,H=0,base=1,zoom=1,x=0,y=0;
+    function clamp(){var w=img.naturalWidth*base*zoom,h=img.naturalHeight*base*zoom;x=Math.min(0,Math.max(W-w,x));y=Math.min(0,Math.max(H-h,y));}
+    function paint(){clamp();var sc=base*zoom;view.style.width=(img.naturalWidth*sc)+'px';view.style.height=(img.naturalHeight*sc)+'px';view.style.transform='translate('+x+'px,'+y+'px)';}
+    function layout(){W=frame.clientWidth;H=frame.clientHeight;base=Math.max(W/img.naturalWidth,H/img.naturalHeight);x=(W-img.naturalWidth*base*zoom)/2;y=(H-img.naturalHeight*base*zoom)/2;paint();}
+    requestAnimationFrame(layout);
+    zoomInput.addEventListener('input',function(){
+      var nz=parseFloat(zoomInput.value)||1;
+      var cx=(W/2-x)/(base*zoom),cy=(H/2-y)/(base*zoom);
+      zoom=nz;x=W/2-cx*base*zoom;y=H/2-cy*base*zoom;paint();
+    });
+    var pointers=new Map(),pinchDist=0,pinchZoom=1;
+    frame.addEventListener('pointerdown',function(e){frame.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pointers.size===2){var q=Array.from(pointers.values());pinchDist=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y);pinchZoom=zoom;}});
+    frame.addEventListener('pointermove',function(e){if(!pointers.has(e.pointerId))return;var prev=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pointers.size===1){x+=e.clientX-prev.x;y+=e.clientY-prev.y;paint();}
+      else if(pointers.size===2&&pinchDist>0){var q=Array.from(pointers.values());var d=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y);zoom=Math.min(3,Math.max(1,pinchZoom*d/pinchDist));zoomInput.value=zoom;paint();}});
+    function up(e){pointers.delete(e.pointerId);pinchDist=0;}
+    frame.addEventListener('pointerup',up);frame.addEventListener('pointercancel',up);
+    function close(){mask.remove();URL.revokeObjectURL(objectUrl);}
+    mask.addEventListener('click',function(e){if(e.target===mask)close();});
+    mask.querySelector('.ava-cancel').onclick=close;
+    mask.querySelector('.ava-ok').onclick=function(){
+      var sc=base*zoom,canvas=document.createElement('canvas');canvas.width=400;canvas.height=400;
+      var ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,400,400);
+      ctx.drawImage(img,-x/sc,-y/sc,W/sc,H/sc,0,0,400,400);
+      try{
+        applyHeAvatar(canvas.toDataURL('image/jpeg',0.88));
+        toast('头像已换好');close();if(done)done();
+      }catch(err){ toast('保存失败，手机存储可能满了'); }
+    };
+  }
   paintHeProfile();
+  paintHeAvatar();
 
   /* 通用底部面板：所有原摆设按键都接本机可保存的实际操作 */
   var sheetMask=document.getElementById('sheetMask'),sheetEl=document.getElementById('sheet');
-  function closeSheet(){sheetMask.classList.remove('on');sheetMask.classList.remove('center');sheetEl.classList.remove('think-sheet');sheetEl.innerHTML='';}
+  function closeSheet(){sheetMask.classList.remove('on');sheetMask.classList.remove('center');sheetMask.classList.remove('blur-bg');sheetEl.classList.remove('think-sheet');sheetEl.innerHTML='';}
   sheetMask.addEventListener('click',function(e){if(e.target===sheetMask)closeSheet();});
   function openSheet(title,html,mount){
     sheetEl.innerHTML='<h3></h3>'+html;sheetEl.querySelector('h3').textContent=title;
