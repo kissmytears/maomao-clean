@@ -1088,7 +1088,7 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
         <div class="he-card-sign" id="heSignText" data-edit-profile>於妳而言我是一顆星嗎</div>
         <div class="he-card-tags" id="heTags" data-edit-profile></div>
         <div class="he-card-meta" id="heMeta" data-edit-profile></div>
-        <div class="he-card-counts"><span><b>1</b> Following</span><span><b id="heFollowers">1</b> Followers</span></div>
+        <div class="he-card-counts"><span><b>1</b> Following</span><span><b id="heFollowers">999k</b> Followers</span></div>
       </div>
       <div class="chat-search-wrap">
       <label class="chat-search-bar">
@@ -3022,13 +3022,10 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
   function paintFollow(animate){
     var on=!!storeGet('heFollow',true);
     heFollow.textContent=on?'Following':'Follow'; heFollow.classList.toggle('on',on);
-    var fans=on?1:0; storeSet('heFollowers',fans);
     var el=document.getElementById('heFollowers');
     if(el){
-      if(el.textContent!==String(fans)){
-        el.textContent=fans;
-        if(animate){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
-      }
+      el.textContent='999k';
+      if(animate){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
     }
   }
   function openSystemMessage(text){
