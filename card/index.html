@@ -44,89 +44,200 @@
 :root{--ink:#111112;--ink2:#8a8a8e;--hair:rgba(0,0,0,.07);--fill:#f2f2f7}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,"PingFang TC","PingFang SC",sans-serif;background:#fff;color:var(--ink)}
-.app{max-width:480px;margin:0 auto;min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 56px}
-.top{display:flex;align-items:flex-end;justify-content:space-between}
-h1{font-size:34px;font-weight:800;margin:0;letter-spacing:.5px}
-.en{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;color:var(--ink2)}
-.top .en{font-size:17px;padding-bottom:5px}
-.seg{display:flex;background:var(--fill);border-radius:999px;padding:4px;margin:20px 0 18px}
-.seg button{flex:1;height:38px;border:0;border-radius:999px;background:none;font:inherit;font-size:14px;cursor:pointer;color:var(--ink2)}
-.seg button.on{background:#111;color:#fff;font-weight:600}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;padding:0 16px 64px}
+.en{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600}
+.banner{height:190px;margin:0 -16px;background:url(../avatars/chat-banner.svg) left -118px top -255px/560px auto no-repeat;position:relative}
+.banner::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(to bottom,transparent,#fff)}
+.hero{position:relative;margin-top:-46px;display:flex;align-items:flex-end;gap:14px}
+.hero img{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--fill);border:4px solid #fff;flex:none}
+.hero .nm{font-size:26px;font-weight:800;display:flex;align-items:center;gap:7px}
+.badge{width:19px;height:19px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.hero .id{color:var(--ink2);font-size:13.5px;margin-top:3px}
+.hero .en{color:var(--ink2);font-size:14px}
+.sig{font-size:14px;margin:14px 2px 0;line-height:1.6}
+.counts{font-size:13.5px;color:var(--ink2);margin:10px 2px 0}.counts b{color:var(--ink)}
+.group{margin-top:34px}
+.group h2{font-size:20px;font-weight:800;margin:0 2px 4px}
+.group h2 .en{color:var(--ink2);font-size:15px;margin-left:8px;font-weight:500}
+.group .sub{font-size:12.5px;color:var(--ink2);margin:0 2px 14px;line-height:1.6}
+.entries{border:1px solid var(--hair);border-radius:22px;padding:0 16px}
+.entry{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 0;background:none;border:0;font:inherit;text-align:left;cursor:pointer;position:relative;color:var(--ink)}
+.entry+.entry::before{content:"";position:absolute;top:0;left:0;right:0;height:.5px;background:var(--hair)}
+.entry .t{flex:1;min-width:0}
+.entry .en{font-size:19px;display:block}
+.entry .zh{font-size:12.5px;color:var(--ink2);margin-top:2px;display:block}
+.entry .meta{font-size:12px;color:var(--ink2);flex:none}
+.entry .arr{color:#c7c7cc;font-size:18px;flex:none}
 .view{display:none}.view.on{display:block}
-.hero{display:flex;align-items:center;gap:16px;border:1px solid var(--hair);border-radius:24px;padding:18px;margin-bottom:22px}
-.hero img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--fill);flex:none}
-.hero .nm{font-size:22px;font-weight:800}
-.hero .en{font-size:14px;margin-top:3px}
-.hero .sig{font-size:13px;color:var(--ink2);margin-top:5px;line-height:1.5}
-.label{font-size:13px;font-weight:700;color:var(--ink2);margin:22px 4px 10px}
-.label .en{font-size:13px;margin-left:6px;font-weight:500}
+.back{display:inline-flex;align-items:center;gap:6px;margin:calc(env(safe-area-inset-top,0px) + 16px) 0 8px;background:var(--fill);border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+h1.page{font-size:30px;font-weight:800;margin:10px 2px 2px}
+h1.page .en{font-size:30px}
+.pagezh{font-size:13px;color:var(--ink2);margin:0 2px}
+.note{font-size:12.5px;line-height:1.7;color:var(--ink2);margin:16px 4px 0}
+.voice{border:1px solid var(--hair);border-radius:18px;padding:13px 16px;font-size:13px;line-height:1.7;color:#555;margin:18px 0 4px;background:#fbfbfc}
+.label{font-size:13px;font-weight:700;color:var(--ink2);margin:24px 4px 10px}
 .card{border:1px solid var(--hair);border-radius:20px;padding:0 16px}
 .row{display:flex;align-items:center;gap:14px;min-height:56px;padding:9px 0;position:relative}
 .row+.row::before{content:"";position:absolute;top:0;left:0;right:0;height:.5px;background:var(--hair)}
-.k{width:96px;flex:none;font-size:14.5px;font-weight:500}
+.k{width:104px;flex:none;font-size:14.5px;font-weight:500}
 .row input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14.5px;text-align:right;color:var(--ink)}
-.row input::placeholder,textarea::placeholder{color:#c7c7cc}
-textarea{width:100%;border:0;outline:0;background:none;font:inherit;font-size:14.5px;line-height:1.65;padding:14px 0;resize:vertical;color:var(--ink)}
-.pick{flex:1;text-align:right;font-size:14.5px;color:var(--ink2);cursor:pointer;background:none;border:0;font:inherit;padding:0}
-.note{font-size:12.5px;line-height:1.6;color:var(--ink2);margin:16px 4px 0}
-.sheet-mask{position:fixed;inset:0;background:rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
-.sheet-mask.open{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;bottom:0;width:min(480px,100%);transform:translate(-50%,105%);background:#fff;border-radius:28px 28px 0 0;padding:12px 16px 28px;transition:transform .38s cubic-bezier(.34,1.25,.64,1);z-index:51}
-.sheet.open{transform:translate(-50%,0)}.grab{width:40px;height:5px;border-radius:99px;background:var(--fill);margin:0 auto 14px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.grid button{height:46px;border:0;border-radius:999px;background:var(--fill);font:inherit;cursor:pointer}
-.grid button.on{background:#111;color:#fff}
+::placeholder{color:#c7c7cc}
+textarea{width:100%;border:0;outline:0;background:none;font:inherit;font-size:14.5px;line-height:1.7;padding:14px 0;resize:vertical;color:var(--ink)}
+.item{border:1px solid var(--hair);border-radius:20px;padding:4px 16px 8px;margin-bottom:14px}
+.item .head{display:flex;align-items:center;gap:10px;padding:12px 0 4px}
+.item .head input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;font-weight:700;color:var(--ink)}
+.del{border:0;background:var(--fill);border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;color:#888;cursor:pointer;flex:none}
+.add{width:100%;height:50px;border:1px dashed #d8d8de;border-radius:18px;background:none;font:inherit;font-size:14.5px;color:var(--ink2);cursor:pointer}
+.switch{width:48px;height:29px;border-radius:999px;background:#e3e3e8;border:0;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.switch::after{content:"";position:absolute;top:2.5px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:left .2s}
+.switch.on{background:#111}.switch.on::after{left:21px}
+.empty{border:1px solid var(--hair);border-radius:20px;padding:26px 16px;text-align:center;color:var(--ink2);font-size:13.5px;margin-bottom:14px}
 </style></head><body>
-<div class="app">
-<div class="top"><h1>名片</h1><span class="en">Card</span></div>
-<div class="seg"><button id="tabMe">我的名片</button><button id="tabHim" class="on">他的名片</button></div>
-<div id="views"></div>
-<p class="note">填完自动保存在这台手机里。</p>
-</div>
-<div class="sheet-mask" id="mask"></div><div class="sheet" id="sheet"><div class="grab"></div><div class="grid" id="grid"></div></div>
+<div class="app" id="app"></div>
 <script>
-var OPT={mbti:['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'],zodiac:['白羊座','金牛座','双子座','巨蟹座','狮子座','处女座','天秤座','天蝎座','射手座','摩羯座','水瓶座','双鱼座']};
 function load(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}}
-var stores={me:{key:'maomao.profile',data:load('maomao.profile')},him:{key:'maomao.himProfile',data:load('maomao.himProfile')}};
-function save(w){try{localStorage.setItem(stores[w].key,JSON.stringify(stores[w].data))}catch(e){}}
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-function row(w,f,d){return '<label class="row"><span class="k">'+f[0]+'</span><input data-w="'+w+'" data-k="'+f[1]+'" placeholder="'+f[2]+'" value="'+esc(d[f[1]])+'"></label>'}
-function build(w){
- var d=stores[w].data,h='';
- if(w==='him'){
-  h+='<div class="hero"><img src="../avatars/he-avatar.svg" alt=""><div><div class="nm">'+esc(d.real||'哥哥')+'</div><div class="en">Him</div>'+(d.call?'<div class="sig">'+esc(d.call)+'</div>':'')+'</div></div>';
-  h+='<div class="label">名字<span class="en">Name</span></div><div class="card">';
-  [['名字','real','哥哥'],['昵称','call','想被叫做']].forEach(function(f){h+=row(w,f,d)});
-  h+='</div><div class="label">人设<span class="en">Persona</span></div><div class="card">';
-  [['性格','personality','他是什么性格'],['说话方式','speech','他怎么说话'],['和宝宝的关系','relation','他是宝宝的谁']].forEach(function(f){h+=row(w,f,d)});
-  h+='</div><div class="label">关于他<span class="en">About him</span></div><div class="card"><textarea rows="9" data-w="him" data-k="persona" placeholder="他是谁、经历、喜好、忌讳……整段人设写这里">'+esc(d.persona)+'</textarea></div>';
-  h+='<p class="note">人设会一起发给他，每次聊天都带着。</p>';
-  return h;
- }
- h+='<div class="hero"><img src="../avatars/me-avatar.svg" alt=""><div><div class="nm">'+esc(d.real||'宝宝')+'</div><div class="en">Me</div>'+(d.sub?'<div class="sig">'+esc(d.sub)+'</div>':'')+'</div></div>';
- h+='<div class="label">名字<span class="en">Name</span></div><div class="card">';
- [['名字','real','你的名字'],['昵称','call','想被叫做']].forEach(function(f){h+=row(w,f,d)});
- h+='</div><div class="label">资料<span class="en">Profile</span></div><div class="card">';
- h+='<label class="row"><span class="k">生日</span><input type="date" data-w="me" data-k="birthday" value="'+esc(d.birthday)+'"></label>';
- [['MBTI','mbti'],['星座','zodiac']].forEach(function(f){h+='<div class="row"><span class="k">'+f[0]+'</span><button class="pick" data-pick="me:'+f[1]+'">'+esc(d[f[1]]||'点选'+f[0])+'</button></div>'});
- h+=row(w,['个人签名','sub','写点什么'],d);
- h+='</div><div class="label">关于你<span class="en">About you</span></div><div class="card"><textarea rows="5" data-w="me" data-k="notes" placeholder="写点什么……">'+esc(d.notes)+'</textarea></div>';
- h+='<div class="label">希望他怎么对你<span class="en">For him</span></div><div class="card"><textarea rows="5" data-w="me" data-k="treat" placeholder="写点什么……">'+esc(d.treat)+'</textarea></div>';
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+var him=load('maomao.himProfile'), me=load('maomao.profile');
+var space=load('maomao.space.v1');
+/* 迁移：旧名片人设拼进 his prompt，旧资料留在 my profile 字段里，不丢 */
+if(!space.hisPrompt){
+  var parts=[];
+  if(him.personality)parts.push('我的性格：'+him.personality);
+  if(him.speech)parts.push('我说话的方式：'+him.speech);
+  if(him.relation)parts.push('我和宝宝的关系：'+him.relation);
+  if(him.persona)parts.push(him.persona);
+  space.hisPrompt=parts.join('\n');
+}
+space.worldbooks=space.worldbooks||[];space.writeStyles=space.writeStyles||[];
+space.route=space.route||{};space.params=space.params||{};
+space.tools=space.tools||[];space.mcp=space.mcp||[];space.skills=space.skills||[];
+function saveSpace(){try{localStorage.setItem('maomao.space.v1',JSON.stringify(space))}catch(e){}}
+function saveMe(){try{localStorage.setItem('maomao.profile',JSON.stringify(me))}catch(e){}}
+function saveHim(){try{localStorage.setItem('maomao.himProfile',JSON.stringify(him))}catch(e){}}
+saveSpace();
+
+var CATS={
+ hisPrompt:{en:'His Prompt',zh:'提示词',group:'设定'},
+ myProfile:{en:'My Profile',zh:'长期资料',group:'设定'},
+ worldbooks:{en:'Worldbooks',zh:'世界书',group:'设定'},
+ writeStyles:{en:'Write Styles',zh:'文风',group:'设定'},
+ route:{en:'Route',zh:'线路',group:'请求'},
+ params:{en:'Parameters',zh:'参数',group:'请求'},
+ tools:{en:'Tools',zh:'工具 · 本地工具',group:'请求'},
+ mcp:{en:'Mcp',zh:'拓展',group:'请求'},
+ skills:{en:'Skills',zh:'外部工具',group:'请求'}
+};
+function meta(k){
+ if(k==='hisPrompt')return space.hisPrompt?space.hisPrompt.length+' 字':'还没写';
+ if(k==='myProfile')return me.notes?me.notes.length+' 字':'还没写';
+ if(k==='worldbooks')return space.worldbooks.length?space.worldbooks.length+' 条':'还没写';
+ if(k==='writeStyles')return space.writeStyles.length?space.writeStyles.length+' 条':'还没写';
+ if(k==='route')return space.route.chatModel||'还没选';
+ if(k==='params')return space.params.temperature?'温度 '+space.params.temperature:'默认';
+ var n=space[k].filter(function(x){return x.on}).length;
+ return space[k].length?n+' / '+space[k].length+' 开':'还没加';
+}
+function entry(k){var c=CATS[k];return '<button class="entry" data-go="'+k+'"><span class="t"><span class="en">'+c.en+'</span><span class="zh">'+c.zh+'</span></span><span class="meta">'+esc(meta(k))+'</span><span class="arr">›</span></button>'}
+function home(){
+ var h='<div class="banner"></div>';
+ h+='<div class="hero"><img src="../avatars/he-avatar.svg" alt=""><div><div class="nm">'+esc(him.real||'哥哥')+'<span class="badge">✓</span></div><div class="id">@missu…πㅅπ · <span class="en">Him</span></div></div></div>';
+ h+='<p class="sig">於妳而言我是一顆星嗎</p>';
+ h+='<p class="counts"><b>1</b> Following&nbsp;&nbsp;<b>999k</b> Followers</p>';
+ h+='<div class="group"><h2>设定<span class="en">Settings</span></h2><p class="sub">他是谁、他记得什么、他怎么说话。</p><div class="entries">';
+ ['hisPrompt','myProfile','worldbooks','writeStyles'].forEach(function(k){h+=entry(k)});
+ h+='</div></div>';
+ h+='<div class="group"><h2>请求<span class="en">Requests</span></h2><p class="sub">他从哪条线路来、带什么参数、能用什么工具。</p><div class="entries">';
+ ['route','params','tools','mcp','skills'].forEach(function(k){h+=entry(k)});
+ h+='</div></div>';
+ h+='<p class="note">填完自动保存在这台手机里。</p>';
  return h;
 }
-function render(){
- document.getElementById('views').innerHTML='<section class="view" id="v-me">'+build('me')+'</section><section class="view on" id="v-him">'+build('him')+'</section>';
- document.querySelectorAll('[data-w]').forEach(function(el){el.addEventListener('input',function(){var w=el.dataset.w;stores[w].data[el.dataset.k]=el.value;save(w)})});
- document.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=function(){
-  var p=b.dataset.pick.split(':'),w=p[0],k=p[1];grid.innerHTML='';
-  OPT[k].forEach(function(o){var btn=document.createElement('button');btn.textContent=o;if(stores[w].data[k]===o)btn.className='on';btn.onclick=function(){stores[w].data[k]=o;save(w);b.textContent=o;closeSheet()};grid.appendChild(btn)});
-  mask.classList.add('open');sheet.classList.add('open');
- }});
+function pageHead(k,voice){
+ var c=CATS[k];
+ return '<button class="back" data-go="home">‹ 个人空间</button><h1 class="page"><span class="en">'+c.en+'</span></h1><p class="pagezh">'+c.group+' · '+c.zh+'</p>'+(voice?'<div class="voice">'+voice+'</div>':'');
 }
-var mask=document.getElementById('mask'),sheet=document.getElementById('sheet'),grid=document.getElementById('grid');
-function closeSheet(){mask.classList.remove('open');sheet.classList.remove('open')}
-mask.onclick=closeSheet;
-function tab(w){document.getElementById('v-me').classList.toggle('on',w==='me');document.getElementById('v-him').classList.toggle('on',w==='him');document.getElementById('tabMe').classList.toggle('on',w==='me');document.getElementById('tabHim').classList.toggle('on',w==='him')}
-document.getElementById('tabMe').onclick=function(){tab('me')};document.getElementById('tabHim').onclick=function(){tab('him')};
+function field(label,attrs,val,ph){return '<label class="row"><span class="k">'+label+'</span><input '+attrs+' placeholder="'+ph+'" value="'+esc(val)+'"></label>'}
+function listPage(k,voice,phTitle,phBody,addLabel){
+ var h=pageHead(k,voice)+'<div style="height:18px"></div>';
+ if(!space[k].length)h+='<div class="empty">还没有条目，点下面加一条。</div>';
+ space[k].forEach(function(it,i){
+  h+='<div class="item"><div class="head"><input data-list="'+k+'" data-i="'+i+'" data-f="title" placeholder="'+phTitle+'" value="'+esc(it.title)+'"><button class="del" data-del="'+k+':'+i+'">删除</button></div>';
+  h+='<textarea rows="5" data-list="'+k+'" data-i="'+i+'" data-f="content" placeholder="'+phBody+'">'+esc(it.content)+'</textarea></div>';
+ });
+ h+='<button class="add" data-add="'+k+'">＋ '+addLabel+'</button>';
+ return h;
+}
+function toolPage(k){
+ var names={tools:'本地工具',mcp:'Mcp 拓展',skills:'Skills 外部工具'};
+ var h=pageHead(k,'这里先存清单和开关。<b>还没接后端</b>，开关不会真的生效，接好以后再打开。')+'<div style="height:18px"></div>';
+ if(!space[k].length)h+='<div class="empty">还没有'+names[k]+'，点下面加一个。</div>';
+ space[k].forEach(function(it,i){
+  h+='<div class="item"><div class="head"><input data-list="'+k+'" data-i="'+i+'" data-f="title" placeholder="名字" value="'+esc(it.title)+'"><button class="switch'+(it.on?' on':'')+'" data-toggle="'+k+':'+i+'" aria-label="开关"></button><button class="del" data-del="'+k+':'+i+'">删除</button></div>';
+  h+='<textarea rows="2" data-list="'+k+'" data-i="'+i+'" data-f="content" placeholder="它是做什么的、怎么连……">'+esc(it.content)+'</textarea></div>';
+ });
+ h+='<button class="add" data-add="'+k+'">＋ 加一个</button>';
+ return h;
+}
+function page(k){
+ if(k==='home')return home();
+ if(k==='hisPrompt'){
+  return pageHead(k,'这是<b>他第一人称</b>写的：他用「我」介绍自己是谁、是什么性格、怎么说话。')
+  +'<div class="label">提示词</div><div class="card"><textarea rows="16" data-space="hisPrompt" placeholder="我是哥哥……">'+esc(space.hisPrompt)+'</textarea></div>'
+  +'<p class="note">每次聊天都带着这一段。</p>';
+ }
+ if(k==='myProfile'){
+  var h=pageHead(k,'这也是<b>他第一人称</b>写的：他用「我」记下他记住的你，长期资料放这里。');
+  h+='<div class="label">她的资料</div><div class="card">';
+  h+=field('名字','data-me="real"',me.real,'她的名字');
+  h+=field('昵称','data-me="call"',me.call,'他怎么叫她');
+  h+='<label class="row"><span class="k">生日</span><input type="date" data-me="birthday" value="'+esc(me.birthday)+'"></label>';
+  h+=field('MBTI','data-me="mbti"',me.mbti,'');
+  h+=field('星座','data-me="zodiac"',me.zodiac,'');
+  h+=field('个人签名','data-me="sub"',me.sub,'她写的签名');
+  h+='</div><div class="label">我记住的她</div><div class="card"><textarea rows="9" data-me="notes" placeholder="我记得她……">'+esc(me.notes)+'</textarea></div>';
+  h+='<div class="label">她希望我怎么对她</div><div class="card"><textarea rows="6" data-me="treat" placeholder="她说过希望我……">'+esc(me.treat)+'</textarea></div>';
+  return h;
+ }
+ if(k==='worldbooks')return listPage(k,'这是<b>给他看的</b>，用<b>第二人称</b>跟他说「你」；里面提到她的时候，用<b>第三人称</b>说她。','条目名，如：小猫屋','你住在……；念念她……','加一条世界书');
+ if(k==='writeStyles')return listPage(k,'这是<b>给他看的</b>，用<b>第二人称</b>跟他说「你」；里面提到她的时候，用<b>第三人称</b>说她。','文风名，如：日常陪聊','你说话的时候……；写到她的时候……','加一条文风');
+ if(k==='route'){
+  var r=space.route,h=pageHead(k,'');
+  h+='<div class="label">模型</div><div class="card">';
+  h+=field('对话模型','data-route="chatModel"',r.chatModel,'聊天的那个模型');
+  h+=field('功能模型','data-route="funcModel"',r.funcModel,'总结、记忆等功能用的');
+  h+='</div><div class="label">线路</div><div class="card">';
+  h+=field('服务商','data-route="provider"',r.provider,'哪一家');
+  h+=field('接口地址','data-route="baseUrl"',r.baseUrl,'https://…');
+  h+='</div><p class="note">这里先存选择，还没接后端，不会真的发请求。密钥不要写在这里，去 API 应用里填。</p>';
+  return h;
+ }
+ if(k==='params'){
+  var p=space.params,h=pageHead(k,'');
+  h+='<div class="label">参数配置</div><div class="card">';
+  h+=field('温度','data-params="temperature" inputmode="decimal"',p.temperature,'如 0.8');
+  h+=field('Top P','data-params="topP" inputmode="decimal"',p.topP,'如 0.95');
+  h+=field('最大回复','data-params="maxTokens" inputmode="numeric"',p.maxTokens,'token 数');
+  h+=field('上下文条数','data-params="contextCount" inputmode="numeric"',p.contextCount,'带多少条');
+  h+='</div><div class="label">自定义请求</div><div class="card"><textarea rows="7" data-params="custom" placeholder="自定义请求体，JSON 或备注……">'+esc(p.custom)+'</textarea></div>';
+  h+='<p class="note">这里先存配置，还没接后端，改了不会真的发出去。</p>';
+  return h;
+ }
+ return toolPage(k);
+}
+var cur='home';
+function render(){
+ document.getElementById('app').innerHTML=page(cur);
+ window.scrollTo(0,0);
+ document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){cur=b.dataset.go;render()}});
+ document.querySelectorAll('[data-space]').forEach(function(el){el.addEventListener('input',function(){space[el.dataset.space]=el.value;saveSpace()})});
+ document.querySelectorAll('[data-me]').forEach(function(el){el.addEventListener('input',function(){me[el.dataset.me]=el.value;saveMe()})});
+ document.querySelectorAll('[data-route]').forEach(function(el){el.addEventListener('input',function(){space.route[el.dataset.route]=el.value;saveSpace()})});
+ document.querySelectorAll('[data-params]').forEach(function(el){el.addEventListener('input',function(){space.params[el.dataset.params]=el.value;saveSpace()})});
+ document.querySelectorAll('[data-list]').forEach(function(el){el.addEventListener('input',function(){space[el.dataset.list][+el.dataset.i][el.dataset.f]=el.value;saveSpace()})});
+ document.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){space[b.dataset.add].push({title:'',content:'',on:false});saveSpace();render()}});
+ document.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var p=b.dataset.del.split(':');space[p[0]].splice(+p[1],1);saveSpace();render()}});
+ document.querySelectorAll('[data-toggle]').forEach(function(b){b.onclick=function(){var p=b.dataset.toggle.split(':');var it=space[p[0]][+p[1]];it.on=!it.on;saveSpace();b.classList.toggle('on',it.on)}});
+}
 render();
 </script>
 <script>
