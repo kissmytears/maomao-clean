@@ -218,7 +218,7 @@
 (function () {
   var overlay = document.getElementById("appOverlay");
   var frame = document.getElementById("appFrame");
-  var APPS = { "chat/": "chat/?v=20261223pinkcat5", "themes/": "themes/?v=20261223repo8", "chat2/": "chat2/?v=20261221n", "setting/": "setting/?v=20261221e", "card/": "card/?v=20261221e" };
+  var APPS = { "chat/": "chat/?v=20261223pinkcat5", "themes/": "themes/?v=20261223repo9", "chat2/": "chat2/?v=20261221n", "setting/": "setting/?v=20261221e", "card/": "card/?v=20261221e" };
   function closeApp() {
     if (!overlay.classList.contains("open")) return;
     overlay.classList.remove("open");
@@ -373,7 +373,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       if (name === "名片") { window.__maomaoOpenApp("card/"); return; }
       if (name === "聊天") { window.__maomaoOpenApp("chat/"); return; }
       if (name === "chat") { window.__maomaoOpenApp("chat2/"); return; }
-      if (name === "主题仓库") { window.__maomaoOpenApp("themes/"); return; }
+      if (name === "美化工坊") { window.__maomaoOpenApp("themes/"); return; }
       showSheet(name, icon);
     });
     items.push(b);
@@ -401,7 +401,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     putAt(rain, 0, 0, 0);
     HOME_APPS.forEach(([n, i], k) => putAt(appButton("p0-app-" + n, n, i), 0, 3, k));
     putAt(appButton("p0-app-chat", "chat", "message-circle"), 0, 4, 0);
-    putAt(appButton("p0-app-themes", "主题仓库", "store"), 0, 4, 1);
+    putAt(appButton("p0-app-themes", "美化工坊", "store"), 0, 4, 1);
     APPS.forEach(([n, i], k) => putAt(appButton("p1-app-" + n, n, i), 1, Math.floor(k / 4), k % 4));
     PAGE3_APPS.forEach(([n, i], k) => putAt(appButton("p2-app-" + n, n, i), 2, 2, k));
     DOCK.forEach(([n, i], k) => putDock(appButton("dock-app-" + n, n, i), k));
@@ -494,7 +494,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         if (spot) putAt(rainEl, spot[0], spot[1], spot[2]);
       }
     }
-    /* 新加的主题仓库不在旧存档里：默认位被宝宝排的东西占了就挪去第一页最近空位，不挤掉她的布局 */
+    /* 新加的美化工坊不在旧存档里：默认位被宝宝排的东西占了就挪去第一页最近空位，不挤掉她的布局 */
     const themesEl = items.find(el => el.dataset.key === "p0-app-themes");
     if (themesEl && onDesk(themesEl) &&
         items.some(o => o !== themesEl && overlaps(+themesEl.dataset.p, +themesEl.dataset.r, +themesEl.dataset.c, 1, 1, o))) {
@@ -512,7 +512,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   }
   restoreLayout();
   /* 一次性迁移：Home 页眉挪到分页区外最顶后，卡片跟着上移贴合页眉（第一行起），
-     四应用紧跟卡片下一行、chat/主题仓库再下一行；只跑一次，之后宝宝自己整理的位置照常保存 */
+     四应用紧跟卡片下一行、chat/美化工坊再下一行；只跑一次，之后宝宝自己整理的位置照常保存 */
   (function migrateHomeHead() {
     const FLAG = "maomao-clean-home-head-v6";
     try { if (localStorage.getItem(FLAG)) return; } catch (e) {}

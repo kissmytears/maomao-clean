@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>主题仓库</title><!-- 20261223repo8 -->
+<title>美化工坊</title><!-- 20261223repo9 -->
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
-<link href="https://fonts.googleapis.com/css2?family=Luxurious+Script&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
@@ -21,7 +21,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
 .repo-search>svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#a9a9a9;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(16px);background:#161616;color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;white-space:nowrap}
 #toast.on{opacity:1;transform:translateX(-50%)}
-  /* 主题仓库：分类文件夹 → 主题列表 → 详情预览（学集市存法，只给她一个人用） */
+  /* 美化工坊：分类文件夹 → 主题列表 → 详情预览（学集市存法，只给她一个人用） */
   .repo-sub{font-size:12px;color:#a9a9a9;margin:-8px 0 14px}
   .repo-folders{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .repo-folder{border:1px solid #eeeeee;border-radius:20px;background:#fff;padding:16px 14px;text-align:left;font:inherit;color:#161616;cursor:pointer}
@@ -41,7 +41,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-tdesc{font-size:11.5px;color:#a9a9a9;margin-top:3px;line-height:1.4}
   .repo-using{margin-left:auto;flex:none;font-size:11px;font-weight:700;color:#161616;background:#f0eff2;border-radius:999px;padding:4px 9px}
   .repo-arrow{margin-left:auto;flex:none;color:#c4c4c8;font-size:16px}
-  /* 主题仓库页照 Float 资源集市排法重写（白色系）：工具条面包屑/搜索/文件夹网格/论坛列表/详情 */
+  /* 美化工坊页照 Float 资源集市排法重写（白色系）：工具条面包屑/搜索/文件夹网格/论坛列表/详情 */
   .repo-toolbar{display:flex;align-items:center;gap:8px;margin:-4px 0 10px}
   .repo-search input{flex:1;min-width:0;min-height:44px;border:1px solid #e8e8ea;background:#f7f7f8;border-radius:10px;padding:10px 14px 10px 36px;font:inherit;font-size:13px;outline:0;color:#161616}
   .repo-search button{flex:none;min-height:44px;border:1px solid #e8e8ea;background:#f2f2f4;border-radius:10px;padding:0 14px;font:inherit;font-size:12.5px;cursor:pointer}
@@ -94,7 +94,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-detail-desc{margin:0 0 12px}
   .repo-meta-line{font-size:11.5px;color:#b5b5ba;margin-top:12px;text-align:center}
 
-  /* 20261223repo8：大标题+右侧玻璃药丸搜索+六组分类 */
+  /* 20261223repo9：大标题+右侧玻璃药丸搜索+六组分类 */
   .repo-head{display:flex;align-items:center;gap:12px;padding:calc(24px + env(safe-area-inset-top,0px)) 0 6px}
   .repo-head h1{flex:none;margin:0;padding:0}
   #app h1.repo-big-title{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.1;padding:0}
@@ -127,7 +127,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-row .rt-count{margin-left:auto;font-size:11.5px;color:#c4c4c8}
   .repo-row.has .rt-count{color:#161616;font-weight:650}
 
-  /* 20261223repo8 五组排版 */
+  /* 20261223repo9 五组排版 */
   .repo-group{padding:26px 0 2px;border-top:0!important;margin-top:0!important}
   .repo-group:first-of-type{padding-top:18px}
   .repo-gnum{font-size:10.5px;font-weight:700;letter-spacing:2px;color:#d3d3d8;margin:0 0 12px 2px}
@@ -161,18 +161,18 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-pill .rt-en{display:block;font-size:15px;font-weight:720;color:#3a3a3e}
   .repo-pill .rt-zh{display:block;font-size:10.5px;color:#b5b5ba;margin-top:2px}
 
-  /* 20261223repo8 分类英文花体（复用桌面 Luxurious Script） */
-  .rt-en{font-family:"Luxurious Script",cursive;font-weight:400!important;letter-spacing:0!important;line-height:1.05}
-  .repo-tile .rt-en{font-size:36px}
-  .repo-widecard .rt-en{font-size:46px}
-  .repo-row .rt-en{font-size:34px}
-  .repo-cell .rt-en{font-size:36px}
-  .repo-mini .rt-en{font-size:28px}
-  .repo-pill .rt-en{font-size:25px}
-  #app h1.repo-script-title{font-family:"Luxurious Script",cursive;font-weight:400;font-size:44px;letter-spacing:0}
+  /* 20261223repo9 分类英文 Playfair Display 斜体（不太花，与数字同家族） */
+  .rt-en{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600!important;letter-spacing:.2px!important;line-height:1.15;white-space:nowrap}
+  .repo-tile .rt-en{font-size:22px}
+  .repo-widecard .rt-en{font-size:31px}
+  .repo-row .rt-en{font-size:22px}
+  .repo-cell .rt-en{font-size:23px}
+  .repo-mini .rt-en{font-size:19px}
+  .repo-pill .rt-en{font-size:17px}
+  #app h1.repo-script-title{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:31px;letter-spacing:.2px}
   .rt-zh,.rt-zh2{white-space:nowrap}
   .repo-mini .rt-en{flex:none}
-  /* 20261223repo8 数字 Playfair Display（组号+套数），英文花体不变 */
+  /* 20261223repo9 数字 Playfair Display（组号+套数），英文斜体 */
   .repo-gnum,.rt-count{font-family:"Playfair Display",Georgia,serif}
   .repo-cell-solo{justify-content:center}
 </style></head>
@@ -181,7 +181,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
 <div id="toast"></div>
 <script>
 (function(){
-  /* 主题仓库独立应用页：和聊天页共用同源存储键 maomaoChat:prefs，
+  /* 美化工坊独立应用页：和聊天页共用同源存储键 maomaoChat:prefs，
      在这里应用一套，聊天页读同一份 PREFS 真变样子。 */
   function storeGet(k,d){ try{ var v=localStorage.getItem('maomaoChat:'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }
   function storeSet(k,v){ try{ localStorage.setItem('maomaoChat:'+k,JSON.stringify(v)); }catch(e){} }
@@ -193,8 +193,8 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('on');},1800);}
   var app=document.getElementById('app');
   function renderPage(title,html,mount){
-    document.title=title==='主题仓库'?'主题仓库':title+' · 主题仓库';
-    app.innerHTML='<div class="repo-head"><h1 class="'+(title==='主题仓库'?'repo-big-title':(/^[A-Za-z ]+$/.test(title)?'repo-page-title repo-script-title':'repo-page-title'))+'"></h1>'+
+    document.title=title==='美化工坊'?'美化工坊':title+' · 美化工坊';
+    app.innerHTML='<div class="repo-head"><h1 class="'+(title==='美化工坊'?'repo-big-title':(/^[A-Za-z ]+$/.test(title)?'repo-page-title repo-script-title':'repo-page-title'))+'"></h1>'+
       '<span class="repo-glass-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="repoSearch" type="text" placeholder="搜索" aria-label="搜索主题"><button type="button" id="repoSearchClear" hidden aria-label="清除搜索">×</button></span></div>'+
       '<div id="repoSearchResults"></div>'+html;
     app.querySelector('h1').textContent=title;
@@ -295,7 +295,7 @@ function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
   var g5='<div class="repo-group"><div class="repo-gnum">05</div><div class="repo-pills">'+
     ['mcp','js','app','game'].map(function(id){var c=cat(id);
       return '<button class="repo-pill" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span>'+(c.zh?'<span class="rt-zh">'+c.zh+'</span>':'<span class="rt-zh">&nbsp;</span>')+'</button>';}).join('')+'</div></div>';
-  renderPage('主题仓库',
+  renderPage('美化工坊',
     '<div class="repo-sub">现在用的是「'+(cur?cur.name:'stay')+'」</div>'+g1+g2+g3+g4+g5,
   function(el){
     el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){openCategory(b.dataset.cat);};});
