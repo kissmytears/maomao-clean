@@ -896,6 +896,12 @@ body[data-default-theme="1"] .folder-tile{border:1px solid #e1e8ed;background:#f
 body[data-default-theme="1"] .big-avatar,body[data-default-theme="1"] .mf-avatar{border-radius:50%}
 /* 底栏只剩四格：最右边加号去掉 */
 body[data-default-theme="1"] .tab-plus{display:none}
+/* 英文放回每页左上角小字，底栏图标下英文去掉 */
+body[data-default-theme="1"] .tab .lbl{display:none}
+body[data-default-theme="1"] .topbar.plain .title{display:block;left:16px;right:auto;top:calc(env(safe-area-inset-top,0px) + 14px);text-align:left;font-size:17px;font-weight:700;letter-spacing:0;line-height:1.2;color:#0f1419}
+body[data-default-theme="1"] .topbar.plain[data-page="chat"] .title,body[data-default-theme="1"] .topbar.plain[data-page="chat"] .top-sub{display:block}
+body[data-default-theme="1"] .topbar.plain[data-page="chat"] .title{top:calc(env(safe-area-inset-top,0px) + 12px)}
+body[data-default-theme="1"] .topbar.plain[data-page="chat"] .top-sub{left:16px;top:calc(env(safe-area-inset-top,0px) + 36px);font-size:12px;color:#536471}
 </style>
 </head>
 <body>
@@ -3043,11 +3049,11 @@ body[data-default-theme="1"] .tab-plus{display:none}
   var TABS = [
     {key:'chat', label:'Chat', title:'Chat', sub:'Say something…',
      svg:'<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>'},
-    {key:'contacts', label:'Contact', title:'Contact', sub:'Only you',
+    {key:'contacts', label:'Contact', title:'Contacts', sub:'Only you',
      svg:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'},
     {key:'discover', label:'Moments', title:'Moments', sub:'：最 近ᯣ.ᯣก？',
      svg:'<path d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13" r="3.6"/>'},
-    {key:'me', label:'Me', title:'Settings', sub:'★☆ Noanswer［眼淚會替你回答］',
+    {key:'me', label:'Me', title:'Me', sub:'★☆ Noanswer［眼淚會替你回答］',
      svg:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'}
   ];
   var tabbar = document.getElementById('tabbar');
