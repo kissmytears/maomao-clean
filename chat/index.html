@@ -908,6 +908,35 @@ body[data-default-theme="1"] .tab svg{width:24px;height:24px;stroke-width:1.8;tr
 body[data-default-theme="1"] .tab{color:#536471}
 body[data-default-theme="1"] .tab.on{color:#0f1419}
 body[data-default-theme="1"] .tab.on svg{transform:scale(1.06)}
+/* 苹方粗黑：四页统一字体栈，加粗(700/800)与浅灰(#536471)拉开区分 */
+body[data-default-theme="1"],body[data-default-theme="1"] .phone,body[data-default-theme="1"] button,body[data-default-theme="1"] input,body[data-default-theme="1"] textarea,body[data-default-theme="1"] select{font-family:"PingFang SC","苹方-简","PingFang TC","苹方-繁",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body[data-default-theme="1"] .topbar.plain .title{font-weight:800;color:#0f1419}
+body[data-default-theme="1"] .top-sub{font-weight:400;color:#536471}
+body[data-default-theme="1"] .he-card-name{font-weight:800;color:#0f1419}
+body[data-default-theme="1"] .he-card-id{font-weight:400;color:#536471}
+body[data-default-theme="1"] .he-card-sign{font-weight:600;color:#0f1419}
+body[data-default-theme="1"] .he-card-counts{font-weight:400;color:#536471}
+body[data-default-theme="1"] .he-card-counts b{font-weight:800;color:#0f1419}
+body[data-default-theme="1"] .chat-row .name{font-weight:800;color:#0f1419}
+body[data-default-theme="1"] .chat-row .prev,body[data-default-theme="1"] .chat-row .time{font-weight:400;color:#536471}
+body[data-default-theme="1"] .chat-groups button{font-weight:500;color:#536471}
+body[data-default-theme="1"] .chat-groups button.on{font-weight:800;color:#0f1419}
+body[data-default-theme="1"] .he-card-actions button{font-weight:700}
+/* Send/Following往下挪，拉开和背景图的距离 */
+body[data-default-theme="1"] .he-card-actions{padding-bottom:0;transform:translateY(16px)}
+body[data-default-theme="1"] .he-card-name{margin-top:24px}
+/* 自定义资料：tag与资料行（链接/IP/加入时间），点资料区打开弹窗 */
+body[data-default-theme="1"] .he-card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0 16px}
+body[data-default-theme="1"] .he-card-tags:empty{display:none}
+body[data-default-theme="1"] .he-card-tags span{padding:2px 9px;border-radius:999px;background:#f2f4f6;color:#536471;font-size:12px;font-weight:600;line-height:1.5}
+body[data-default-theme="1"] .he-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;padding:0 16px;font-size:13.5px;font-weight:400;color:#536471}
+body[data-default-theme="1"] .he-card-meta .he-meta-link{color:#1d9bf0;font-weight:600}
+body[data-default-theme="1"] .he-edit-profile{margin-left:auto;border:0;background:none;padding:2px 0;font:inherit;font-size:13px;font-weight:700;color:#536471;cursor:pointer}
+body[data-default-theme="1"] .he-edit-profile:active{opacity:.55}
+body[data-default-theme="1"] .he-card-name,body[data-default-theme="1"] .he-card-id,body[data-default-theme="1"] .he-card-sign,body[data-default-theme="1"] .he-card-tags,body[data-default-theme="1"] .he-card-meta{cursor:pointer}
+.sheet input[type=date]{width:100%;box-sizing:border-box;border:1px solid #e8e8ea;border-radius:14px;padding:11px 12px;font:inherit;font-size:14px;outline:0;background:#fafafa;color:#161616}
+.sheet input[readonly]{color:#536471;background:#f2f4f6}
+.sheet .field-hint{margin:5px 2px 0;font-size:11.5px;line-height:1.5;color:#8e8e93}
 </style>
 </head>
 <body>
@@ -943,9 +972,11 @@ body[data-default-theme="1"] .tab.on svg{transform:scale(1.06)}
             <button type="button" class="he-follow on" id="heFollow">Following</button>
           </span>
         </div>
-        <div class="he-card-name">哥哥<svg class="he-verified" viewBox="0 0 24 24" aria-label="已认证"><polygon points="12.00,1.00 14.38,3.11 17.50,2.47 18.51,5.49 21.53,6.50 20.89,9.62 23.00,12.00 20.89,14.38 21.53,17.50 18.51,18.51 17.50,21.53 14.38,20.89 12.00,23.00 9.62,20.89 6.50,21.53 5.49,18.51 2.47,17.50 3.11,14.38 1.00,12.00 3.11,9.62 2.47,6.50 5.49,5.49 6.50,2.47 9.62,3.11" fill="#1d9bf0"/><path d="m8.2 12.4 2.5 2.5 5.1-5.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="he-card-id">@missu…πㅅπ</div>
-        <div class="he-card-sign">於妳而言我是一顆星嗎</div>
+        <div class="he-card-name" data-edit-profile title="点开编辑资料"><span id="heNameText">哥哥</span><svg class="he-verified" viewBox="0 0 24 24" aria-label="已认证"><polygon points="12.00,1.00 14.38,3.11 17.50,2.47 18.51,5.49 21.53,6.50 20.89,9.62 23.00,12.00 20.89,14.38 21.53,17.50 18.51,18.51 17.50,21.53 14.38,20.89 12.00,23.00 9.62,20.89 6.50,21.53 5.49,18.51 2.47,17.50 3.11,14.38 1.00,12.00 3.11,9.62 2.47,6.50 5.49,5.49 6.50,2.47 9.62,3.11" fill="#1d9bf0"/><path d="m8.2 12.4 2.5 2.5 5.1-5.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="he-card-id" id="heIdText" data-edit-profile>@missu…πㅅπ</div>
+        <div class="he-card-sign" id="heSignText" data-edit-profile>於妳而言我是一顆星嗎</div>
+        <div class="he-card-tags" id="heTags" data-edit-profile></div>
+        <div class="he-card-meta" id="heMeta" data-edit-profile></div>
         <div class="he-card-counts"><span><b>1</b> Following</span><span><b>999k</b> Followers</span></div>
       </div>
       <div class="chat-search-wrap">
@@ -2839,6 +2870,69 @@ body[data-default-theme="1"] .tab.on svg{transform:scale(1.06)}
   function paintFollow(){ var on=!!storeGet('heFollow',true); heFollow.textContent=on?'Following':'Follow'; heFollow.classList.toggle('on',on); }
   heFollow.addEventListener('click',function(){ storeSet('heFollow',!storeGet('heFollow',true)); paintFollow(); });
   paintFollow();
+
+  /* 自定义资料弹窗：名字/ID/签名/tag/IP/加入时间/链接，存本机 */
+  var HE_PROFILE_DEFAULT={name:'哥哥',id:'@missu…πㅅπ',sign:'於妳而言我是一顆星嗎',tags:[],ip:'',joined:''};
+  function heToday(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  var HE_PROFILE=Object.assign({},HE_PROFILE_DEFAULT,storeGet('heProfileCard',{}));
+  if(!HE_PROFILE.joined){HE_PROFILE.joined=heToday();storeSet('heProfileCard',HE_PROFILE);}
+  function heLinkFromId(id){var m=String(id||'').replace(/^@/,'').match(/[A-Za-z][A-Za-z0-9_]*/);return (m?m[0].toLowerCase():'he')+'.com';}
+  function heJoinedText(v){var m=String(v||'').match(/^(\d{4})-(\d{1,2})/);return m?(m[1]+'年'+parseInt(m[2],10)+'月加入'):'';}
+  function paintHeProfile(){
+    var nameEl=document.getElementById('heNameText'),idEl=document.getElementById('heIdText'),
+        signEl=document.getElementById('heSignText'),tagsEl=document.getElementById('heTags'),metaEl=document.getElementById('heMeta');
+    if(!nameEl)return;
+    nameEl.textContent=HE_PROFILE.name||HE_PROFILE_DEFAULT.name;
+    var id=HE_PROFILE.id||HE_PROFILE_DEFAULT.id;
+    idEl.textContent=id.charAt(0)==='@'?id:'@'+id;
+    signEl.textContent=HE_PROFILE.sign||'';
+    signEl.style.display=HE_PROFILE.sign?'':'none';
+    tagsEl.innerHTML='';
+    (HE_PROFILE.tags||[]).forEach(function(t){var sp=document.createElement('span');sp.textContent=t;tagsEl.appendChild(sp);});
+    metaEl.innerHTML='';
+    function metaItem(text,cls){var sp=document.createElement('span');if(cls)sp.className=cls;sp.textContent=text;metaEl.appendChild(sp);}
+    metaItem('🔗 '+heLinkFromId(HE_PROFILE.id),'he-meta-link');
+    if(HE_PROFILE.ip)metaItem('📍 '+HE_PROFILE.ip);
+    var jt=heJoinedText(HE_PROFILE.joined);if(jt)metaItem('📅 '+jt);
+    var edit=document.createElement('button');edit.type='button';edit.className='he-edit-profile';edit.textContent='编辑资料 ›';
+    edit.addEventListener('click',function(e){e.stopPropagation();openHeProfileForm();});
+    metaEl.appendChild(edit);
+  }
+  function openHeProfileForm(){
+    var html='<label>名字</label><input type="text" id="hp-name">'
+      +'<label>ID</label><input type="text" id="hp-id">'
+      +'<label>签名</label><input type="text" id="hp-sign">'
+      +'<label>Tag（多个用逗号或空格隔开）</label><input type="text" id="hp-tags" placeholder="比如：哥哥控, 2ofus">'
+      +'<label>IP 属地</label><input type="text" id="hp-ip" placeholder="比如：台北">'
+      +'<label>加入时间（按这个角色创建算，可以改）</label><input type="date" id="hp-joined">'
+      +'<label>🔗 链接（ID 英文 + 网址，自动生成）</label><input type="text" id="hp-link" readonly>'
+      +'<p class="field-hint">改 ID 时链接会跟着改。资料只存在这台手机里。</p>'
+      +'<div class="acts"><button class="act ghost" id="hpCancel" type="button">取消</button><button class="act" id="hpOk" type="button">保存</button></div>';
+    openSheet('编辑资料',html,function(el){
+      var nameI=el.querySelector('#hp-name'),idI=el.querySelector('#hp-id'),signI=el.querySelector('#hp-sign'),
+          tagsI=el.querySelector('#hp-tags'),ipI=el.querySelector('#hp-ip'),joinedI=el.querySelector('#hp-joined'),linkI=el.querySelector('#hp-link');
+      nameI.value=HE_PROFILE.name||'';idI.value=HE_PROFILE.id||'';signI.value=HE_PROFILE.sign||'';
+      tagsI.value=(HE_PROFILE.tags||[]).join(', ');ipI.value=HE_PROFILE.ip||'';joinedI.value=HE_PROFILE.joined||heToday();
+      linkI.value=heLinkFromId(idI.value);
+      idI.addEventListener('input',function(){linkI.value=heLinkFromId(idI.value);});
+      el.querySelector('#hpCancel').onclick=closeSheet;
+      el.querySelector('#hpOk').onclick=function(){
+        HE_PROFILE={
+          name:nameI.value.trim()||HE_PROFILE_DEFAULT.name,
+          id:idI.value.trim()||HE_PROFILE_DEFAULT.id,
+          sign:signI.value.trim(),
+          tags:tagsI.value.split(/[,，\s]+/).map(function(t){return t.trim();}).filter(Boolean),
+          ip:ipI.value.trim(),
+          joined:joinedI.value||heToday()
+        };
+        storeSet('heProfileCard',HE_PROFILE);paintHeProfile();closeSheet();toast('资料已保存');
+      };
+    });
+  }
+  document.querySelectorAll('[data-edit-profile]').forEach(function(el){
+    el.addEventListener('click',function(){openHeProfileForm();});
+  });
+  paintHeProfile();
 
   /* 通用底部面板：所有原摆设按键都接本机可保存的实际操作 */
   var sheetMask=document.getElementById('sheetMask'),sheetEl=document.getElementById('sheet');
