@@ -2851,7 +2851,7 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
         var b=document.createElement('button');
         b.type='button';b.className='chat-row'+(sec.group==='main'?' pinned':'')+(sec.group==='archive'?' archived':'');
         b.dataset.group=c.group||'main';b.dataset.id=c.id;
-        b.innerHTML='<span class="ava-frame"><span class="ava"><img src="'+c.ava+'" alt=""></span>'+'</span><span class="mid"><span class="name"><span class="name-txt"></span>'+(sec.group==='main'?VERIFIED_SVG:'')+'<span class="row-id"></span><span class="time"></span><span class="row-dots" role="button" aria-label="更多操作"><svg viewBox="0 0 24 24" width="18" height="18" fill="#8b98a5" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></span></span><div class="prev"></div></span>';
+        b.innerHTML='<span class="ava-frame"><span class="ava"><img src="'+c.ava+'" alt=""></span>'+'</span><span class="mid"><span class="name"><span class="name-txt"></span>'+(sec.group==='main'?VERIFIED_SVG:'')+'<span class="row-id"></span><span class="time"></span><span class="row-dots" role="button" aria-label="更多操作"><svg viewBox="0 0 24 24" width="18" height="18" fill="#8b98a5" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span></span><div class="prev"></div></span>';
         b.querySelector('.name-txt').textContent=c.name;
         b.querySelector('.row-id').textContent=(c.id==='main'&&typeof HE_PROFILE!=='undefined'&&HE_PROFILE.id)?(HE_PROFILE.id.charAt(0)==='@'?HE_PROFILE.id:'@'+HE_PROFILE.id):(c.handle||'');
         b.querySelector('.prev').textContent=c.prev;b.querySelector('.time').textContent=c.time;
