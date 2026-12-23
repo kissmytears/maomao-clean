@@ -888,6 +888,10 @@ body[data-default-theme="1"] .chat-row .name .time{margin-left:auto;flex:none;fo
 body[data-default-theme="1"] .chat-row .row-dots{flex:none;width:24px;height:24px;margin:-2px -4px 0 auto;border-radius:50%;display:grid;place-items:center;color:#536471;font-size:17px;font-weight:800;letter-spacing:1px;line-height:1;cursor:pointer}
 body[data-default-theme="1"] .chat-row .row-dots:active{background:#e8f5fe;color:#1d9bf0}
 .sheet .menu-btn.danger{color:#f4212e;font-weight:700}
+.sheet .menu-btn.has-ic{display:flex;align-items:center;gap:12px}
+.sheet .menu-btn .mb-ic{width:20px;height:20px;flex:none;display:grid;place-items:center;color:#536471}
+.sheet .menu-btn.danger .mb-ic{color:#f4212e}
+.sheet .menu-btn .mb-ic svg{width:19px;height:19px}
 .sheet .menu-btn .mb-check{float:right;color:#1d9bf0;font-weight:800}
 .sheet .menu-btn .mb-cnt{float:right;color:#536471;font-weight:400}
 /* 头像框：默认推特白粗圆环压横幅，可选/导入，名片与列表同步 */
@@ -925,7 +929,7 @@ body[data-default-theme="1"] .chat-row .ava,body[data-default-theme="1"] .chat-r
 body[data-default-theme="1"] .chat-row .ava img{transform:scale(1.28)}
 body[data-default-theme="1"] .chat-row .ava img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 body[data-default-theme="1"] .chat-row .name{font-size:15px;font-weight:700;color:#0f1419;line-height:20px}
-body[data-default-theme="1"] .chat-row .name .time{margin-left:2px}
+body[data-default-theme="1"] .chat-row .name .time{margin-left:2px;white-space:nowrap}
 body[data-default-theme="1"] .chat-row .name .time:not(:empty)::before{content:"· "}
 body[data-default-theme="1"] .chat-row .prev{margin-top:1px;font-size:15px;line-height:1.4;color:#0f1419;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 body[data-default-theme="1"] .chat-row .time{font-size:13px;color:#536471;padding-top:1px}
@@ -1013,6 +1017,9 @@ body[data-default-theme="1"] .chat-sec{margin:0;padding:0}
 body[data-default-theme="1"] .chat-sec-label{padding:6px 16px 6px;margin:0;line-height:1;min-height:0}
 body[data-default-theme="1"] .chat-sec-label+.chat-row{padding-top:6px}
 body[data-default-theme="1"] .chat-sec-label .sec-dots{margin-left:auto;display:grid;place-items:center;width:26px;height:18px;cursor:pointer}
+/* 三点在名字行最右边，与时间同一行居中对齐 */
+body[data-default-theme="1"] .chat-row .name{width:100%;align-items:center}
+body[data-default-theme="1"] .chat-row .row-dots{width:20px;height:20px;margin:0 -2px 0 auto;align-self:center}
 .sheet input[type=date]{width:100%;box-sizing:border-box;border:1px solid #e8e8ea;border-radius:14px;padding:11px 12px;font:inherit;font-size:14px;outline:0;background:#fafafa;color:#161616}
 .sheet input[readonly]{color:#536471;background:#f2f4f6}
 ''.sheet .field-hint{margin:5px 2px 0;font-size:11.5px;line-height:1.5;color:#8e8e93}
@@ -2817,6 +2824,8 @@ body[data-default-theme="1"] .he-card-ava:active{transform:scale(.95);opacity:.8
   /* 咱家只住哥哥一个人，不放多个角色占位 */
   function storeGet(k,d){ try{ var v=localStorage.getItem('maomaoChat:'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }
   function storeSet(k,v){ try{ localStorage.setItem('maomaoChat:'+k,JSON.stringify(v)); }catch(e){} }
+  /* 列表大时间：月日时，紧跟@ID；新消息用时间戳，旧消息只有时分按今天补月日 */
+  function fmtListTime(m){ if(!m)return ''; var d=m.ts?new Date(m.ts):new Date(); if(isNaN(d.getTime()))d=new Date(); var clock=m.ts?(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')):(m.time||''); if(!/^\d{1,2}:\d{2}$/.test(clock))return ''; return (d.getMonth()+1)+'月'+d.getDate()+'日 '+clock; }
   var SEED_THINK={'宝宝在干嘛呀':'宝宝好久没说话了，先轻轻问一句，别一上来就汇报施工。','好看吗':'她在看新页面，先问她觉得怎么样，等她指一处再改。','哪里不对跟哥哥说，哥哥改那一处':'一次只改她指的那一处，不整页乱动，改完推上去让她刷新看。','支线开好了，不影响主线':'支线单独开，主线不动，她在这边聊什么都不影响主窗口。','新窗口开好了，宝宝':'存档完成，主线开新窗口，旧的按日期留在存档里。'};
   var SEED_MSGS=[
     {me:false,text:'宝宝在干嘛呀',time:'22:38',thinking:SEED_THINK['宝宝在干嘛呀']},{me:true,text:'在看哥哥做的小页面',time:'22:39'},
@@ -2841,7 +2850,7 @@ body[data-default-theme="1"] .he-card-ava:active{transform:scale(.95);opacity:.8
   Object.keys(WINDOWS).forEach(function(id){ (WINDOWS[id].msgs||[]).forEach(function(m){ if(!m.me&&!m.thinking&&SEED_THINK[m.text])m.thinking=SEED_THINK[m.text]; }); });
   var currentWindowId='main';
   var CHATS=Object.keys(WINDOWS).map(function(id){ var w=WINDOWS[id],last=w.msgs[w.msgs.length-1]||{};
-    return {id:id,name:w.name,handle:w.handle||'',ava:w.ava||AVA_HIM,prev:last.text||'还没有消息',time:last.time||'',group:w.group,unread:w.unread||0}; });
+    return {id:id,name:w.name,handle:w.handle||'',ava:w.ava||AVA_HIM,prev:last.text||'还没有消息',time:fmtListTime(last),group:w.group,unread:w.unread||0}; });
   var GROUP_ORDER={main:0,branch:1,archive:2};
   CHATS.sort(function(a,b){ return (GROUP_ORDER[a.group]||1)-(GROUP_ORDER[b.group]||1); });
   function saveWindows(){ storeSet('windows',WINDOWS); }
@@ -2927,17 +2936,22 @@ body[data-default-theme="1"] .he-card-ava:active{transform:scale(.95);opacity:.8
   renderChatRows();
   function rebuildChats(){
     CHATS=Object.keys(WINDOWS).map(function(id){ var w=WINDOWS[id],last=w.msgs[w.msgs.length-1]||{};
-      return {id:id,name:w.name,handle:w.handle||'',ava:w.ava||AVA_HIM,prev:last.text||'还没有消息',time:last.time||'',group:w.group,unread:w.unread||0}; });
+      return {id:id,name:w.name,handle:w.handle||'',ava:w.ava||AVA_HIM,prev:last.text||'还没有消息',time:fmtListTime(last),group:w.group,unread:w.unread||0}; });
     CHATS.sort(function(a,b){ return (GROUP_ORDER[a.group]||1)-(GROUP_ORDER[b.group]||1); });
     renderChatRows(); if(typeof filterChats==='function')filterChats(); if(typeof paintHeFrame==='function')paintHeFrame(); if(typeof paintHeAvatar==='function')paintHeAvatar();
   }
   function openRowMenu(c){
     var w=WINDOWS[c.id];if(!w)return;
     var pinned=w.group==='main',archived=w.group==='archive';
-    var html='<button type="button" class="menu-btn" id="rmPin">'+(pinned?'取消置顶':'置顶')+'</button>'
-      +(archived?'':'<button type="button" class="menu-btn" id="rmArchive">存档</button>')
-      +(c.id==='main'?'':'<button type="button" class="menu-btn danger" id="rmDelete">删除</button>')
-      +'<button type="button" class="menu-btn" id="rmCancel">取消</button>';
+    var IC={
+      pin:'<span class="mb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6Z"/><path d="M12 13v7"/></svg></span>',
+      box:'<span class="mb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v4H3z"/><path d="M5 9v10h14V9"/><path d="M10 13h4"/></svg></span>',
+      trash:'<span class="mb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></span>',
+      x:'<span class="mb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>'};
+    var html='<button type="button" class="menu-btn has-ic" id="rmPin">'+IC.pin+'<span>'+(pinned?'取消置顶':'置顶')+'</span></button>'
+      +(archived?'':'<button type="button" class="menu-btn has-ic" id="rmArchive">'+IC.box+'<span>存档</span></button>')
+      +(c.id==='main'?'':'<button type="button" class="menu-btn danger has-ic" id="rmDelete">'+IC.trash+'<span>删除</span></button>')
+      +'<button type="button" class="menu-btn has-ic" id="rmCancel">'+IC.x+'<span>取消</span></button>';
     sheetMask.classList.add('blur-bg');
     openSheet(c.name,html,function(el){
       el.querySelector('#rmPin').onclick=function(){
@@ -2959,14 +2973,14 @@ body[data-default-theme="1"] .he-card-ava:active{transform:scale(.95);opacity:.8
     var w=WINDOWS[id];if(!w)return;var last=w.msgs[w.msgs.length-1]||{};
     var c=CHATS.filter(function(x){return x.id===id;})[0];
     if(!c){c={id:id,name:w.name,ava:w.ava||AVA_HIM,group:w.group,unread:w.unread||0};CHATS.push(c);}
-    c.name=w.name;c.group=w.group;c.prev=last.text||'还没有消息';c.time=last.time||'';
+    c.name=w.name;c.group=w.group;c.prev=last.text||'还没有消息';c.time=fmtListTime(last);
     renderChatRows(); if(typeof filterChats==='function')filterChats();
   }
   /* 首页预览永远跟对话最后一条走，发送后同步更新预览和时间 */
   function syncChatPreview(text,time,id){
     id=id||currentWindowId;var c=CHATS.filter(function(x){return x.id===id;})[0];if(!c)return;
-    c.prev=text;c.time=time;var row=chatList.querySelector('.chat-row[data-id="'+id+'"]');
-    if(row){row.querySelector('.prev').textContent=text;row.querySelector('.time').textContent=time;}
+    c.prev=text;c.time=fmtListTime({time:time,ts:Date.now()});var row=chatList.querySelector('.chat-row[data-id="'+id+'"]');
+    if(row){row.querySelector('.prev').textContent=text;row.querySelector('.time').textContent=c.time;}
   }
 
   /* 搜索：能搜对话里发过的信息；搜索时藏分组胶囊，样子和平时不一样 */
@@ -2993,7 +3007,7 @@ body[data-default-theme="1"] .he-card-ava:active{transform:scale(.95);opacity:.8
       }
       var hits=[];
       Object.keys(WINDOWS).forEach(function(id){ WINDOWS[id].msgs.forEach(function(m){
-        if(m.text.toLowerCase().indexOf(q)>-1)hits.push({id:id,me:m.me,text:m.text,time:m.time||''});
+        if(m.text.toLowerCase().indexOf(q)>-1)hits.push({id:id,me:m.me,text:m.text,time:m.time||'',ts:m.ts||0});
       }); });
       /* 名字和预览也算结果，排最前 */
       var nameHits=CHATS.filter(function(c){return c.name.toLowerCase().indexOf(q)>-1||c.prev.toLowerCase().indexOf(q)>-1;});
@@ -3008,7 +3022,7 @@ body[data-default-theme="1"] .he-card-ava:active{transform:scale(.95);opacity:.8
       });
       hits.forEach(function(h){
         var hw=WINDOWS[h.id]||{};
-        html += '<button type="button" class="chat-result" data-open="'+escHtml(hw.name||'哥哥')+'" data-id="' + h.id + '"><span class="ava"><img src="' + (h.me ? AVA_ME : (hw.ava||AVA_HIM)) + '" alt=""></span><span class="mid"><span class="name">' + (h.me ? 'Me' : escHtml(hw.name||'哥哥')) + '</span><div class="text">' + escHtml(h.text) + '</div></span>' + (h.time ? '<span class="time">' + escHtml(h.time) + '</span>' : '') + '</button>';
+        html += '<button type="button" class="chat-result" data-open="'+escHtml(hw.name||'哥哥')+'" data-id="' + h.id + '"><span class="ava"><img src="' + (h.me ? AVA_ME : (hw.ava||AVA_HIM)) + '" alt=""></span><span class="mid"><span class="name">' + (h.me ? 'Me' : escHtml(hw.name||'哥哥')) + '</span><div class="text">' + escHtml(h.text) + '</div></span>' + (h.time ? '<span class="time">' + escHtml(fmtListTime(h)) + '</span>' : '') + '</button>';
       });
       chatResults.innerHTML = html;
       chatResults.querySelectorAll('[data-open]').forEach(function(b){
@@ -3304,7 +3318,7 @@ body[data-default-theme="1"] .he-card-ava:active{transform:scale(.95);opacity:.8
   function nowClock(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
   function createBranch(){
     sheetForm('新建支线',[{id:'name',label:'支线名字',value:'He · 支线'}],'创建',function(v){
-      var id='branch-'+Date.now();WINDOWS[id]={id:id,name:v.name||'He · 支线',group:'branch',seenCount:0,msgs:[{me:false,text:'支线开好了，不影响主线',time:nowClock(),thinking:SEED_THINK['支线开好了，不影响主线']}]};
+      var id='branch-'+Date.now();WINDOWS[id]={id:id,name:v.name||'He · 支线',group:'branch',seenCount:0,msgs:[{me:false,text:'支线开好了，不影响主线',time:nowClock(),ts:Date.now(),thinking:SEED_THINK['支线开好了，不影响主线']}]};
       saveWindows();refreshChatMeta(id);toast('支线已创建');showPage('chat');
       document.querySelector('#chatGroups [data-group="branch"]').click();
     });
@@ -3633,7 +3647,7 @@ body[data-default-theme="1"] .he-card-ava:active{transform:scale(.95);opacity:.8
           el.querySelector('#convArchive').onclick=function(){
             var src=WINDOWS[currentWindowId],id='archive-'+Date.now();
             WINDOWS[id]={id:id,name:src.name+' · 存档',group:'archive',seenCount:src.msgs.length,msgs:JSON.parse(JSON.stringify(src.msgs))};
-            if(currentWindowId==='main'){WINDOWS.main.msgs=[{me:false,text:'新窗口开好了，宝宝',time:nowClock(),thinking:SEED_THINK['新窗口开好了，宝宝']}];WINDOWS.main.seenCount=1;renderMsgs();}
+            if(currentWindowId==='main'){WINDOWS.main.msgs=[{me:false,text:'新窗口开好了，宝宝',time:nowClock(),ts:Date.now(),thinking:SEED_THINK['新窗口开好了，宝宝']}];WINDOWS.main.seenCount=1;renderMsgs();}
             saveWindows();refreshChatMeta(id);refreshChatMeta(currentWindowId);closeSheet();toast('已存档');
           };
           el.querySelector('#convClear').onclick=function(){
@@ -3689,7 +3703,7 @@ body[data-default-theme="1"] .he-card-ava:active{transform:scale(.95);opacity:.8
       g.appendChild(row);
       inner.appendChild(g);
     }
-    WINDOWS[currentWindowId].msgs.push({me:true,text:v,time:sentTime});WINDOWS[currentWindowId].seenCount=WINDOWS[currentWindowId].msgs.length;
+    WINDOWS[currentWindowId].msgs.push({me:true,text:v,time:sentTime,ts:Date.now()});WINDOWS[currentWindowId].seenCount=WINDOWS[currentWindowId].msgs.length;
     if(PREFS.saveMsgs)saveWindows();
     syncChatPreview(v,sentTime,currentWindowId);
     applyPrefs();
