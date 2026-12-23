@@ -509,7 +509,7 @@
   body[data-conv-theme="kakao"] .day .day-d{margin-top:0;font-size:10.5px;color:#ffffff}
   body[data-conv-theme="kakao"] .new-divider{justify-content:center;color:#b5b5b5;font-size:10.5px;margin:2px 0 10px}
   /* 消息排布照原图：边距小、组距紧；对方圆角方形头像，名字小字紧贴其右上，气泡紧跟名字下 */
-  body[data-conv-theme="kakao"] .msgs{padding:8px 12px 8px}
+  body[data-conv-theme="kakao"] .msgs{padding:12px 16px 10px}
   body[data-conv-theme="kakao"] .msg-group{margin-bottom:13px}
   body[data-conv-theme="kakao"] .msg{gap:7px;margin-bottom:5px}
   body[data-conv-theme="kakao"] .msg .ava{width:39px;height:39px;border:0;border-radius:14px}
@@ -528,7 +528,7 @@
   body[data-conv-theme="kakao"] .think-toggle svg{width:17px;height:12px;display:block}
   body[data-conv-theme="kakao"] .think-body{display:none}
   /* 气泡紧凑：小字号小内边距小圆角，尾巴在外侧上角小翘 */
-  body[data-conv-theme="kakao"] .msg .bubble{grid-row:2;grid-column:1;position:relative;max-width:100%;padding:5px 9px;border-radius:12px;background:#ffffff;border:1px solid #dbdbdb;color:#222222;font-size:13.5px;line-height:1.35}
+  body[data-conv-theme="kakao"] .msg .bubble{grid-row:2;grid-column:1;position:relative;max-width:100%;padding:7px 11px;border-radius:12px;background:#ffffff;border:1px solid #dbdbdb;color:#222222;font-size:13.5px;line-height:1.35}
   body[data-conv-theme="kakao"] .msg.me .bubble{grid-column:2;background:#ffffff}
   body[data-conv-theme="kakao"] .msg .bubble::before{content:"";position:absolute;top:0;width:7px;height:7px;background:#ffffff;transform:rotate(45deg)}
   body[data-conv-theme="kakao"] .msg.him .bubble::before{left:-4px;border-left:1px solid #dbdbdb;border-top:1px solid #dbdbdb;border-top-left-radius:2px}
@@ -545,22 +545,24 @@
   body[data-conv-theme="kakao"] .composer .k-plus svg{width:25px;height:25px}
   body[data-conv-theme="kakao"] .composer .ib{color:#8a8a8a;width:34px}
   body[data-conv-theme="kakao"] .composer input{font-size:14px;padding-left:4px}
-  body[data-conv-theme="kakao"] .composer input::placeholder{color:transparent}
+  body[data-conv-theme="kakao"] .composer input::placeholder{color:#b5b5b5}
   body[data-conv-theme="kakao"] .composer .k-hash{width:32px;height:38px;border:0;background:none;cursor:pointer;color:#8a8a8a;font:inherit;font-size:19px;align-items:center;justify-content:center;padding:0}
   body[data-conv-theme="kakao"] .composer .send-btn{display:none;width:36px;height:38px;background:none;color:#161616;font-size:19px}
   body[data-conv-theme="kakao"] .composer.has-text .send-btn{display:flex}
   body[data-conv-theme="kakao"] .composer.has-text .k-hash{display:none}
 
+  /* default-layout-20261223 默认布局统一数值 */
   /* ===== Kakao 套扩到外面四页+底栏：纯白、圆角方形头像、紧凑行、细线分隔；内容保留咱家的 ===== */
   body[data-conv-theme="kakao"] .phone{background:#ffffff}
-  body[data-conv-theme="kakao"] .pages{background:#ffffff;padding-bottom:78px}
+  body[data-conv-theme="kakao"] .pages{background:#ffffff;padding-bottom:72px}
   body[data-conv-theme="kakao"] .topbar.plain{height:calc(72px + env(safe-area-inset-top,0px));background:#ffffff}
   body[data-conv-theme="kakao"] .topbar.plain .title{left:16px;top:calc(env(safe-area-inset-top,0px) + 14px);font-size:21px;font-weight:700;letter-spacing:-.4px;color:#161616}
-  body[data-conv-theme="kakao"] .top-sub{left:17px;top:calc(env(safe-area-inset-top,0px) + 42px);font-size:11px;color:#a6a6a6}
-  body[data-conv-theme="kakao"] .topbar.plain .side{bottom:16px;padding-right:14px}
+  body[data-conv-theme="kakao"] .top-sub{left:16px;top:calc(env(safe-area-inset-top,0px) + 42px);font-size:11.5px;letter-spacing:0;text-transform:none;color:#a6a6a6}
+  body[data-conv-theme="kakao"] .topbar.plain[data-page="discover"] .top-sub,body[data-conv-theme="kakao"] .topbar.plain[data-page="me"] .top-sub{left:16px;top:calc(env(safe-area-inset-top,0px) + 42px);font-size:11.5px;letter-spacing:0;text-transform:none}
+  body[data-conv-theme="kakao"] .topbar.plain .side{bottom:14px;padding-right:16px}
   /* Chat 列表页 */
-  body[data-conv-theme="kakao"] .he-card-banner{height:86px;opacity:.55}
-  body[data-conv-theme="kakao"] .ava-frame{width:46px;height:46px;border:0;border-radius:16px;padding:0;box-shadow:none}
+  body[data-conv-theme="kakao"] .he-card-banner{height:122px;margin-top:calc(-72px - env(safe-area-inset-top,0px));opacity:.55;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 62px);mask-image:linear-gradient(to bottom,transparent 0,#000 62px)}
+  body[data-conv-theme="kakao"] .ava-frame{width:44px;height:44px;border:0;border-radius:16px;padding:0;box-shadow:none}
   body[data-conv-theme="kakao"] .ava-frame .ava{border-radius:16px}
   body[data-conv-theme="kakao"] .he-card-row{margin-top:-26px;padding:0 16px}
   body[data-conv-theme="kakao"] .he-card-ava{width:56px;height:56px;border-radius:18px;border:0;box-shadow:none}
@@ -570,14 +572,14 @@
   body[data-conv-theme="kakao"] .he-card-id,body[data-conv-theme="kakao"] .he-card-sign,body[data-conv-theme="kakao"] .he-card-counts{padding:0 16px}
   body[data-conv-theme="kakao"] .he-card-sign{font-size:13px}
   body[data-conv-theme="kakao"] .chat-search-wrap{margin:10px 16px 8px;max-width:calc(100% - 32px)}
-  body[data-conv-theme="kakao"] .chat-search-bar{height:36px;background:#f5f5f5;border:0;border-radius:10px;padding:0 10px}
-  body[data-conv-theme="kakao"] .chat-search-bar input{font-size:13.5px;text-align:left;padding-right:0}
+  body[data-conv-theme="kakao"] .chat-search-bar{height:36px;background:#f5f5f5;border:0;border-radius:12px;padding:0 12px}
+  body[data-conv-theme="kakao"] .chat-search-bar input{font-size:13.5px;text-align:center;padding-right:22px}
   body[data-conv-theme="kakao"] .chat-groups{margin:0 16px 4px;background:none;border:0;padding:0;gap:6px}
-  body[data-conv-theme="kakao"] .chat-groups button{flex:none;padding:0 13px;height:29px;font-size:12.5px;font-weight:600;color:#8a8a8a;background:#f5f5f5}
+  body[data-conv-theme="kakao"] .chat-groups button{flex:none;padding:0 14px;height:32px;font-size:12.5px;font-weight:600;color:#8a8a8a;background:#f5f5f5}
   body[data-conv-theme="kakao"] .chat-groups button.on{background:#161616;color:#ffffff;box-shadow:none}
   body[data-conv-theme="kakao"] .list-card{padding:2px 16px 0}
-  body[data-conv-theme="kakao"] .chat-row{gap:11px;padding:9px 0;border-bottom:1px solid #f0f0f0}
-  body[data-conv-theme="kakao"] .chat-row .ava{width:46px;height:46px;flex-basis:46px;border:0;border-radius:16px}
+  body[data-conv-theme="kakao"] .chat-row{gap:12px;padding:10px 0;border-bottom:1px solid #f0f0f0}
+  body[data-conv-theme="kakao"] .chat-row .ava{width:44px;height:44px;flex-basis:44px;border:0;border-radius:16px}
   body[data-conv-theme="kakao"] .chat-row .name{font-size:14.5px;font-weight:600}
   body[data-conv-theme="kakao"] .chat-row .prev{margin-top:2px;font-size:12.5px;color:#999999}
   body[data-conv-theme="kakao"] .chat-row .time{font-size:11px;color:#aaaaaa}
@@ -589,20 +591,20 @@
   body[data-conv-theme="kakao"] .topbar.plain[data-page="contacts"] .top-sub{color:#a6a6a6}
   body[data-conv-theme="kakao"] .cen-baishui-container{display:none}
   body[data-conv-theme="kakao"] .contact-top{padding:12px 16px 10px}
-  body[data-conv-theme="kakao"] .quick{height:34px;border-radius:10px;background:#f5f5f5;border:0;color:#161616}
+  body[data-conv-theme="kakao"] .quick{height:36px;border-radius:12px;background:#f5f5f5;border:0;color:#161616}
   body[data-conv-theme="kakao"] .contact-grid{gap:10px}
-  body[data-conv-theme="kakao"] .folder-tile{height:108px;border-radius:16px;background:#fafafa;border:1px solid #f0f0f0;color:#161616;padding:14px}
+  body[data-conv-theme="kakao"] .folder-tile{height:104px;border-radius:16px;background:#fafafa;border:1px solid #f0f0f0;color:#161616;padding:14px}
   body[data-conv-theme="kakao"] .folder-tile.add{border:1px dashed #dddddd}
   /* Moments 页 */
   body[data-conv-theme="kakao"] .mf-frame{width:100%;border:0;border-radius:0}
-  body[data-conv-theme="kakao"] .mf-cover{height:118px;border-radius:0}
+  body[data-conv-theme="kakao"] .mf-cover{height:118px;margin-top:8px;border-radius:0}
   body[data-conv-theme="kakao"] .mf-avatar{width:64px;height:64px;border-radius:20px;margin-top:-32px;box-shadow:none}
   body[data-conv-theme="kakao"] .mf-name{background:#f5f5f5;box-shadow:none;margin-top:-12px;padding:18px 14px 6px}
-  body[data-conv-theme="kakao"] .mf-posts{padding:32px 16px 0}
-  body[data-conv-theme="kakao"] .mf-card{border:1px solid #f0f0f0;border-radius:14px;box-shadow:none;padding:12px;margin-bottom:10px}
+  body[data-conv-theme="kakao"] .mf-posts{padding:20px 16px 0}
+  body[data-conv-theme="kakao"] .mf-card{border:1px solid #f0f0f0;border-radius:16px;box-shadow:none;padding:12px;margin-bottom:10px}
   body[data-conv-theme="kakao"] .mf-card-head .ava{border-radius:12px}
   /* Me 页 */
-  body[data-conv-theme="kakao"] .settings-profile{padding:14px 18px 8px}
+  body[data-conv-theme="kakao"] .settings-profile{margin:4px 16px 0;padding:14px 16px 8px}
   body[data-conv-theme="kakao"] .profile-deco{display:none}
   body[data-conv-theme="kakao"] .big-avatar{width:72px;height:72px;border-radius:22px;border:0;box-shadow:none}
   body[data-conv-theme="kakao"] .profile-name{font-size:20px;margin-top:10px}
@@ -610,7 +612,7 @@
   body[data-conv-theme="kakao"] .profile-sig{font-size:13.5px}
   body[data-conv-theme="kakao"] .st-cap{border-radius:10px;background:#f5f5f5;border:0}
   body[data-conv-theme="kakao"] .st-seg{border-radius:8px}
-  body[data-conv-theme="kakao"] .section-label{text-align:left;padding:14px 20px 4px}
+  body[data-conv-theme="kakao"] .section-label{text-align:left;padding:16px 20px 6px}
   body[data-conv-theme="kakao"] .settings-group{margin:0 16px;gap:0}
   body[data-conv-theme="kakao"] .settings-item{min-height:46px;height:auto;padding:7px 4px;border-radius:0;background:#ffffff;border-bottom:1px solid #f0f0f0;box-shadow:none;align-items:flex-start;text-align:left}
   body[data-conv-theme="kakao"] .settings-item:active{background:#fafafa;transform:none}
@@ -625,7 +627,7 @@
   body[data-conv-theme="kakao"] .tab .lbl{display:none}
   body[data-conv-theme="kakao"] .tab.on{flex-grow:1;background:none;color:#161616}
   body[data-conv-theme="kakao"] .tab:active{background:none;transform:none}
-  body[data-conv-theme="kakao"] .tab-plus{width:52px;height:calc(54px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border:0;border-radius:0;background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#161616}
+  body[data-conv-theme="kakao"] .tab-plus{width:78px;height:calc(54px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border:0;border-radius:0;background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#161616}
 
   /* Kakao 套本地导入图（作者主题文件/手动选图，只存手机 IndexedDB）：没导入保持上面 CSS 气泡 */
   body[data-conv-theme="kakao"][data-kakao-bg="1"] .phone{background-image:var(--kakao-bg);background-size:cover;background-position:center}
@@ -844,8 +846,8 @@
       </label>
       </div>
       <div class="chat-groups" id="chatGroups" role="tablist" aria-label="窗口分组">
-        <button type="button" data-group="all" role="tab" aria-selected="false">All</button>
-        <button type="button" class="on" data-group="main" role="tab" aria-selected="true">Main</button>
+        <button type="button" class="on" data-group="all" role="tab" aria-selected="true">All</button>
+        <button type="button" data-group="main" role="tab" aria-selected="false">Main</button>
         <button type="button" data-group="branch" role="tab" aria-selected="false">Branch</button>
         <button type="button" data-group="archive" role="tab" aria-selected="false">Archive</button>
       </div>
@@ -2648,7 +2650,7 @@
   var chatSecLabel = document.getElementById('chatSecLabel');
   var chatResults = document.getElementById('chatSearchResults');
   var pageChat = document.getElementById('page-chat');
-  var chatGroup = 'main';
+  var chatGroup = 'all';
   var GROUP_EMPTY = {main:'还没有主线', branch:'还没有支线', archive:'还没有存档', all:'还没有窗口'};
   function escHtml(t){ return t.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function searching(){ return pageChat.classList.contains('searching'); }
