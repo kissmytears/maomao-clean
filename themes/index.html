@@ -69,6 +69,29 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-import label.imp-btn{flex:1;display:block;margin:0;text-align:center;height:40px;line-height:40px;border-radius:999px;background:#fbdce8;color:#a85d7d;font-size:13px;font-weight:600;cursor:pointer}
   .repo-import button.imp-clear{flex:1;height:40px;border:0;border-radius:999px;background:#f2f2f4;color:#161616;font:inherit;font-size:13px;cursor:pointer}
   .repo-import .imp-status{font-size:11.5px;color:#a85d7d;margin-top:8px}
+
+  /* 整理版：白色干净，有主题的分类在前，空分类收成小行 */
+  #app h1.repo-big-title{font-size:26px;font-weight:800;padding:calc(20px + env(safe-area-inset-top,0px)) 0 12px}
+  .repo-sub{margin:2px 0 16px;font-size:12px;color:#a9a9a9}
+  .repo-sec{font-size:12px;font-weight:700;color:#b5b5ba;letter-spacing:1.5px;margin:18px 0 10px}
+  .repo-folders{gap:10px}
+  .repo-folder{border:1px solid #f0f0f0;border-radius:16px;background:#fff;padding:16px 14px;text-align:left}
+  .repo-folder .rf-icon{display:none}
+  .repo-folder .rf-name{font-size:15px;font-weight:700}
+  .repo-folder .rf-desc{font-size:11.5px;color:#a9a9a9;margin-top:4px;line-height:1.45;min-height:33px}
+  .repo-folder .rf-count{margin-top:8px;font-size:11px;color:#161616;font-weight:600}
+  .repo-empty-cats{border-top:1px solid #f2f2f2}
+  .repo-empty-cat{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid #f2f2f2;background:#fff;padding:12px 2px;font:inherit;text-align:left;cursor:pointer;color:#161616}
+  .repo-empty-cat .ec-name{font-size:13.5px;font-weight:600}
+  .repo-empty-cat .ec-desc{font-size:11.5px;color:#b5b5ba;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .repo-empty-cat .ec-count{font-size:11px;color:#c4c4c8;flex:none}
+  .repo-theme{align-items:center;padding:12px 2px;gap:12px}
+  .repo-thumb{width:56px;height:56px;border-radius:12px}
+  .repo-tname{font-size:14.5px;font-weight:650;text-decoration:none}
+  .repo-tdesc{font-size:11.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .repo-tmeta{font-size:11px;color:#b5b5ba;margin-top:3px}
+  .repo-detail-desc{margin:0 0 12px}
+  .repo-meta-line{font-size:11.5px;color:#b5b5ba;margin-top:12px;text-align:center}
 </style></head>
 <body>
 <div class="page"><main id="app"></main></div>
@@ -149,7 +172,7 @@ function themeRowHtml(cat,t,showCat){
   var using=isUsing(cat,t);
   return '<button class="repo-theme" type="button" data-theme="'+t.id+'" data-cat="'+cat.id+'">'+thumbHtml(cat,t)+
     '<span><span class="repo-tname">'+t.name+'</span><div class="repo-tdesc">'+t.desc+'</div>'+
-    '<div class="repo-tmeta">'+(showCat?cat.name+' · ':'')+(using?'使用中':'哥哥备的主题')+'</div></span>'+
+    (showCat?'<div class="repo-tmeta">'+cat.name+'</div>':'')+'</span>'+
     (using?'<span class="repo-using">使用中</span>':'<span class="repo-arrow">›</span>')+'</button>';
 }
 function bindThemeRows(el){
@@ -160,14 +183,18 @@ function bindThemeRows(el){
 }
 function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
   var cur=findTheme(PREFS.themeId);
-  var folders=THEME_REPO.map(function(c){
-    return '<button class="repo-folder" type="button" data-cat="'+c.id+'"><span class="rf-icon">📁</span><span class="rf-name">'+c.name+'</span><span class="rf-desc">'+c.desc+'</span><span class="rf-count">'+c.themes.length+' 套</span></button>';
+  var folders=THEME_REPO.filter(function(c){return c.themes.length;}).map(function(c){
+    return '<button class="repo-folder" type="button" data-cat="'+c.id+'"><span class="rf-name">'+c.name+'</span><span class="rf-desc">'+c.desc+'</span><span class="rf-count">'+c.themes.length+' 套</span></button>';
+  }).join('');
+  var emptyCats=THEME_REPO.filter(function(c){return !c.themes.length;}).map(function(c){
+    return '<button class="repo-empty-cat" type="button" data-cat="'+c.id+'"><span class="ec-name">'+c.name+'</span><span class="ec-desc">'+c.desc+'</span><span class="ec-count">0 套</span></button>';
   }).join('');
   renderPage('主题仓库',
     toolbarHtml()+
     '<div class="repo-sub">现在用的是「'+(cur?cur.name:'stay')+'」</div>'+
     searchHtml()+
-    '<div class="repo-folders">'+folders+'</div>',
+    '<div class="repo-sec">有主题</div><div class="repo-folders">'+folders+'</div>'+
+    '<div class="repo-sec">还没放主题</div><div class="repo-empty-cats">'+emptyCats+'</div>',
   function(el){
     bindSearch(el);
     el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){openCategory(b.dataset.cat);};});
@@ -178,7 +205,7 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
   renderPage(cat.name,
     toolbarHtml()+searchHtml()+
     (cat.themes.length?cat.themes.map(function(t){return themeRowHtml(cat,t,false);}).join('')
-      :'<div class="repo-empty">📁<br><br>'+(cat.empty||'哥哥还没往里放主题<br>做好了就存进这个文件夹')+'</div>'),
+      :'<div class="repo-empty">'+(cat.empty||'哥哥还没往里放主题<br>做好了就存进这个文件夹')+'</div>'),
   function(el){
     bindSearch(el);bindThemeRows(el);
   });
@@ -262,14 +289,9 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
   var using=isUsing(cat,t);
   renderPage(t.name,
     toolbarHtml()+
-    '<div class="repo-detail-title">'+t.name+'</div>'+
     '<div class="repo-detail-desc">'+t.desc+'</div>'+
     previewHtml(cat,t)+
-    '<div class="repo-file-strip">'+
-      '<div class="repo-file-tile"><b>'+cat.name+'</b><span>贴的位置</span></div>'+
-      '<div class="repo-file-tile"><b>'+(using?'使用中':'未使用')+'</b><span>当前状态</span></div>'+
-      '<div class="repo-file-tile"><b>哥哥备的</b><span>照蓝本调整适配</span></div>'+
-    '</div>'+
+    '<div class="repo-meta-line">'+cat.name+' · '+(using?'使用中':'未使用')+'</div>'+
     '<div class="acts"><button class="act" id="repoApply" type="button">'+(using?'使用中':'应用这套')+'</button></div>'+(IMP_CFG[t.id]?'<div class="repo-import"><h4>导入我的主题图</h4><p>'+(t.id==='online-kakao'?'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取背景图和气泡图铺上；也可以手动选图。没导入就是现在这套样子。':'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取图当背景、气泡和底栏装饰；也可以手动选图。')+'只存在你的手机里，不上传、不进仓库。</p><div class="imp-row"><label class="imp-btn">导入作者主题文件<input type="file" accept=".ktheme,.apk,.zip" id="impTheme" hidden></label></div><div class="imp-row"><label class="imp-btn">导入背景图<input type="file" accept="image/*" id="impBg" hidden></label>'+(t.id==='online-kakao'?'<label class="imp-btn">导入哥哥气泡图<input type="file" accept="image/*" id="impBubbleHim" hidden></label></div><div class="imp-row"><label class="imp-btn">导入我的气泡图<input type="file" accept="image/*" id="impBubbleMe" hidden></label>':'<label class="imp-btn">导入装饰图<input type="file" accept="image/*" id="impDeco" hidden></label>')+'</div><div class="imp-row"><button class="imp-clear" id="impClear" type="button">清除导入图</button></div><div class="imp-status" id="impStatus"></div></div>':''),
   function(el){
     el.querySelector('#repoPreview').onclick=function(){
