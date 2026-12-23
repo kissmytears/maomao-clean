@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>美化工坊</title><!-- 20261223repo14 -->
+<title>美化工坊</title><!-- 20261223repo15 -->
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
@@ -328,18 +328,11 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   var THEME_REPO=[
     {id:'home',group:1,name:'Home',zh:'桌面',desc:'桌面整套样子',themes:[]},
     {id:'theme',group:1,name:'Theme',zh:'主题',desc:'整台小手机整套',themes:[]},
-    {id:'chatroom',group:1,name:'Chatroom',zh:'聊天室',desc:'聊天室整套 · 四页加对话页一起换',themes:[
-      {id:'online-kakao',name:'Kakao 白色简约',desc:'对话页+四页+底栏整套 · 纯白底 · 可导入作者主题图（只存手机本地）',scope:'online',vars:{pref:'convTheme',value:'kakao'},applyTo:'聊天室整套（四页+底栏+对话页）',need:'可导入作者主题图 · 不导入也能用',preview:'previews/online-kakao.svg'},
-      {id:'online-glass',name:'玻璃悬浮',desc:'对话页+四页+底栏整套旧样式 · 玻璃药丸 · 白条纹背景图',scope:'online',vars:{pref:'convTheme',value:'glass'},applyTo:'聊天室整套（四页+底栏+对话页）',need:'无需插件',preview:'previews/online-glass.svg'},
-      {id:'online-pinkcat',name:'粉雾猫猫',desc:'对话页+四页+底栏整套 · 浅粉波点 · 白猫大图 · 粉卡列表 · 他白她粉气泡 · 可导入元气泡泡字体（只存手机）',scope:'online',vars:{pref:'convTheme',value:'pinkcat'},applyTo:'聊天室整套（四页+底栏+对话页）',need:'需导入元气泡泡字体 · 不导入是干净圆润字',preview:'previews/online-pinkcat.svg'},
-      {id:'online-sugarbunnies',name:'糖兔子甜点',desc:'对话页+四页+底栏整套 · 粉棕甜点风 · 可导入自己的主题图（只存手机本地）',scope:'online',vars:{pref:'convTheme',value:'sugar'},applyTo:'聊天室整套（四页+底栏+对话页）',need:'可导入作者主题图 · 不导入是干净粉棕版',preview:'previews/online-sugarbunnies.svg'}
-    ]},
+    {id:'chatroom',group:1,name:'Chatroom',zh:'聊天室',desc:'聊天室整套 · 四页加对话页一起换',themes:[]},
     {id:'bubble',group:2,name:'Bubble',zh:'气泡',desc:'对话气泡样子',themes:[]},
     {id:'avatarframe',group:2,name:'Avatar Frame',zh:'头像框',desc:'头像外面的框',themes:[]},
     {id:'wallpaper',group:2,name:'Wallpaper',zh:'壁纸',desc:'聊天和桌面壁纸',themes:[]},
-    {id:'chat',group:3,name:'Chat',zh:'对话',desc:'Chat 页单独美化',themes:[
-      {id:'list-current',name:'stay',desc:'纯白 · 细分隔线',scope:'list',vars:{listScheme:'current'},applyTo:'Chat 页消息列表',need:'无需插件',preview:'previews/list-current.svg'}
-    ]},
+    {id:'chat',group:3,name:'Chat',zh:'对话',desc:'Chat 页单独美化',themes:[]},
     {id:'contacts',group:3,name:'Contacts',zh:'联系他',desc:'Contacts 页单独美化',themes:[]},
     {id:'moments',group:3,name:'Moments',zh:'朋友圈',desc:'Moments 页单独美化',themes:[]},
     {id:'me',group:3,name:'Me',zh:'我的资料',desc:'Me 页单独美化',themes:[]},
@@ -425,7 +418,7 @@ function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
       var deco={mcp:'lace-star',js:'lace-butterfly',app:'lace-bow',game:'lace-rose'}[id];
       return '<button class="repo-pill" type="button" data-cat="'+c.id+'"><span class="lace '+deco+'" aria-hidden="true"></span><span class="rt-en">'+c.name+'</span>'+(c.zh?'<span class="rt-zh">'+c.zh+'</span>':'<span class="rt-zh">&nbsp;</span>')+'</button>';}).join('')+'</div></div>';
   renderPage('美化工坊',
-    '<div class="repo-sub">现在用的是「'+(cur?cur.name:'stay')+'」</div>'+g1+g2+g3+g4+g5,
+    g1+g2+g3+g4+g5,
   function(el){
     el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){openCategory(b.dataset.cat);};});
   });
