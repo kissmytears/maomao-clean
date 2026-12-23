@@ -874,13 +874,8 @@ body[data-default-theme="1"] .chat-search-bar input{font-size:14px;color:#0f1419
 body[data-default-theme="1"] .chat-groups{margin:6px 0 0;padding:0;background:#fff;border:0;border-bottom:1px solid #e1e8ed;border-radius:0;gap:0}
 body[data-default-theme="1"] .chat-groups button{flex:1;height:48px;padding:0;border-radius:0;background:#fff;font-size:14.5px;font-weight:500;color:#536471;position:relative}
 body[data-default-theme="1"] .chat-groups button.on{background:#fff;color:#0f1419;font-weight:800;box-shadow:none}
-body[data-default-theme="1"] .chat-groups{position:relative}
-body[data-default-theme="1"] .chat-groups button.on::after{content:none}
-.groups-chev,.groups-plus,.groups-underline{display:none}
-body[data-default-theme="1"] .groups-underline{display:block;position:absolute;bottom:0;left:0;width:52px;height:4px;border-radius:999px;background:#1d9bf0;transition:transform .38s cubic-bezier(.34,1.3,.64,1);pointer-events:none;z-index:2}
-body[data-default-theme="1"] .chat-groups .groups-chev{display:grid;place-items:center;position:absolute;top:50%;left:0;width:22px;height:22px;margin-top:-11px;padding:0;border:0;background:none;color:#536471;cursor:pointer;z-index:3;transition:transform .38s cubic-bezier(.34,1.3,.64,1)}
-body[data-default-theme="1"] .chat-groups .groups-chev svg{width:17px;height:17px;transition:transform .38s cubic-bezier(.34,1.8,.64,1)}
-body[data-default-theme="1"] .chat-groups .groups-chev.open svg{transform:rotate(180deg)}
+body[data-default-theme="1"] .chat-groups button.on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:52px;height:4px;border-radius:999px;background:#1d9bf0}
+.groups-plus{display:none}
 body[data-default-theme="1"] .chat-groups .groups-plus{display:grid;place-items:center;flex:0 0 48px;height:48px;padding:0;border:0;background:#fff;color:#536471;cursor:pointer}
 body[data-default-theme="1"] .chat-groups .groups-plus svg{width:21px;height:21px}
 body[data-default-theme="1"] .chat-groups .groups-plus:active{color:#1d9bf0}
@@ -1082,8 +1077,6 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
         <button type="button" data-group="archive" role="tab" aria-selected="false">Archive</button>
         <button type="button" class="on" data-group="all" role="tab" aria-selected="true">All</button>
         <button type="button" class="groups-plus" id="groupsPlus" aria-label="新建"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-        <span class="groups-underline" id="groupsUnderline"></span>
-        <button type="button" class="groups-chev" id="groupsChev" aria-label="切换和管理分组"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
       </div>
 
       <div class="chat-sec-label" id="chatSecLabel" hidden></div>
@@ -2987,60 +2980,17 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
   chatSearch.addEventListener('blur', function(){
     if (!chatSearch.value.trim()) { pageChat.classList.remove('searching'); filterChats(); }
   });
-  var groupTabs=[].slice.call(document.querySelectorAll('#chatGroups button[data-group]'));
-  function placeGroupChrome(){
-    var on=document.querySelector('#chatGroups button[data-group].on'); if(!on)return;
-    var cx=on.offsetLeft+on.offsetWidth/2;
-    var ul=document.getElementById('groupsUnderline');
-    if(ul)ul.style.transform='translateX('+(cx-26)+'px)';
-    var chev=document.getElementById('groupsChev');
-    if(chev){
-      var range=document.createRange(); range.selectNodeContents(on);
-      var tw=range.getBoundingClientRect().width;
-      chev.style.transform='translateX('+(cx+tw/2+5)+'px)';
-    }
-  }
-  groupTabs.forEach(function(b){
+  document.querySelectorAll('#chatGroups button[data-group]').forEach(function(b){
     b.addEventListener('click', function(){
-      var prev=groupTabs.findIndex(function(x){return x.dataset.group===chatGroup;});
-      var next=groupTabs.indexOf(b);
       chatGroup = b.dataset.group;
-      groupTabs.forEach(function(x){
+      document.querySelectorAll('#chatGroups button[data-group]').forEach(function(x){
         x.classList.toggle('on', x === b);
         x.setAttribute('aria-selected', x === b ? 'true' : 'false');
       });
-      placeGroupChrome();
       filterChats(); if(typeof placePinkList==='function')placePinkList();
-      if(prev!==next && document.body.dataset.defaultTheme==='1'){
-        var dir=next>prev?1:-1;
-        [chatList,chatEmpty].forEach(function(el){
-          if(el && el.animate)el.animate(
-            [{transform:'translateX('+(dir*28)+'px)',opacity:.25},{transform:'translateX(0)',opacity:1}],
-            {duration:340,easing:'cubic-bezier(.22,1,.36,1)'});
-        });
-      }
     });
   });
   filterChats();
-  requestAnimationFrame(placeGroupChrome);
-  window.addEventListener('resize',placeGroupChrome);
-  document.getElementById('groupsChev').addEventListener('click',function(e){
-    e.stopPropagation(); this.classList.add('open');
-    var defs=[['main','Main · 已置顶'],['branch','Branch · 消息'],['archive','Archive · 已存档'],['all','All · 全部']];
-    var html=defs.map(function(d){
-      var cnt=d[0]==='all'?CHATS.length:CHATS.filter(function(c){return (c.group||'main')===d[0];}).length;
-      return '<button type="button" class="menu-btn" data-goto-group="'+d[0]+'">'+d[1]
-        +(chatGroup===d[0]?'<span class="mb-check">✓</span>':'<span class="mb-cnt">'+cnt+'</span>')+'</button>';
-    }).join('')
-      +'<button type="button" class="menu-btn" id="gmCancel">取消</button>';
-    sheetMask.classList.add('blur-bg');
-    openSheet('切换分组',html,function(el){
-      el.querySelectorAll('[data-goto-group]').forEach(function(b){
-        b.onclick=function(){closeSheet();document.querySelector('#chatGroups [data-group="'+b.dataset.gotoGroup+'"]').click();};
-      });
-      el.querySelector('#gmCancel').onclick=closeSheet;
-    });
-  });
   document.getElementById('groupsPlus').addEventListener('click',function(e){
     e.stopPropagation();
     var html='<button type="button" class="menu-btn" id="gpBranch">新建支线</button>'
@@ -3305,7 +3255,7 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
 
   /* 通用底部面板：所有原摆设按键都接本机可保存的实际操作 */
   var sheetMask=document.getElementById('sheetMask'),sheetEl=document.getElementById('sheet');
-  function closeSheet(){var gc=document.getElementById('groupsChev');if(gc)gc.classList.remove('open');sheetMask.classList.remove('on');sheetMask.classList.remove('center');sheetMask.classList.remove('blur-bg');sheetEl.classList.remove('think-sheet');sheetEl.innerHTML='';}
+  function closeSheet(){sheetMask.classList.remove('on');sheetMask.classList.remove('center');sheetMask.classList.remove('blur-bg');sheetEl.classList.remove('think-sheet');sheetEl.innerHTML='';}
   sheetMask.addEventListener('click',function(e){if(e.target===sheetMask)closeSheet();});
   function openSheet(title,html,mount){
     sheetEl.innerHTML='<h3></h3>'+html;sheetEl.querySelector('h3').textContent=title;
