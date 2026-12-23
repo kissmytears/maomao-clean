@@ -895,6 +895,33 @@ body[data-default-theme="1"] .chat-groups .groups-chev.open svg{transform:rotate
 body[data-default-theme="1"] .chat-groups .groups-chev:active{color:#1d9bf0}
 .sheet .menu-btn .mb-check{float:right;color:#1d9bf0;font-weight:800}
 .sheet .menu-btn .mb-cnt{float:right;color:#536471;font-weight:400}
+/* 头像框：默认推特白粗圆环压横幅，可选/导入，名片与列表同步 */
+body[data-default-theme="1"] .he-card-ava{position:relative;border:4px solid #fff}
+body[data-default-theme="1"] .he-card-ava{overflow:visible}
+body[data-default-theme="1"] .he-card-ava>img{border-radius:50%}
+body[data-default-theme="1"][data-he-frame="black"] .he-card-ava{border-color:#0f1419}
+body[data-default-theme="1"][data-he-frame="blue"] .he-card-ava{border-color:#1d9bf0}
+body[data-default-theme="1"][data-he-frame="pink"] .he-card-ava{border-color:#f7a8c4}
+body[data-default-theme="1"][data-he-frame="none"] .he-card-ava{border-color:transparent}
+body[data-default-theme="1"][data-he-frame="black"] .chat-row[data-id="main"] .ava-frame{border:2.5px solid #0f1419}
+body[data-default-theme="1"][data-he-frame="blue"] .chat-row[data-id="main"] .ava-frame{border:2.5px solid #1d9bf0}
+body[data-default-theme="1"][data-he-frame="pink"] .chat-row[data-id="main"] .ava-frame{border:2.5px solid #f7a8c4}
+body[data-default-theme="1"][data-he-frame="none"] .chat-row[data-id="main"] .ava-frame{border:0}
+.he-frame-overlay{position:absolute;inset:-9%;width:118%;height:118%;object-fit:contain;pointer-events:none;z-index:2}
+body[data-default-theme="1"] .chat-row[data-id="main"] .ava-frame{position:relative;overflow:visible}
+.hp-frame-row{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 4px}
+.hp-frame-opt{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;font:inherit;font-size:11.5px;font-weight:600;color:#536471;cursor:pointer;padding:2px}
+.hp-frame-opt .fo-ring{width:40px;height:40px;border-radius:50%;background:#f2f4f6;box-sizing:border-box;display:grid;place-items:center;font-size:16px;color:#536471}
+.hp-frame-opt[data-frame="default"] .fo-ring{border:4px solid #fff;box-shadow:0 0 0 1px #e1e8ed;background:#cfd9de}
+.hp-frame-opt[data-frame="black"] .fo-ring{border:4px solid #0f1419}
+.hp-frame-opt[data-frame="blue"] .fo-ring{border:4px solid #1d9bf0}
+.hp-frame-opt[data-frame="pink"] .fo-ring{border:4px solid #f7a8c4}
+.hp-frame-opt[data-frame="none"] .fo-ring{border:1px dashed #cfd9de}
+.hp-frame-opt[data-frame="import"] .fo-ring{border:1.5px dashed #536471;background:#fff}
+.hp-frame-opt.on{color:#0f1419;font-weight:800}
+.hp-frame-opt.on .fo-ring{box-shadow:0 0 0 2px #0f1419}
+.hp-ava-preview{position:relative;overflow:visible}
+.hp-ava-preview img{border-radius:50%}
 body[data-default-theme="1"] .chat-row{gap:12px;padding:12px 16px;border-bottom:1px solid #e1e8ed;background:#fff;align-items:flex-start}
 body[data-default-theme="1"] .chat-row .ava,body[data-default-theme="1"] .chat-row .ava-frame{width:44px;height:44px;flex:0 0 44px;border:0;border-radius:50%;overflow:hidden}
 body[data-default-theme="1"] .chat-row .ava img{width:100%;height:100%;object-fit:cover;border-radius:50%}
@@ -2846,7 +2873,7 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
     CHATS=Object.keys(WINDOWS).map(function(id){ var w=WINDOWS[id],last=w.msgs[w.msgs.length-1]||{};
       return {id:id,name:w.name,handle:w.handle||'',ava:w.ava||AVA_HIM,prev:last.text||'还没有消息',time:last.time||'',group:w.group,unread:w.unread||0}; });
     CHATS.sort(function(a,b){ return (GROUP_ORDER[a.group]||1)-(GROUP_ORDER[b.group]||1); });
-    renderChatRows(); if(typeof filterChats==='function')filterChats();
+    renderChatRows(); if(typeof filterChats==='function')filterChats(); if(typeof paintHeFrame==='function')paintHeFrame(); if(typeof paintHeAvatar==='function')paintHeAvatar();
   }
   function openRowMenu(c){
     var w=WINDOWS[c.id];if(!w)return;
@@ -3063,6 +3090,14 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
     var html='<div class="hp-ava-row"><span class="hp-ava-preview"><img id="hp-ava-img" alt=""></span>'
       +'<span class="hp-ava-btns"><button type="button" class="hp-ava-change" id="hpAvaChange">换头像</button>'
       +'<button type="button" class="hp-ava-reset" id="hpAvaReset">恢复默认</button></span></div>'
+      +'<label>头像框</label><div class="hp-frame-row" id="hpFrameRow">'
+      +'<button type="button" class="hp-frame-opt" data-frame="default"><span class="fo-ring"></span>默认白环</button>'
+      +'<button type="button" class="hp-frame-opt" data-frame="black"><span class="fo-ring"></span>黑环</button>'
+      +'<button type="button" class="hp-frame-opt" data-frame="blue"><span class="fo-ring"></span>蓝环</button>'
+      +'<button type="button" class="hp-frame-opt" data-frame="pink"><span class="fo-ring"></span>粉环</button>'
+      +'<button type="button" class="hp-frame-opt" data-frame="none"><span class="fo-ring"></span>无框</button>'
+      +'<button type="button" class="hp-frame-opt" data-frame="import"><span class="fo-ring">＋</span>导入</button>'
+      +'</div>'
       +'<label>名字</label><input type="text" id="hp-name">'
       +'<label>ID</label><input type="text" id="hp-id">'
       +'<label>签名</label><input type="text" id="hp-sign">'
@@ -3081,6 +3116,13 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
       el.querySelector('#hp-ava-img').src=AVA_HIM;
       el.querySelector('#hpAvaChange').onclick=function(){ pickHeAvatar(function(){ var im=el.querySelector('#hp-ava-img'); if(im)im.src=AVA_HIM; }); };
       el.querySelector('#hpAvaReset').onclick=function(){ resetHeAvatar(); var im=el.querySelector('#hp-ava-img'); if(im)im.src=AVA_HIM; };
+      paintFrameOptions(el);
+      el.querySelectorAll('.hp-frame-opt').forEach(function(b){
+        b.onclick=function(){
+          if(b.dataset.frame==='import'){ pickHeFrame(function(){paintFrameOptions(el);}); }
+          else{ setHeFrame({type:'preset',id:b.dataset.frame}); paintFrameOptions(el); }
+        };
+      });
       idI.addEventListener('input',function(){linkI.value=heLinkFromId(idI.value);});
       el.querySelector('#hpCancel').onclick=closeSheet;
       el.querySelector('#hpOk').onclick=function(){
@@ -3113,7 +3155,7 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
     if(typeof filterChats==='function')filterChats();
     if(typeof renderMsgs==='function')renderMsgs();
     if(typeof renderMoments==='function')try{renderMoments();}catch(e){}
-    paintHeAvatar();
+    paintHeAvatar(); if(typeof paintHeFrame==='function')paintHeFrame();
   }
   function resetHeAvatar(){ applyHeAvatar(null); toast('头像已恢复默认'); }
   function pickHeAvatar(done){
@@ -3169,9 +3211,57 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
       }catch(err){ toast('保存失败，手机存储可能满了'); }
     };
   }
+  var HE_FRAME=storeGet('heAvatarFrame',{type:'preset',id:'default'});
+  function paintHeFrame(){
+    var id=HE_FRAME&&HE_FRAME.type==='preset'?HE_FRAME.id:'default';
+    document.body.dataset.heFrame=id;
+    document.querySelectorAll('.he-frame-overlay').forEach(function(x){x.remove();});
+    if(HE_FRAME&&HE_FRAME.type==='import'&&HE_FRAME.data){
+      var targets=[document.querySelector('.he-card-ava'),document.querySelector('.chat-row[data-id="main"] .ava-frame'),document.querySelector('.hp-ava-preview')];
+      targets.forEach(function(t){
+        if(!t)return;
+        if(getComputedStyle(t).position==='static')t.style.position='relative';
+        var im=document.createElement('img');im.className='he-frame-overlay';im.src=HE_FRAME.data;im.alt='';
+        t.appendChild(im);
+      });
+    }
+  }
+  function setHeFrame(f){
+    HE_FRAME=f;storeSet('heAvatarFrame',f);paintHeFrame();
+    toast(f.type==='import'?'头像框已换好':(f.id==='none'?'头像框已去掉':'头像框已换好'));
+  }
+  function paintFrameOptions(el){
+    el.querySelectorAll('.hp-frame-opt').forEach(function(b){
+      var on=HE_FRAME&&((HE_FRAME.type==='preset'&&b.dataset.frame===HE_FRAME.id)||(HE_FRAME.type==='import'&&b.dataset.frame==='import'));
+      b.classList.toggle('on',!!on);
+    });
+    paintHeFrame();
+  }
+  function pickHeFrame(done){
+    var input=document.createElement('input');input.type='file';input.accept='image/*';input.style.display='none';
+    document.body.appendChild(input);
+    input.addEventListener('change',function(){
+      var f=input.files&&input.files[0];input.remove();if(!f)return;
+      var url=URL.createObjectURL(f),img=new Image();
+      img.onload=function(){
+        var canvas=document.createElement('canvas');canvas.width=480;canvas.height=480;
+        var ctx=canvas.getContext('2d');
+        var sc=Math.min(480/img.naturalWidth,480/img.naturalHeight);
+        var w=img.naturalWidth*sc,h=img.naturalHeight*sc;
+        ctx.drawImage(img,(480-w)/2,(480-h)/2,w,h);
+        URL.revokeObjectURL(url);
+        try{ setHeFrame({type:'import',data:canvas.toDataURL('image/png')}); if(done)done(); }
+        catch(e){ toast('保存失败，手机存储可能满了'); }
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);toast('这张图打不开，换一张试试');};
+      img.src=url;
+    });
+    input.click();
+  }
   paintHeProfile();
   paintHeAvatar();
-  if(typeof renderChatRows==='function'){renderChatRows();paintHeAvatar();}
+  paintHeFrame();
+  if(typeof renderChatRows==='function'){renderChatRows();paintHeAvatar();paintHeFrame();}
 
   /* 通用底部面板：所有原摆设按键都接本机可保存的实际操作 */
   var sheetMask=document.getElementById('sheetMask'),sheetEl=document.getElementById('sheet');
