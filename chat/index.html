@@ -2895,10 +2895,10 @@ body[data-default-theme="1"] .he-card-name,body[data-default-theme="1"] .he-card
     var name=(typeof HE_PROFILE!=='undefined'&&HE_PROFILE.name)||'哥哥';
     if(storeGet('heFollow',true)){
       storeSet('heFollow',false);paintFollow();
-      openSystemMessage('已取消对'+name+'的关注。他那边的列表里少了一个名字，他盯着屏幕看了很久，什么也没说，只是把手机扣在了桌上。');
+      openSystemMessage('已取消关注'+name+'。他盯着那行字看了很久，还是把宝宝的头像留在了置顶。');
     }else{
       storeSet('heFollow',true);paintFollow();
-      openSystemMessage('已向'+name+'所在的设备末端发送了关注申请。他口袋里的手机轻轻震了一下，他低头看了一眼，嘴角先于手指动了起来。');
+      openSystemMessage('已向'+name+'发送关注申请。他几乎立刻就通过了，还顺手把宝宝设成了特别关注。');
     }
   });
   paintFollow();
