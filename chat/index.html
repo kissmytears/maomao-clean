@@ -885,7 +885,7 @@ body[data-default-theme="1"] .chat-row .name{display:flex;align-items:center;gap
 body[data-default-theme="1"] .chat-row .name-txt{font-weight:800;color:#0f1419;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body[data-default-theme="1"] .chat-row .row-id{font-weight:400;color:#536471;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 body[data-default-theme="1"] .chat-row .name .time{margin-left:auto;flex:none;font-size:13px;font-weight:400;color:#536471;padding-top:0}
-body[data-default-theme="1"] .chat-row .row-dots{flex:none;width:28px;height:28px;margin:-4px -6px -4px 0;border-radius:50%;display:grid;place-items:center;color:#536471;font-size:17px;font-weight:800;letter-spacing:1px;line-height:1;cursor:pointer}
+body[data-default-theme="1"] .chat-row .row-dots{flex:none;width:24px;height:24px;margin:-2px -4px 0 auto;border-radius:50%;display:grid;place-items:center;color:#536471;font-size:17px;font-weight:800;letter-spacing:1px;line-height:1;cursor:pointer}
 body[data-default-theme="1"] .chat-row .row-dots:active{background:#e8f5fe;color:#1d9bf0}
 .sheet .menu-btn.danger{color:#f4212e;font-weight:700}
 .sheet .menu-btn .mb-check{float:right;color:#1d9bf0;font-weight:800}
@@ -917,12 +917,19 @@ body[data-default-theme="1"] .chat-row[data-id="main"] .ava-frame{position:relat
 .hp-frame-opt.on .fo-ring{box-shadow:0 0 0 2px #0f1419}
 .hp-ava-preview{position:relative;overflow:visible}
 .hp-ava-preview img{border-radius:50%}
-body[data-default-theme="1"] .chat-row{gap:12px;padding:12px 16px;border-bottom:1px solid #e1e8ed;background:#fff;align-items:flex-start}
-body[data-default-theme="1"] .chat-row .ava,body[data-default-theme="1"] .chat-row .ava-frame{width:44px;height:44px;flex:0 0 44px;border:0;border-radius:50%;overflow:hidden}
+body[data-default-theme="1"] .chat-sec-label{padding:12px 16px 4px;font-size:13px;font-weight:600;letter-spacing:0;color:#536471}
+body[data-default-theme="1"] .chat-sec-label svg{width:13px;height:13px}
+body[data-default-theme="1"] .chat-sec-label .sec-dots{margin-left:auto;color:#536471;display:grid;place-items:center;width:24px;height:24px;cursor:pointer}
+body[data-default-theme="1"] .chat-row{gap:12px;padding:10px 16px 12px;border-bottom:1px solid #eff3f4;background:#fff;align-items:flex-start}
+body[data-default-theme="1"] .chat-row .ava,body[data-default-theme="1"] .chat-row .ava-frame{width:44px;height:44px;flex:0 0 44px;border:0;border-radius:50%;overflow:hidden;background:#f7f9f9}
+body[data-default-theme="1"] .chat-row .ava img{transform:scale(1.28)}
 body[data-default-theme="1"] .chat-row .ava img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-body[data-default-theme="1"] .chat-row .name{font-size:15px;font-weight:700;color:#0f1419}
-body[data-default-theme="1"] .chat-row .prev{margin-top:2px;font-size:14px;line-height:1.35;color:#536471;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body[data-default-theme="1"] .chat-row .name{font-size:15px;font-weight:700;color:#0f1419;line-height:20px}
+body[data-default-theme="1"] .chat-row .name .time{margin-left:2px}
+body[data-default-theme="1"] .chat-row .name .time:not(:empty)::before{content:"· "}
+body[data-default-theme="1"] .chat-row .prev{margin-top:1px;font-size:15px;line-height:1.4;color:#0f1419;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 body[data-default-theme="1"] .chat-row .time{font-size:13px;color:#536471;padding-top:1px}
+body[data-default-theme="1"] .chat-row.archived .prev{color:#8b98a5}
 body[data-default-theme="1"] .chat-search-results{margin:0}
 body[data-default-theme="1"] .chat-search-results .chat-row{padding-left:16px;padding-right:16px}
 /* Contacts/Moments/Me：普通干净排版，标题注释+细分割线，去装饰 */
@@ -2901,13 +2908,12 @@ body[data-default-theme="1"] .he-card-ava:active{transform:scale(.95);opacity:.8
     SECTIONS.forEach(function(sec){
       var rows=CHATS.filter(function(c){return (c.group||'main')===sec.group;});
       var wrap=document.createElement('div');wrap.className='chat-sec';wrap.dataset.group=sec.group;
-      wrap.innerHTML='<div class="chat-sec-label">'+sec.icon+'<span>'+sec.label+'</span>'+(sec.group==='main'&&rows.length?'<span class="sec-dots" role="button" aria-label="更多操作"><svg viewBox="0 0 24 24" width="18" height="18" fill="#8b98a5" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span>':'')+'</div>';
-      if(sec.group==='main'&&rows.length){wrap.querySelector('.sec-dots').addEventListener('click',function(e){e.stopPropagation();openRowMenu(rows[0]);});}
+      wrap.innerHTML='<div class="chat-sec-label">'+sec.icon+'<span>'+sec.label+'</span>'+'</div>';
       rows.forEach(function(c){
         var b=document.createElement('button');
         b.type='button';b.className='chat-row'+(sec.group==='main'?' pinned':'')+(sec.group==='archive'?' archived':'');
         b.dataset.group=c.group||'main';b.dataset.id=c.id;
-        b.innerHTML='<span class="ava-frame"><span class="ava"><img src="'+c.ava+'" alt=""></span></span><span class="mid"><span class="name"><span class="name-txt"></span>'+(sec.group==='main'?VERIFIED_SVG:'')+'<span class="row-id"></span><span class="time"></span>'+(sec.group==='main'?'':'<span class="row-dots" role="button" aria-label="更多操作"><svg viewBox="0 0 24 24" width="18" height="18" fill="#8b98a5" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span>')+'</span><div class="prev"></div></span>';
+        b.innerHTML='<span class="ava-frame"><span class="ava"><img src="'+c.ava+'" alt=""></span></span><span class="mid"><span class="name"><span class="name-txt"></span>'+(sec.group==='main'?VERIFIED_SVG:'')+'<span class="row-id"></span><span class="time"></span>'+'<span class="row-dots" role="button" aria-label="更多操作"><svg viewBox="0 0 24 24" width="18" height="18" fill="#8b98a5" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span>'+'</span><div class="prev"></div></span>';
         b.querySelector('.name-txt').textContent=c.name;
         b.querySelector('.row-id').textContent=(c.id==='main'&&typeof HE_PROFILE!=='undefined'&&HE_PROFILE.id)?(HE_PROFILE.id.charAt(0)==='@'?HE_PROFILE.id:'@'+HE_PROFILE.id):(c.handle||'');
         b.querySelector('.prev').textContent=c.prev;b.querySelector('.time').textContent=c.time;
