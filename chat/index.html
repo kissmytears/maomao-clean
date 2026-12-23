@@ -562,7 +562,7 @@
   body[data-conv-theme="kakao"] .topbar.plain[data-page="discover"] .top-sub,body[data-conv-theme="kakao"] .topbar.plain[data-page="me"] .top-sub{left:16px;top:calc(env(safe-area-inset-top,0px) + 42px);font-size:11.5px;letter-spacing:0;text-transform:none}
   body[data-conv-theme="kakao"] .topbar.plain .side{bottom:14px;padding-right:16px}
   /* Chat 列表页 */
-  body[data-conv-theme="kakao"] .he-card-banner{height:122px;margin-top:calc(-72px - env(safe-area-inset-top,0px));opacity:.55;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 62px);mask-image:linear-gradient(to bottom,transparent 0,#000 62px)}
+  body[data-conv-theme="kakao"] .he-card-banner{height:205px;margin-top:calc(-72px - env(safe-area-inset-top,0px));opacity:.95;background-position:left -118px top -255px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 36px);mask-image:linear-gradient(to bottom,transparent 0,#000 36px)}
   body[data-conv-theme="kakao"] .ava-frame{width:44px;height:44px;border:0;border-radius:16px;padding:0;box-shadow:none}
   body[data-conv-theme="kakao"] .ava-frame .ava{border-radius:16px}
   body[data-conv-theme="kakao"] .he-card-row{margin-top:-26px;padding:0 16px}
@@ -629,6 +629,14 @@
   body[data-conv-theme="kakao"] .tab.on{flex-grow:1;background:none;color:#161616}
   body[data-conv-theme="kakao"] .tab:active{background:none;transform:none}
   body[data-conv-theme="kakao"] .tab-plus{width:78px;height:calc(54px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border:0;border-radius:0;background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#161616}
+  /* 默认皮肤：底栏恢复圆胶囊（默认借 kakao 布局，但胶囊/选中药丸不许被 kakao 方条覆盖） */
+  body[data-default-theme="1"] .tabwrap{left:16px;right:16px;max-width:398px;bottom:calc(22px + env(safe-area-inset-bottom,0px));gap:10px;background:none;border-top:0}
+  body[data-default-theme="1"] .tabbar{height:56px;padding:0 10px;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);border:.5px solid rgba(0,0,0,.12);border-top:1px solid rgba(0,0,0,.2);border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.06),inset 0 1px 1px rgba(255,255,255,.9)}
+  body[data-default-theme="1"] .tab{height:42px;border-radius:999px;color:#111111}
+  body[data-default-theme="1"] .tab svg{width:18px;height:18px}
+  body[data-default-theme="1"] .tab .lbl{display:block}
+  body[data-default-theme="1"] .tab.on{flex-grow:1.7;background:rgba(0,0,0,.06);color:#111111;border-radius:999px}
+  body[data-default-theme="1"] .tab-plus{width:56px;height:56px;padding-bottom:0;border:.5px solid rgba(0,0,0,.12);border-top:1px solid rgba(0,0,0,.2);border-radius:50%;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);box-shadow:0 4px 12px rgba(0,0,0,.06),inset 0 1px 1px rgba(255,255,255,.9);color:#111111}
 
   /* Kakao 套本地导入图（作者主题文件/手动选图，只存手机 IndexedDB）：没导入保持上面 CSS 气泡 */
   body[data-conv-theme="kakao"][data-kakao-bg="1"] .phone{background-image:var(--kakao-bg);background-size:cover;background-position:center}
