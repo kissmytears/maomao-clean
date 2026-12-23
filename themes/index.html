@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>美化工坊</title><!-- 20261223repo15 -->
+<title>美化工坊</title><!-- 20261223repo16 -->
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
@@ -308,7 +308,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
      在这里应用一套，聊天页读同一份 PREFS 真变样子。 */
   function storeGet(k,d){ try{ var v=localStorage.getItem('maomaoChat:'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }
   function storeSet(k,v){ try{ localStorage.setItem('maomaoChat:'+k,JSON.stringify(v)); }catch(e){} }
-  var PREFS=Object.assign({hidePreview:false,hideTime:false,saveMsgs:true,font:14.5,bubble:'#f4f4f5',meBubble:'#f4f4f5',bubbleBorder:'transparent',listScheme:'current',themeId:'',themeByCat:{},onlineTheme:'white',momentsTheme:'white',contactTheme:'black',meTheme:'white',dockTheme:'white',chatBg:'white',statusTheme:'now',emojiPack:'soft',convTheme:'kakao'},storeGet('prefs',{}));
+  var PREFS=Object.assign({hidePreview:false,hideTime:false,saveMsgs:true,font:14.5,bubble:'#f4f4f5',meBubble:'#f4f4f5',bubbleBorder:'transparent',listScheme:'current',themeId:'',themeByCat:{},onlineTheme:'white',momentsTheme:'white',contactTheme:'black',meTheme:'white',dockTheme:'white',chatBg:'white',statusTheme:'now',emojiPack:'soft',convTheme:'bwx'},storeGet('prefs',{}));
   if(!PREFS.themeId)PREFS.themeId='list-'+(PREFS.listScheme||'current');
   if(!PREFS.themeByCat)PREFS.themeByCat={};
   function savePrefs(){storeSet('prefs',PREFS);}
@@ -328,7 +328,9 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   var THEME_REPO=[
     {id:'home',group:1,name:'Home',zh:'桌面',desc:'桌面整套样子',themes:[]},
     {id:'theme',group:1,name:'Theme',zh:'主题',desc:'整台小手机整套',themes:[]},
-    {id:'chatroom',group:1,name:'Chatroom',zh:'聊天室',desc:'聊天室整套 · 四页加对话页一起换',themes:[]},
+    {id:'chatroom',group:1,name:'Chatroom',zh:'聊天室',desc:'聊天室整套 · 四页加对话页一起换',themes:[
+      {id:'online-bwx',name:'黑白仿X',desc:'黑白仿 X 的样子：干净白底、哥哥名片背景图、iOS 圆角搜索框，底栏圆胶囊，双气泡、单人、爱心图标。',preview:'../avatars/chat-banner.svg',applyTo:'聊天室整套 · 四页、底栏和对话页',need:'无需插件',vars:{pref:'convTheme',value:'bwx',all:{onlineTheme:'white',momentsTheme:'white',contactTheme:'white',meTheme:'white',dockTheme:'white',chatBg:'white'},him:'#f4f4f5',me:'#f4f4f5',border:'transparent'}}
+    ]},
     {id:'bubble',group:2,name:'Bubble',zh:'气泡',desc:'对话气泡样子',themes:[]},
     {id:'avatarframe',group:2,name:'Avatar Frame',zh:'头像框',desc:'头像外面的框',themes:[]},
     {id:'wallpaper',group:2,name:'Wallpaper',zh:'壁纸',desc:'聊天和桌面壁纸',themes:[]},
@@ -530,6 +532,9 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
   var t=cat.themes.filter(function(x){return x.id===themeId;})[0];if(!t)return openCategory(cat.id);
   var using=isUsing(cat,t);
   var INTRO={
+    'online-bwx':[['Includes','包含什么','聊天室整套：外面四页（Chat、Contacts、Moments、Me）、底栏和对话页一起换。干净白底黑字，哥哥名片带背景图，搜索框是 iOS 圆角浅灰底；底栏是悬浮圆胶囊，对话双气泡、联系人单人、主页爱心图标。'],
+      ['How','怎么用','点下面「应用这套」就换上，刷新聊天室看。以后换了别的默认风格，想穿回这一套，回 Chatroom 分类里应用「黑白仿X」就行。'],
+      ['Import','导入说明','无需插件，也不用导入任何文件，应用了就是现在这套样子。']],
     'online-kakao':[['Includes','包含什么','聊天室整套一起换：外面四页（Chat、Contacts、Moments、Me）、底栏和对话页。纯白底，气泡是白色简约的样子。'],
       ['How','怎么用','点下面「应用这套」就换上，刷新聊天室看。想换回别的套，回 Chatroom 分类里再选一套应用就行。'],
       ['Import','导入说明','可以导入作者的 Kakao 主题文件（.ktheme 或 .apk），在你手机里解开取背景图和气泡图；也可以手动选背景图、哥哥气泡图、我的气泡图。导入的图只存在你的手机里，不上传、不进仓库。没导入就是现在预览的样子。']],
