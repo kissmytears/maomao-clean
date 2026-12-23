@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>主题仓库</title><!-- 20261223repo2 -->
+<title>主题仓库</title><!-- 20261223repo3 -->
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <style>
@@ -93,7 +93,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-detail-desc{margin:0 0 12px}
   .repo-meta-line{font-size:11.5px;color:#b5b5ba;margin-top:12px;text-align:center}
 
-  /* 20261223repo2：大标题+右侧玻璃药丸搜索+六组分类 */
+  /* 20261223repo3：大标题+右侧玻璃药丸搜索+六组分类 */
   .repo-head{display:flex;align-items:center;gap:12px;padding:calc(24px + env(safe-area-inset-top,0px)) 0 6px}
   .repo-head h1{flex:none;margin:0;padding:0}
   #app h1.repo-big-title{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.1;padding:0}
@@ -125,6 +125,40 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-row .rt-zh{font-size:12px;color:#a9a9a9}
   .repo-row .rt-count{margin-left:auto;font-size:11.5px;color:#c4c4c8}
   .repo-row.has .rt-count{color:#161616;font-weight:650}
+
+  /* 20261223repo3 五组排版 */
+  .repo-group{padding:26px 0 2px;border-top:0!important;margin-top:0!important}
+  .repo-group:first-of-type{padding-top:18px}
+  .repo-gnum{font-size:10.5px;font-weight:700;letter-spacing:2px;color:#d3d3d8;margin:0 0 12px 2px}
+  .repo-widecard{display:block;width:100%;border:1px solid #f0f0f0;border-radius:22px;background:#fff;padding:0;text-align:left;font:inherit;color:#161616;cursor:pointer;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.04);margin-bottom:10px}
+  .repo-widecard .wc-strip{display:block;height:104px;overflow:hidden}
+  .repo-widecard .wc-strip{height:118px}.repo-widecard .wc-strip img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+  .repo-widecard .wc-body{display:flex;align-items:baseline;gap:10px;padding:16px 18px 17px}
+  .repo-widecard .rt-en{font-size:27px;font-weight:800;letter-spacing:-.6px}
+  .repo-widecard .rt-zh{font-size:12.5px;color:#a9a9a9}
+  .repo-widecard .rt-count{margin-left:auto;font-size:12px;font-weight:650}
+  .repo-card{border:1px solid #f0f0f0;border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.03)}
+  .repo-card .repo-row{padding:17px 18px;border-bottom:1px solid #f5f5f6}
+  .repo-card .repo-row:last-child{border-bottom:0}
+  .repo-row .rt-right{margin-left:auto;display:flex;align-items:baseline;gap:8px}
+  .repo-row .rt-zh2{font-size:12px;color:#a9a9a9}
+  .repo-row .rt-arrow{color:#e0e0e4;font-size:15px}
+  .repo-quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .repo-cell{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;position:relative;border:1px solid #f0f0f0;border-radius:20px;background:#fff;padding:18px;text-align:left;font:inherit;color:#161616;cursor:pointer;min-height:104px;box-shadow:0 4px 16px rgba(0,0,0,.03);overflow:hidden}
+  .repo-cell .rt-en{display:block;font-size:20px;font-weight:760;letter-spacing:-.3px}
+  .repo-cell .rt-zh{display:block;font-size:12px;color:#a9a9a9;margin-top:4px}
+  .repo-cell .rt-count{display:block;margin-top:16px;font-size:11.5px;font-weight:650}
+  .repo-cell img.cell-thumb{position:absolute;right:12px;bottom:12px;width:44px;height:44px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #f0f0f0}
+  .repo-mini-grid{display:grid;grid-template-columns:1fr 1fr}
+  .repo-mini{display:flex;align-items:baseline;gap:8px;border:0;background:#fff;padding:17px 18px;font:inherit;text-align:left;color:#161616;cursor:pointer;border-bottom:1px solid #f5f5f6}
+  .repo-mini:nth-child(odd){border-right:1px solid #f5f5f6}
+  .repo-mini:nth-child(3),.repo-mini:nth-child(4){border-bottom:0}
+  .repo-mini .rt-en{font-size:17px;font-weight:730}
+  .repo-mini .rt-zh{font-size:11.5px;color:#a9a9a9}
+  .repo-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .repo-pill{border:1px solid #f0f0f0;border-radius:999px;background:#fbfbfc;padding:12px 4px 11px;font:inherit;color:#6b6b70;cursor:pointer;text-align:center}
+  .repo-pill .rt-en{display:block;font-size:15px;font-weight:720;color:#3a3a3e}
+  .repo-pill .rt-zh{display:block;font-size:10.5px;color:#b5b5ba;margin-top:2px}
 </style></head>
 <body>
 <div class="page"><main id="app"></main></div>
@@ -225,16 +259,27 @@ function bindThemeRows(el){
 }
 function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
   var cur=findTheme(PREFS.themeId);
-  function tile(c){return '<button class="repo-tile'+(c.themes.length?' has':'')+'" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span>'+(c.zh?'<span class="rt-zh">'+c.zh+'</span>':'')+'<span class="rt-count">'+(c.themes.length?c.themes.length+' 套':'空')+'</span></button>';}
-  function row(c){return '<button class="repo-row'+(c.themes.length?' has':'')+'" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span>'+(c.zh?'<span class="rt-zh">'+c.zh+'</span>':'')+'<span class="rt-count">'+(c.themes.length?c.themes.length+' 套':'空')+'</span></button>';}
-  var g1=THEME_REPO.filter(function(c){return c.group===1;});
-  var chatroom=g1.filter(function(c){return c.id==='chatroom';})[0];
-  var groups='<div class="repo-group"><div class="repo-grid" style="margin-bottom:10px">'+g1.filter(function(c){return c.id!=='chatroom';}).map(tile).join('')+'</div><button class="repo-bigcard" type="button" data-cat="chatroom"><img src="previews/online-pinkcat.svg" alt=""><span class="rt-en">'+chatroom.name+'</span><span class="rt-zh">'+chatroom.zh+'</span><span class="rt-count">'+chatroom.themes.length+' 套</span></button></div>'+
-    [2,3,4,5].map(function(g){
-      return '<div class="repo-group"><div class="repo-rows">'+THEME_REPO.filter(function(c){return c.group===g;}).map(row).join('')+'</div></div>';
-    }).join('');
+  function cat(id){return THEME_REPO.filter(function(c){return c.id===id;})[0];}
+  function cnt(c){return c.themes.length?'<span class="rt-count">'+c.themes.length+' 套</span>':'';}
+  function tile(c){return '<button class="repo-tile" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span><span class="rt-count">'+(c.themes.length?c.themes.length+' 套':'')+'</span></button>';}
+  var cr=cat('chatroom');
+  var g1='<div class="repo-group"><div class="repo-gnum">01</div>'+
+    '<button class="repo-widecard" type="button" data-cat="chatroom"><span class="wc-strip"><img src="previews/online-pinkcat.svg" alt=""></span><span class="wc-body"><span class="rt-en">'+cr.name+'</span><span class="rt-zh">'+cr.zh+'</span>'+cnt(cr)+'</span></button>'+
+    '<div class="repo-grid">'+tile(cat('home'))+tile(cat('theme'))+'</div></div>';
+  var g2='<div class="repo-group"><div class="repo-gnum">02</div><div class="repo-card">'+
+    ['bubble','avatarframe','wallpaper'].map(function(id){var c=cat(id);
+      return '<button class="repo-row" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span><span class="rt-right"><span class="rt-zh2">'+c.zh+'</span>'+cnt(c)+'<span class="rt-arrow">›</span></span></button>';}).join('')+'</div></div>';
+  var g3='<div class="repo-group"><div class="repo-gnum">03</div><div class="repo-quad">'+
+    ['chat','contacts','moments','profile'].map(function(id){var c=cat(id);
+      return '<button class="repo-cell" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span>'+cnt(c)+(id==='chat'?'<img class="cell-thumb" src="previews/list-current.svg" alt="">':'')+'</button>';}).join('')+'</div></div>';
+  var g4='<div class="repo-group"><div class="repo-gnum">04</div><div class="repo-card"><div class="repo-mini-grid">'+
+    ['worldbook','preset','style','voice'].map(function(id){var c=cat(id);
+      return '<button class="repo-mini" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span>'+cnt(c)+'</button>';}).join('')+'</div></div></div>';
+  var g5='<div class="repo-group"><div class="repo-gnum">05</div><div class="repo-pills">'+
+    ['js','app','mcp','game'].map(function(id){var c=cat(id);
+      return '<button class="repo-pill" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span>'+(c.zh?'<span class="rt-zh">'+c.zh+'</span>':'<span class="rt-zh">&nbsp;</span>')+'</button>';}).join('')+'</div></div>';
   renderPage('主题仓库',
-    '<div class="repo-sub">现在用的是「'+(cur?cur.name:'stay')+'」</div>'+groups,
+    '<div class="repo-sub">现在用的是「'+(cur?cur.name:'stay')+'」</div>'+g1+g2+g3+g4+g5,
   function(el){
     el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){openCategory(b.dataset.cat);};});
   });
