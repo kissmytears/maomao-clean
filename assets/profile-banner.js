@@ -70,10 +70,15 @@
   /* ---------- 样式 ---------- */
   var css = ''
     + '.pb-edit{position:absolute;top:10px;right:12px;z-index:5;border:0;cursor:pointer;'
-    + 'display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;'
+    + 'display:inline-flex;align-items:center;justify-content:center;gap:0;'
+    + 'width:30px;height:30px;padding:0;border-radius:999px;overflow:hidden;white-space:nowrap;'
     + 'background:rgba(15,20,25,.55);color:#fff;font:600 12.5px/1 -apple-system,"PingFang SC",sans-serif;'
-    + 'backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}'
-    + '.pb-edit svg{width:13px;height:13px}'
+    + 'backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);'
+    + 'transition:width .32s cubic-bezier(.34,1.4,.5,1),padding .32s ease,gap .32s ease}'
+    + '.pb-edit svg{width:13px;height:13px;flex:none}'
+    + '.pb-edit .pb-label{max-width:0;opacity:0;overflow:hidden;transition:max-width .32s ease,opacity .22s ease}'
+    + '.pb-edit.pb-open{width:96px;padding:0 12px;gap:5px}'
+    + '.pb-edit.pb-open .pb-label{max-width:60px;opacity:1}'
     + '.pb-edit:active{opacity:.75}'
     + '.pb-mask{position:fixed;inset:0;z-index:999;background:rgba(15,20,25,.55);'
     + 'display:flex;align-items:flex-end;justify-content:center}'
@@ -261,8 +266,24 @@
       btn.type = 'button';
       btn.className = 'pb-edit';
       btn.setAttribute('aria-label', '编辑背景图');
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>编辑背景';
-      btn.addEventListener('click', function (e) { e.stopPropagation(); openSheet(); });
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><span class="pb-label">编辑背景</span>';
+      var collapseTimer = null;
+      function collapse() {
+        btn.classList.remove('pb-open');
+        if (collapseTimer) { clearTimeout(collapseTimer); collapseTimer = null; }
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!btn.classList.contains('pb-open')) {
+          /* 第一拍：小圆圈拉长成长条，露出「编辑背景」 */
+          btn.classList.add('pb-open');
+          collapseTimer = setTimeout(collapse, 3500);
+        } else {
+          /* 第二拍：进选图操作单，并收回小圆圈 */
+          collapse();
+          openSheet();
+        }
+      });
       el.appendChild(btn);
       el.addEventListener('click', function (e) {
         if (e.target === el) openSheet();
