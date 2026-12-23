@@ -218,7 +218,7 @@
 (function () {
   var overlay = document.getElementById("appOverlay");
   var frame = document.getElementById("appFrame");
-  var APPS = { "chat/": "chat/?v=20261223default8", "themes/": "themes/?v=20261223repo16", "chat2/": "chat2/?v=20261221n", "setting/": "setting/?v=20261221e", "card/": "card/?v=20261221e" };
+  var APPS = { "chat/": "chat/?v=20261223default8", "themes/": "themes/?v=20261223repo16", "chat2/": "chat2/?v=20261221n", "setting/": "setting/?v=20261221e", "card/": "card/?v=20261223card1" };
   function closeApp() {
     if (!overlay.classList.contains("open")) return;
     overlay.classList.remove("open");
@@ -289,7 +289,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 <script>
   // 应用占位清单：家里应用 + 成品该有的
   const APPS = [
-    ["日历", "calendar-days"], ["名片", "id-card"], ["世界书", "book"], ["提示词", "file-text"],
+    ["日历", "calendar-days"], ["世界书", "book"], ["提示词", "file-text"],
     ["夜航船", "ship"], ["IF线", "git-branch"], ["心迹", "eye"], ["生活", "shopping-bag"]
   ];
   const DOCK = [
@@ -402,6 +402,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     HOME_APPS.forEach(([n, i], k) => putAt(appButton("p0-app-" + n, n, i), 0, 3, k));
     putAt(appButton("p0-app-chat", "chat", "message-circle"), 0, 4, 0);
     putAt(appButton("p0-app-themes", "美化工坊", "store"), 0, 4, 1);
+    putAt(appButton("p0-app-card", "名片", "id-card"), 0, 4, 2);
     APPS.forEach(([n, i], k) => putAt(appButton("p1-app-" + n, n, i), 1, Math.floor(k / 4), k % 4));
     PAGE3_APPS.forEach(([n, i], k) => putAt(appButton("p2-app-" + n, n, i), 2, 2, k));
     DOCK.forEach(([n, i], k) => putDock(appButton("dock-app-" + n, n, i), k));
@@ -463,7 +464,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       const v = L[el.dataset.key];
       if (!Array.isArray(v)) {
         /* 新加的小组件不在旧存档里：留在默认位，不因此清掉宝宝排好的布局 */
-        if (el.dataset.key === "p0-widget-rain" || el.dataset.key === "p0-app-chat" || el.dataset.key === "p0-app-themes") continue;
+        if (el.dataset.key === "p0-widget-rain" || el.dataset.key === "p0-app-chat" || el.dataset.key === "p0-app-themes" || el.dataset.key === "p0-app-card") continue;
         restore(snap); return;
       }
       if (v[0] === "dock") {

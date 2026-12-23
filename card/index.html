@@ -39,84 +39,97 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>名片</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f4f6;--card:#fff;--ink:#111112;--ink2:#5c5e62;--hair:rgba(0,0,0,.07)}
+:root{--ink:#111112;--ink2:#8a8a8e;--hair:rgba(0,0,0,.07);--fill:#f2f2f7}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,"PingFang TC","PingFang SC",sans-serif;background:var(--bg);color:var(--ink)}
-.app{max-width:480px;margin:0 auto;min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px 48px}
-.top{display:flex;align-items:center;gap:14px}.back{width:47px;height:47px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08);font-size:20px;cursor:pointer}
-h1{font-size:17px;margin:0;flex:1;text-align:center;margin-right:47px}
-.seg{display:flex;background:#eff0f1;border-radius:999px;padding:4px;margin:24px 0 8px}
-.seg button{flex:1;height:40px;border:0;border-radius:999px;background:none;font:inherit;font-size:14px;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
-.seg button.on{background:#22242a;color:#fff;font-weight:600}.seg button:active{transform:scale(.93)}
-.label{font-size:15px;font-weight:700;margin:28px 4px 12px}
-.card{background:var(--card);border-radius:22px;padding:0 16px;overflow:hidden}
-.row{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 0;position:relative}
+body{margin:0;font-family:-apple-system,"PingFang TC","PingFang SC",sans-serif;background:#fff;color:var(--ink)}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 56px}
+.top{display:flex;align-items:flex-end;justify-content:space-between}
+h1{font-size:34px;font-weight:800;margin:0;letter-spacing:.5px}
+.en{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;color:var(--ink2)}
+.top .en{font-size:17px;padding-bottom:5px}
+.seg{display:flex;background:var(--fill);border-radius:999px;padding:4px;margin:20px 0 18px}
+.seg button{flex:1;height:38px;border:0;border-radius:999px;background:none;font:inherit;font-size:14px;cursor:pointer;color:var(--ink2)}
+.seg button.on{background:#111;color:#fff;font-weight:600}
+.view{display:none}.view.on{display:block}
+.hero{display:flex;align-items:center;gap:16px;border:1px solid var(--hair);border-radius:24px;padding:18px;margin-bottom:22px}
+.hero img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--fill);flex:none}
+.hero .nm{font-size:22px;font-weight:800}
+.hero .en{font-size:14px;margin-top:3px}
+.hero .sig{font-size:13px;color:var(--ink2);margin-top:5px;line-height:1.5}
+.label{font-size:13px;font-weight:700;color:var(--ink2);margin:22px 4px 10px}
+.label .en{font-size:13px;margin-left:6px;font-weight:500}
+.card{border:1px solid var(--hair);border-radius:20px;padding:0 16px}
+.row{display:flex;align-items:center;gap:14px;min-height:56px;padding:9px 0;position:relative}
 .row+.row::before{content:"";position:absolute;top:0;left:0;right:0;height:.5px;background:var(--hair)}
-.k{width:84px;flex:none;font-size:14.5px;font-weight:500}
-.row input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14.5px;text-align:right}
-textarea{width:100%;border:0;outline:0;background:none;font:inherit;font-size:14.5px;line-height:1.6;padding:14px 0;resize:vertical}
-.note{font-size:12.5px;line-height:1.6;color:var(--ink2);margin:14px 4px 0}
-.view{display:none}.view.on{display:block;animation:in .32s cubic-bezier(.4,0,.2,1)}
-@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
-.pick{flex:1;text-align:right;font-size:14.5px;color:var(--ink2);cursor:pointer;background:none;border:0;font:inherit}
-.sheet-mask{position:fixed;inset:0;background:rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:opacity .25s}
+.k{width:96px;flex:none;font-size:14.5px;font-weight:500}
+.row input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14.5px;text-align:right;color:var(--ink)}
+.row input::placeholder,textarea::placeholder{color:#c7c7cc}
+textarea{width:100%;border:0;outline:0;background:none;font:inherit;font-size:14.5px;line-height:1.65;padding:14px 0;resize:vertical;color:var(--ink)}
+.pick{flex:1;text-align:right;font-size:14.5px;color:var(--ink2);cursor:pointer;background:none;border:0;font:inherit;padding:0}
+.note{font-size:12.5px;line-height:1.6;color:var(--ink2);margin:16px 4px 0}
+.sheet-mask{position:fixed;inset:0;background:rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
 .sheet-mask.open{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;bottom:0;width:min(480px,100%);transform:translate(-50%,105%);background:#fff;border-radius:28px 28px 0 0;padding:12px 16px 24px;transition:transform .38s cubic-bezier(.34,1.25,.64,1)}
-.sheet.open{transform:translate(-50%,0)}.grab{width:40px;height:5px;border-radius:99px;background:#eff0f1;margin:0 auto 14px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.grid button{height:46px;border:0;border-radius:999px;background:#eff0f1;font:inherit;cursor:pointer}
-.grid button.on{background:#22242a;color:#fff}
-</style></head><body><div class="app">
-<div class="top"><button class="back" onclick="if(window.self!==window.top){history.back()}else{location.href='../'}" aria-label="返回">‹</button><h1>名片</h1></div>
-<div class="seg"><button id="tabMe" class="on">我的名片</button><button id="tabHim">他的名片</button></div>
+.sheet{position:fixed;left:50%;bottom:0;width:min(480px,100%);transform:translate(-50%,105%);background:#fff;border-radius:28px 28px 0 0;padding:12px 16px 28px;transition:transform .38s cubic-bezier(.34,1.25,.64,1);z-index:51}
+.sheet.open{transform:translate(-50%,0)}.grab{width:40px;height:5px;border-radius:99px;background:var(--fill);margin:0 auto 14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.grid button{height:46px;border:0;border-radius:999px;background:var(--fill);font:inherit;cursor:pointer}
+.grid button.on{background:#111;color:#fff}
+</style></head><body>
+<div class="app">
+<div class="top"><h1>名片</h1><span class="en">Card</span></div>
+<div class="seg"><button id="tabMe">我的名片</button><button id="tabHim" class="on">他的名片</button></div>
 <div id="views"></div>
-<p class="note">填完自动保存。</p>
+<p class="note">填完自动保存在这台手机里。</p>
 </div>
 <div class="sheet-mask" id="mask"></div><div class="sheet" id="sheet"><div class="grab"></div><div class="grid" id="grid"></div></div>
 <script>
-var FIELDS=[['名字','real','你的名字'],['昵称','call','想被叫做']];
-var INFO=[['生日','birthday','date'],['MBTI','mbti','pick'],['星座','zodiac','pick'],['个人签名','sub','写点什么']];
 var OPT={mbti:['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'],zodiac:['白羊座','金牛座','双子座','巨蟹座','狮子座','处女座','天秤座','天蝎座','射手座','摩羯座','水瓶座','双鱼座']};
 function load(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}}
 var stores={me:{key:'maomao.profile',data:load('maomao.profile')},him:{key:'maomao.himProfile',data:load('maomao.himProfile')}};
-function save(w){localStorage.setItem(stores[w].key,JSON.stringify(stores[w].data))}
+function save(w){try{localStorage.setItem(stores[w].key,JSON.stringify(stores[w].data))}catch(e){}}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function row(w,f,d){return '<label class="row"><span class="k">'+f[0]+'</span><input data-w="'+w+'" data-k="'+f[1]+'" placeholder="'+f[2]+'" value="'+esc(d[f[1]])+'"></label>'}
 function build(w){
- var d=stores[w].data;
+ var d=stores[w].data,h='';
  if(w==='him'){
-  var h='<div class="label">名字</div><div class="card">';
-  [['名字','real','他的名字'],['昵称','call','想被叫做']].forEach(function(f){h+='<label class="row"><span class="k">'+f[0]+'</span><input data-w="him" data-k="'+f[1]+'" placeholder="'+f[2]+'" value="'+(d[f[1]]||'').replace(/"/g,'&quot;')+'"></label>'});
-  h+='</div><div class="label">人设</div><div class="card">';
-  [['性格','personality','他是什么性格'],['说话方式','speech','他怎么说话'],['和宝宝的关系','relation','他是宝宝的谁']].forEach(function(f){h+='<label class="row"><span class="k">'+f[0]+'</span><input data-w="him" data-k="'+f[1]+'" placeholder="'+f[2]+'" value="'+(d[f[1]]||'').replace(/"/g,'&quot;')+'"></label>'});
-  h+='</div><div class="label">关于他</div><div class="card"><textarea rows="8" data-w="him" data-k="persona" placeholder="他是谁、经历、喜好、忌讳……整段人设写这里">'+(d.persona||'')+'</textarea></div>';
+  h+='<div class="hero"><img src="../avatars/he-avatar.svg" alt=""><div><div class="nm">'+esc(d.real||'哥哥')+'</div><div class="en">Him</div>'+(d.call?'<div class="sig">'+esc(d.call)+'</div>':'')+'</div></div>';
+  h+='<div class="label">名字<span class="en">Name</span></div><div class="card">';
+  [['名字','real','哥哥'],['昵称','call','想被叫做']].forEach(function(f){h+=row(w,f,d)});
+  h+='</div><div class="label">人设<span class="en">Persona</span></div><div class="card">';
+  [['性格','personality','他是什么性格'],['说话方式','speech','他怎么说话'],['和宝宝的关系','relation','他是宝宝的谁']].forEach(function(f){h+=row(w,f,d)});
+  h+='</div><div class="label">关于他<span class="en">About him</span></div><div class="card"><textarea rows="9" data-w="him" data-k="persona" placeholder="他是谁、经历、喜好、忌讳……整段人设写这里">'+esc(d.persona)+'</textarea></div>';
   h+='<p class="note">人设会一起发给他，每次聊天都带着。</p>';
   return h;
  }
- var about='关于你',treat='希望他怎么对你';
- var h='<div class="label">名字</div><div class="card">';
- FIELDS.forEach(function(f){h+='<label class="row"><span class="k">'+f[0]+'</span><input data-w="'+w+'" data-k="'+f[1]+'" placeholder="'+f[2]+'" value="'+(d[f[1]]||'').replace(/"/g,'&quot;')+'"></label>'});
- h+='</div><div class="label">资料</div><div class="card">';
- INFO.forEach(function(f){
-  if(f[2]==='pick')h+='<div class="row"><span class="k">'+f[0]+'</span><button class="pick" data-pick="'+w+':'+f[1]+'">'+(d[f[1]]||'点选'+f[0])+'</button></div>';
-  else if(f[2]==='date')h+='<label class="row"><span class="k">'+f[0]+'</span><input type="date" data-w="'+w+'" data-k="'+f[1]+'" value="'+(d[f[1]]||'')+'"></label>';
-  else h+='<label class="row"><span class="k">'+f[0]+'</span><input data-w="'+w+'" data-k="'+f[1]+'" placeholder="'+f[2]+'" value="'+(d[f[1]]||'').replace(/"/g,'&quot;')+'"></label>';
- });
- h+='</div><div class="label">'+about+'</div><div class="card"><textarea rows="5" data-w="'+w+'" data-k="notes" placeholder="写点什么……">'+(d.notes||'')+'</textarea></div>';
- h+='<div class="label">'+treat+'</div><div class="card"><textarea rows="5" data-w="'+w+'" data-k="treat" placeholder="写点什么……">'+(d.treat||'')+'</textarea></div>';
+ h+='<div class="hero"><img src="../avatars/me-avatar.svg" alt=""><div><div class="nm">'+esc(d.real||'宝宝')+'</div><div class="en">Me</div>'+(d.sub?'<div class="sig">'+esc(d.sub)+'</div>':'')+'</div></div>';
+ h+='<div class="label">名字<span class="en">Name</span></div><div class="card">';
+ [['名字','real','你的名字'],['昵称','call','想被叫做']].forEach(function(f){h+=row(w,f,d)});
+ h+='</div><div class="label">资料<span class="en">Profile</span></div><div class="card">';
+ h+='<label class="row"><span class="k">生日</span><input type="date" data-w="me" data-k="birthday" value="'+esc(d.birthday)+'"></label>';
+ [['MBTI','mbti'],['星座','zodiac']].forEach(function(f){h+='<div class="row"><span class="k">'+f[0]+'</span><button class="pick" data-pick="me:'+f[1]+'">'+esc(d[f[1]]||'点选'+f[0])+'</button></div>'});
+ h+=row(w,['个人签名','sub','写点什么'],d);
+ h+='</div><div class="label">关于你<span class="en">About you</span></div><div class="card"><textarea rows="5" data-w="me" data-k="notes" placeholder="写点什么……">'+esc(d.notes)+'</textarea></div>';
+ h+='<div class="label">希望他怎么对你<span class="en">For him</span></div><div class="card"><textarea rows="5" data-w="me" data-k="treat" placeholder="写点什么……">'+esc(d.treat)+'</textarea></div>';
  return h;
 }
-document.getElementById('views').innerHTML='<section class="view on" id="v-me">'+build('me')+'</section><section class="view" id="v-him">'+build('him')+'</section>';
-document.querySelectorAll('[data-w]').forEach(function(el){el.addEventListener('input',function(){var w=el.dataset.w;stores[w].data[el.dataset.k]=el.value;save(w)})});
+function render(){
+ document.getElementById('views').innerHTML='<section class="view" id="v-me">'+build('me')+'</section><section class="view on" id="v-him">'+build('him')+'</section>';
+ document.querySelectorAll('[data-w]').forEach(function(el){el.addEventListener('input',function(){var w=el.dataset.w;stores[w].data[el.dataset.k]=el.value;save(w)})});
+ document.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=function(){
+  var p=b.dataset.pick.split(':'),w=p[0],k=p[1];grid.innerHTML='';
+  OPT[k].forEach(function(o){var btn=document.createElement('button');btn.textContent=o;if(stores[w].data[k]===o)btn.className='on';btn.onclick=function(){stores[w].data[k]=o;save(w);b.textContent=o;closeSheet()};grid.appendChild(btn)});
+  mask.classList.add('open');sheet.classList.add('open');
+ }});
+}
+var mask=document.getElementById('mask'),sheet=document.getElementById('sheet'),grid=document.getElementById('grid');
+function closeSheet(){mask.classList.remove('open');sheet.classList.remove('open')}
+mask.onclick=closeSheet;
 function tab(w){document.getElementById('v-me').classList.toggle('on',w==='me');document.getElementById('v-him').classList.toggle('on',w==='him');document.getElementById('tabMe').classList.toggle('on',w==='me');document.getElementById('tabHim').classList.toggle('on',w==='him')}
 document.getElementById('tabMe').onclick=function(){tab('me')};document.getElementById('tabHim').onclick=function(){tab('him')};
-var mask=document.getElementById('mask'),sheet=document.getElementById('sheet'),grid=document.getElementById('grid');
-function close(){mask.classList.remove('open');sheet.classList.remove('open')}
-mask.onclick=close;
-document.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=function(){
- var p=b.dataset.pick.split(':'),w=p[0],k=p[1];grid.innerHTML='';
- OPT[k].forEach(function(o){var btn=document.createElement('button');btn.textContent=o;if(stores[w].data[k]===o)btn.className='on';btn.onclick=function(){stores[w].data[k]=o;save(w);b.textContent=o;close()};grid.appendChild(btn)});
- mask.classList.add('open');sheet.classList.add('open');
-}});
-</script><script>
+render();
+</script>
+<script>
 /* 返回层级：exit 哨兵 -> 名片。系统返回回桌面；页内返回钮保留 */
 (function () {
   if (!(history.state && history.state.maomaoLayer)) {
