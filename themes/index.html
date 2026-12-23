@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>美化工坊</title><!-- 20261223repo12 -->
+<title>美化工坊</title><!-- 20261223repo13 -->
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
@@ -211,6 +211,88 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-pill .rt-zh{font-size:13px;color:#a9a9a9;margin-top:4px;position:relative;z-index:1}
   .repo-pill .lace{right:6px;bottom:2px;width:52px;height:48px;opacity:.20}
   .repo-mini{border:0!important}
+
+  /* 20261223repo13 内页照首页风格：分类列表大预览卡/详情/空状态/导入门 */
+  .repo-cat-sub{display:flex;align-items:baseline;gap:8px;margin:4px 2px 18px;font-size:12.5px;color:#a9a9a9}
+  .repo-cat-sub .cs-zh{color:#6b6b70;font-weight:600}
+  .repo-cat-sub .cs-count{margin-left:auto;font-family:"Playfair Display",Georgia,serif;font-size:13px;color:#161616;font-weight:600;white-space:nowrap}
+  .repo-theme-card{position:relative;display:block;width:100%;box-sizing:border-box;border:1px solid #f0f0f0;border-radius:22px;background:#fff;padding:0;margin:0 0 14px;text-align:left;font:inherit;color:#161616;cursor:pointer;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.04)}
+  .repo-theme-card:active{background:#fbfbfc}
+  .repo-theme-card .tc-preview{display:block;height:190px;overflow:hidden;background:#fbfbfc;border-bottom:1px solid #f5f5f6}
+  .repo-theme-card .tc-preview img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .repo-theme-card .tc-body{position:relative;display:block;padding:17px 18px 19px}
+  .repo-theme-card .repo-tname{display:block;font-size:17px;font-weight:750;letter-spacing:-.2px;padding-right:64px}
+  .repo-theme-card .repo-tdesc{display:block;font-size:12.5px;color:#a9a9a9;margin-top:5px;line-height:1.55;-webkit-line-clamp:2}
+  .repo-theme-card .repo-tmeta{display:block;font-size:11.5px;color:#c4c4c8;margin-top:8px}
+  .repo-theme-card .repo-tmeta .tm-en{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:13px;color:#8e8e93}
+  .repo-theme-card .repo-using{position:absolute;top:14px;right:14px;margin:0;background:#161616;color:#fff;font-size:11px;font-weight:650;padding:5px 11px;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+  .repo-theme-card .tc-lace{right:12px;bottom:8px;width:54px;height:48px;opacity:.18}
+  .repo-empty-card{position:relative;border:1px solid #f0f0f0;border-radius:22px;background:#fff;padding:52px 24px 46px;text-align:center;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.03)}
+  .repo-empty-card .ec-lace{position:relative;display:block;width:150px;height:64px;margin:0 auto 18px;opacity:.5;background-repeat:no-repeat;background-size:contain;background-position:center}
+  .repo-empty-card .ec-title{font-size:15px;font-weight:700;color:#3a3a3e}
+  .repo-empty-card .ec-sub{font-size:12.5px;color:#a9a9a9;margin-top:7px;line-height:1.6}
+  .repo-empty-card .lace-heartstrip{bottom:10px}
+  #repoSearchResults:not(:empty){margin-bottom:18px}
+  #repoSearchResults .repo-row{border:1px solid #f0f0f0;border-radius:18px;padding:18px;margin-bottom:10px;box-shadow:0 4px 16px rgba(0,0,0,.03)}
+  .repo-empty{border:1px solid #f0f0f0;border-radius:22px;background:#fff;padding:40px 20px;box-shadow:0 6px 20px rgba(0,0,0,.03)}
+  .repo-detail-head{position:relative;margin:2px 2px 16px}
+  .repo-detail-head .dh-cat{display:flex;align-items:baseline;gap:8px}
+  .repo-detail-head .dh-en{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:20px;color:#161616}
+  .repo-detail-head .dh-zh{font-size:12px;color:#a9a9a9}
+  .repo-detail-head .dh-using{margin-left:auto;font-size:11px;font-weight:650;color:#fff;background:#161616;border-radius:999px;padding:4px 10px}
+  .repo-detail-desc{font-size:13px;color:#8e8e93;line-height:1.65;margin:10px 0 0}
+  .repo-preview-card{position:relative;border:1px solid #f0f0f0;border-radius:22px;background:#fff;padding:0 0 22px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.04)}
+  .repo-preview-card .repo-preview{border:0;border-radius:0}
+  .repo-preview-card .lace-heartstrip{bottom:5px}
+  .repo-meta-line{font-size:12px;color:#b5b5ba;margin-top:14px}
+  .repo-meta-line .ml-en{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:13.5px;color:#8e8e93}
+  #app .acts{margin-top:16px}
+  #app button.act{height:50px;font-size:15px;background:#161616;box-shadow:0 8px 20px rgba(0,0,0,.14)}
+  .repo-import{position:relative;margin-top:18px;border:1px solid #f0f0f0;border-radius:22px;background:#fff;padding:20px 18px 18px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.03)}
+  .repo-import .imp-lace{right:10px;top:8px;width:50px;height:44px;opacity:.18}
+  .repo-import h4{position:relative;font-size:15px;font-weight:750;color:#161616;margin:0 0 7px}
+  .repo-import p{position:relative;font-size:12.5px;color:#a9a9a9;line-height:1.65;margin:0 0 6px}
+  .repo-import .imp-row{margin-top:10px}
+  .repo-import label.imp-btn{height:44px;line-height:44px;background:#161616;color:#fff;font-size:13.5px;font-weight:650}
+  .repo-import a.imp-btn{height:44px!important;line-height:44px!important;background:#fff!important;border:1px solid #e8e8ea!important;color:#161616!important;font-size:13.5px!important}
+  .repo-import button.imp-clear{height:44px;background:#f2f2f4;font-size:13.5px}
+  .repo-import .imp-status{font-size:12px;color:#8e8e93;margin-top:10px;line-height:1.6}
+
+  /* repo13 应用后状态/预览放大/提示条同风格 */
+  #app button.act.is-using{background:#f2f2f4;color:#161616;box-shadow:none;border:1px solid #e8e8ea}
+  #toast{background:rgba(22,22,22,.92);padding:11px 20px;box-shadow:0 10px 26px rgba(0,0,0,.18);font-size:13px}
+  .repo-lightbox{background:rgba(255,255,255,.96);padding:22px 18px}
+  .repo-lightbox img{border:1px solid #f0f0f0;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .repo-lightbox .lb-hint{text-align:center;font-size:12px;color:#b5b5ba;margin-top:14px}
+
+  /* repo13 预览收小+介绍加多 */
+  .repo-theme-card .tc-preview{height:138px}
+  .repo-theme-card .repo-tdesc{-webkit-line-clamp:3}
+  .repo-preview-card .repo-preview{max-height:300px;overflow:hidden}
+  .repo-preview-card .repo-preview img{height:300px;object-fit:cover;object-position:top}
+  .repo-intro{margin-top:18px;border:1px solid #f0f0f0;border-radius:22px;background:#fff;padding:20px 18px 8px;box-shadow:0 6px 20px rgba(0,0,0,.03);position:relative;overflow:hidden}
+  .repo-intro .in-lace{right:10px;top:8px;width:50px;height:44px;opacity:.16}
+  .repo-intro h4{margin:0 0 12px;font-size:15px;font-weight:750;position:relative}
+  .repo-intro .in-row{position:relative;padding:11px 0;border-top:1px solid #f5f5f6}
+  .repo-intro .in-row:first-of-type{border-top:0;padding-top:2px}
+  .repo-intro .in-k{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:14.5px;color:#161616}
+  .repo-intro .in-k span{font-family:inherit;font-style:normal;font-size:11.5px;color:#a9a9a9;margin-left:7px}
+  .repo-intro .in-v{font-size:12.5px;color:#8e8e93;line-height:1.65;margin-top:4px}
+
+  /* repo13 应用弹窗（学 Float 路子自己写） */
+  .repo-modal-mask{position:fixed;inset:0;z-index:70;background:rgba(30,30,34,.32);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);display:flex;align-items:center;justify-content:center;padding:28px}
+  .repo-modal{position:relative;width:100%;max-width:330px;background:#fff;border:1px solid #f0f0f0;border-radius:26px;padding:22px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.22);overflow:hidden;text-align:center}
+  .repo-modal .md-lace{right:10px;top:8px;width:52px;height:46px;opacity:.2}
+  .repo-modal .md-preview{display:block;height:150px;border-radius:18px;overflow:hidden;border:1px solid #f0f0f0;background:#fbfbfc}
+  .repo-modal .md-preview img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .repo-modal .md-cat{margin-top:16px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:15px;color:#a9a9a9}
+  .repo-modal .md-name{margin-top:3px;font-size:19px;font-weight:780;letter-spacing:-.2px}
+  .repo-modal .md-desc{margin-top:8px;font-size:12.5px;color:#a9a9a9;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .repo-modal .md-acts{display:flex;gap:10px;margin-top:20px;position:relative}
+  .repo-modal .md-acts button{flex:1;height:48px;border-radius:999px;border:0;font:inherit;font-size:14.5px;font-weight:650;cursor:pointer}
+  .repo-modal .md-cancel{background:#f2f2f4;color:#161616}
+  .repo-modal .md-apply{background:#161616;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.16)}
+  .repo-modal .lace-heartstrip{bottom:6px}
 </style></head>
 <body>
 <div class="page"><main id="app"></main></div>
@@ -298,10 +380,12 @@ function isUsing(cat,t){
 }
 function themeRowHtml(cat,t,showCat){
   var using=isUsing(cat,t);
-  return '<button class="repo-theme" type="button" data-theme="'+t.id+'" data-cat="'+cat.id+'">'+thumbHtml(cat,t)+
-    '<span><span class="repo-tname">'+t.name+'</span><div class="repo-tdesc">'+t.desc+'</div>'+
-    (showCat?'<div class="repo-tmeta">'+cat.name+(cat.zh?' '+cat.zh:'')+'</div>':'')+'</span>'+
-    (using?'<span class="repo-using">使用中</span>':'<span class="repo-arrow">›</span>')+'</button>';
+  var deco={'online-pinkcat':'lace-rabbit','online-sugarbunnies':'lace-bow','online-kakao':'lace-butterfly','online-glass':'lace-dove','list-current':'lace-star'}[t.id]||'lace-rose';
+  return '<button class="repo-theme-card" type="button" data-theme="'+t.id+'" data-cat="'+cat.id+'">'+
+    '<span class="tc-preview"><img src="'+t.preview+'" alt=""></span>'+
+    (using?'<span class="repo-using">使用中</span>':'')+
+    '<span class="tc-body"><span class="lace '+deco+' tc-lace" aria-hidden="true"></span><span class="repo-tname">'+t.name+'</span><span class="repo-tdesc">'+t.desc+'</span>'+
+    (showCat?'<span class="repo-tmeta"><span class="tm-en">'+cat.name+'</span>'+(cat.zh?' · '+cat.zh:'')+'</span>':'')+'</span></button>';
 }
 function bindThemeRows(el){
   el.querySelectorAll('[data-theme]').forEach(function(b){b.onclick=function(){
@@ -344,9 +428,9 @@ function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
 function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat',cat:catId},'');
   var cat=THEME_REPO.filter(function(c){return c.id===catId;})[0];if(!cat)return openRepo(true);
   renderPage(cat.name,
-    '<div class="repo-cat-sub">'+(cat.zh?cat.zh+' · ':'')+cat.desc+'</div>'+
+    '<div class="repo-cat-sub">'+(cat.zh?'<span class="cs-zh">'+cat.zh+'</span>':'')+'<span>'+cat.desc+'</span>'+(cat.themes.length?'<span class="cs-count">'+cat.themes.length+' 套</span>':'')+'</div>'+
     (cat.themes.length?cat.themes.map(function(t){return themeRowHtml(cat,t,false);}).join('')
-      :'<div class="repo-empty">这里还空着<br>哥哥做好了就存进这一类</div>'),
+      :'<div class="repo-empty-card"><span class="ec-lace lace-rabbit" aria-hidden="true"></span><div class="ec-title">这里还空着</div><div class="ec-sub">哥哥做好了<br>就存进这一类</div><span class="lace lace-heartstrip" aria-hidden="true"></span></div>'),
   function(el){ bindThemeRows(el); });
 }
 
@@ -447,20 +531,37 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
 function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'theme',cat:cat.id,theme:themeId},'');
   var t=cat.themes.filter(function(x){return x.id===themeId;})[0];if(!t)return openCategory(cat.id);
   var using=isUsing(cat,t);
+  var INTRO={
+    'online-kakao':[['Includes','包含什么','聊天室整套一起换：外面四页（Chat、Contacts、Moments、Me）、底栏和对话页。纯白底，气泡是白色简约的样子。'],
+      ['How','怎么用','点下面「应用这套」就换上，刷新聊天室看。想换回别的套，回 Chatroom 分类里再选一套应用就行。'],
+      ['Import','导入说明','可以导入作者的 Kakao 主题文件（.ktheme 或 .apk），在你手机里解开取背景图和气泡图；也可以手动选背景图、哥哥气泡图、我的气泡图。导入的图只存在你的手机里，不上传、不进仓库。没导入就是现在预览的样子。']],
+    'online-glass':[['Includes','包含什么','聊天室整套旧样式：外面四页、底栏和对话页一起换。玻璃悬浮药丸、白条纹背景图，是之前那套的样子。'],
+      ['How','怎么用','点下面「应用这套」就换上。这一套没有导入门，样子就是预览里这样。']],
+    'online-pinkcat':[['Includes','包含什么','聊天室整套：外面四页、底栏和对话页一起换。浅粉波点顶栏、白猫大图、粉色卡片装分组和窗口，底栏是浅粉长胶囊四枚白圆钮；对话里他是白气泡、你是极浅粉气泡，头像名字时间在气泡上方。'],
+      ['How','怎么用','点下面「应用这套」就换上，刷新聊天室看。分组顺序是 Main、Branch、Archive、All 竖排。'],
+      ['Font','字体说明','整套字体选的是造字工房元气泡泡。这款是个人非商用字体，哥哥不能把字体文件放进公开仓库，所以在下面导入门里你自己下载导入，只存在你的手机里，导入好列表、四页、对话、底栏一起生效；没导入时是干净圆润字。']],
+    'online-sugarbunnies':[['Includes','包含什么','聊天室整套：外面四页、底栏和对话页一起换。粉棕甜点配色，奶油粉底、棕字、粉气泡。'],
+      ['How','怎么用','点下面「应用这套」就换上。没导入作者图时是干净粉棕版，装饰位置留着。'],
+      ['Import','导入说明','可以导入作者的 Kakao 主题文件，在你手机里解开取图当背景、气泡和底栏装饰；也可以手动选图。只存在你的手机里，不上传、不进仓库。']],
+    'list-current':[['Includes','包含什么','只换 Chat 页消息列表的样子：纯白底、细分隔线。不动对话页气泡，也不换其他三页。'],
+      ['How','怎么用','点下面「应用这套」就换上，回 Chat 页看列表。']]
+  };
+  var introHtml=(INTRO[t.id]?'<div class="repo-intro"><span class="lace lace-rose in-lace" aria-hidden="true"></span><h4>介绍</h4>'+INTRO[t.id].map(function(r){return '<div class="in-row"><div class="in-k">'+r[0]+'<span>'+r[1]+'</span></div><div class="in-v">'+r[2]+'</div></div>';}).join('')+'</div>':'');
   renderPage(t.name,
     toolbarHtml()+
-    '<div class="repo-detail-desc">'+t.desc+'</div>'+
-    previewHtml(cat,t)+
-    '<div class="repo-meta-line">'+cat.name+(cat.zh?' '+cat.zh:'')+' · '+(using?'使用中':'未使用')+'</div>'+
-    '<div class="acts"><button class="act" id="repoApply" type="button">'+(using?'使用中':'应用这套')+'</button></div>'+(IMP_CFG[t.id]?'<div class="repo-import"><h4>导入我的主题图</h4><p>'+(t.id==='online-kakao'?'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取背景图和气泡图铺上；也可以手动选图。没导入就是现在这套样子。':'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取图当背景、气泡和底栏装饰；也可以手动选图。')+'只存在你的手机里，不上传、不进仓库。</p><div class="imp-row"><label class="imp-btn">导入作者主题文件<input type="file" accept=".ktheme,.apk,.zip" id="impTheme" hidden></label></div><div class="imp-row"><label class="imp-btn">导入背景图<input type="file" accept="image/*" id="impBg" hidden></label>'+(t.id==='online-kakao'?'<label class="imp-btn">导入哥哥气泡图<input type="file" accept="image/*" id="impBubbleHim" hidden></label></div><div class="imp-row"><label class="imp-btn">导入我的气泡图<input type="file" accept="image/*" id="impBubbleMe" hidden></label>':'<label class="imp-btn">导入装饰图<input type="file" accept="image/*" id="impDeco" hidden></label>')+'</div><div class="imp-row"><button class="imp-clear" id="impClear" type="button">清除导入图</button></div><div class="imp-status" id="impStatus"></div></div>':'')+(t.id==='online-pinkcat'?'<div class="repo-import"><h4>导入元气泡泡字体</h4><p>这款是个人非商用字体，哥哥不能把字体文件放进公开仓库，你自己下载导入，只存在你的手机里，粉雾整套（列表、四页、对话、底栏）一起生效。<br>1. 点下面链接下载造字工房元气泡泡；2. 下载完回来点「导入元气泡泡」，选下载的压缩包，或解压出来的 .ttf / .otf 文件；3. 导入好就自动换上，不想要了点清除。</p><div class="imp-row"><a class="imp-btn" style="flex:1;display:block;text-align:center;height:40px;line-height:40px;border-radius:999px;background:#fff;border:1px solid #f0d5c4;color:#a85d7d;font-size:13px;font-weight:600;text-decoration:none" href="https://m.font.chinaz.com/24052404336.html" target="_blank" rel="noopener">打开下载页</a></div><div class="imp-row"><label class="imp-btn">导入元气泡泡<input type="file" accept=".ttf,.otf,.woff,.woff2,.zip" id="impFont" hidden></label></div><div class="imp-row"><button class="imp-clear" id="fontClear" type="button">清除导入字体</button></div><div class="imp-status" id="fontStatus">元气泡泡：未导入，现在是干净圆润字</div></div>':''),
+    '<div class="repo-detail-head"><div class="dh-cat"><span class="dh-en">'+cat.name+'</span>'+(cat.zh?'<span class="dh-zh">'+cat.zh+'</span>':'')+(using?'<span class="dh-using">使用中</span>':'')+'</div>'+
+    '<div class="repo-detail-desc">'+t.desc+'</div></div>'+
+    '<div class="repo-preview-card">'+previewHtml(cat,t)+'<span class="lace lace-heartstrip" aria-hidden="true"></span></div>'+
+    '<div class="repo-meta-line"><span class="ml-en">'+cat.name+'</span>'+(cat.zh?' · '+cat.zh:'')+' · '+(using?'使用中':'未使用')+'</div>'+
+    introHtml+'<div class="acts"><button class="act'+(using?' is-using':'')+'" id="repoApply" type="button">'+(using?'✓ 使用中':'应用这套')+'</button></div>'+(IMP_CFG[t.id]?'<div class="repo-import"><span class="lace lace-bow imp-lace" aria-hidden="true"></span><h4>导入我的主题图</h4><p>'+(t.id==='online-kakao'?'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取背景图和气泡图铺上；也可以手动选图。没导入就是现在这套样子。':'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取图当背景、气泡和底栏装饰；也可以手动选图。')+'只存在你的手机里，不上传、不进仓库。</p><div class="imp-row"><label class="imp-btn">导入作者主题文件<input type="file" accept=".ktheme,.apk,.zip" id="impTheme" hidden></label></div><div class="imp-row"><label class="imp-btn">导入背景图<input type="file" accept="image/*" id="impBg" hidden></label>'+(t.id==='online-kakao'?'<label class="imp-btn">导入哥哥气泡图<input type="file" accept="image/*" id="impBubbleHim" hidden></label></div><div class="imp-row"><label class="imp-btn">导入我的气泡图<input type="file" accept="image/*" id="impBubbleMe" hidden></label>':'<label class="imp-btn">导入装饰图<input type="file" accept="image/*" id="impDeco" hidden></label>')+'</div><div class="imp-row"><button class="imp-clear" id="impClear" type="button">清除导入图</button></div><div class="imp-status" id="impStatus"></div></div>':'')+(t.id==='online-pinkcat'?'<div class="repo-import"><span class="lace lace-butterfly imp-lace" aria-hidden="true"></span><h4>导入元气泡泡字体</h4><p>这款是个人非商用字体，哥哥不能把字体文件放进公开仓库，你自己下载导入，只存在你的手机里，粉雾整套（列表、四页、对话、底栏）一起生效。<br>1. 点下面链接下载造字工房元气泡泡；2. 下载完回来点「导入元气泡泡」，选下载的压缩包，或解压出来的 .ttf / .otf 文件；3. 导入好就自动换上，不想要了点清除。</p><div class="imp-row"><a class="imp-btn" style="flex:1;display:block;text-align:center;height:40px;line-height:40px;border-radius:999px;background:#fff;border:1px solid #f0d5c4;color:#a85d7d;font-size:13px;font-weight:600;text-decoration:none" href="https://m.font.chinaz.com/24052404336.html" target="_blank" rel="noopener">打开下载页</a></div><div class="imp-row"><label class="imp-btn">导入元气泡泡<input type="file" accept=".ttf,.otf,.woff,.woff2,.zip" id="impFont" hidden></label></div><div class="imp-row"><button class="imp-clear" id="fontClear" type="button">清除导入字体</button></div><div class="imp-status" id="fontStatus">元气泡泡：未导入，现在是干净圆润字</div></div>':''),
   function(el){
     el.querySelector('#repoPreview').onclick=function(){
       var box=document.createElement('div');box.className='repo-lightbox';
-      box.innerHTML='<img src="'+t.preview+'" alt="'+t.name+' 预览">';
+      box.innerHTML='<img src="'+t.preview+'" alt="'+t.name+' 预览"><div class="lb-hint">点任意处关掉</div>';
       box.onclick=function(){box.remove();};
       document.body.appendChild(box);
     };
-    el.querySelector('#repoApply').onclick=function(){
+    function doApply(){
       if(t.vars.pref)PREFS[t.vars.pref]=t.vars.value;
       if(t.vars.all)Object.keys(t.vars.all).forEach(function(k){PREFS[k]=t.vars.all[k];});
       if(t.vars.listScheme)PREFS.listScheme=t.vars.listScheme;
@@ -470,6 +571,20 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
       PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;savePrefs();
       toast('已换上「'+t.name+'」');
       openTheme(cat,t.id,true);
+    }
+    el.querySelector('#repoApply').onclick=function(){
+      if(using){toast('这套已经在使用中');return;}
+      var mask=document.createElement('div');mask.className='repo-modal-mask';
+      mask.innerHTML='<div class="repo-modal" role="dialog" aria-modal="true"><span class="lace lace-bow md-lace" aria-hidden="true"></span>'+
+        '<span class="md-preview"><img src="'+t.preview+'" alt=""></span>'+
+        '<div class="md-cat">'+cat.name+(cat.zh?' · '+cat.zh:'')+'</div><div class="md-name">'+t.name+'</div>'+
+        '<div class="md-desc">'+t.desc+'</div>'+
+        '<div class="md-acts"><button type="button" class="md-cancel">取消</button><button type="button" class="md-apply">应用</button></div>'+
+        '<span class="lace lace-heartstrip" aria-hidden="true"></span></div>';
+      document.body.appendChild(mask);
+      mask.onclick=function(e){if(e.target===mask)mask.remove();};
+      mask.querySelector('.md-cancel').onclick=function(){mask.remove();};
+      mask.querySelector('.md-apply').onclick=function(){mask.remove();doApply();};
     };
     if(IMP_CFG[t.id]){
       var cfg=IMP_CFG[t.id];
