@@ -637,6 +637,12 @@
   body[data-default-theme="1"] .tab .lbl{display:block}
   body[data-default-theme="1"] .tab.on{flex-grow:1.7;background:rgba(0,0,0,.06);color:#111111;border-radius:999px}
   body[data-default-theme="1"] .tab-plus{width:56px;height:56px;padding-bottom:0;border:.5px solid rgba(0,0,0,.12);border-top:1px solid rgba(0,0,0,.2);border-radius:50%;background:rgba(255,255,255,.72);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);box-shadow:0 4px 12px rgba(0,0,0,.06),inset 0 1px 1px rgba(255,255,255,.9);color:#111111}
+  /* 黑白仿X Chat 第一页：整个顶部一整张背景图，标题+注释压在图上（overlay），
+     不是白底标题区与横幅分割。顶栏只在 Chat 页透明，其余三页不动；
+     背景图按整幅宽度铺（900方图，文字块x400-801完整落在幅内不裁右），
+     纵向对准文字块在注释下方，底部渐隐到白，头像/Send/Following压图下部 */
+  body[data-default-theme="1"] .topbar.plain[data-page="chat"]{background:transparent}
+  body[data-default-theme="1"] .he-card-banner{height:calc(min(68vw,292px) + env(safe-area-inset-top,0px));margin-top:calc(-72px - env(safe-area-inset-top,0px));opacity:1;background:url(../avatars/chat-banner.svg) calc(-1 * min(15.4vw,66px)) calc(-1 * min(45.4vw,195px)) / 118% auto no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 46px),transparent)}
 
   /* Kakao 套本地导入图（作者主题文件/手动选图，只存手机 IndexedDB）：没导入保持上面 CSS 气泡 */
   body[data-conv-theme="kakao"][data-kakao-bg="1"] .phone{background-image:var(--kakao-bg);background-size:cover;background-position:center}
