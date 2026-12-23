@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>主题仓库</title><!-- 20261223repo3 -->
+<title>主题仓库</title><!-- 20261223repo4 -->
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
+<link href="https://fonts.googleapis.com/css2?family=Luxurious+Script&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
@@ -93,7 +94,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-detail-desc{margin:0 0 12px}
   .repo-meta-line{font-size:11.5px;color:#b5b5ba;margin-top:12px;text-align:center}
 
-  /* 20261223repo3：大标题+右侧玻璃药丸搜索+六组分类 */
+  /* 20261223repo4：大标题+右侧玻璃药丸搜索+六组分类 */
   .repo-head{display:flex;align-items:center;gap:12px;padding:calc(24px + env(safe-area-inset-top,0px)) 0 6px}
   .repo-head h1{flex:none;margin:0;padding:0}
   #app h1.repo-big-title{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.1;padding:0}
@@ -126,7 +127,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-row .rt-count{margin-left:auto;font-size:11.5px;color:#c4c4c8}
   .repo-row.has .rt-count{color:#161616;font-weight:650}
 
-  /* 20261223repo3 五组排版 */
+  /* 20261223repo4 五组排版 */
   .repo-group{padding:26px 0 2px;border-top:0!important;margin-top:0!important}
   .repo-group:first-of-type{padding-top:18px}
   .repo-gnum{font-size:10.5px;font-weight:700;letter-spacing:2px;color:#d3d3d8;margin:0 0 12px 2px}
@@ -159,6 +160,18 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-pill{border:1px solid #f0f0f0;border-radius:999px;background:#fbfbfc;padding:12px 4px 11px;font:inherit;color:#6b6b70;cursor:pointer;text-align:center}
   .repo-pill .rt-en{display:block;font-size:15px;font-weight:720;color:#3a3a3e}
   .repo-pill .rt-zh{display:block;font-size:10.5px;color:#b5b5ba;margin-top:2px}
+
+  /* 20261223repo4 分类英文花体（复用桌面 Luxurious Script） */
+  .rt-en{font-family:"Luxurious Script",cursive;font-weight:400!important;letter-spacing:0!important;line-height:1.05}
+  .repo-tile .rt-en{font-size:36px}
+  .repo-widecard .rt-en{font-size:46px}
+  .repo-row .rt-en{font-size:34px}
+  .repo-cell .rt-en{font-size:36px}
+  .repo-mini .rt-en{font-size:28px}
+  .repo-pill .rt-en{font-size:25px}
+  #app h1.repo-script-title{font-family:"Luxurious Script",cursive;font-weight:400;font-size:44px;letter-spacing:0}
+  .rt-zh,.rt-zh2{white-space:nowrap}
+  .repo-mini .rt-en{flex:none}
 </style></head>
 <body>
 <div class="page"><main id="app"></main></div>
@@ -178,7 +191,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   var app=document.getElementById('app');
   function renderPage(title,html,mount){
     document.title=title==='主题仓库'?'主题仓库':title+' · 主题仓库';
-    app.innerHTML='<div class="repo-head"><h1 class="'+(title==='主题仓库'?'repo-big-title':'repo-page-title')+'"></h1>'+
+    app.innerHTML='<div class="repo-head"><h1 class="'+(title==='主题仓库'?'repo-big-title':(/^[A-Za-z ]+$/.test(title)?'repo-page-title repo-script-title':'repo-page-title'))+'"></h1>'+
       '<span class="repo-glass-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="repoSearch" type="text" placeholder="搜索" aria-label="搜索主题"><button type="button" id="repoSearchClear" hidden aria-label="清除搜索">×</button></span></div>'+
       '<div id="repoSearchResults"></div>'+html;
     app.querySelector('h1').textContent=title;
