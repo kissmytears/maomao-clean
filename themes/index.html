@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>主题仓库</title><!-- 20261223repo5 -->
+<title>主题仓库</title><!-- 20261223repo6 -->
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Luxurious+Script&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
@@ -94,7 +94,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-detail-desc{margin:0 0 12px}
   .repo-meta-line{font-size:11.5px;color:#b5b5ba;margin-top:12px;text-align:center}
 
-  /* 20261223repo5：大标题+右侧玻璃药丸搜索+六组分类 */
+  /* 20261223repo6：大标题+右侧玻璃药丸搜索+六组分类 */
   .repo-head{display:flex;align-items:center;gap:12px;padding:calc(24px + env(safe-area-inset-top,0px)) 0 6px}
   .repo-head h1{flex:none;margin:0;padding:0}
   #app h1.repo-big-title{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.1;padding:0}
@@ -127,7 +127,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-row .rt-count{margin-left:auto;font-size:11.5px;color:#c4c4c8}
   .repo-row.has .rt-count{color:#161616;font-weight:650}
 
-  /* 20261223repo5 五组排版 */
+  /* 20261223repo6 五组排版 */
   .repo-group{padding:26px 0 2px;border-top:0!important;margin-top:0!important}
   .repo-group:first-of-type{padding-top:18px}
   .repo-gnum{font-size:10.5px;font-weight:700;letter-spacing:2px;color:#d3d3d8;margin:0 0 12px 2px}
@@ -161,7 +161,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-pill .rt-en{display:block;font-size:15px;font-weight:720;color:#3a3a3e}
   .repo-pill .rt-zh{display:block;font-size:10.5px;color:#b5b5ba;margin-top:2px}
 
-  /* 20261223repo5 分类英文花体（复用桌面 Luxurious Script） */
+  /* 20261223repo6 分类英文花体（复用桌面 Luxurious Script） */
   .rt-en{font-family:"Luxurious Script",cursive;font-weight:400!important;letter-spacing:0!important;line-height:1.05}
   .repo-tile .rt-en{font-size:36px}
   .repo-widecard .rt-en{font-size:46px}
@@ -172,8 +172,9 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   #app h1.repo-script-title{font-family:"Luxurious Script",cursive;font-weight:400;font-size:44px;letter-spacing:0}
   .rt-zh,.rt-zh2{white-space:nowrap}
   .repo-mini .rt-en{flex:none}
-  /* 20261223repo5 数字 Playfair Display（组号+套数），英文花体不变 */
+  /* 20261223repo6 数字 Playfair Display（组号+套数），英文花体不变 */
   .repo-gnum,.rt-count{font-family:"Playfair Display",Georgia,serif}
+  .repo-cell-solo{justify-content:center}
 </style></head>
 <body>
 <div class="page"><main id="app"></main></div>
@@ -213,12 +214,12 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
     {id:'bubble',group:2,name:'bubble',zh:'气泡',desc:'对话气泡样子',themes:[]},
     {id:'avatarframe',group:2,name:'Avatar Frame',zh:'头像框',desc:'头像外面的框',themes:[]},
     {id:'wallpaper',group:2,name:'wallpaper',zh:'壁纸',desc:'聊天和桌面壁纸',themes:[]},
-    {id:'chat',group:3,name:'Chat',zh:'单独美化',desc:'Chat 页单独美化',themes:[
+    {id:'chat',group:3,name:'Chat',zh:'对话',desc:'Chat 页单独美化',themes:[
       {id:'list-current',name:'stay',desc:'纯白 · 细分隔线',scope:'list',vars:{listScheme:'current'},preview:'previews/list-current.svg'}
     ]},
-    {id:'contacts',group:3,name:'Contacts',zh:'单独美化',desc:'Contacts 页单独美化',themes:[]},
-    {id:'moments',group:3,name:'Moments',zh:'单独美化',desc:'Moments 页单独美化',themes:[]},
-    {id:'profile',group:3,name:'Profile',zh:'单独美化',desc:'Profile 页单独美化',themes:[]},
+    {id:'contacts',group:3,name:'Contacts',zh:'联系他',desc:'Contacts 页单独美化',themes:[]},
+    {id:'moments',group:3,name:'Moments',zh:'朋友圈',desc:'Moments 页单独美化',themes:[]},
+    {id:'profile',group:3,name:'Profile',zh:'我的资料',desc:'Profile 页单独美化',themes:[]},
     {id:'worldbook',group:4,name:'worldbook',zh:'世界书',desc:'世界书',themes:[]},
     {id:'preset',group:4,name:'preset',zh:'预设和正则',desc:'预设和正则',themes:[]},
     {id:'style',group:4,name:'style',zh:'文风',desc:'文风',themes:[]},
@@ -286,7 +287,8 @@ function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
       return '<button class="repo-row" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span><span class="rt-right"><span class="rt-zh2">'+c.zh+'</span>'+cnt(c)+'<span class="rt-arrow">›</span></span></button>';}).join('')+'</div></div>';
   var g3='<div class="repo-group"><div class="repo-gnum">03</div><div class="repo-quad">'+
     ['chat','contacts','moments','profile'].map(function(id){var c=cat(id);
-      return '<button class="repo-cell" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span>'+cnt(c)+(id==='chat'?'<img class="cell-thumb" src="previews/list-current.svg" alt="">':'')+'</button>';}).join('')+'</div></div>';
+      if(id==='chat')return '<button class="repo-cell" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span></button>';
+      return '<button class="repo-cell" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span>'+cnt(c)+'</button>';}).join('')+'</div></div>';
   var g4='<div class="repo-group"><div class="repo-gnum">04</div><div class="repo-card"><div class="repo-mini-grid">'+
     ['worldbook','preset','style','voice'].map(function(id){var c=cat(id);
       return '<button class="repo-mini" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span>'+cnt(c)+'</button>';}).join('')+'</div></div></div>';
