@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>主题仓库</title><!-- 20261223repo4 -->
+<title>主题仓库</title><!-- 20261223repo5 -->
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
-<link href="https://fonts.googleapis.com/css2?family=Luxurious+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Luxurious+Script&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
@@ -94,7 +94,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-detail-desc{margin:0 0 12px}
   .repo-meta-line{font-size:11.5px;color:#b5b5ba;margin-top:12px;text-align:center}
 
-  /* 20261223repo4：大标题+右侧玻璃药丸搜索+六组分类 */
+  /* 20261223repo5：大标题+右侧玻璃药丸搜索+六组分类 */
   .repo-head{display:flex;align-items:center;gap:12px;padding:calc(24px + env(safe-area-inset-top,0px)) 0 6px}
   .repo-head h1{flex:none;margin:0;padding:0}
   #app h1.repo-big-title{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.1;padding:0}
@@ -127,7 +127,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-row .rt-count{margin-left:auto;font-size:11.5px;color:#c4c4c8}
   .repo-row.has .rt-count{color:#161616;font-weight:650}
 
-  /* 20261223repo4 五组排版 */
+  /* 20261223repo5 五组排版 */
   .repo-group{padding:26px 0 2px;border-top:0!important;margin-top:0!important}
   .repo-group:first-of-type{padding-top:18px}
   .repo-gnum{font-size:10.5px;font-weight:700;letter-spacing:2px;color:#d3d3d8;margin:0 0 12px 2px}
@@ -161,7 +161,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-pill .rt-en{display:block;font-size:15px;font-weight:720;color:#3a3a3e}
   .repo-pill .rt-zh{display:block;font-size:10.5px;color:#b5b5ba;margin-top:2px}
 
-  /* 20261223repo4 分类英文花体（复用桌面 Luxurious Script） */
+  /* 20261223repo5 分类英文花体（复用桌面 Luxurious Script） */
   .rt-en{font-family:"Luxurious Script",cursive;font-weight:400!important;letter-spacing:0!important;line-height:1.05}
   .repo-tile .rt-en{font-size:36px}
   .repo-widecard .rt-en{font-size:46px}
@@ -172,6 +172,8 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   #app h1.repo-script-title{font-family:"Luxurious Script",cursive;font-weight:400;font-size:44px;letter-spacing:0}
   .rt-zh,.rt-zh2{white-space:nowrap}
   .repo-mini .rt-en{flex:none}
+  /* 20261223repo5 数字 Playfair Display（组号+套数），英文花体不变 */
+  .repo-gnum,.rt-count{font-family:"Playfair Display",Georgia,serif}
 </style></head>
 <body>
 <div class="page"><main id="app"></main></div>
@@ -223,7 +225,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
     {id:'voice',group:4,name:'voice',zh:'语音',desc:'语音',themes:[]},
     {id:'js',group:5,name:'js',zh:'插件',desc:'js 插件',themes:[]},
     {id:'app',group:5,name:'APP',zh:'小应用',desc:'小应用',themes:[]},
-    {id:'mcp',group:5,name:'mcp',zh:'',desc:'mcp',themes:[]},
+    {id:'mcp',group:5,name:'mcp',zh:'拓展',desc:'mcp 拓展',themes:[]},
     {id:'game',group:5,name:'game',zh:'小游戏',desc:'小游戏',themes:[]}
   ];
   function findTheme(id){for(var i=0;i<THEME_REPO.length;i++)for(var j=0;j<THEME_REPO[i].themes.length;j++)if(THEME_REPO[i].themes[j].id===id)return THEME_REPO[i].themes[j];return null;}
