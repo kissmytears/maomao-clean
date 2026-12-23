@@ -999,10 +999,9 @@ body[data-default-theme="1"] .chat-search-wrap{margin:10px 16px 2px;max-width:ca
 body[data-default-theme="1"] .chat-search-bar{height:40px;background:#fff;border:0;border-radius:0;padding:0 2px;color:#8b98a5;gap:14px}
 body[data-default-theme="1"] .chat-search-bar:focus-within{background:#fff;border:0}
 body[data-default-theme="1"] .chat-search-bar>svg{width:19px;height:19px;color:#8b98a5}
-body[data-default-theme="1"] .chat-search-bar input{text-align:left;padding:0;font-size:14.5px;color:#0f1419}
-body[data-default-theme="1"] .chat-search-bar input::placeholder{color:#b8c4ce}
-.search-expand{display:none}
-body[data-default-theme="1"] .search-expand{display:block;width:19px;height:19px;flex:none;color:#8b98a5}
+body[data-default-theme="1"] .chat-search-bar input{text-align:center;padding:0;font-size:14.5px;color:#0f1419}
+body[data-default-theme="1"] .chat-search-bar input::placeholder{color:#b8c4ce;letter-spacing:.18em}
+body[data-default-theme="1"] .chat-search-bar input:focus,body[data-default-theme="1"] .chat-search-bar.has-value input{text-align:left}
 body[data-default-theme="1"] .chat-sec-label .sec-dots{margin-left:auto;display:grid;place-items:center;width:26px;height:22px;cursor:pointer}
 .sheet input[type=date]{width:100%;box-sizing:border-box;border:1px solid #e8e8ea;border-radius:14px;padding:11px 12px;font:inherit;font-size:14px;outline:0;background:#fafafa;color:#161616}
 .sheet input[readonly]{color:#536471;background:#f2f4f6}
@@ -1094,7 +1093,7 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
       <label class="chat-search-bar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input id="chatSearch" type="search" placeholder="愛很渺小只塞得下一顆真心" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search">
-        <button class="chat-search-clear" id="chatSearchClear" type="button" aria-label="清除搜索">×</button><svg class="search-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        <button class="chat-search-clear" id="chatSearchClear" type="button" aria-label="清除搜索">×</button>
       </label>
       </div>
       <div class="chat-groups" id="chatGroups" role="tablist" aria-label="窗口分组">
