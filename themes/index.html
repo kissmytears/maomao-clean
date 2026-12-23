@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>主题仓库</title>
+<title>主题仓库</title><!-- 20261223repo2 -->
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <style>
@@ -92,6 +92,39 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-tmeta{font-size:11px;color:#b5b5ba;margin-top:3px}
   .repo-detail-desc{margin:0 0 12px}
   .repo-meta-line{font-size:11.5px;color:#b5b5ba;margin-top:12px;text-align:center}
+
+  /* 20261223repo2：大标题+右侧玻璃药丸搜索+六组分类 */
+  .repo-head{display:flex;align-items:center;gap:12px;padding:calc(24px + env(safe-area-inset-top,0px)) 0 6px}
+  .repo-head h1{flex:none;margin:0;padding:0}
+  #app h1.repo-big-title{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.1;padding:0}
+  #app h1.repo-page-title{font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.15;padding:0;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .repo-glass-search{margin-left:auto;flex:0 1 138px;min-width:104px;display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.75);background:rgba(244,244,246,.55);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 4px 16px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.9)}
+  .repo-glass-search svg{flex:none;width:15px;height:15px;color:#8e8e93}
+  .repo-glass-search input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:inherit;font-size:13px;color:#161616;padding:0}
+  .repo-glass-search input::placeholder{color:#a9a9a9}
+  .repo-glass-search button{flex:none;border:0;background:transparent;color:#a9a9a9;font-size:15px;line-height:1;padding:2px;cursor:pointer}
+  .repo-group{padding:20px 0 4px}
+  .repo-group+.repo-group{border-top:1px solid #f2f2f2;margin-top:14px}
+  .repo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .repo-tile{border:1px solid #f0f0f0;border-radius:18px;background:#fff;padding:16px 14px 13px;text-align:left;font:inherit;color:#161616;cursor:pointer;min-height:92px;display:flex;flex-direction:column}
+  .repo-tile:active{background:#f7f7f8}
+  .repo-tile .rt-en{display:block;font-size:19px;font-weight:750;letter-spacing:-.3px;line-height:1.2}
+  .repo-tile .rt-zh{display:block;font-size:12px;color:#a9a9a9;margin-top:3px}
+  .repo-tile .rt-count{display:block;margin-top:auto;padding-top:10px;font-size:11px;color:#c4c4c8}
+  .repo-tile.has .rt-count{color:#161616;font-weight:650}
+  .repo-cat-sub{font-size:12.5px;color:#a9a9a9;margin:2px 0 14px}
+
+  .repo-bigcard{position:relative;display:block;width:100%;border:1px solid #f0f0f0;border-radius:22px;background:#fff;padding:20px;text-align:left;font:inherit;color:#161616;cursor:pointer;overflow:hidden;min-height:128px;margin-bottom:10px}
+  .repo-bigcard img{position:absolute;right:0;top:0;height:100%;width:46%;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+  .repo-bigcard .rt-en{position:relative;display:block;font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .repo-bigcard .rt-zh{position:relative;display:block;font-size:12.5px;color:#a9a9a9;margin-top:4px}
+  .repo-bigcard .rt-count{position:relative;display:block;margin-top:22px;font-size:11.5px;font-weight:650}
+  .repo-rows{border-top:1px solid #f5f5f6}
+  .repo-row{display:flex;align-items:baseline;gap:10px;width:100%;border:0;border-bottom:1px solid #f5f5f6;background:#fff;padding:15px 2px;font:inherit;text-align:left;color:#161616;cursor:pointer}
+  .repo-row .rt-en{font-size:19px;font-weight:730;letter-spacing:-.3px}
+  .repo-row .rt-zh{font-size:12px;color:#a9a9a9}
+  .repo-row .rt-count{margin-left:auto;font-size:11.5px;color:#c4c4c8}
+  .repo-row.has .rt-count{color:#161616;font-weight:650}
 </style></head>
 <body>
 <div class="page"><main id="app"></main></div>
@@ -111,30 +144,40 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   var app=document.getElementById('app');
   function renderPage(title,html,mount){
     document.title=title==='主题仓库'?'主题仓库':title+' · 主题仓库';
-    app.innerHTML='<h1'+(title==='主题仓库'?' class="repo-big-title"':'')+'></h1>'+html;
+    app.innerHTML='<div class="repo-head"><h1 class="'+(title==='主题仓库'?'repo-big-title':'repo-page-title')+'"></h1>'+
+      '<span class="repo-glass-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="repoSearch" type="text" placeholder="搜索" aria-label="搜索主题"><button type="button" id="repoSearchClear" hidden aria-label="清除搜索">×</button></span></div>'+
+      '<div id="repoSearchResults"></div>'+html;
     app.querySelector('h1').textContent=title;
     app.scrollTop=0;
+    bindSearch(app);
     if(mount)mount(app);
   }
   var THEME_REPO=[
-    {id:'global',name:'全局主题',desc:'整台小手机 · 桌面和各应用一起换',themes:[],empty:'这是整台小手机的主题，桌面和各应用一起换<br>哥哥还没往里放，做好了就存进这个文件夹'},
-    {id:'list',name:'消息列表美化',desc:'Chat 列表的样子',themes:[
-      {id:'list-current',name:'stay',desc:'纯白 · 细分隔线',scope:'list',vars:{listScheme:'current'},preview:'previews/list-current.svg'}
-    ]},
-    {id:'bubble',name:'气泡美化',desc:'对话气泡颜色',themes:[]},
-    {id:'online',name:'线上美化',desc:'聊天室整套 · 对话页顶栏气泡背景一起换',themes:[
+    {id:'home',group:1,name:'Home',zh:'桌面',desc:'桌面整套样子',themes:[]},
+    {id:'theme',group:1,name:'Theme',zh:'主题',desc:'整台小手机整套',themes:[]},
+    {id:'chatroom',group:1,name:'Chatroom',zh:'聊天室',desc:'聊天室整套 · 四页加对话页一起换',themes:[
       {id:'online-kakao',name:'Kakao 白色简约',desc:'对话页+四页+底栏整套 · 纯白底 · 可导入作者主题图（只存手机本地）',scope:'online',vars:{pref:'convTheme',value:'kakao'},preview:'previews/online-kakao.svg'},
       {id:'online-glass',name:'玻璃悬浮',desc:'对话页+四页+底栏整套旧样式 · 玻璃药丸 · 白条纹背景图',scope:'online',vars:{pref:'convTheme',value:'glass'},preview:'previews/online-glass.svg'},
       {id:'online-pinkcat',name:'粉雾猫猫',desc:'对话页+四页+底栏整套 · 浅粉波点 · 白猫大图 · 粉卡列表 · 他白她粉气泡 · 可导入元气泡泡字体（只存手机）',scope:'online',vars:{pref:'convTheme',value:'pinkcat'},preview:'previews/online-pinkcat.svg'},
       {id:'online-sugarbunnies',name:'糖兔子甜点',desc:'对话页+四页+底栏整套 · 粉棕甜点风 · 可导入自己的主题图（只存手机本地）',scope:'online',vars:{pref:'convTheme',value:'sugar'},preview:'previews/online-sugarbunnies.svg'}
     ]},
-    {id:'moments',name:'朋友圈美化',desc:'Moments 页样子',themes:[]},
-    {id:'contact',name:'联系人美化',desc:'Contact 页样子',themes:[]},
-    {id:'me',name:'个人页美化',desc:'Me 页样子',themes:[]},
-    {id:'dock',name:'底栏美化',desc:'聊天室底栏胶囊',themes:[]},
-    {id:'chatbg',name:'聊天背景',desc:'对话页背景',themes:[]},
-    {id:'status',name:'状态栏美化',desc:'对话顶栏状态小字',themes:[]},
-    {id:'emoji',name:'表情包',desc:'点表情键选了插进输入框',themes:[]},
+    {id:'bubble',group:2,name:'bubble',zh:'气泡',desc:'对话气泡样子',themes:[]},
+    {id:'avatarframe',group:2,name:'Avatar Frame',zh:'头像框',desc:'头像外面的框',themes:[]},
+    {id:'wallpaper',group:2,name:'wallpaper',zh:'壁纸',desc:'聊天和桌面壁纸',themes:[]},
+    {id:'chat',group:3,name:'Chat',zh:'单独美化',desc:'Chat 页单独美化',themes:[
+      {id:'list-current',name:'stay',desc:'纯白 · 细分隔线',scope:'list',vars:{listScheme:'current'},preview:'previews/list-current.svg'}
+    ]},
+    {id:'contacts',group:3,name:'Contacts',zh:'单独美化',desc:'Contacts 页单独美化',themes:[]},
+    {id:'moments',group:3,name:'Moments',zh:'单独美化',desc:'Moments 页单独美化',themes:[]},
+    {id:'profile',group:3,name:'Profile',zh:'单独美化',desc:'Profile 页单独美化',themes:[]},
+    {id:'worldbook',group:4,name:'worldbook',zh:'世界书',desc:'世界书',themes:[]},
+    {id:'preset',group:4,name:'preset',zh:'预设和正则',desc:'预设和正则',themes:[]},
+    {id:'style',group:4,name:'style',zh:'文风',desc:'文风',themes:[]},
+    {id:'voice',group:4,name:'voice',zh:'语音',desc:'语音',themes:[]},
+    {id:'js',group:5,name:'js',zh:'插件',desc:'js 插件',themes:[]},
+    {id:'app',group:5,name:'APP',zh:'小应用',desc:'小应用',themes:[]},
+    {id:'mcp',group:5,name:'mcp',zh:'',desc:'mcp',themes:[]},
+    {id:'game',group:5,name:'game',zh:'小游戏',desc:'小游戏',themes:[]}
   ];
   function findTheme(id){for(var i=0;i<THEME_REPO.length;i++)for(var j=0;j<THEME_REPO[i].themes.length;j++)if(THEME_REPO[i].themes[j].id===id)return THEME_REPO[i].themes[j];return null;}
 function thumbHtml(cat,t){
@@ -143,10 +186,7 @@ function thumbHtml(cat,t){
 function previewHtml(cat,t){
   return '<button class="repo-preview" id="repoPreview" type="button" aria-label="放大看预览"><img src="'+t.preview+'" alt="'+t.name+' 预览"></button>';
 }
-function toolbarHtml(){
-  return '<div class="repo-toolbar">'+
-    '<span class="repo-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="repoSearch" type="text" placeholder="搜索主题"><button type="button" id="repoSearchClear" hidden>清除</button></span></div><div id="repoSearchResults"></div>';
-}
+function toolbarHtml(){ return ''; }
 function searchHtml(){ return ''; }
 function bindSearch(el){
   var inp=el.querySelector('#repoSearch'),clr=el.querySelector('#repoSearchClear'),box=el.querySelector('#repoSearchResults');
@@ -156,11 +196,13 @@ function bindSearch(el){
     if(!q){box.innerHTML='';return;}
     var hits=[];
     THEME_REPO.forEach(function(c){c.themes.forEach(function(t){
-      if((t.name+' '+t.desc+' '+c.name).toLowerCase().indexOf(q.toLowerCase())>=0)hits.push([c,t]);
+      if((t.name+' '+t.desc+' '+c.name+' '+(c.zh||'')+' '+(c.desc||'')).toLowerCase().indexOf(q.toLowerCase())>=0)hits.push([c,t]);
     });});
-    box.innerHTML=hits.length?hits.map(function(h){return themeRowHtml(h[0],h[1],true);}).join('')
-      :'<div class="repo-empty">没有匹配「'+q+'」的主题</div>';
+    var catHits=THEME_REPO.filter(function(c){return (c.name+' '+(c.zh||'')+' '+(c.desc||'')).toLowerCase().indexOf(q.toLowerCase())>=0;});
+    box.innerHTML=(catHits.map(function(c){return '<button class="repo-row'+(c.themes.length?' has':'')+'" type="button" data-cat-search="'+c.id+'"><span class="rt-en">'+c.name+'</span>'+(c.zh?'<span class="rt-zh">'+c.zh+'</span>':'')+'<span class="rt-count">'+(c.themes.length?c.themes.length+' 套':'空')+'</span></button>';}).join('')+
+      hits.map(function(h){return themeRowHtml(h[0],h[1],true);}).join(''))||'<div class="repo-empty">没有匹配「'+q+'」的主题</div>';
     bindThemeRows(box);
+    box.querySelectorAll('[data-cat-search]').forEach(function(b){b.onclick=function(){openCategory(b.dataset.catSearch);};});
   };
   clr.onclick=function(){inp.value='';inp.oninput();inp.focus();};
 }
@@ -172,7 +214,7 @@ function themeRowHtml(cat,t,showCat){
   var using=isUsing(cat,t);
   return '<button class="repo-theme" type="button" data-theme="'+t.id+'" data-cat="'+cat.id+'">'+thumbHtml(cat,t)+
     '<span><span class="repo-tname">'+t.name+'</span><div class="repo-tdesc">'+t.desc+'</div>'+
-    (showCat?'<div class="repo-tmeta">'+cat.name+'</div>':'')+'</span>'+
+    (showCat?'<div class="repo-tmeta">'+cat.name+(cat.zh?' '+cat.zh:'')+'</div>':'')+'</span>'+
     (using?'<span class="repo-using">使用中</span>':'<span class="repo-arrow">›</span>')+'</button>';
 }
 function bindThemeRows(el){
@@ -183,32 +225,27 @@ function bindThemeRows(el){
 }
 function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
   var cur=findTheme(PREFS.themeId);
-  var folders=THEME_REPO.filter(function(c){return c.themes.length;}).map(function(c){
-    return '<button class="repo-folder" type="button" data-cat="'+c.id+'"><span class="rf-name">'+c.name+'</span><span class="rf-desc">'+c.desc+'</span><span class="rf-count">'+c.themes.length+' 套</span></button>';
-  }).join('');
-  var emptyCats=THEME_REPO.filter(function(c){return !c.themes.length;}).map(function(c){
-    return '<button class="repo-empty-cat" type="button" data-cat="'+c.id+'"><span class="ec-name">'+c.name+'</span><span class="ec-desc">'+c.desc+'</span><span class="ec-count">0 套</span></button>';
-  }).join('');
+  function tile(c){return '<button class="repo-tile'+(c.themes.length?' has':'')+'" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span>'+(c.zh?'<span class="rt-zh">'+c.zh+'</span>':'')+'<span class="rt-count">'+(c.themes.length?c.themes.length+' 套':'空')+'</span></button>';}
+  function row(c){return '<button class="repo-row'+(c.themes.length?' has':'')+'" type="button" data-cat="'+c.id+'"><span class="rt-en">'+c.name+'</span>'+(c.zh?'<span class="rt-zh">'+c.zh+'</span>':'')+'<span class="rt-count">'+(c.themes.length?c.themes.length+' 套':'空')+'</span></button>';}
+  var g1=THEME_REPO.filter(function(c){return c.group===1;});
+  var chatroom=g1.filter(function(c){return c.id==='chatroom';})[0];
+  var groups='<div class="repo-group"><div class="repo-grid" style="margin-bottom:10px">'+g1.filter(function(c){return c.id!=='chatroom';}).map(tile).join('')+'</div><button class="repo-bigcard" type="button" data-cat="chatroom"><img src="previews/online-pinkcat.svg" alt=""><span class="rt-en">'+chatroom.name+'</span><span class="rt-zh">'+chatroom.zh+'</span><span class="rt-count">'+chatroom.themes.length+' 套</span></button></div>'+
+    [2,3,4,5].map(function(g){
+      return '<div class="repo-group"><div class="repo-rows">'+THEME_REPO.filter(function(c){return c.group===g;}).map(row).join('')+'</div></div>';
+    }).join('');
   renderPage('主题仓库',
-    toolbarHtml()+
-    '<div class="repo-sub">现在用的是「'+(cur?cur.name:'stay')+'」</div>'+
-    searchHtml()+
-    '<div class="repo-sec">有主题</div><div class="repo-folders">'+folders+'</div>'+
-    '<div class="repo-sec">还没放主题</div><div class="repo-empty-cats">'+emptyCats+'</div>',
+    '<div class="repo-sub">现在用的是「'+(cur?cur.name:'stay')+'」</div>'+groups,
   function(el){
-    bindSearch(el);
     el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){openCategory(b.dataset.cat);};});
   });
 }
 function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat',cat:catId},'');
   var cat=THEME_REPO.filter(function(c){return c.id===catId;})[0];if(!cat)return openRepo(true);
   renderPage(cat.name,
-    toolbarHtml()+searchHtml()+
+    '<div class="repo-cat-sub">'+(cat.zh?cat.zh+' · ':'')+cat.desc+'</div>'+
     (cat.themes.length?cat.themes.map(function(t){return themeRowHtml(cat,t,false);}).join('')
-      :'<div class="repo-empty">'+(cat.empty||'哥哥还没往里放主题<br>做好了就存进这个文件夹')+'</div>'),
-  function(el){
-    bindSearch(el);bindThemeRows(el);
-  });
+      :'<div class="repo-empty">这里还空着<br>哥哥做好了就存进这一类</div>'),
+  function(el){ bindThemeRows(el); });
 }
 
   /* 本地导入图：IndexedDB，只存这台手机浏览器 */
@@ -312,7 +349,7 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
     toolbarHtml()+
     '<div class="repo-detail-desc">'+t.desc+'</div>'+
     previewHtml(cat,t)+
-    '<div class="repo-meta-line">'+cat.name+' · '+(using?'使用中':'未使用')+'</div>'+
+    '<div class="repo-meta-line">'+cat.name+(cat.zh?' '+cat.zh:'')+' · '+(using?'使用中':'未使用')+'</div>'+
     '<div class="acts"><button class="act" id="repoApply" type="button">'+(using?'使用中':'应用这套')+'</button></div>'+(IMP_CFG[t.id]?'<div class="repo-import"><h4>导入我的主题图</h4><p>'+(t.id==='online-kakao'?'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取背景图和气泡图铺上；也可以手动选图。没导入就是现在这套样子。':'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取图当背景、气泡和底栏装饰；也可以手动选图。')+'只存在你的手机里，不上传、不进仓库。</p><div class="imp-row"><label class="imp-btn">导入作者主题文件<input type="file" accept=".ktheme,.apk,.zip" id="impTheme" hidden></label></div><div class="imp-row"><label class="imp-btn">导入背景图<input type="file" accept="image/*" id="impBg" hidden></label>'+(t.id==='online-kakao'?'<label class="imp-btn">导入哥哥气泡图<input type="file" accept="image/*" id="impBubbleHim" hidden></label></div><div class="imp-row"><label class="imp-btn">导入我的气泡图<input type="file" accept="image/*" id="impBubbleMe" hidden></label>':'<label class="imp-btn">导入装饰图<input type="file" accept="image/*" id="impDeco" hidden></label>')+'</div><div class="imp-row"><button class="imp-clear" id="impClear" type="button">清除导入图</button></div><div class="imp-status" id="impStatus"></div></div>':'')+(t.id==='online-pinkcat'?'<div class="repo-import"><h4>导入元气泡泡字体</h4><p>这款是个人非商用字体，哥哥不能把字体文件放进公开仓库，你自己下载导入，只存在你的手机里，粉雾整套（列表、四页、对话、底栏）一起生效。<br>1. 点下面链接下载造字工房元气泡泡；2. 下载完回来点「导入元气泡泡」，选下载的压缩包，或解压出来的 .ttf / .otf 文件；3. 导入好就自动换上，不想要了点清除。</p><div class="imp-row"><a class="imp-btn" style="flex:1;display:block;text-align:center;height:40px;line-height:40px;border-radius:999px;background:#fff;border:1px solid #f0d5c4;color:#a85d7d;font-size:13px;font-weight:600;text-decoration:none" href="https://m.font.chinaz.com/24052404336.html" target="_blank" rel="noopener">打开下载页</a></div><div class="imp-row"><label class="imp-btn">导入元气泡泡<input type="file" accept=".ttf,.otf,.woff,.woff2,.zip" id="impFont" hidden></label></div><div class="imp-row"><button class="imp-clear" id="fontClear" type="button">清除导入字体</button></div><div class="imp-status" id="fontStatus">元气泡泡：未导入，现在是干净圆润字</div></div>':''),
   function(el){
     el.querySelector('#repoPreview').onclick=function(){
@@ -325,8 +362,8 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
       if(t.vars.pref)PREFS[t.vars.pref]=t.vars.value;
       if(t.vars.all)Object.keys(t.vars.all).forEach(function(k){PREFS[k]=t.vars.all[k];});
       if(t.vars.listScheme)PREFS.listScheme=t.vars.listScheme;
-      if(t.vars.him&&(cat.id==='bubble'||cat.id==='online'))PREFS.bubble=t.vars.him;
-      if(t.vars.me&&(cat.id==='bubble'||cat.id==='online'))PREFS.meBubble=t.vars.me;
+      if(t.vars.him&&(cat.id==='bubble'||cat.id==='chatroom'))PREFS.bubble=t.vars.him;
+      if(t.vars.me&&(cat.id==='bubble'||cat.id==='chatroom'))PREFS.meBubble=t.vars.me;
       if(t.vars.border!==undefined)PREFS.bubbleBorder=t.vars.border;
       PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;savePrefs();
       toast('已换上「'+t.name+'」');
