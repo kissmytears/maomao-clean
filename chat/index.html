@@ -936,7 +936,17 @@ body[data-default-theme="1"] .he-edit-profile:active{opacity:.55}
 body[data-default-theme="1"] .he-card-name,body[data-default-theme="1"] .he-card-id,body[data-default-theme="1"] .he-card-sign,body[data-default-theme="1"] .he-card-tags,body[data-default-theme="1"] .he-card-meta{cursor:pointer}
 .sheet input[type=date]{width:100%;box-sizing:border-box;border:1px solid #e8e8ea;border-radius:14px;padding:11px 12px;font:inherit;font-size:14px;outline:0;background:#fafafa;color:#161616}
 .sheet input[readonly]{color:#536471;background:#f2f4f6}
-.sheet .field-hint{margin:5px 2px 0;font-size:11.5px;line-height:1.5;color:#8e8e93}
+''.sheet .field-hint{margin:5px 2px 0;font-size:11.5px;line-height:1.5;color:#8e8e93}
+/* System Message叙事单：底部滑起圆角操作单（咱家白色版，照参考图结构） */
+.sys-msg-mask{position:fixed;inset:0;z-index:120;background:rgba(15,20,25,.45);display:flex;align-items:flex-end;justify-content:center}
+.sys-msg{width:min(430px,100%);background:#fff;border-radius:22px 22px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));box-sizing:border-box;color:#0f1419;animation:sysMsgUp .32s cubic-bezier(.32,.72,.24,1)}
+@keyframes sysMsgUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sys-msg .sm-grab{width:38px;height:4.5px;border-radius:99px;background:#d8dde1;margin:2px auto 16px}
+.sys-msg .sm-head{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:800;color:#1d9bf0}
+.sys-msg .sm-head svg{width:19px;height:19px;flex:none}
+.sys-msg p{margin:12px 0 0;font-size:14.5px;line-height:1.65;font-weight:400;color:#0f1419}
+.sys-msg .sm-ok{display:block;width:100%;height:50px;border:0;border-radius:999px;margin-top:20px;background:#0f1419;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.sys-msg .sm-ok:active{opacity:.75}
 </style>
 </head>
 <body>
@@ -2868,7 +2878,29 @@ body[data-default-theme="1"] .he-card-name,body[data-default-theme="1"] .he-card
   document.getElementById('heSend').addEventListener('click',function(){ openConv('He',false,'main'); });
   var heFollow=document.getElementById('heFollow');
   function paintFollow(){ var on=!!storeGet('heFollow',true); heFollow.textContent=on?'Following':'Follow'; heFollow.classList.toggle('on',on); }
-  heFollow.addEventListener('click',function(){ storeSet('heFollow',!storeGet('heFollow',true)); paintFollow(); });
+  function openSystemMessage(text){
+    var mask=document.createElement('div');mask.className='sys-msg-mask';
+    mask.innerHTML='<div class="sys-msg" role="dialog" aria-modal="true">'
+      +'<div class="sm-grab"></div>'
+      +'<div class="sm-head"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12.00,1.00 14.38,3.11 17.50,2.47 18.51,5.49 21.53,6.50 20.89,9.62 23.00,12.00 20.89,14.38 21.53,17.50 18.51,18.51 17.50,21.53 14.38,20.89 12.00,23.00 9.62,20.89 6.50,21.53 5.49,18.51 2.47,17.50 3.11,14.38 1.00,12.00 3.11,9.62 2.47,6.50 5.49,5.49 6.50,2.47 9.62,3.11" fill="#1d9bf0"/><path d="m8.2 12.4 2.5 2.5 5.1-5.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      +'<span>System Message</span></div><p></p>'
+      +'<button type="button" class="sm-ok">我知道了</button></div>';
+    mask.querySelector('p').textContent=text;
+    document.body.appendChild(mask);
+    function close(){mask.remove();}
+    mask.addEventListener('click',function(e){if(e.target===mask)close();});
+    mask.querySelector('.sm-ok').onclick=close;
+  }
+  heFollow.addEventListener('click',function(){
+    var name=(typeof HE_PROFILE!=='undefined'&&HE_PROFILE.name)||'哥哥';
+    if(storeGet('heFollow',true)){
+      storeSet('heFollow',false);paintFollow();
+      openSystemMessage('已取消对'+name+'的关注。他那边的列表里少了一个名字，他盯着屏幕看了很久，什么也没说，只是把手机扣在了桌上。');
+    }else{
+      storeSet('heFollow',true);paintFollow();
+      openSystemMessage('已向'+name+'所在的设备末端发送了关注申请。他口袋里的手机轻轻震了一下，他低头看了一眼，嘴角先于手指动了起来。');
+    }
+  });
   paintFollow();
 
   /* 自定义资料弹窗：名字/ID/签名/tag/IP/加入时间/链接，存本机 */
