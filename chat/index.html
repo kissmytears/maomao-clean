@@ -875,13 +875,9 @@ body[data-default-theme="1"] .chat-groups{margin:6px 0 0;padding:0;background:#f
 body[data-default-theme="1"] .chat-groups button{flex:1;height:48px;padding:0;border-radius:0;background:#fff;font-size:14.5px;font-weight:500;color:#536471;position:relative}
 body[data-default-theme="1"] .chat-groups button.on{background:#fff;color:#0f1419;font-weight:800;box-shadow:none}
 body[data-default-theme="1"] .chat-groups button.on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:52px;height:4px;border-radius:999px;background:#1d9bf0}
-.groups-plus{display:none}
-body[data-default-theme="1"] .chat-groups .groups-plus{display:grid;place-items:center;flex:0 0 48px;height:48px;padding:0;border:0;background:#fff;color:#536471;cursor:pointer}
-body[data-default-theme="1"] .chat-groups .groups-plus svg{width:21px;height:21px}
-body[data-default-theme="1"] .chat-groups .groups-plus:active{color:#1d9bf0}
 /* X式窗口行：圆头像、名字/时间、预览、每行底细分割线 */
 body[data-default-theme="1"] .list-card{padding:0}
-body[data-default-theme="1"] .chat-sec-label{padding:12px 16px 4px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#536471}
+body[data-default-theme="1"] .chat-sec-label{padding:6px 16px 1px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#536471}
 body[data-default-theme="1"] .chat-sec-label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;letter-spacing:.22em;color:#536471;text-transform:none}
 body[data-default-theme="1"] .chat-sec-label svg{width:15px;height:15px;flex:none;color:#536471}
 body[data-default-theme="1"] .chat-sec-label .cnt{font-weight:500;letter-spacing:0;margin-left:2px}
@@ -1076,7 +1072,6 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
         <button type="button" data-group="branch" role="tab" aria-selected="false">Branch</button>
         <button type="button" data-group="archive" role="tab" aria-selected="false">Archive</button>
         <button type="button" class="on" data-group="all" role="tab" aria-selected="true">All</button>
-        <button type="button" class="groups-plus" id="groupsPlus" aria-label="新建"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
 
       <div class="chat-sec-label" id="chatSecLabel" hidden></div>
@@ -2856,7 +2851,7 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
         var b=document.createElement('button');
         b.type='button';b.className='chat-row'+(sec.group==='main'?' pinned':'')+(sec.group==='archive'?' archived':'');
         b.dataset.group=c.group||'main';b.dataset.id=c.id;
-        b.innerHTML='<span class="ava-frame"><span class="ava"><img src="'+c.ava+'" alt=""></span>'+(c.unread?'<span class="ava-badge">'+c.unread+'</span>':'')+'</span><span class="mid"><span class="name"><span class="name-txt"></span>'+(sec.group==='main'?VERIFIED_SVG:'')+'<span class="row-id"></span><span class="time"></span><span class="row-dots" role="button" aria-label="更多操作">···</span></span><div class="prev"></div></span>';
+        b.innerHTML='<span class="ava-frame"><span class="ava"><img src="'+c.ava+'" alt=""></span>'+'</span><span class="mid"><span class="name"><span class="name-txt"></span>'+(sec.group==='main'?VERIFIED_SVG:'')+'<span class="row-id"></span><span class="time"></span><span class="row-dots" role="button" aria-label="更多操作"><svg viewBox="0 0 24 24" width="18" height="18" fill="#8b98a5" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></span></span><div class="prev"></div></span>';
         b.querySelector('.name-txt').textContent=c.name;
         b.querySelector('.row-id').textContent=(c.id==='main'&&typeof HE_PROFILE!=='undefined'&&HE_PROFILE.id)?(HE_PROFILE.id.charAt(0)==='@'?HE_PROFILE.id:'@'+HE_PROFILE.id):(c.handle||'');
         b.querySelector('.prev').textContent=c.prev;b.querySelector('.time').textContent=c.time;
@@ -2991,18 +2986,6 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
     });
   });
   filterChats();
-  document.getElementById('groupsPlus').addEventListener('click',function(e){
-    e.stopPropagation();
-    var html='<button type="button" class="menu-btn" id="gpBranch">新建支线</button>'
-      +'<button type="button" class="menu-btn" id="gpFolder">新建文件夹</button>'
-      +'<button type="button" class="menu-btn" id="gpCancel">取消</button>';
-    sheetMask.classList.add('blur-bg');
-    openSheet('新建',html,function(el){
-      el.querySelector('#gpBranch').onclick=function(){closeSheet();createBranch();};
-      el.querySelector('#gpFolder').onclick=function(){closeSheet();createFolder();};
-      el.querySelector('#gpCancel').onclick=closeSheet;
-    });
-  });
   /* 名片：Send 进哥哥主线对话，Follow 切换并记住 */
   document.getElementById('heSend').addEventListener('click',function(){ openConv('He',false,'main'); });
   var heFollow=document.getElementById('heFollow');
