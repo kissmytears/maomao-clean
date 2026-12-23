@@ -1002,7 +1002,10 @@ body[data-default-theme="1"] .chat-search-bar>svg{width:19px;height:19px;color:#
 body[data-default-theme="1"] .chat-search-bar input{text-align:center;padding:0;font-size:14.5px;color:#0f1419}
 body[data-default-theme="1"] .chat-search-bar input::placeholder{color:#b8c4ce;letter-spacing:.18em}
 body[data-default-theme="1"] .chat-search-bar input:focus,body[data-default-theme="1"] .chat-search-bar.has-value input{text-align:left}
-body[data-default-theme="1"] .chat-sec-label .sec-dots{margin-left:auto;display:grid;place-items:center;width:26px;height:22px;cursor:pointer}
+body[data-default-theme="1"] .chat-sec{margin:0;padding:0}
+body[data-default-theme="1"] .chat-sec-label{padding:6px 16px 6px;margin:0;line-height:1;min-height:0}
+body[data-default-theme="1"] .chat-sec-label+.chat-row{padding-top:6px}
+body[data-default-theme="1"] .chat-sec-label .sec-dots{margin-left:auto;display:grid;place-items:center;width:26px;height:18px;cursor:pointer}
 .sheet input[type=date]{width:100%;box-sizing:border-box;border:1px solid #e8e8ea;border-radius:14px;padding:11px 12px;font:inherit;font-size:14px;outline:0;background:#fafafa;color:#161616}
 .sheet input[readonly]{color:#536471;background:#f2f4f6}
 ''.sheet .field-hint{margin:5px 2px 0;font-size:11.5px;line-height:1.5;color:#8e8e93}
@@ -2875,16 +2878,17 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
     SECTIONS.forEach(function(sec){
       var rows=CHATS.filter(function(c){return (c.group||'main')===sec.group;});
       var wrap=document.createElement('div');wrap.className='chat-sec';wrap.dataset.group=sec.group;
-      wrap.innerHTML='<div class="chat-sec-label">'+sec.icon+'<span>'+sec.label+'</span>'+(sec.group==='main'?'<span class="sec-dots" role="button" aria-label="更多操作"><svg viewBox="0 0 24 24" width="18" height="18" fill="#8b98a5"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span>':'')+'</div>';
+      wrap.innerHTML='<div class="chat-sec-label">'+sec.icon+'<span>'+sec.label+'</span>'+(sec.group==='main'&&rows.length?'<span class="sec-dots" role="button" aria-label="更多操作"><svg viewBox="0 0 24 24" width="18" height="18" fill="#8b98a5" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span>':'')+'</div>';
+      if(sec.group==='main'&&rows.length){wrap.querySelector('.sec-dots').addEventListener('click',function(e){e.stopPropagation();openRowMenu(rows[0]);});}
       rows.forEach(function(c){
         var b=document.createElement('button');
         b.type='button';b.className='chat-row'+(sec.group==='main'?' pinned':'')+(sec.group==='archive'?' archived':'');
         b.dataset.group=c.group||'main';b.dataset.id=c.id;
-        b.innerHTML='<span class="ava-frame"><span class="ava"><img src="'+c.ava+'" alt=""></span>'+'</span><span class="mid"><span class="name"><span class="name-txt"></span>'+(sec.group==='main'?VERIFIED_SVG:'')+'<span class="row-id"></span><span class="time"></span><span class="row-dots" role="button" aria-label="更多操作"><svg viewBox="0 0 24 24" width="18" height="18" fill="#8b98a5" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span></span><div class="prev"></div></span>';
+        b.innerHTML='<span class="ava-frame"><span class="ava"><img src="'+c.ava+'" alt=""></span></span><span class="mid"><span class="name"><span class="name-txt"></span>'+(sec.group==='main'?VERIFIED_SVG:'')+'<span class="row-id"></span><span class="time"></span>'+(sec.group==='main'?'':'<span class="row-dots" role="button" aria-label="更多操作"><svg viewBox="0 0 24 24" width="18" height="18" fill="#8b98a5" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span>')+'</span><div class="prev"></div></span>';
         b.querySelector('.name-txt').textContent=c.name;
         b.querySelector('.row-id').textContent=(c.id==='main'&&typeof HE_PROFILE!=='undefined'&&HE_PROFILE.id)?(HE_PROFILE.id.charAt(0)==='@'?HE_PROFILE.id:'@'+HE_PROFILE.id):(c.handle||'');
         b.querySelector('.prev').textContent=c.prev;b.querySelector('.time').textContent=c.time;
-        b.querySelector('.row-dots').addEventListener('click',function(e){e.stopPropagation();openRowMenu(c);});
+        var rd=b.querySelector('.row-dots');if(rd)rd.addEventListener('click',function(e){e.stopPropagation();openRowMenu(c);});
         b.addEventListener('click',function(){ openConv(c.name,false,c.id); });
         wrap.appendChild(b);
       });
