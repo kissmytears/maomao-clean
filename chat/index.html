@@ -1053,17 +1053,17 @@ body[data-default-theme="1"] #heFollowers.pop{animation:heFansPop .45s cubic-bez
 .sheet.profile-sheet{border-radius:22px 22px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom,0px));background:#fff;color:#0f1419;font-family:"PingFang SC","苹方-简","PingFang TC",-apple-system,sans-serif}
 .sheet.profile-sheet::before{content:"";display:block;width:38px;height:4.5px;border-radius:99px;background:#d8dde1;margin:2px auto 14px}
 .sheet.profile-sheet h3{text-align:center;font-size:17px;font-weight:800;margin:0 0 6px;color:#0f1419}
-.sheet.profile-sheet .hp-ava-row{padding:10px 0 16px;border-bottom:1px solid #e1e8ed;margin:0}
+.sheet.profile-sheet .hp-ava-row{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:10px 0 16px;border-bottom:1px solid #e1e8ed;margin:0}
+.sheet.profile-sheet .hp-ava-head{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#536471;letter-spacing:.04em}
+.sheet.profile-sheet .hp-ava-head svg{width:16px;height:16px;flex:none;color:#536471}
+.sheet.profile-sheet .hp-ava-head .hp-en{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8b98a5}
+.sheet.profile-sheet .hp-ava-main{display:flex;align-items:center;gap:14px}
 .sheet.profile-sheet .hp-ava-preview{width:68px;height:68px;border:4px solid #fff;box-shadow:0 0 0 1px #e1e8ed;box-sizing:border-box}
 .sheet.profile-sheet label{font-size:12px;font-weight:600;color:#536471;margin:12px 0 0;letter-spacing:.04em}
 .sheet.profile-sheet .hp-field-label{display:flex;align-items:center;gap:7px}
 .sheet.profile-sheet .hp-field-label svg{width:16px;height:16px;flex:none;color:#536471}
 .sheet.profile-sheet .hp-field-label .hp-en{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8b98a5}
 .sheet.profile-sheet .hp-field-label .hp-note{margin-left:auto;font-size:11px;font-weight:500;letter-spacing:0;color:#8b98a5;text-align:right}
-.sheet.profile-sheet .hp-ava-note{flex:1;min-width:0;font-size:12.5px;line-height:1.55;color:#536471}
-.sheet.profile-sheet .hp-ava-note b{display:flex;align-items:center;gap:7px;font-size:12px;color:#536471;letter-spacing:.04em;margin-bottom:3px}
-.sheet.profile-sheet .hp-ava-note b svg{width:16px;height:16px}
-.sheet.profile-sheet .hp-ava-note .hp-en{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8b98a5}
 
 .sheet.profile-sheet input[type=text],.sheet.profile-sheet input[type=date]{border:0;border-bottom:1px solid #e1e8ed;border-radius:0;background:#fff;padding:6px 0 8px;font-size:15px;font-weight:600;color:#0f1419}
 .sheet.profile-sheet input:focus{border-bottom-color:#1d9bf0}
@@ -1893,10 +1893,10 @@ body:has(.pages[data-page="contacts"]) #page-contacts{background:#000;color:#e7e
   }
   function openHeProfileForm(){
     sheetMask.classList.add('blur-bg');sheetEl.classList.add('profile-sheet');
-    var html='<div class="hp-ava-row"><span class="hp-ava-preview" role="button" aria-label="换头像" title="点一下换头像"><img id="hp-ava-img" alt=""></span>'
-      +'<span class="hp-ava-note"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>头像</span><span class="hp-en">Profile photo</span></b>点击头像即可更换，保存后同步至主页与消息列表。</span>'
+    var html='<div class="hp-ava-row"><div class="hp-ava-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="hp-en">Profile photo</span></div>'
+      +'<div class="hp-ava-main"><span class="hp-ava-preview" role="button" aria-label="换头像" title="点一下换头像"><img id="hp-ava-img" alt=""></span>'
       +'<span class="hp-ava-btns"><button type="button" class="hp-ava-change" id="hpAvaChange">更换头像</button>'
-      +'<button type="button" class="hp-ava-reset" id="hpAvaReset">恢复默认头像</button></span></div>'
+      +'<button type="button" class="hp-ava-reset" id="hpAvaReset">恢复默认头像</button></span></div></div>'
       +'<label class="hp-field-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg><span>显示名称</span><span class="hp-en">Name</span><span class="hp-note">主页与列表中显示</span></label><input type="text" id="hp-name" placeholder="填写显示名称">'
       +'<label class="hp-field-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></svg><span>用户名</span><span class="hp-en">Username</span><span class="hp-note">以 @ 开头</span></label><input type="text" id="hp-id" placeholder="@username">'
       +'<label class="hp-field-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9"/></svg><span>个人简介</span><span class="hp-en">Bio</span><span class="hp-note">显示在用户名下方</span></label><input type="text" id="hp-sign" placeholder="写一句介绍自己的话">'
