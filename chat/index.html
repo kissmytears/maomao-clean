@@ -1603,6 +1603,76 @@ body[data-kakao-import="1"][data-kakao-tabs="1"] #kkG4 .kk-gic{background-image:
 body[data-kakao-import="1"][data-kakao-tabs="1"] .kk-grid .kk-gic svg{display:none}
 /* 好友页聊天/关注钮小图标（线条补，包里无此素材） */
 body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
+
+/* ===== Moments 推特时间线（2026-12-25 宝宝令：朋友圈改推特发帖样子+能评论）=====
+   只罩朋友圈一页：白底黑字、蓝 #1d9bf0 点缀、细分割线，字号与其它页一致 */
+#page-discover{background:#fff;color:#0f1419}
+.tw-wrap{padding-bottom:24px}
+.tw-compose{display:flex;gap:12px;padding:14px 16px 12px;border-bottom:1px solid #e1e8ed}
+.tw-compose-ava{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#eff3f4}
+.tw-compose-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.tw-compose-main{flex:1;min-width:0}
+.tw-input{width:100%;box-sizing:border-box;border:0;outline:0;resize:none;background:none;font:inherit;font-size:17px;line-height:1.45;color:#0f1419;padding:8px 0 4px;min-height:44px;max-height:160px}
+.tw-input::placeholder{color:#536471}
+.tw-compose-media{position:relative;margin:8px 0 4px;border:1px solid #e1e8ed;border-radius:16px;overflow:hidden}
+.tw-compose-media img{width:100%;max-height:280px;object-fit:cover;display:block}
+.tw-compose-media button{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(15,20,25,.75);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.tw-compose-bar{display:flex;align-items:center;gap:4px;margin-top:6px;padding-top:10px;border-top:1px solid #eff3f4}
+.tw-tool{width:34px;height:34px;border:0;border-radius:50%;background:none;color:#1d9bf0;display:grid;place-items:center;cursor:pointer;padding:0}
+.tw-tool:active{background:rgba(29,155,240,.1)}
+.tw-tool svg{width:19px;height:19px}
+.tw-count{margin-left:auto;font-size:13px;color:#536471}
+.tw-post-btn{margin-left:10px;height:36px;padding:0 20px;border:0;border-radius:999px;background:#0f1419;color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.tw-post-btn:disabled{background:#8b98a5;cursor:default}
+.tw-post-btn:not(:disabled):active{opacity:.8}
+.tw-feed{padding:0}
+.tw-post{display:flex;gap:12px;padding:14px 16px 10px;border-bottom:1px solid #e1e8ed;background:#fff}
+.tw-ava{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#eff3f4}
+.tw-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.tw-main{flex:1;min-width:0}
+.tw-head{display:flex;align-items:center;gap:4px;min-width:0;font-size:15px;line-height:1.35}
+.tw-name{font-weight:800;color:#0f1419;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw-verified{flex:none;width:16px;height:16px}
+.tw-meta{color:#536471;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw-text{margin-top:2px;font-size:15px;line-height:1.5;color:#0f1419;word-break:break-word;white-space:pre-wrap}
+.tw-media{margin-top:10px;border:1px solid #e1e8ed;border-radius:16px;overflow:hidden}
+.tw-media img{width:100%;max-height:340px;object-fit:cover;display:block}
+.tw-actions{display:flex;justify-content:space-between;max-width:380px;margin:8px 0 2px -8px}
+.tw-act{display:inline-flex;align-items:center;gap:1px;border:0;background:none;padding:0;font:inherit;font-size:13px;color:#536471;cursor:pointer}
+.tw-act-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;transition:background .15s ease}
+.tw-act svg{width:17.5px;height:17.5px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.tw-act:active{color:#1d9bf0}.tw-act:active .tw-act-ic{background:rgba(29,155,240,.1)}
+.tw-act[data-tw-act="retweet"]:active,.tw-act[data-tw-act="retweet"].on{color:#00ba7c}
+.tw-act[data-tw-act="retweet"]:active .tw-act-ic{background:rgba(0,186,124,.1)}
+.tw-act[data-tw-act="like"]:active,.tw-act[data-tw-act="like"].on{color:#f91880}
+.tw-act[data-tw-act="like"]:active .tw-act-ic{background:rgba(249,24,128,.1)}
+.tw-act[data-tw-act="like"].on svg{fill:#f91880;stroke:#f91880}
+.tw-act[data-tw-act="reply"].on{color:#1d9bf0}
+.tw-comments{margin-top:8px;border-top:1px solid #eff3f4;padding-top:10px}
+.tw-comment{display:flex;gap:9px;padding:6px 0}
+.tw-comment-ava{flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden;background:#eff3f4}
+.tw-comment-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.tw-comment-main{flex:1;min-width:0}
+.tw-comment-head{display:flex;align-items:baseline;gap:5px;font-size:13.5px}
+.tw-comment-head b{font-weight:800;color:#0f1419}
+.tw-comment-head span{color:#536471;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw-comment-text{margin-top:1px;font-size:14px;line-height:1.5;color:#0f1419;word-break:break-word;white-space:pre-wrap}
+.tw-comment-empty{padding:4px 0 8px 39px;font-size:13.5px;color:#536471}
+.tw-reply-form{display:flex;align-items:center;gap:9px;margin-top:8px}
+.tw-reply-form .tw-comment-ava{width:30px;height:30px}
+.tw-reply-input{flex:1;min-width:0;height:36px;box-sizing:border-box;border:1px solid #e1e8ed;border-radius:999px;padding:0 14px;font:inherit;font-size:14px;color:#0f1419;outline:0;background:#fff}
+.tw-reply-input:focus{border-color:#1d9bf0}
+.tw-reply-input::placeholder{color:#536471}
+.tw-reply-btn{flex:none;height:34px;padding:0 16px;border:0;border-radius:999px;background:#0f1419;color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.tw-reply-btn:disabled{background:#8b98a5;cursor:default}
+.tw-empty{padding:56px 32px;text-align:center;color:#536471;font-size:14px;line-height:1.8}
+.tw-empty b{display:block;font-size:16px;color:#0f1419;margin-bottom:6px}
+/* Kakao 套里朋友圈仍是推特骨架，底色文字跟主题走 */
+body[data-kakao-import="1"] #page-discover{background:transparent;color:var(--kt-text,#272727)}
+body[data-kakao-import="1"] .tw-compose,body[data-kakao-import="1"] .tw-post{border-bottom-color:var(--kt-border,rgba(39,39,39,.1));background:transparent}
+body[data-kakao-import="1"] .tw-name,body[data-kakao-import="1"] .tw-text,body[data-kakao-import="1"] .tw-input,body[data-kakao-import="1"] .tw-comment-head b,body[data-kakao-import="1"] .tw-comment-text{color:var(--kt-text,#272727)}
+body[data-kakao-import="1"] .tw-post-btn,body[data-kakao-import="1"] .tw-reply-btn{background:var(--kt-accent,#ffb9d2)}
+body[data-kakao-import="1"] .tw-ava,body[data-kakao-import="1"] .tw-compose-ava,body[data-kakao-import="1"] .tw-comment-ava{border-radius:14px}
 </style>
 </head>
 <body>
@@ -1799,27 +1869,22 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
       </div>
     </section>
 
-    <!-- 第三页 Moments：照 Whatever mf 外框/封面/卡片 -->
+    <!-- 第三页 Moments：推特时间线（发帖框+帖子流+评论，2026-12-25 宝宝令） -->
     <section class="page" id="page-discover">
-      <div class="mf-frame">
-        <div class="mf-cover"></div>
-        <div class="mf-me">
-          <div class="mf-avatar"><img src="../avatars/me-avatar.svg" alt=""></div>
-          <div class="mf-name">Me</div>
-        </div>
-        <div class="mf-posts">
-          <article class="mf-card">
-            <div class="mf-card-head">
-              <span class="ava"><img src="../avatars/he-avatar.svg" alt=""></span>
-              <span class="mf-card-who"><b>He</b><span>20:25</span></span>
+      <div class="tw-wrap">
+        <div class="tw-compose">
+          <span class="tw-compose-ava"><img src="../avatars/me-avatar.svg" alt=""></span>
+          <div class="tw-compose-main">
+            <textarea class="tw-input" id="twInput" rows="1" maxlength="280" placeholder="有什么新鲜事？" aria-label="发帖内容"></textarea>
+            <div class="tw-compose-media" id="twComposeMedia" hidden><img id="twComposeImg" alt=""><button type="button" id="twComposeImgDel" aria-label="去掉图片">×</button></div>
+            <div class="tw-compose-bar">
+              <button class="tw-tool" id="twImgBtn" type="button" aria-label="加图片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button>
+              <span class="tw-count" id="twCount"></span>
+              <button class="tw-post-btn" id="twPostBtn" type="button" disabled>发帖</button>
             </div>
-            <div class="mf-card-text">好看吗，哪里不对跟哥哥说</div>
-            <div class="mf-card-foot">
-              <button class="mf-act" type="button" id="mfLike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.8 3.8 13.6 3.8 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.2 2.9c0 3.7-3.2 6.9-8.2 10.6Z"/></svg>喜欢</button>
-              <button class="mf-act" type="button" data-act="评论"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>评论</button>
-            </div>
-          </article>
+          </div>
         </div>
+        <div class="tw-feed mf-posts" id="twFeed"></div>
       </div>
     </section>
 
@@ -2600,47 +2665,190 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
   }
   renderFolders();
 
-  /* Moments：发帖、喜欢、评论都保存到本机 */
+  /* Moments 推特时间线：发帖、评论、转发、点赞、浏览都保存到本机，
+     旧朋友圈数据原地迁成帖子（who/time/text/liked/comments 不丢） */
   var MOMENTS=storeGet('moments',null);
-  if(!MOMENTS){MOMENTS=[{id:'seed',who:'He',time:'20:25',text:'好看吗，哪里不对跟哥哥说',liked:false,comments:[]}];storeSet('moments',MOMENTS);}
+  if(!Array.isArray(MOMENTS)){MOMENTS=[{id:'seed',who:'He',time:'20:25',text:'好看吗，哪里不对跟哥哥说',liked:false,comments:[]}];storeSet('moments',MOMENTS);}
+  var TW_OPEN={};
+  function twNorm(post){
+    if(!post||typeof post!=='object')return post;
+    if(!Array.isArray(post.comments))post.comments=[];
+    if(typeof post.likes!=='number')post.likes=post.liked?1:0;
+    if(typeof post.retweets!=='number')post.retweets=post.retweeted?1:0;
+    if(typeof post.views!=='number')post.views=1;
+    return post;
+  }
+  MOMENTS.forEach(twNorm);
+  function twWho(who){
+    if(who==='Me'){
+      var pn=(typeof PROFILE!=='undefined'&&PROFILE.name&&PROFILE.name!=='Me')?PROFILE.name:'宝宝';
+      var pid=(typeof PROFILE!=='undefined'&&PROFILE.id)||'@MeToTio';
+      return {name:pn,id:pid.charAt(0)==='@'?pid:'@'+pid,ava:AVA_ME,verified:false};
+    }
+    var hn=(typeof HE_PROFILE!=='undefined'&&HE_PROFILE.name)||'哥哥';
+    var hid=(typeof HE_PROFILE!=='undefined'&&HE_PROFILE.id)||'@missu…πㅅπ';
+    return {name:hn,id:hid.charAt(0)==='@'?hid:'@'+hid,ava:AVA_HIM,verified:true};
+  }
+  function twNum(n){n=+n||0;if(n>=10000)return (Math.round(n/1000)/10)+'万';if(n>=1000)return (Math.round(n/100)/10)+'k';return String(n);}
+  var TW_ICONS={
+    reply:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+    retweet:'<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    like:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+    views:'<path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/>'
+  };
+  function twAct(act,count,on,label){
+    return '<button type="button" class="tw-act'+(on?' on':'')+'" data-tw-act="'+act+'" aria-label="'+label+'"><span class="tw-act-ic"><svg viewBox="0 0 24 24">'+TW_ICONS[act]+'</svg></span><span>'+twNum(count)+'</span></button>';
+  }
   function renderMoments(){
-    var wrap=document.querySelector('.mf-posts');wrap.innerHTML='';
+    var wrap=document.getElementById('twFeed')||document.querySelector('.mf-posts');
+    if(!wrap)return;
+    wrap.innerHTML='';
+    if(!MOMENTS.length){
+      wrap.innerHTML='<div class="tw-empty"><b>还没有帖子</b>在上面写一句，点发帖，哥哥和宝宝的帖子都会收在这里。</div>';
+      return;
+    }
     MOMENTS.forEach(function(post){
-      var card=document.createElement('article');card.className='mf-card';
-      card.innerHTML='<div class="mf-card-head"><span class="ava"><img src="'+(post.who==='Me'?AVA_ME:AVA_HIM)+'" alt=""></span><span class="mf-card-who"><b></b><span></span></span></div><div class="mf-card-text"></div>'+
-      '<div class="mf-card-foot"><button class="mf-act like" type="button">♡ 喜欢</button><button class="mf-act comment" type="button">评论</button></div><div class="mf-comments"></div>';
-      card.querySelector('b').textContent=post.who;card.querySelector('.mf-card-who span').textContent=post.time;
-      card.querySelector('.mf-card-text').textContent=post.text;
-      var like=card.querySelector('.like');like.classList.toggle('on',!!post.liked);like.textContent=(post.liked?'♥':'♡')+' 喜欢';
-      like.onclick=function(){post.liked=!post.liked;storeSet('moments',MOMENTS);renderMoments();};
-      var comments=card.querySelector('.mf-comments');
-      post.comments.forEach(function(c){var d=document.createElement('div');d.className='mf-comment';d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent=c.who;d.querySelector('span').textContent=c.text;comments.appendChild(d);});
-      card.querySelector('.comment').onclick=function(){
-        if(card.querySelector('.mf-comment-form'))return;
-        var form=document.createElement('div');form.className='mf-comment-form';
-        form.innerHTML='<input type="text" placeholder="写评论"><button type="button">发送</button>';comments.appendChild(form);
-        var input=form.querySelector('input');input.focus();
-        function submit(){var v=input.value.trim();if(!v)return;post.comments.push({who:'Me',text:v});storeSet('moments',MOMENTS);renderMoments();}
-        form.querySelector('button').onclick=submit;input.onkeydown=function(e){if(e.key==='Enter')submit();};
-      };
+      twNorm(post);
+      var w=twWho(post.who);
+      var card=document.createElement('article');card.className='tw-post';
+      card.innerHTML='<span class="tw-ava"><img alt=""></span><div class="tw-main">'
+        +'<div class="tw-head"><span class="tw-name"></span>'
+        +(w.verified?'<svg class="tw-verified" viewBox="0 0 24 24" aria-label="已认证"><polygon points="12.00,1.00 14.38,3.11 17.50,2.47 18.51,5.49 21.53,6.50 20.89,9.62 23.00,12.00 20.89,14.38 21.53,17.50 18.51,18.51 17.50,21.53 14.38,20.89 12.00,23.00 9.62,20.89 6.50,21.53 5.49,18.51 2.47,17.50 3.11,14.38 1.00,12.00 3.11,9.62 2.47,6.50 5.49,5.49 6.50,2.47 9.62,3.11" fill="#1d9bf0"/><path d="m8.2 12.4 2.5 2.5 5.1-5.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'')
+        +'<span class="tw-meta"></span></div>'
+        +'<div class="tw-text"></div>'
+        +(post.img?'<div class="tw-media"><img alt=""></div>':'')
+        +'<div class="tw-actions">'
+        +twAct('reply',post.comments.length,!!TW_OPEN[post.id],'评论')
+        +twAct('retweet',post.retweets,!!post.retweeted,'转发')
+        +twAct('like',post.likes,!!post.liked,'点赞')
+        +twAct('views',post.views,false,'浏览')
+        +'</div>'
+        +'<div class="tw-comments"'+(TW_OPEN[post.id]?'':' hidden')+'></div>'
+        +'</div>';
+      card.querySelector('.tw-ava img').src=w.ava;
+      card.querySelector('.tw-name').textContent=w.name;
+      card.querySelector('.tw-meta').textContent=w.id+' · '+(post.time||'');
+      card.querySelector('.tw-text').textContent=post.text||'';
+      if(post.img)card.querySelector('.tw-media img').src=post.img;
+      /* 评论区：列表（头像名字内容时间）+ 底部输入框，哥哥宝宝的帖子都能评 */
+      var box=card.querySelector('.tw-comments');
+      if(!post.comments.length){
+        var em=document.createElement('div');em.className='tw-comment-empty';
+        em.textContent='还没有评论，宝宝来写第一条。';box.appendChild(em);
+      }
+      post.comments.forEach(function(c){
+        var cw=twWho(c.who);
+        var d=document.createElement('div');d.className='tw-comment';
+        d.innerHTML='<span class="tw-comment-ava"><img alt=""></span><div class="tw-comment-main"><div class="tw-comment-head"><b></b><span></span></div><div class="tw-comment-text"></div></div>';
+        d.querySelector('img').src=cw.ava;
+        d.querySelector('b').textContent=cw.name;
+        d.querySelector('.tw-comment-head span').textContent=cw.id+(c.time?' · '+c.time:'');
+        d.querySelector('.tw-comment-text').textContent=c.text||'';
+        box.appendChild(d);
+      });
+      var form=document.createElement('div');form.className='tw-reply-form';
+      form.innerHTML='<span class="tw-comment-ava"><img alt=""></span><input class="tw-reply-input" type="text" maxlength="280" placeholder="回复'+(post.who==='Me'?'宝宝':'哥哥')+'…" aria-label="写评论"><button class="tw-reply-btn" type="button" disabled>回复</button>';
+      form.querySelector('img').src=AVA_ME;
+      box.appendChild(form);
+      var rInput=form.querySelector('.tw-reply-input'),rBtn=form.querySelector('.tw-reply-btn');
+      rInput.addEventListener('input',function(){rBtn.disabled=!rInput.value.trim();});
+      function submitReply(){
+        var v=rInput.value.trim();if(!v)return;
+        post.comments.push({who:'Me',text:v,time:nowClock()});
+        TW_OPEN[post.id]=true;
+        storeSet('moments',MOMENTS);renderMoments();toast('评论已发布');
+      }
+      rBtn.onclick=submitReply;
+      rInput.addEventListener('keydown',function(e){if(e.key==='Enter')submitReply();});
+      card.querySelectorAll('.tw-act').forEach(function(btn){
+        btn.onclick=function(){
+          var act=btn.getAttribute('data-tw-act');
+          if(act==='reply'){
+            TW_OPEN[post.id]=!TW_OPEN[post.id];
+            renderMoments();
+            if(TW_OPEN[post.id]){
+              var inp=wrap.querySelectorAll('.tw-post')[MOMENTS.indexOf(post)];
+              var ri=inp&&inp.querySelector('.tw-reply-input');if(ri)ri.focus();
+            }
+          }else if(act==='like'){
+            post.liked=!post.liked;post.likes=Math.max(0,post.likes+(post.liked?1:-1));
+            storeSet('moments',MOMENTS);renderMoments();
+          }else if(act==='retweet'){
+            post.retweeted=!post.retweeted;post.retweets=Math.max(0,post.retweets+(post.retweeted?1:-1));
+            storeSet('moments',MOMENTS);renderMoments();toast(post.retweeted?'已转发':'已取消转发');
+          }else if(act==='views'){
+            post.views=(post.views||0)+1;storeSet('moments',MOMENTS);renderMoments();
+          }
+        };
+      });
       wrap.appendChild(card);
     });
   }
   renderMoments();
-  function publishMoment(){
-    sheetForm('发朋友圈',[{id:'text',label:'想说什么',area:true}],'发布',function(v){
-      if(!v.text)return false;MOMENTS.unshift({id:'m'+Date.now(),who:'Me',time:nowClock(),text:v.text,liked:false,comments:[]});
-      storeSet('moments',MOMENTS);renderMoments();showPage('discover');toast('已发布');
-    });
+  /* 发帖框：宝宝头像+输入+图片+发帖按钮，数据存本机 */
+  var twComposeImg='';
+  function twSyncCompose(){
+    var input=document.getElementById('twInput'),btn=document.getElementById('twPostBtn'),cnt=document.getElementById('twCount');
+    if(!input||!btn)return;
+    btn.disabled=!(input.value.trim()||twComposeImg);
+    if(cnt)cnt.textContent=input.value.length?String(280-input.value.length):'';
+    input.style.height='auto';input.style.height=Math.min(input.scrollHeight,160)+'px';
   }
-
+  function twPublish(text,img){
+    MOMENTS.unshift({id:'m'+Date.now(),who:'Me',time:nowClock(),text:text||'',img:img||'',liked:false,likes:0,retweeted:false,retweets:0,views:1,comments:[]});
+    storeSet('moments',MOMENTS);renderMoments();showPage('discover');toast('已发布');
+  }
+  (function(){
+    var input=document.getElementById('twInput'),btn=document.getElementById('twPostBtn'),
+        imgBtn=document.getElementById('twImgBtn'),media=document.getElementById('twComposeMedia'),
+        mediaImg=document.getElementById('twComposeImg'),mediaDel=document.getElementById('twComposeImgDel');
+    if(!input||!btn)return;
+    input.addEventListener('input',twSyncCompose);
+    btn.onclick=function(){
+      var v=input.value.trim();if(!v&&!twComposeImg)return;
+      twPublish(v,twComposeImg);
+      input.value='';twComposeImg='';if(media)media.hidden=true;twSyncCompose();
+    };
+    if(imgBtn)imgBtn.onclick=function(){
+      var f=document.createElement('input');f.type='file';f.accept='image/*';f.style.display='none';
+      document.body.appendChild(f);
+      f.addEventListener('change',function(){
+        var file=f.files&&f.files[0];f.remove();if(!file)return;
+        var reader=new FileReader();
+        reader.onload=function(){
+          var img=new Image();
+          img.onload=function(){
+            var max=1080,scale=Math.min(1,max/Math.max(img.width,img.height));
+            var cv=document.createElement('canvas');
+            cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+            cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+            twComposeImg=cv.toDataURL('image/jpeg',0.85);
+            if(mediaImg)mediaImg.src=twComposeImg;
+            if(media)media.hidden=false;
+            twSyncCompose();
+          };
+          img.onerror=function(){toast('这张图打不开，换一张试试');};
+          img.src=reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      f.click();
+    };
+    if(mediaDel)mediaDel.onclick=function(){twComposeImg='';if(media)media.hidden=true;twSyncCompose();};
+    twSyncCompose();
+  })();
+  function publishMoment(){
+    showPage('discover');
+    var input=document.getElementById('twInput');
+    if(input)setTimeout(function(){input.focus();},60);
+  }
   /* Me 设置 */
   var PROFILE=storeGet('profile',{name:'Me',id:'@MeToTio',sig:'只是一个哥哥控>ㅅ<'});
   function applyProfile(){
     document.querySelector('.profile-name').textContent=PROFILE.name;
     document.querySelector('.profile-sub').textContent=PROFILE.id;
     document.querySelector('.profile-sig').textContent=PROFILE.sig;
-    document.querySelector('.mf-name').textContent=PROFILE.name;
+    var mfName=document.querySelector('.mf-name');if(mfName)mfName.textContent=PROFILE.name;
   }
   applyProfile();
   var LIST_SCHEMES={current:'stay',card:'卡片',compact:'紧凑'};
