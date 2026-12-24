@@ -3093,11 +3093,18 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
 </script>
 
 <script src="../assets/profile-banner.js?v=20261223banner2"></script>
-<script src="../assets/foundation.js"></script>
+<script src="../assets/foundation.js?v=20261224fd2"></script>
 <script>
 /* 主题一套管理（聊天室里面）：一行一套单选，文件都装同一套里，不选位置 */
 (function(){
-  var FD=window.MaomaoFoundation;if(!FD)return;
+  var FD=window.MaomaoFoundation;
+  var panel0=document.getElementById('tpPanel'),body0=document.getElementById('tpBody'),entry0=document.getElementById('themeEntry');
+  if(!FD||!FD.createTheme||!FD.load){ /* 地基脚本是旧缓存时不要白屏：明说并给刷新 */
+    if(entry0)entry0.onclick=function(){panel0.classList.add('on');
+      body0.innerHTML='<div class="tp-note" style="margin-top:40px">主题地基还没更新到新版，刷新一下就好。</div><button type="button" class="tp-new" onclick="location.reload()">刷新</button>';};
+    var bk=document.getElementById('tpBack');if(bk)bk.onclick=function(){panel0.classList.remove('on');};
+    return;
+  }
   var panel=document.getElementById('tpPanel'),body=document.getElementById('tpBody'),
       title=document.getElementById('tpTitle'),editBtn=document.getElementById('tpEdit'),
       mask=document.getElementById('tpMask'),sheet=document.getElementById('tpSheet');
@@ -3112,7 +3119,7 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
   }
   function syncEntry(){
     var sub=document.getElementById('themeEntrySub');if(!sub)return;
-    var d=FD.load(),t=d.themes.filter(function(x){return x.id===d.activeTheme;})[0];
+    var d=FD.load(),t=(d.themes||[]).filter(function(x){return x.id===d.activeTheme;})[0];
     sub.textContent=t?t.name:'黑白仿X';
   }
   function renderList(){
@@ -3120,7 +3127,7 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
     var d=FD.load();
     var html='<div class="tp-sec">自定义主题</div>';
     html+='<div class="tp-row'+(!d.activeTheme?' on':'')+'" data-tp-apply=""><span class="tp-tile dark">黑</span><span class="tp-main"><span class="tp-name">黑白仿X</span><span class="tp-sub">咱家默认 · 不穿自定义主题</span></span><span class="tp-radio"></span></div>';
-    d.themes.forEach(function(t){
+    (d.themes||[]).forEach(function(t){
       html+='<div class="tp-row'+(d.activeTheme===t.id?' on':'')+'" data-tp-apply="'+t.id+'">'+
         '<span class="tp-tile">'+esc((t.name||'主').slice(0,1))+'</span>'+
         '<span class="tp-main"><span class="tp-name">'+esc(t.name)+'</span><span class="tp-sub">'+esc(subOf(t))+'</span></span>'+
@@ -3134,7 +3141,7 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
     body.querySelectorAll('[data-tp-apply]').forEach(function(r){r.onclick=function(e){
       if(e.target.closest('[data-tp-open],[data-tp-del]'))return;
       var id=r.dataset.tpApply,hadJs=false;
-      var cur=FD.load(),old=cur.themes.filter(function(x){return x.id===cur.activeTheme;})[0];
+      var cur=FD.load(),old=(cur.themes||[]).filter(function(x){return x.id===cur.activeTheme;})[0];
       if(old&&old.id!==id)hadJs=old.files.some(function(f){return f.kind==='js';});
       FD.applyTheme(id);syncEntry();renderList();
       toast(id?'穿上这套了，回列表看':'恢复黑白仿X了'+(hadJs?'，插件刷新聊天室后完全撤下':''));
@@ -3150,7 +3157,7 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
   }
   function renderDetail(id){
     detailId=id;editBtn.style.display='none';
-    var d=FD.load(),t=d.themes.filter(function(x){return x.id===id;})[0];
+    var d=FD.load(),t=(d.themes||[]).filter(function(x){return x.id===id;})[0];
     if(!t)return renderList();
     title.textContent='这套主题';
     var html='<input class="tp-nameinput" id="tpName" value="'+esc(t.name)+'" aria-label="主题名字">'+
@@ -3185,7 +3192,7 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
   mask.onclick=function(e){if(e.target===mask)mask.classList.remove('on');};
   /* 导入小弹窗：只有短短三个选项，默认加入当前这套 */
   window.__maomaoThemeImport=function(files){
-    var d=FD.load(),cur=d.themes.filter(function(x){return x.id===d.activeTheme;})[0];
+    var d=FD.load(),cur=(d.themes||[]).filter(function(x){return x.id===d.activeTheme;})[0];
     sheet.innerHTML='<h3>把文件装到哪里</h3>'+
       (cur?'<button type="button" class="tp-opt primary" data-tp-dest="cur">加入这套主题</button>':'')+
       '<button type="button" class="tp-opt'+(cur?'':' primary')+'" data-tp-dest="new">新建一套</button>'+
