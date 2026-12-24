@@ -993,7 +993,7 @@ body[data-default-theme="1"] .he-card-actions{padding-bottom:2px;transform:none;
 body[data-default-theme="1"] .he-card-actions button{height:36px;padding:0 20px;font-size:14.5px;font-weight:800}
 body[data-default-theme="1"] .he-send{background:#fff;border:1px solid #cfd9de;color:#0f1419}
 body[data-default-theme="1"] .he-follow{background:#0f1419;border:1px solid #0f1419;color:#fff}
-body[data-default-theme="1"] .he-follow.on{background:#fff;border:1px solid #cfd9de;color:#0f1419}
+body[data-default-theme="1"] .he-follow.on{background:transparent;border:1px solid #cfd9de;color:#0f1419}
 body[data-default-theme="1"] .he-card-name{margin-top:8px;font-size:21px}
 body[data-default-theme="1"] .he-card-id{margin-top:2px;font-size:14.5px}
 body[data-default-theme="1"] .he-card-sign{margin-top:12px;font-size:15px;line-height:1.45;font-weight:400;white-space:pre-wrap}
@@ -1097,7 +1097,7 @@ body[data-default-theme="1"] .he-card-ava:active{transform:scale(.95);opacity:.8
 </style>
 
 <style id="contacts-black-x-20261224">
-/* Contacts 黑色仿X个人主页（参考 DEVIL UI 小组件，铺满整页；只作用 Contacts 页） */
+/* Contacts 黑色仿X个人主页（UI 参考 DEVIL UI 小组件，二改铺满整页；只作用 Contacts 页） */
 body:has(.pages[data-page="contacts"]){background:#000}
 body:has(.pages[data-page="contacts"]) .phone{background:#000}
 body:has(.pages[data-page="contacts"]) .pages{background:#000;padding-bottom:0}
@@ -1114,40 +1114,41 @@ body:has(.pages[data-page="contacts"]) #page-contacts{background:#000;color:#e7e
 .cx-decor{position:absolute;top:0;bottom:0;left:24px;width:1px;background:rgba(255,255,255,.06);z-index:0;pointer-events:none}
 .cx-banner{position:relative;height:calc(180px + env(safe-area-inset-top,0px));background:#111 url(../avatars/chat-banner.svg) center 38%/cover no-repeat;border-bottom:1px solid rgba(255,255,255,.06)}
 .cx-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,transparent 45%);pointer-events:none}
-#page-contacts .pb-edit{top:calc(env(safe-area-inset-top,0px) + 12px);right:16px;z-index:3}
-.cx-back{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:16px;z-index:3;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;cursor:pointer;border:.5px solid rgba(255,255,255,.2);color:#fff;padding:0}
+#page-contacts .pb-edit{top:10px;right:12px;z-index:3}
+.cx-back{position:absolute;top:10px;left:16px;z-index:3;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;cursor:pointer;border:.5px solid rgba(255,255,255,.2);color:#fff;padding:0}
 .cx-back:active{opacity:.65}
-.cx-profile{position:relative;z-index:1;padding:12px 16px 0}
-.cx-ava-row{display:flex;justify-content:space-between;align-items:flex-start;margin-top:-64px;margin-bottom:8px;position:relative}
-.cx-ava{width:118px;height:118px;border-radius:50%;border:4px solid #000;overflow:hidden;background:#1a1a1a;flex:none;position:relative;z-index:2}
+.cx-profile{position:relative;z-index:1;padding:0 16px}
+.cx-ava-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-42px;position:relative}
+.cx-ava{width:84px;height:84px;border-radius:50%;border:4px solid #000;overflow:hidden;background:#1a1a1a;flex:none;position:relative;z-index:2;box-sizing:border-box}
 .cx-ava img{width:100%;height:100%;object-fit:cover;display:block}
-.cx-actions{margin-top:64px;display:flex;gap:8px;flex:none}
-.cx-actions button{height:34px;padding:0 18px;border-radius:17px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s ease}
+.cx-actions{display:flex;gap:8px;flex:none;padding-bottom:2px}
+.cx-actions button{height:36px;padding:0 20px;border-radius:999px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;transition:all .2s ease}
 .cx-send{background:transparent;color:#e7e9ea;border:1px solid #536471}
 .cx-send:active{background:rgba(231,233,234,.1)}
 .cx-follow{background:#eff3f4;color:#0f1419;border:1px solid transparent}
-.cx-follow.on{background:transparent;color:#eff3f4;border:1px solid #71767b}
-.cx-follow.on:active{border-color:#f4212e;color:#f4212e;background:rgba(244,33,46,.1)}
-.cx-name{font-size:19px;font-weight:900;display:flex;align-items:center;gap:4px;margin-bottom:0;cursor:pointer;width:fit-content;max-width:100%}
-.cx-verified{width:22px;height:22px;flex:none;color:#89c4ff}
-.cx-handle{color:#71767b;font-size:14px;margin-bottom:8px;cursor:pointer;width:fit-content}
-.cx-bio{font-size:14px;line-height:1.45;margin-bottom:10px;color:#e7e9ea;white-space:pre-wrap;cursor:pointer}
-.cx-bio .cx-tagword{color:#89c4ff}
-.cx-meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:10px;color:#71767b;font-size:13px;cursor:pointer}
+.cx-follow.on{background:transparent;color:#eff3f4;border:1px solid #536471}
+.cx-follow.on:active{background:rgba(231,233,234,.1)}
+.cx-name{font-size:21px;font-weight:800;display:flex;align-items:center;gap:4px;margin-top:8px;cursor:pointer;width:fit-content;max-width:100%}
+.cx-verified{width:19px;height:19px;flex:none;color:#1d9bf0}
+.cx-handle{color:#71767b;font-size:14.5px;margin-top:2px;cursor:pointer;width:fit-content}
+.cx-bio{font-size:15px;line-height:1.45;margin-top:12px;color:#e7e9ea;white-space:pre-wrap;cursor:pointer}
+.cx-tags-row{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px;cursor:pointer}
+.cx-tags-row:empty{display:none}
+.cx-tags-row .cx-tagword{color:#1d9bf0;font-size:15px;font-weight:600;line-height:1.45;white-space:nowrap}
+.cx-meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;margin-bottom:10px;color:#71767b;font-size:14px;cursor:pointer}
 .cx-meta .he-meta-item{display:inline-flex;align-items:center;gap:4px}
 .cx-meta svg{width:15px;height:15px;flex:none}
-.cx-meta .he-meta-link{color:#89c4ff}
-.cx-stats{display:flex;gap:18px;margin-bottom:10px;font-size:14px;color:#71767b}
+.cx-meta .he-meta-link{color:#1d9bf0}
+.cx-stats{display:flex;gap:22px;margin-top:12px;margin-bottom:14px;font-size:14.5px;color:#71767b}
 .cx-stats b{color:#e7e9ea;font-weight:700}
 #cxFollowers{display:inline-block}
 #cxFollowers.pop{animation:cxFansPop .45s cubic-bezier(.34,1.6,.64,1)}
 @keyframes cxFansPop{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
-.cx-credit{font-size:11px;color:#71767b;letter-spacing:.04em;margin-bottom:12px}
 .cx-tabs{position:sticky;top:0;z-index:6;display:flex;border-bottom:1px solid #2f3336;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .cx-tab{flex:1;border:0;background:none;font:inherit;text-align:center;padding:14px 0;color:#71767b;font-weight:500;font-size:14px;cursor:pointer;position:relative;transition:.2s}
 .cx-tab:active{background:rgba(231,233,234,.08)}
 .cx-tab.on{color:#e7e9ea;font-weight:700}
-.cx-tab.on::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:44px;height:4px;background:#89c4ff;border-radius:2px}
+.cx-tab.on::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:44px;height:4px;background:#1d9bf0;border-radius:2px}
 .cx-pane{display:none;padding:16px;position:relative;z-index:1;animation:cxFadeIn .25s ease}
 .cx-pane.on{display:block}
 .cx-pane-feed{padding:0}
@@ -1160,13 +1161,13 @@ body:has(.pages[data-page="contacts"]) #page-contacts{background:#000;color:#e7e
 .cx-card-info{flex-grow:1;font-size:14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
 .cx-info-item{margin-bottom:8px;display:flex;gap:12px;border-bottom:1px dashed rgba(255,255,255,.06);padding-bottom:4px}
 .cx-info-label{color:#71767b;min-width:44px;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;flex:none}
-.cx-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.cx-tag{background:rgba(137,196,255,.15);color:#89c4ff;border:1px solid rgba(137,196,255,.3);padding:6px 14px;border-radius:16px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px;font:inherit}
-.cx-tag:active{background:rgba(137,196,255,.25);border-color:#89c4ff}
+.cx-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;align-content:flex-start}
+.cx-tag{background:rgba(29,155,240,.15);color:#1d9bf0;border:1px solid rgba(29,155,240,.3);padding:6px 14px;border-radius:16px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px;font:inherit;white-space:nowrap;flex:none}
+.cx-tag:active{background:rgba(29,155,240,.25);border-color:#1d9bf0}
 .cx-details{font-size:15px;line-height:1.6}
 .cx-section{position:relative;margin-bottom:20px;padding-left:16px;border-left:1px solid #2f3336}
 .cx-section-title{font-weight:700;font-size:16px;margin-bottom:10px;color:#fff;display:flex;align-items:center;gap:8px;position:relative;left:-20px}
-.cx-title-dot{width:8px;height:8px;background:#000;border:2px solid #89c4ff;border-radius:50%;flex:none}
+.cx-title-dot{width:8px;height:8px;background:#000;border:2px solid #1d9bf0;border-radius:50%;flex:none}
 .cx-section p{color:#d9d9d9}
 .cx-list{list-style:none;padding:0;margin:0}
 .cx-list li{position:relative;padding-left:16px;margin-bottom:8px;color:#d9d9d9}
@@ -1181,17 +1182,17 @@ body:has(.pages[data-page="contacts"]) #page-contacts{background:#000;color:#e7e
 .cx-rel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap;gap:8px}
 .cx-rel-name{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;color:#fff;line-height:1.2}
 .cx-rel-role{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#71767b;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
-.cx-rel-badge{font-size:11px;color:#89c4ff;border:1px solid rgba(137,196,255,.15);padding:2px 6px;border-radius:4px;background:rgba(137,196,255,.05);white-space:nowrap}
+.cx-rel-badge{font-size:11px;color:#1d9bf0;border:1px solid rgba(29,155,240,.15);padding:2px 6px;border-radius:4px;background:rgba(29,155,240,.05);white-space:nowrap}
 .cx-rel-desc{font-size:13px;color:#b0b3b8;line-height:1.5;margin-top:4px;flex-grow:1}
 .cx-rel-foot{margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#71767b;display:flex;flex-wrap:wrap;gap:12px;border-top:1px dashed rgba(255,255,255,.06);padding-top:8px}
 .cx-timeline{position:relative;padding-left:32px;margin-top:6px}
 .cx-timeline::before{content:"";position:absolute;top:0;bottom:0;left:7px;width:1px;background:#2f3336}
 .cx-tl-item{position:relative;margin-bottom:32px}
 .cx-tl-item:last-child{margin-bottom:0}
-.cx-tl-dot{position:absolute;left:-30px;top:4px;width:11px;height:11px;background:#000;border:2px solid #89c4ff;border-radius:50%;z-index:2;box-shadow:0 0 8px rgba(137,196,255,.4)}
+.cx-tl-dot{position:absolute;left:-30px;top:4px;width:11px;height:11px;background:#000;border:2px solid #1d9bf0;border-radius:50%;z-index:2;box-shadow:0 0 8px rgba(29,155,240,.4)}
 .cx-tl-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
 .cx-tl-year{font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:700;color:#fff;letter-spacing:1px}
-.cx-tl-status{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#89c4ff;text-transform:uppercase;background:rgba(137,196,255,.1);padding:2px 6px;border-radius:4px}
+.cx-tl-status{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#1d9bf0;text-transform:uppercase;background:rgba(29,155,240,.1);padding:2px 6px;border-radius:4px}
 .cx-tl-title{font-family:"Noto Serif SC",serif;font-size:15px;color:#e7e9ea;font-weight:700;margin-bottom:6px}
 .cx-tl-body{font-size:14px;color:#a0a4a8;line-height:1.6;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);padding:12px;border-radius:8px}
 .cx-feed{display:flex;flex-direction:column}
@@ -1210,8 +1211,8 @@ body:has(.pages[data-page="contacts"]) #page-contacts{background:#000;color:#e7e
 .cx-act-ic{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background-color .2s ease,transform .15s ease}
 .cx-act svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s ease,fill .15s ease}
 .cx-act-num{min-width:16px;transition:color .15s ease;text-align:left}
-.cx-act[data-cx-act="reply"]:active,.cx-act[data-cx-act="share"]:active{color:#89c4ff}
-.cx-act[data-cx-act="reply"]:active .cx-act-ic,.cx-act[data-cx-act="share"]:active .cx-act-ic{background:rgba(137,196,255,.15)}
+.cx-act[data-cx-act="reply"]:active,.cx-act[data-cx-act="share"]:active{color:#1d9bf0}
+.cx-act[data-cx-act="reply"]:active .cx-act-ic,.cx-act[data-cx-act="share"]:active .cx-act-ic{background:rgba(29,155,240,.15)}
 .cx-act[data-cx-act="retweet"]:active{color:#00ba7c}
 .cx-act[data-cx-act="retweet"].on{color:#00ba7c}
 .cx-act[data-cx-act="retweet"].on svg{stroke:#00ba7c}
@@ -1225,7 +1226,7 @@ body:has(.pages[data-page="contacts"]) #page-contacts{background:#000;color:#e7e
 .cx-dialog{background:#000;border-top:1px solid #2f3336;border-left:1px solid #2f3336;border-right:1px solid #2f3336;border-radius:20px 20px 0 0;width:min(430px,100%);padding:32px 24px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.175,.885,.32,1.1);position:relative;color:#e7e9ea;font-family:Roboto,"PingFang SC",-apple-system,sans-serif;box-sizing:border-box}
 .cx-dialog-mask.on .cx-dialog{transform:translateY(0)}
 .cx-dialog-grab{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:36px;height:4px;background:#3f4347;border-radius:2px}
-.cx-dialog-title{font-size:18px;font-weight:700;margin-bottom:12px;color:#89c4ff;display:flex;align-items:center;gap:8px}
+.cx-dialog-title{font-size:18px;font-weight:700;margin-bottom:12px;color:#1d9bf0;display:flex;align-items:center;gap:8px}
 .cx-dialog-text{font-size:15px;color:#e7e9ea;line-height:1.6;margin-bottom:24px}
 .cx-dialog-btn{width:100%;padding:14px;background:#eff3f4;color:#0f1419;border:none;border-radius:24px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit}
 .cx-dialog-btn:active{opacity:.8}
@@ -1292,7 +1293,7 @@ body:has(.pages[data-page="contacts"]) #page-contacts{background:#000;color:#e7e
       <div class="chat-search-results" id="chatSearchResults" hidden></div>
     </section>
 
-    <!-- 第二页 Contacts：黑色仿X个人主页整页铺满（参考 DEVIL UI 小组件，内容咱家的） -->
+    <!-- 第二页 Contacts：黑色仿X个人主页整页铺满（UI 参考 DEVIL UI，二改，内容咱家的） -->
     <section class="page" id="page-contacts">
       <div class="cx" id="cxRoot">
         <div class="cx-decor" aria-hidden="true"></div>
@@ -1311,10 +1312,10 @@ body:has(.pages[data-page="contacts"]) #page-contacts{background:#000;color:#e7e
           </div>
           <div class="cx-name" data-edit-profile title="点开编辑资料"><span id="cxName">哥哥</span><svg class="cx-verified" viewBox="0 0 24 24" aria-label="已认证"><polygon points="12.00,1.00 14.38,3.11 17.50,2.47 18.51,5.49 21.53,6.50 20.89,9.62 23.00,12.00 20.89,14.38 21.53,17.50 18.51,18.51 17.50,21.53 14.38,20.89 12.00,23.00 9.62,20.89 6.50,21.53 5.49,18.51 2.47,17.50 3.11,14.38 1.00,12.00 3.11,9.62 2.47,6.50 5.49,5.49 6.50,2.47 9.62,3.11" fill="currentColor"/><path d="m8.2 12.4 2.5 2.5 5.1-5.4" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="cx-handle" id="cxId" data-edit-profile>@missu…πㅅπ</div>
-          <div class="cx-bio" data-edit-profile><span id="cxSign">於妳而言我是一顆星嗎</span><span id="cxTags"></span></div>
+          <div class="cx-bio" id="cxSign" data-edit-profile>於妳而言我是一顆星嗎</div>
+          <div class="cx-tags-row" id="cxTags" data-edit-profile></div>
           <div class="cx-meta" id="cxMeta" data-edit-profile></div>
           <div class="cx-stats"><span><b>1</b> Following</span><span><b id="cxFollowers">999k</b> Followers</span></div>
-          <div class="cx-credit">UI 参考 · DEVIL UI</div>
         </div>
         <div class="cx-tabs" role="tablist" aria-label="哥哥主页">
           <button type="button" class="cx-tab" data-cx-tab="cxPane1" role="tab" aria-selected="false">角色介绍</button>
@@ -1878,7 +1879,7 @@ body:has(.pages[data-page="contacts"]) #page-contacts{background:#000;color:#e7e
       cxTags.innerHTML='';
       (HE_PROFILE.tags||[]).forEach(function(t){
         var sp=document.createElement('span');sp.className='cx-tagword';
-        sp.textContent=' #'+String(t).replace(/^#/,'');cxTags.appendChild(sp);
+        sp.textContent='#'+String(t).replace(/^#/,'');cxTags.appendChild(sp);
       });
     }
     if(cxMeta)cxMeta.innerHTML=metaEl.innerHTML;
