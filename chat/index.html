@@ -842,6 +842,178 @@ body[data-default-theme="1"][data-conv-theme] .mf-frame{width:100%;margin:0;bord
 body[data-default-theme="1"][data-conv-theme] .mf-cover{height:110px;margin:0;border-radius:0;background:#e1e8ed;-webkit-mask-image:none;mask-image:none}
 body[data-default-theme="1"][data-conv-theme] .mf-name{background:#fff;box-shadow:none}
 body[data-default-theme="1"][data-conv-theme] .mf-card{border:0;border-bottom:1px solid #e1e8ed;border-radius:0;box-shadow:none;margin:0}
+
+/* ===== Kakao 骨架整套（照 KakaoTalk 版式，不是黑白仿X穿皮）=====
+   五格顺序照 Kakao：好友/聊天/动态(Now)/收藏/更多(More)。
+   没导入主题图时是干净 Kakao 白色简约骨架，导入后穿作者主题皮。
+   颜色变量来自主题包 KakaoTalkTheme.css 的定义位：
+   MainViewStyle-Primary 背景/文字、TabBarStyle-Main 底栏、
+   InputBarStyle-Chat 输入栏与发送键、MessageCellStyle 气泡。 */
+.kk-only{display:none}
+body[data-kakao-import="1"] .kk-only{display:block}
+body[data-kakao-import="1"]{background:var(--kt-main-bg-color,#ffffff);color:var(--kt-text,#191919);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+body[data-kakao-import="1"] .phone{background-color:var(--kt-main-bg-color,#ffffff);background-image:var(--kt-main-bg,none);background-size:cover;background-position:center top}
+body[data-kakao-import="1"] .pages{background:transparent;padding-bottom:76px}
+/* 顶栏：Kakao 主页头——左大标题 22px 粗黑，右图标排，无副标 */
+body[data-kakao-import="1"] .topbar.plain{height:calc(54px + env(safe-area-inset-top,0px));background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body[data-kakao-import="1"] .topbar.plain .title{display:block;left:18px;right:auto;top:calc(env(safe-area-inset-top,0px) + 13px);font-size:22px;font-weight:700;letter-spacing:-.3px;line-height:1.2;color:var(--kt-text,#191919)}
+body[data-kakao-import="1"] .topbar.plain .top-sub{display:none}
+body[data-kakao-import="1"] .topbar.plain .side{bottom:8px;padding-right:14px}
+body[data-kakao-import="1"] .topbar.plain .side .icon-btn{color:var(--kt-text,#191919)}
+/* 底栏：Kakao TabBar——贴底整条、图标+小字、五格顺序好友/聊天/动态/收藏/更多 */
+body[data-kakao-import="1"] .tabwrap{left:0;right:0;max-width:430px;margin:0 auto;bottom:0;gap:0;background:var(--kt-tab-bg-color,#ffffff);border-top:1px solid var(--kt-border,rgba(0,0,0,.08))}
+body[data-kakao-import="1"] .tabbar{flex:1;height:calc(58px + env(safe-area-inset-bottom,0px));padding:0 2px env(safe-area-inset-bottom,0px);background-color:var(--kt-tab-bg-color,#ffffff);background-image:var(--kt-tab-bg-img,none);background-size:cover;background-position:center;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:space-around}
+body[data-kakao-import="1"] .tab{flex:1 1 0;height:58px;border-radius:0;background:none;color:var(--kt-text,#191919);opacity:.55;flex-direction:column;gap:2px;transition:none}
+body[data-kakao-import="1"] .tab[data-key="contacts"]{order:1}
+body[data-kakao-import="1"] .tab[data-key="chat"]{order:2}
+body[data-kakao-import="1"] .tab[data-key="discover"]{order:3}
+body[data-kakao-import="1"] .tab[data-key="favorites"]{order:4}
+body[data-kakao-import="1"] .tab[data-key="me"]{order:5}
+body[data-kakao-import="1"] .tab svg{width:26px;height:26px}
+body[data-kakao-import="1"] .tab .lbl{display:block;max-width:none;opacity:1;margin:0;transform:none;font-family:inherit;font-style:normal;font-size:10.5px;line-height:1;transition:none}
+body[data-kakao-import="1"] .tab.on{flex-grow:1;background:none;color:var(--kt-text,#191919);opacity:1}
+body[data-kakao-import="1"] .tab.on .lbl{font-weight:700}
+body[data-kakao-import="1"] .tab:active{transform:none;background:rgba(0,0,0,.04)}
+body[data-kakao-import="1"] .tab-plus{display:none}
+/* Kakao 列表行通用：圆角方形头像、名字 15px、状态/预览灰字、细分隔 */
+.kk-search{margin:6px 16px 4px;height:38px;border-radius:10px;background:rgba(0,0,0,.05);display:flex;align-items:center;gap:7px;padding:0 12px;color:#8e8e93}
+.kk-search svg{width:17px;height:17px;flex:none}
+.kk-search input{flex:1;min-width:0;border:0;background:none;outline:0;font:inherit;font-size:14px;color:var(--kt-text,#191919)}
+.kk-search input::placeholder{color:#a6a6a6}
+.kk-sec{padding:16px 18px 6px;font-size:12px;color:#8e8e93;display:flex;align-items:center;gap:4px}
+.kk-row{display:flex;align-items:center;gap:12px;width:100%;padding:9px 18px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:var(--kt-text,#191919);box-sizing:border-box}
+.kk-row:active{background:rgba(0,0,0,.04)}
+.kk-row .kk-ava{width:48px;height:48px;flex:none;border-radius:17px;overflow:hidden;background:#f2f2f2}
+.kk-row .kk-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.kk-row.big .kk-ava{width:56px;height:56px;border-radius:20px}
+.kk-row .kk-mid{flex:1;min-width:0}
+.kk-row .kk-name{font-size:15.5px;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kk-row.big .kk-name{font-size:17px;font-weight:600}
+.kk-row .kk-sub{font-size:12.5px;color:#8e8e93;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.kk-div{height:1px;background:var(--kt-border,rgba(0,0,0,.07));margin:8px 18px}
+.kk-pill{flex:none;border:1px solid var(--kt-border,rgba(0,0,0,.14));background:rgba(255,255,255,.7);color:var(--kt-text,#191919);border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.kk-pill.solid{background:var(--kt-accent,#fee500);border-color:transparent;color:#191919}
+/* 聊天页（Kakao 채팅）：藏 X 名片，搜索+分组+聊天列表 */
+body[data-kakao-import="1"] #page-chat .he-card{display:none}
+body[data-kakao-import="1"] .chat-search-wrap{padding:6px 16px 2px}
+body[data-kakao-import="1"] .chat-search-bar{height:38px;border-radius:10px;background:rgba(0,0,0,.05);border:0;padding:0 12px}
+body[data-kakao-import="1"] .chat-search-bar input{font-size:14px}
+body[data-kakao-import="1"] .chat-groups{padding:10px 16px 2px;gap:6px}
+body[data-kakao-import="1"] .chat-groups button{border-radius:999px;padding:5px 12px;font-size:12.5px;background:rgba(0,0,0,.05);color:var(--kt-text,#191919);border:0}
+body[data-kakao-import="1"] .chat-groups button.on{background:var(--kt-accent,#fee500);color:#191919;font-weight:700}
+body[data-kakao-import="1"] .chat-sec-label{padding:14px 18px 4px;font-size:12px;color:#8e8e93}
+body[data-kakao-import="1"] .list-card{padding:0}
+body[data-kakao-import="1"] .chat-row{padding:9px 18px;gap:12px;border-bottom:0;color:var(--kt-text,#191919)}
+body[data-kakao-import="1"] .chat-row:active{background:rgba(0,0,0,.04)}
+body[data-kakao-import="1"] .chat-row .ava-frame,body[data-kakao-import="1"] .chat-row .ava{width:50px;height:50px;border-radius:18px}
+body[data-kakao-import="1"] .chat-row .ava img{border-radius:18px}
+body[data-kakao-import="1"] .chat-row .name{font-size:15.5px;font-weight:500}
+body[data-kakao-import="1"] .chat-row .row-id{display:none}
+body[data-kakao-import="1"] .chat-row .time{font-size:11px;color:#a6a6a6;font-weight:400}
+body[data-kakao-import="1"] .chat-row .prev{font-size:13px;color:#8e8e93;margin-top:2px}
+body[data-kakao-import="1"] .chat-row .row-dots{display:none}
+body[data-kakao-import="1"] .chat-result{padding:10px 18px;border-bottom:0}
+/* 好友页（Kakao 친구）：藏黑色 X 主页，换我的资料行+好友列表 */
+body[data-kakao-import="1"] #page-contacts{background:transparent;color:var(--kt-text,#191919);border-radius:0;min-height:0;padding-bottom:24px}
+body[data-kakao-import="1"] #page-contacts .cx{display:none}
+body[data-kakao-import="1"]:has(.pages[data-page="contacts"]) .phone{background-color:var(--kt-main-bg-color,#ffffff);background-image:var(--kt-main-bg,none);background-size:cover;background-position:center top}
+/* 动态页（Kakao 지금/Now）：藏 mf 外框封面，资料行+动态卡 */
+body[data-kakao-import="1"] #page-discover .mf-frame{width:100%;margin:0;border:0;border-radius:0;padding-bottom:24px}
+body[data-kakao-import="1"] #page-discover .mf-cover,body[data-kakao-import="1"] #page-discover .mf-me{display:none}
+body[data-kakao-import="1"] .mf-card{background:transparent;border:0;border-bottom:1px solid var(--kt-border,rgba(0,0,0,.07));border-radius:0;box-shadow:none;margin:0;padding:14px 18px}
+body[data-kakao-import="1"] .mf-card .ava{width:44px;height:44px;border-radius:16px}
+body[data-kakao-import="1"] .mf-card .ava img{border-radius:16px}
+/* 收藏页：Kakao 列表骨架 */
+body[data-kakao-import="1"] #page-favorites{background:transparent}
+body[data-kakao-import="1"] .fav-list{padding:6px 0}
+body[data-kakao-import="1"] .fav-row{padding:11px 18px;background:transparent;border-bottom:1px solid var(--kt-border,rgba(0,0,0,.07))}
+body[data-kakao-import="1"] .fav-empty{padding:70px 30px;text-align:center;color:#8e8e93;font-size:13.5px;line-height:1.7}
+body[data-kakao-import="1"] .fav-empty b{display:block;font-size:15px;color:var(--kt-text,#191919);margin-bottom:6px}
+/* 更多页（Kakao 더보기）：藏星星装饰与分段，资料行+宫格+列表 */
+body[data-kakao-import="1"] #page-me .profile-deco,body[data-kakao-import="1"] #page-me .st-cap{display:none}
+body[data-kakao-import="1"] #page-me .settings-profile{display:none}
+.kk-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 10px 6px}
+.kk-grid button{border:0;background:none;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 0;color:var(--kt-text,#191919);font-size:12px}
+.kk-grid .kk-gic{width:46px;height:46px;border-radius:16px;background:rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;color:var(--kt-text,#191919)}
+.kk-grid .kk-gic svg{width:23px;height:23px}
+body[data-kakao-import="1"] .section-label{padding:16px 18px 6px;font-size:12px;color:#8e8e93;letter-spacing:0;text-transform:none}
+body[data-kakao-import="1"] .settings-group{margin:0;border-radius:0;background:transparent;box-shadow:none}
+body[data-kakao-import="1"] .settings-item{padding:13px 18px;background:transparent;border-bottom:1px solid var(--kt-border,rgba(0,0,0,.06));border-radius:0}
+body[data-kakao-import="1"] .si-title{font-size:15px;font-weight:500;color:var(--kt-text,#191919)}
+body[data-kakao-import="1"] .si-sub{font-size:12px;color:#8e8e93}
+/* 对话页 Kakao 骨架：顶栏返回+名字+搜索/菜单，日期胶囊居中 */
+body[data-kakao-import="1"] .topbar.conv-mode{height:calc(52px + env(safe-area-inset-top,0px));background:var(--kt-main-bg-color,#ffffff);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--kt-border,rgba(0,0,0,.06));padding-left:6px;padding-right:10px;gap:2px}
+body[data-kakao-import="1"] .topbar.conv-mode .title{display:none}
+body[data-kakao-import="1"] .conv-head{display:flex;align-items:center;gap:8px}
+body[data-kakao-import="1"] .conv-head .ava{display:none}
+body[data-kakao-import="1"] .conv-head .ch-name{font-size:17px;font-weight:700;color:var(--kt-text,#191919)}
+body[data-kakao-import="1"] .conv-head .ch-status{display:none}
+body[data-kakao-import="1"] .conv{background-color:var(--kt-chat-bg-color,#ffffff);background-image:var(--kakao-bg,none);background-size:cover;background-position:center}
+body[data-kakao-import="1"] .msgs{background:transparent;padding:14px 14px 10px}
+body[data-kakao-import="1"] .day{justify-content:center;margin:2px 0 16px}
+body[data-kakao-import="1"] .day::before,body[data-kakao-import="1"] .day::after{display:none}
+body[data-kakao-import="1"] .day .day-txt{background:rgba(0,0,0,.14);border-radius:999px;padding:4px 13px;display:flex;align-items:center;gap:5px}
+body[data-kakao-import="1"] .day .day-t,body[data-kakao-import="1"] .day .day-d{font-size:11px;color:#ffffff;margin:0}
+/* 气泡：没导入图时 Kakao 默认（他白描边、我黄），照白色简约数值 */
+body[data-kakao-import="1"] .msg{gap:8px;margin-bottom:6px}
+body[data-kakao-import="1"] .msg .ava{width:40px;height:40px;border:0;border-radius:15px}
+body[data-kakao-import="1"] .msg .ava img{border-radius:15px}
+body[data-kakao-import="1"] .ava-wrap{width:40px}
+body[data-kakao-import="1"] .msg.me .ava-wrap{display:none}
+body[data-kakao-import="1"] .msg-main{display:grid;grid-template-columns:auto auto;column-gap:5px;row-gap:2px;width:auto;max-width:82%}
+body[data-kakao-import="1"] .msg.me .msg-main{justify-content:end;margin-left:auto}
+body[data-kakao-import="1"] .msg-meta{display:contents}
+body[data-kakao-import="1"] .msg-meta .m-name{grid-row:1;grid-column:1;font-size:12px;color:var(--kt-text,#191919);opacity:.75;margin:0 0 1px 2px}
+body[data-kakao-import="1"] .msg.me .msg-meta .m-name{display:none}
+body[data-kakao-import="1"] .msg-meta .m-time{display:none}
+body[data-kakao-import="1"] .msg .bubble{grid-row:2;grid-column:1;position:relative;max-width:100%;padding:8px 12px;border-radius:13px;background:#ffffff;border:1px solid #dbdbdb;color:#191919;font-size:14.5px;line-height:1.4}
+body[data-kakao-import="1"] .msg.me .bubble{grid-column:2;background:#fee500;border-color:#fee500}
+body[data-kakao-import="1"] .msg .bubble::before{content:"";position:absolute;top:0;width:7px;height:7px;transform:rotate(45deg)}
+body[data-kakao-import="1"] .msg.him .bubble::before{left:-4px;background:#ffffff;border-left:1px solid #dbdbdb;border-top:1px solid #dbdbdb;border-top-left-radius:2px}
+body[data-kakao-import="1"] .msg.me .bubble::before{right:-4px;background:#fee500;border-right:1px solid #fee500;border-top:1px solid #fee500;border-top-right-radius:2px}
+body[data-kakao-import="1"] .k-time{display:block;grid-row:2;grid-column:2;align-self:end;font-size:10.5px;color:#a6a6a6;padding-bottom:1px;white-space:nowrap}
+body[data-kakao-import="1"] .msg.me .k-time{grid-column:1}
+/* 气泡九宫格（导入作者图）：按主题包 KakaoTalkTheme.css 的
+   MessageCellStyle 定义——装饰在上（title-edgeinsets top 36px），
+   拉伸点 send 23.9/41.3、receive 32/43.9（逻辑尺寸 send 65x60、
+   receive 56x60）。切法：上切片含整个装饰角色+气泡顶弧，下切片
+   含底弧，左右切片含角色/蝴蝶结，只拉中间粉色区，装饰不变形。 */
+body[data-kakao-import="1"][data-kakao-bubble="1"] .msg .bubble{border-style:solid;border-color:transparent;background:none;padding:0 2px;min-width:34px;text-align:center}
+body[data-kakao-import="1"][data-kakao-bubble="1"] .msg .bubble::before{display:none}
+body[data-kakao-import="1"][data-kakao-bubble="1"] .msg.him .bubble{border-width:42px 23px 14px 32px;border-image:var(--kakao-bubble-him) 70% 41% 23% 57% fill / 42px 23px 14px 32px stretch}
+body[data-kakao-import="1"][data-kakao-bubble="1"] .msg.me .bubble{border-width:42px 40px 14px 24px;border-image:var(--kakao-bubble-me) 70% 61% 23% 37% fill / 42px 40px 14px 24px stretch}
+/* 输入栏：Kakao InputBar——加号、输入、表情、发送（主题色） */
+body[data-kakao-import="1"] .inputbar{background:var(--kt-main-bg-color,#ffffff);border-top:1px solid var(--kt-border,rgba(0,0,0,.07));padding:5px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+body[data-kakao-import="1"] .composer{height:44px;background:transparent;border-radius:0;padding:0;gap:2px;align-items:center}
+body[data-kakao-import="1"] .composer .k-only{display:flex}
+body[data-kakao-import="1"] .composer .ib-emoji-left{display:none}
+body[data-kakao-import="1"] .composer .k-plus{width:36px;height:40px;color:#8e8e93}
+body[data-kakao-import="1"] .composer .ib{color:#8e8e93;width:36px}
+body[data-kakao-import="1"] .composer input{font-size:15px;padding-left:4px;color:var(--kt-text,#191919)}
+body[data-kakao-import="1"] .composer input::placeholder{color:#b5b5b5}
+body[data-kakao-import="1"] .composer .k-hash{display:none}
+body[data-kakao-import="1"] .composer .send-btn{display:none;width:auto;height:34px;padding:0 14px;border-radius:8px;background:var(--kt-accent,#fee500);color:#191919;font-size:13.5px;font-weight:700}
+body[data-kakao-import="1"] .composer.has-text .send-btn{display:flex;align-items:center;justify-content:center}
+
+
+/* Kakao骨架收尾覆盖（压过旧导入皮肤层） */
+body[data-kakao-import="1"] .topbar.plain{height:calc(54px + env(safe-area-inset-top,0px))!important;background:transparent!important;border:0!important}
+body[data-kakao-import="1"] .topbar.plain .title{display:block!important;left:18px!important;top:calc(env(safe-area-inset-top,0px) + 13px)!important;font-size:22px!important;font-weight:700!important;color:var(--kt-text,#191919)!important}
+body[data-kakao-import="1"] .topbar.plain .conv-head{display:none!important}
+body[data-kakao-import="1"] .topbar.conv-mode .conv-head{display:flex!important}
+body[data-kakao-import="1"] .chat-sec-label svg{display:none}
+body[data-kakao-import="1"] .chat-search-bar{height:38px!important;border-radius:10px!important;background:rgba(0,0,0,.05)!important;border:0!important}
+body[data-kakao-import="1"] .chat-search-bar input{text-align:left!important}
+body[data-kakao-import="1"] .chat-groups button.on{background:var(--kt-accent,#fee500)!important;color:#191919!important}
+body[data-kakao-import="1"] .composer .send-btn{background:var(--kt-accent,#fee500)!important;color:#191919!important}
+body[data-kakao-import="1"] .fav-star{color:var(--kt-accent,#f5c518)!important}
+body[data-kakao-import="1"] .tabbar{height:calc(58px + env(safe-area-inset-bottom,0px))!important}
+
+
+body[data-kakao-import="1"] .topbar.plain[data-page="contacts"]{display:flex!important;height:calc(54px + env(safe-area-inset-top,0px))!important;min-height:0;padding-top:env(safe-area-inset-top,0px)}
+body[data-kakao-import="1"][data-kakao-bubble="1"] .msg .bubble{text-align:left}
+body[data-kakao-import="1"] .msg-main{max-width:86%}
+
 </style>
 
 <style id="x-plain-20261223">
@@ -1913,6 +2085,7 @@ body[data-kakao-import="1"] .cx{background:transparent}
     }
     var cxBtn=document.getElementById('cxFollow');
     if(cxBtn){cxBtn.textContent=on?'Following':'Follow';cxBtn.classList.toggle('on',on);}
+    if(typeof kkSync==='function')kkSync();
     var cxEl=document.getElementById('cxFollowers');
     if(cxEl){
       cxEl.textContent='999k';
@@ -2350,7 +2523,7 @@ body[data-kakao-import="1"] .cx{background:transparent}
   /* 黑白仿X存方案：现穿的默认样子登记为独立方案，样子不变；以后新默认不被迁走 */
   if((PREFS.prefsVersion||0)<3){PREFS.prefsVersion=3;if(PREFS.convTheme==='default'||!PREFS.convTheme){PREFS.convTheme='bwx';PREFS.themeId='online-bwx';PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat.chatroom='online-bwx';}storeSet('prefs',PREFS);}
   var PC_ICONS={chat:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>',contacts:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',discover:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>',me:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'};
-  function applyTabIcons(){try{if(typeof TABS==='undefined')return;var pc=PREFS.convTheme==='pinkcat';document.querySelectorAll('#tabbar .tab').forEach(function(el){var t=TABS.filter(function(x){return x.key===el.dataset.key;})[0];var svg=el.querySelector('svg');if(t&&svg)svg.innerHTML=pc?PC_ICONS[t.key]:(((PREFS.convTheme==='default'||PREFS.convTheme==='bwx'||PREFS.convTheme==='kakao-import')&&el.classList.contains('on')&&t.svgSolid)?t.svgSolid:t.svg);var lb=el.querySelector('.lbl');if(t&&lb)lb.textContent=pc?({chat:'Chats',contacts:'Contact',discover:'Discover',favorites:'Favorites',me:'Me'}[t.key]||t.label):t.label.toLowerCase();});
+  function applyTabIcons(){try{if(typeof TABS==='undefined')return;var pc=PREFS.convTheme==='pinkcat';document.querySelectorAll('#tabbar .tab').forEach(function(el){var t=TABS.filter(function(x){return x.key===el.dataset.key;})[0];var svg=el.querySelector('svg');if(t&&svg)svg.innerHTML=pc?PC_ICONS[t.key]:(((PREFS.convTheme==='default'||PREFS.convTheme==='bwx'||PREFS.convTheme==='kakao-import')&&el.classList.contains('on')&&t.svgSolid)?t.svgSolid:t.svg);var lb=el.querySelector('.lbl');if(t&&lb)lb.textContent=pc?({chat:'Chats',contacts:'Contact',discover:'Discover',favorites:'Favorites',me:'Me'}[t.key]||t.label):(PREFS.convTheme==='kakao-import'?({chat:'聊天',contacts:'好友',discover:'动态',favorites:'收藏',me:'更多'}[t.key]||t.label):t.label.toLowerCase());});
   var vc=document.querySelector('.composer .ib-emoji-left');if(vc){vc.setAttribute('aria-label',pc?'语音':'表情');var vs=vc.querySelector('svg');if(vs)vs.innerHTML=pc?'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/><path d="M18 7a7.5 7.5 0 0 1 0 10"/>':'<circle cx="12" cy="12" r="9.2"/><circle cx="8.6" cy="9.8" r=".6" fill="currentColor"/><circle cx="15.4" cy="9.8" r=".6" fill="currentColor"/><path d="M7.8 14.2a5.4 5.4 0 0 0 8.4 0"/>';}
   var kp=document.querySelector('.composer .k-plus svg');if(kp)kp.innerHTML=pc?'<path d="M12 5v14M5 12h14"/>':'<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/>';
   placePinkList();}catch(e){}}
@@ -2368,7 +2541,7 @@ body[data-kakao-import="1"] .cx{background:transparent}
     document.body.dataset.dockTheme=PREFS.dockTheme||'white';
     document.body.dataset.chatBg=PREFS.chatBg||'white';
     document.body.dataset.statusTheme=PREFS.statusTheme||'now';
-    document.body.dataset.convTheme=(PREFS.convTheme==='glass')?'glass':'kakao';document.body.dataset.defaultTheme=(PREFS.convTheme==='default'||PREFS.convTheme==='bwx'||PREFS.convTheme==='kakao-import')?'1':'0';document.body.dataset.kakaoImport=(PREFS.convTheme==='kakao-import')?'1':'0';document.body.dataset.sugar=(PREFS.convTheme==='sugar')?'1':'0';document.body.dataset.pinkcat=(PREFS.convTheme==='pinkcat')?'1':'0';if(PREFS.convTheme==='pinkcat')loadPinkFont();if(PREFS.convTheme==='sugar')loadSugarImgs();if(PREFS.convTheme==='kakao'||PREFS.convTheme==='kakao-import')loadKakaoImgs();if(PREFS.convTheme==='default'||PREFS.convTheme==='bwx'){document.body.dataset.kakaoBg='0';document.body.dataset.kakaoBubble='0';document.body.dataset.kakaoTabs='0';document.body.dataset.pcFont='0';['--kakao-bg','--kakao-bubble-him','--kakao-bubble-me','--kt-main-bg','--kt-tab-bg-img','--kt-tab-chat','--kt-tab-chat-on','--kt-tab-contacts','--kt-tab-contacts-on','--kt-tab-discover','--kt-tab-discover-on','--kt-tab-fav','--kt-tab-fav-on','--kt-tab-me','--kt-tab-me-on','--sugar-bg','--sugar-deco','--sugar-bubble'].forEach(function(k){document.documentElement.style.removeProperty(k);});}applyTabIcons();
+    document.body.dataset.convTheme=(PREFS.convTheme==='glass')?'glass':'kakao';document.body.dataset.defaultTheme=(PREFS.convTheme==='default'||PREFS.convTheme==='bwx')?'1':'0';document.body.dataset.kakaoImport=(PREFS.convTheme==='kakao-import')?'1':'0';document.body.dataset.sugar=(PREFS.convTheme==='sugar')?'1':'0';document.body.dataset.pinkcat=(PREFS.convTheme==='pinkcat')?'1':'0';var _sb=document.getElementById('sendBtn');if(_sb)_sb.textContent=(PREFS.convTheme==='kakao-import')?'发送':'↑';if(PREFS.convTheme==='pinkcat')loadPinkFont();if(PREFS.convTheme==='sugar')loadSugarImgs();if(PREFS.convTheme==='kakao'||PREFS.convTheme==='kakao-import')loadKakaoImgs();if(PREFS.convTheme==='default'||PREFS.convTheme==='bwx'){document.body.dataset.kakaoBg='0';document.body.dataset.kakaoBubble='0';document.body.dataset.kakaoTabs='0';document.body.dataset.pcFont='0';['--kakao-bg','--kakao-bubble-him','--kakao-bubble-me','--kt-main-bg','--kt-tab-bg-img','--kt-tab-chat','--kt-tab-chat-on','--kt-tab-contacts','--kt-tab-contacts-on','--kt-tab-discover','--kt-tab-discover-on','--kt-tab-fav','--kt-tab-fav-on','--kt-tab-me','--kt-tab-me-on','--sugar-bg','--sugar-deco','--sugar-bubble'].forEach(function(k){document.documentElement.style.removeProperty(k);});}applyTabIcons();if(typeof kkBuild==='function'){kkBuild();kkSync();}
     if(window.__renderEmojiPack)window.__renderEmojiPack();
     document.documentElement.style.setProperty('--bubble-font',PREFS.font+'px');
     document.documentElement.style.setProperty('--him-bubble',PREFS.bubble);
@@ -2541,6 +2714,66 @@ body[data-kakao-import="1"] .cx{background:transparent}
       topSide.innerHTML = ''; /* 不要账号选择/侧边栏/返回入口 */
     }
   }
+
+  /* ===== Kakao 骨架 DOM：好友/动态/更多按 Kakao 版式，内容咱家的 ===== */
+  function kkSync(){
+    var nm=document.getElementById('kkHeName'),sg=document.getElementById('kkHeSign'),
+        av=document.getElementById('kkHeAva'),fb=document.getElementById('kkFollow');
+    if(nm&&typeof HE_PROFILE!=='undefined'){nm.textContent=HE_PROFILE.name||'哥哥';}
+    if(sg&&typeof HE_PROFILE!=='undefined'){sg.textContent=HE_PROFILE.sign||'';}
+    var src=document.querySelector('.cx-ava img');
+    if(av&&src&&src.src)av.src=src.src;
+    if(fb){var on=!!storeGet('heFollow',true);fb.textContent=on?'已关注':'关注';fb.className='kk-pill'+(on?'':' solid');}
+    var tt=document.getElementById('topTitle'),tb=document.getElementById('topbar');
+    if(tt&&tb&&!tb.classList.contains('conv-mode')&&typeof PREFS!=='undefined'&&PREFS.convTheme==='kakao-import'){
+      tt.textContent=({chat:'聊天',contacts:'好友',discover:'动态',favorites:'收藏',me:'更多'}[tb.dataset.page]||tt.textContent);}
+  }
+  function kkBuild(){
+    if(document.getElementById('kkFriends'))return;
+    var mag='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>';
+    /* 好友页：搜索 + 我的资料行 + 好友分组（只有哥哥） */
+    var pc=document.getElementById('page-contacts');
+    var fr=document.createElement('div');fr.className='kk-only';fr.id='kkFriends';
+    fr.innerHTML='<label class="kk-search">'+mag+'<input id="kkFriendSearch" type="search" placeholder="搜索好友" autocomplete="off"></label>'
+      +'<button type="button" class="kk-row big" id="kkMeRow"><span class="kk-ava"><img src="../avatars/me-avatar.svg" alt=""></span><span class="kk-mid"><span class="kk-name">宝宝</span><div class="kk-sub">只是一个哥哥控&gt;ㅅ&lt;</div></span></button>'
+      +'<div class="kk-div"></div>'
+      +'<div class="kk-sec">好友 1</div>'
+      +'<div class="kk-row" id="kkHeRow" role="button" tabindex="0"><span class="kk-ava"><img id="kkHeAva" src="../avatars/he-avatar.svg" alt=""></span><span class="kk-mid"><span class="kk-name" id="kkHeName">哥哥</span><div class="kk-sub" id="kkHeSign"></div></span>'
+      +'<button type="button" class="kk-pill" id="kkSend">聊天</button><button type="button" class="kk-pill" id="kkFollow">已关注</button></div>';
+    pc.insertBefore(fr,pc.firstChild);
+    fr.querySelector('#kkHeRow').addEventListener('click',function(e){if(e.target.closest('button'))return;openConv('He',false,'main');});
+    fr.querySelector('#kkSend').addEventListener('click',function(){openConv('He',false,'main');});
+    fr.querySelector('#kkFollow').addEventListener('click',function(){toggleFollow();kkSync();});
+    fr.querySelector('#kkMeRow').addEventListener('click',function(){showPage('me');});
+    fr.querySelector('#kkFriendSearch').addEventListener('input',function(){
+      var q=this.value.trim(),row=document.getElementById('kkHeRow');
+      var nm=(typeof HE_PROFILE!=='undefined'&&HE_PROFILE.name)||'哥哥';
+      row.style.display=(!q||nm.indexOf(q)>=0||'哥哥'.indexOf(q)>=0)?'':'none';
+    });
+    /* 动态页：我的动态资料行（Now 骨架），下面接原动态卡 */
+    var pd=document.getElementById('page-discover');
+    var nw=document.createElement('div');nw.className='kk-only';
+    nw.innerHTML='<button type="button" class="kk-row big" id="kkNowMe"><span class="kk-ava"><img src="../avatars/me-avatar.svg" alt=""></span><span class="kk-mid"><span class="kk-name">宝宝</span><div class="kk-sub">我的动态</div></span></button><div class="kk-div"></div>';
+    pd.insertBefore(nw,pd.firstChild);
+    nw.querySelector('#kkNowMe').addEventListener('click',function(){publishMoment();});
+    /* 更多页：资料行 + 功能宫格（收藏/主题/资料/设置），下面接原设置列表 */
+    var pm=document.getElementById('page-me');
+    var mr=document.createElement('div');mr.className='kk-only';
+    var ic=function(p){return '<span class="kk-gic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg></span>';};
+    mr.innerHTML='<button type="button" class="kk-row big" id="kkMoreMe"><span class="kk-ava"><img src="../avatars/me-avatar.svg" alt=""></span><span class="kk-mid"><span class="kk-name">宝宝</span><div class="kk-sub">@MeToTio · 只是一个哥哥控&gt;ㅅ&lt;</div></span></button>'
+      +'<div class="kk-grid">'
+      +'<button type="button" id="kkG1">'+ic('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/>')+'收藏</button>'
+      +'<button type="button" id="kkG2">'+ic('<circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/>')+'主题</button>'
+      +'<button type="button" id="kkG3">'+ic('<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>')+'他的资料</button>'
+      +'<button type="button" id="kkG4">'+ic('<circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6A7 7 0 0 0 19 12Z"/>')+'设置</button>'
+      +'</div><div class="kk-div"></div>';
+    pm.insertBefore(mr,pm.firstChild);
+    mr.querySelector('#kkG1').addEventListener('click',function(){showPage('favorites');});
+    mr.querySelector('#kkG2').addEventListener('click',function(){toast('主题在桌面美化工坊里换');});
+    mr.querySelector('#kkG3').addEventListener('click',function(){showPage('contacts');});
+    mr.querySelector('#kkG4').addEventListener('click',function(){var b=pm.querySelector('[data-act="聊天软件设置"]');if(b)b.click();});
+    kkSync();
+  }
   function renderFavorites(){
     var box=document.getElementById('favList');if(!box)return;
     var favs=storeGet('favorites',[]);
@@ -2560,13 +2793,14 @@ body[data-kakao-import="1"] .cx{background:transparent}
     renderTopSide();
     TABS.forEach(function(t){
       document.getElementById('page-' + t.key).classList.toggle('on', t.key === key);
-      if(t.key === key){ topTitle.textContent = t.title; topSub.textContent = t.sub; }
+      if(t.key === key){ topTitle.textContent = (typeof PREFS!=='undefined'&&PREFS.convTheme==='kakao-import')?({chat:'聊天',contacts:'好友',discover:'动态',favorites:'收藏',me:'更多'}[t.key]||t.title):t.title; topSub.textContent = t.sub; }
     });
     tabbar.querySelectorAll('.tab').forEach(function(el){
       el.classList.toggle('on', el.dataset.key === key);
     });
     applyTabIcons();
     if(key==='favorites')renderFavorites();
+    if(typeof kkSync==='function')kkSync();
     pages.scrollTop = 0;
   }
 
