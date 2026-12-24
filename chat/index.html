@@ -3093,7 +3093,7 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
 </script>
 
 <script src="../assets/profile-banner.js?v=20261223banner2"></script>
-<script src="../assets/foundation.js?v=20261224fd2"></script>
+<script src="../assets/foundation.js?v=20261224fd3"></script>
 <script>
 /* 主题一套管理（聊天室里面）：一行一套单选，文件都装同一套里，不选位置 */
 (function(){
@@ -3120,13 +3120,19 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
   function syncEntry(){
     var sub=document.getElementById('themeEntrySub');if(!sub)return;
     var d=FD.load(),t=(d.themes||[]).filter(function(x){return x.id===d.activeTheme;})[0];
-    sub.textContent=t?t.name:'黑白仿X';
+    var names=[];if(t)names.push(t.name);
+    (FD.builtinThemes?FD.builtinThemes():[]).forEach(function(b){if((d.activeBuiltin||[]).indexOf(b.id)>=0)names.push(b.name);});
+    sub.textContent=names.length?names.join(' + '):'黑白仿X';
   }
   function renderList(){
     detailId=null;title.textContent='主题';editBtn.textContent=editing?'完成':'编辑';editBtn.style.display='';
     var d=FD.load();
     var html='<div class="tp-sec">自定义主题</div>';
-    html+='<div class="tp-row'+(!d.activeTheme?' on':'')+'" data-tp-apply=""><span class="tp-tile dark">黑</span><span class="tp-main"><span class="tp-name">黑白仿X</span><span class="tp-sub">咱家默认 · 不穿自定义主题</span></span><span class="tp-radio"></span></div>';
+    html+='<div class="tp-row'+(!d.activeTheme&&!(d.activeBuiltin||[]).length?' on':'')+'" data-tp-apply=""><span class="tp-tile dark">黑</span><span class="tp-main"><span class="tp-name">黑白仿X</span><span class="tp-sub">咱家默认 · 不穿自定义主题</span></span><span class="tp-radio"></span></div>';
+    (FD.builtinThemes?FD.builtinThemes():[]).forEach(function(b){
+      var on=(d.activeBuiltin||[]).indexOf(b.id)>=0;
+      html+='<div class="tp-row'+(on?' on':'')+'" data-tp-builtin="'+b.id+'"><span class="tp-tile">'+esc(b.tile||'主')+'</span><span class="tp-main"><span class="tp-name">'+esc(b.name)+'</span><span class="tp-sub">'+esc(b.sub)+' · 不用导入，点一行穿上</span></span><span class="tp-radio"></span></div>';
+    });
     (d.themes||[]).forEach(function(t){
       html+='<div class="tp-row'+(d.activeTheme===t.id?' on':'')+'" data-tp-apply="'+t.id+'">'+
         '<span class="tp-tile">'+esc((t.name||'主').slice(0,1))+'</span>'+
@@ -3143,8 +3149,15 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
       var id=r.dataset.tpApply,hadJs=false;
       var cur=FD.load(),old=(cur.themes||[]).filter(function(x){return x.id===cur.activeTheme;})[0];
       if(old&&old.id!==id)hadJs=old.files.some(function(f){return f.kind==='js';});
-      FD.applyTheme(id);syncEntry();renderList();
+      FD.applyTheme(id);
+      if(!id&&(FD.activeBuiltin?FD.activeBuiltin():[]).length){FD.activeBuiltin().slice().forEach(function(b){FD.toggleBuiltin(b);});}
+      syncEntry();renderList();
       toast(id?'穿上这套了，回列表看':'恢复黑白仿X了'+(hadJs?'，插件刷新聊天室后完全撤下':''));
+    };});
+    body.querySelectorAll('[data-tp-builtin]').forEach(function(r){r.onclick=function(){
+      var id=r.dataset.tpBuiltin,was=(FD.activeBuiltin?FD.activeBuiltin():[]).indexOf(id)>=0;
+      FD.toggleBuiltin(id);syncEntry();renderList();
+      toast(was?'脱下来了':'穿上啦，回'+(id==='soft-blank'?'对话':'列表')+'看');
     };});
     body.querySelectorAll('[data-tp-open]').forEach(function(b){b.onclick=function(){renderDetail(b.dataset.tpOpen);};});
     body.querySelectorAll('[data-tp-del]').forEach(function(b){b.onclick=function(){

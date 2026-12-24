@@ -10,12 +10,12 @@
   var LAYERS=['global','home','session'];
   var SCOPES={global:'body',home:'.pages',session:'.conv'};
   var CHAT_SCOPE='.phone';
-  function blank(){var d={parts:{},active:{},css:{},cssActive:{},themes:[],activeTheme:'',migratedPack:false};PARTS.forEach(function(p){d.parts[p]=[];d.active[p]='';});LAYERS.forEach(function(l){d.css[l]=[];d.cssActive[l]='';});return d;}
+  function blank(){var d={parts:{},active:{},css:{},cssActive:{},themes:[],activeTheme:'',activeBuiltin:[],migratedPack:false};PARTS.forEach(function(p){d.parts[p]=[];d.active[p]='';});LAYERS.forEach(function(l){d.css[l]=[];d.cssActive[l]='';});return d;}
   function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(!v||typeof v!=='object')return blank();var d=blank();
     PARTS.forEach(function(p){if(Array.isArray(v.parts&&v.parts[p]))d.parts[p]=v.parts[p].filter(function(s){return s&&s.id&&s.name;});if(v.active)d.active[p]=v.active[p]||'';});
     LAYERS.forEach(function(l){if(Array.isArray(v.css&&v.css[l]))d.css[l]=v.css[l].filter(function(s){return s&&s.id&&typeof s.css==='string';});if(v.cssActive)d.cssActive[l]=v.cssActive[l]||'';});
     if(Array.isArray(v.themes))d.themes=v.themes.filter(function(t){return t&&t.id&&t.name;}).map(function(t){t.files=Array.isArray(t.files)?t.files.filter(function(f){return f&&f.id&&f.name&&(f.kind==='css'||f.kind==='js');}):[];return t;});
-    d.activeTheme=v.activeTheme||'';d.migratedPack=!!v.migratedPack;
+    d.activeTheme=v.activeTheme||'';d.activeBuiltin=Array.isArray(v.activeBuiltin)?v.activeBuiltin.filter(function(x){return typeof x==='string';}):[];d.migratedPack=!!v.migratedPack;
     return d;}catch(e){return blank();}}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}apply(d);try{window.dispatchEvent(new CustomEvent('maomao-foundation'));}catch(e){}}
   function uid(p){return p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
@@ -125,6 +125,7 @@
       styleEl('maomao-css-'+l).textContent=s?scopeCss(s.css,SCOPES[l]):'';
     });
     applyThemePack(d);
+    applyBuiltin(d);
     /* 壁纸/图标图片零件：图在 IndexedDB，取到再铺 */
     var w=(d.parts.wallpaper||[]).filter(function(s){return s.id===d.active.wallpaper;})[0];
     if(w&&w.data&&w.data.img)imgUrl(w.data.img,function(u){if(u)styleEl('maomao-wallpaper-img').textContent='body,.pages,.conv,.msgs{background-image:url("'+u+'")!important;background-size:cover!important;background-position:center!important}';});
@@ -136,6 +137,59 @@
   /* 一套主题包：CSS 本体在 IndexedDB（themefile:<id>），JS 走插件库并标 themeId */
   var packCache={},packSeq=0;
   function themeById(d,id){return (d.themes||[]).filter(function(t){return t.id===id;})[0]||null;}
+
+  /* 内置主题（不用导入，点一行就穿）：两套分开，各罩各的，互不影响。
+     Strawberry Guestbook 只罩列表五页（.pages），样子是咱家自写实现；
+     Soft Blank 只罩对话页（.conv）+ 三个插件，原文件保留许可证声明。 */
+  var BUILTIN=[
+    {id:'strawberry-guestbook',name:'Strawberry Guestbook',sub:'内置 · 聊天室列表',tile:'莓',scope:'.pages',
+     css:['assets/builtin/strawberry-list.css'],js:[]},
+    {id:'soft-blank',name:'Soft Blank',sub:'内置 · 对话页 · 含插件',tile:'软',scope:'.conv',
+     css:['assets/builtin/soft-blank.css'],
+     js:[{id:'softblank-bubble-suite',name:'Soft Blank · 聊天室气泡板块',author:'山羊',src:'assets/builtin/soft-blank-bubble.js'},
+         {id:'a2-header-card',name:'Soft Blank・标题栏',author:'山羊',src:'assets/builtin/soft-blank-header.js'},
+         {id:'softblank-input-suite',name:'Soft Blank · 聊天室输入栏板块',author:'山羊',src:'assets/builtin/soft-blank-input.js'}]}
+  ];
+  function assetBase(){
+    var sc=document.querySelector('script[src*="assets/foundation.js"]');
+    if(sc){var src=sc.getAttribute('src')||'';return src.replace(/assets\/foundation\.js.*$/,'');}
+    return '';
+  }
+  var builtinCache={};
+  function applyBuiltin(d){
+    BUILTIN.forEach(function(b){
+      var el=styleEl('maomao-builtin-'+b.id);
+      var on=(d.activeBuiltin||[]).indexOf(b.id)>=0;
+      if(!on||!document.querySelector(b.scope)){el.textContent='';return;}
+      var texts=new Array(b.css.length),left=b.css.length;
+      b.css.forEach(function(path,i){
+        if(builtinCache[path]!=null){texts[i]=builtinCache[path];if(--left===0)el.textContent=texts.map(function(c){return scopeCss(c,b.scope);}).join('\n');return;}
+        fetch(assetBase()+path).then(function(r){return r.text();}).then(function(txt){
+          builtinCache[path]=txt;texts[i]=txt;
+          if(--left===0&&(load().activeBuiltin||[]).indexOf(b.id)>=0)
+            el.textContent=texts.map(function(c){return scopeCss(c,b.scope);}).join('\n');
+        }).catch(function(){texts[i]='';if(--left===0)el.textContent='';});
+      });
+    });
+  }
+  function syncBuiltinPlugins(d){
+    try{
+      var list=JSON.parse(localStorage.getItem('maomaoChat:plugins-v1')||'[]');
+      BUILTIN.forEach(function(b){
+        var on=(d.activeBuiltin||[]).indexOf(b.id)>=0;
+        (b.js||[]).forEach(function(j){
+          var ex=list.filter(function(p){return p.id===j.id;})[0];
+          if(ex){ex.builtinSrc=j.src;ex.themeId='builtin:'+b.id;ex.enabled=on;}
+          else list.push({id:j.id,name:j.name,author:j.author||'',version:'',description:'',settings:[],enabled:on,themeId:'builtin:'+b.id,builtinSrc:j.src});
+        });
+      });
+      localStorage.setItem('maomaoChat:plugins-v1',JSON.stringify(list));
+      /* 标题栏插件默认勾上主聊天室，穿上就出现，不用她再去设置里勾 */
+      var tk='maomaoChat:plugin:a2-header-card:a2_hdr_targets';
+      if((d.activeBuiltin||[]).indexOf('soft-blank')>=0&&!localStorage.getItem(tk))
+        localStorage.setItem(tk,JSON.stringify(['main']));
+    }catch(e){}
+  }
   function applyThemePack(d){
     var seq=++packSeq;
     var t=themeById(d,d.activeTheme);
@@ -193,6 +247,13 @@
     toggleCss:function(layer,id){var d=load();d.css[layer].forEach(function(s){if(s.id===id)s.enabled=s.enabled===false?true:false;});save(d);},
     deleteCss:function(layer,id){var d=load();d.css[layer]=d.css[layer].filter(function(x){return x.id!==id;});if(d.cssActive[layer]===id)d.cssActive[layer]='';save(d);},
 
+    builtinThemes:function(){return BUILTIN;},
+    activeBuiltin:function(){return load().activeBuiltin||[];},
+    toggleBuiltin:function(id){var d=load();var i=(d.activeBuiltin||[]).indexOf(id);
+      if(i>=0)d.activeBuiltin.splice(i,1);else d.activeBuiltin.push(id);
+      syncBuiltinPlugins(d);save(d);
+      if(window.MaomaoFoundation.plugins&&window.MaomaoFoundation.plugins.runEnabled)window.MaomaoFoundation.plugins.runEnabled();
+      return d.activeBuiltin;},
     themes:function(){return load().themes;},
     activeTheme:function(){return load().activeTheme;},
     createTheme:function(name){var d=load();var t={id:uid('theme'),name:name||'我的主题',author:'',files:[],createdAt:Date.now()};d.themes.push(t);save(d);return t;},
@@ -239,7 +300,7 @@
       if(f&&f.kind==='css'){delImg('themefile:'+f.id);delete packCache[f.id];}
       if(f&&f.kind==='js'&&f.pluginId&&window.MaomaoFoundation.plugins)window.MaomaoFoundation.plugins.remove(f.pluginId);
       t.files=t.files.filter(function(x){return x.id!==fileId;});save(d);},
-    resetAll:function(){var d=load();PARTS.forEach(function(p){d.active[p]='';});LAYERS.forEach(function(l){d.cssActive[l]='';});d.activeTheme='';syncThemePlugins('');save(d);}
+    resetAll:function(){var d=load();PARTS.forEach(function(p){d.active[p]='';});LAYERS.forEach(function(l){d.cssActive[l]='';});d.activeTheme='';d.activeBuiltin=[];syncThemePlugins('');syncBuiltinPlugins(d);save(d);}
   };
   function migratePack(){
     var d=load();if(d.migratedPack)return;
@@ -369,6 +430,16 @@
   var running={};
   function runPlugin(plugin){
     if(running[plugin.id])return;running[plugin.id]=true;
+    if(plugin.builtinSrc){
+      var sc=document.querySelector('script[src*="assets/foundation.js"]');
+      var base=sc?(sc.getAttribute('src')||'').replace(/assets\/foundation\.js.*$/,''):'';
+      import(new URL(base+plugin.builtinSrc,location.href).href).then(function(mod){
+        var def=mod.default||mod;
+        if(def&&typeof def.setup==='function')def.setup(makeCtx(plugin));
+        emit('app.ready');emit('session.opened');
+      }).catch(function(e){running[plugin.id]=false;console.warn('builtin plugin load failed',plugin.id,e);});
+      return;
+    }
     F.imgUrl('plugin:'+plugin.id,function(u){
       if(!u){running[plugin.id]=false;return;}
       import(u).then(function(mod){

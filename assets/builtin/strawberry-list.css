@@ -1,0 +1,41 @@
+/* Strawberry Guestbook 列表样子：咱家照粉色蕾丝留言簿的感觉自己写的，
+   只罩聊天室列表五页（.pages），对话页不动。原主题文件无许可证声明，
+   不整份搬入公开仓库，这里是同等效果的自有实现。 */
+:root{
+  --sb-pink:#d87fa7; --sb-deep:#a05376; --sb-ink:#713a53;
+  --sb-soft:#fff5fa; --sb-line:#f2d5e2; --sb-card:#fffafd;
+}
+body,.pages{background-color:#fff9fb!important;
+  background-image:
+    radial-gradient(circle at 8px 8px, rgba(216,127,167,.10) 2px, transparent 2.5px),
+    linear-gradient(rgba(242,213,226,.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242,213,226,.35) 1px, transparent 1px)!important;
+  background-size:26px 26px,26px 26px,26px 26px!important;}
+.topbar.plain{background:transparent!important;border-bottom:0!important}
+.topbar.plain .title{font-family:Georgia,"Songti SC",serif!important;color:var(--sb-ink)!important;letter-spacing:.5px}
+.topbar.plain .side{color:var(--sb-deep)!important}
+/* 蕾丝边：页眉下缘一排小圆 */
+.page-header{position:relative}
+.page-header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:14px;pointer-events:none;
+  background-image:radial-gradient(circle at 7px 0, #fffafd 6px, #e9b3c9 6.5px, transparent 7.5px);
+  background-size:14px 14px;background-repeat:repeat-x;opacity:.95}
+.chat-search-bar,.searchbar,.search-box{background:#fff!important;border:1px solid var(--sb-line)!important;
+  border-radius:999px!important;box-shadow:0 2px 8px rgba(160,83,118,.08)!important}
+.chat-search-bar input,.searchbar input{color:var(--sb-ink)!important}
+.chat-groups button,.chat-list-tab{background:transparent!important;color:#b98aa0!important;border-radius:999px!important}
+.chat-groups button.on,.chat-list-tab.active{background:#f7e4ec!important;color:var(--sb-deep)!important;font-weight:700}
+.chat-row,.minimal-list-item{background:var(--sb-card)!important;border:1px solid var(--sb-line)!important;
+  border-radius:14px!important;margin:8px 14px!important;padding:12px 14px!important;
+  box-shadow:0 3px 10px rgba(160,83,118,.07)!important}
+.chat-row .ava,.minimal-avatar-wrapper{border-radius:4px!important;outline:1px solid #c994ad;outline-offset:2px;
+  box-shadow:0 0 0 3px #fff!important;background:transparent!important}
+.chat-row .ava img,.minimal-avatar-wrapper img{border-radius:3px!important}
+.chat-row .name{color:var(--sb-ink)!important;font-weight:600}
+.chat-row .prev{color:#b98aa0!important}
+.chat-row .time{color:#cda3b8!important}
+.sec-title,.section-title{color:var(--sb-deep)!important;letter-spacing:1px}
+.tabbar{background:rgba(255,245,250,.92)!important;border-top:1px solid var(--sb-line)!important;backdrop-filter:blur(10px)}
+.tabbar .tab{color:#cda3b8!important}
+.tabbar .tab.on{color:var(--sb-deep)!important}
+.he-card,.profile-card{background:var(--sb-card)!important;border:1px solid var(--sb-line)!important;border-radius:18px!important}
+a{color:var(--sb-pink)!important}
