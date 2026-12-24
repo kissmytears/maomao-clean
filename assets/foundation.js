@@ -1,18 +1,21 @@
-/* 小猫屋地基：整套与零件分开（学 Float 思路，自己写的）
-   - 整套方案管骨架（黑白仿X / Kakao 导入列表，仍在 PREFS）
-   - 零件方案各存各的：气泡/壁纸/图标/底栏/头像框/字体，可多套、点选、编辑、删除
-   - CSS 三层：全局 / 聊天主页 / 聊天室会话，粘贴保存、启用停用，注入时加作用域不串
-   数据：方案清单存 localStorage，图片/字体本体存 IndexedDB，只在这台手机。 */
+/* 小猫屋地基：一套主题包（学 Float 一套主题里上传 CSS/JS，自己写的）
+   - 一套主题 = 一个条目，里面装多份 CSS 和 JS，应用整套生效、停用整套撤下
+   - 主题包 CSS 只罩聊天室（.phone：列表五页+对话页），桌面/设置/美化工坊不受影响
+   - 黑白仿X / Kakao 骨架仍在 PREFS；零件方案和旧 CSS 三层保留为次级/高级，不再引导贴全局
+   数据：清单存 localStorage，CSS/JS/图片本体存 IndexedDB，只在这台手机。 */
 (function(){
   'use strict';
   var KEY='maomaoChat:foundation-v1';
   var PARTS=['bubble','wallpaper','icons','dock','avatarframe','font'];
   var LAYERS=['global','home','session'];
   var SCOPES={global:'body',home:'.pages',session:'.conv'};
-  function blank(){var d={parts:{},active:{},css:{},cssActive:{}};PARTS.forEach(function(p){d.parts[p]=[];d.active[p]='';});LAYERS.forEach(function(l){d.css[l]=[];d.cssActive[l]='';});return d;}
+  var CHAT_SCOPE='.phone';
+  function blank(){var d={parts:{},active:{},css:{},cssActive:{},themes:[],activeTheme:'',migratedPack:false};PARTS.forEach(function(p){d.parts[p]=[];d.active[p]='';});LAYERS.forEach(function(l){d.css[l]=[];d.cssActive[l]='';});return d;}
   function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(!v||typeof v!=='object')return blank();var d=blank();
     PARTS.forEach(function(p){if(Array.isArray(v.parts&&v.parts[p]))d.parts[p]=v.parts[p].filter(function(s){return s&&s.id&&s.name;});if(v.active)d.active[p]=v.active[p]||'';});
     LAYERS.forEach(function(l){if(Array.isArray(v.css&&v.css[l]))d.css[l]=v.css[l].filter(function(s){return s&&s.id&&typeof s.css==='string';});if(v.cssActive)d.cssActive[l]=v.cssActive[l]||'';});
+    if(Array.isArray(v.themes))d.themes=v.themes.filter(function(t){return t&&t.id&&t.name;}).map(function(t){t.files=Array.isArray(t.files)?t.files.filter(function(f){return f&&f.id&&f.name&&(f.kind==='css'||f.kind==='js');}):[];return t;});
+    d.activeTheme=v.activeTheme||'';d.migratedPack=!!v.migratedPack;
     return d;}catch(e){return blank();}}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}apply(d);try{window.dispatchEvent(new CustomEvent('maomao-foundation'));}catch(e){}}
   function uid(p){return p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
@@ -43,9 +46,13 @@
     }
     function scopeSel(sel){
       sel=sel.trim();if(!sel)return sel;
-      if(/^(body|html|:root)([\s.#:\[]|$)/.test(sel))return sel.replace(/^(body|html|:root)/,scope);
-      if(sel.indexOf(scope)===0)return sel;
-      return scope+' '+sel;
+      var out;
+      if(/^(body|html|:root)([\s.#:\[]|$)/.test(sel))out=sel.replace(/^(body|html|:root)/,scope);
+      else if(sel.indexOf(scope)===0)out=sel;
+      else out=scope+' '+sel;
+      /* Float 的 .chat-app 在咱家就是聊天室框 .phone 本身，不能写成后代 */
+      if(scope==='.phone')out=out.replace(/(\.phone(?::[a-z-]+\((?:[^()]|\([^()]*\))*\))*)\s+\.chat-app(?=[\s.#:\[>+~]|$)/g,'$1.chat-app');
+      return out;
     }
     function walk(str){
       var out='',i=0;
@@ -117,12 +124,44 @@
       var s=(d.css[l]||[]).filter(function(x){return x.id===d.cssActive[l]&&x.enabled!==false;})[0];
       styleEl('maomao-css-'+l).textContent=s?scopeCss(s.css,SCOPES[l]):'';
     });
+    applyThemePack(d);
     /* 壁纸/图标图片零件：图在 IndexedDB，取到再铺 */
     var w=(d.parts.wallpaper||[]).filter(function(s){return s.id===d.active.wallpaper;})[0];
     if(w&&w.data&&w.data.img)imgUrl(w.data.img,function(u){if(u)styleEl('maomao-wallpaper-img').textContent='body,.pages,.conv,.msgs{background-image:url("'+u+'")!important;background-size:cover!important;background-position:center!important}';});
     else styleEl('maomao-wallpaper-img').textContent='';
     var ft=(d.parts.font||[]).filter(function(s){return s.id===d.active.font;})[0];
     if(ft&&ft.data&&ft.data.img&&ft.data.family)getImg(ft.data.img,function(b){if(!b)return;b.arrayBuffer().then(function(buf){return new FontFace(ft.data.family,buf).load();}).then(function(face){document.fonts.add(face);}).catch(function(){});});
+  }
+
+  /* 一套主题包：CSS 本体在 IndexedDB（themefile:<id>），JS 走插件库并标 themeId */
+  var packCache={},packSeq=0;
+  function themeById(d,id){return (d.themes||[]).filter(function(t){return t.id===id;})[0]||null;}
+  function applyThemePack(d){
+    var seq=++packSeq;
+    var t=themeById(d,d.activeTheme);
+    var el=styleEl('maomao-theme-pack');
+    if(!document.querySelector('.phone')){el.textContent='';return;}
+    if(!t){el.textContent='';return;}
+    var cssFiles=t.files.filter(function(f){return f.kind==='css';});
+    if(!cssFiles.length){el.textContent='';return;}
+    var texts=new Array(cssFiles.length),left=cssFiles.length;
+    cssFiles.forEach(function(f,i){
+      if(packCache[f.id]!=null){texts[i]=packCache[f.id];if(--left===0&&seq===packSeq)el.textContent=texts.map(function(c){return scopeCss(c,CHAT_SCOPE);}).join('\n');return;}
+      getImg('themefile:'+f.id,function(b){
+        if(!b){texts[i]='';}
+        else if(typeof b==='string'){texts[i]=b;packCache[f.id]=b;}
+        else{b.text().then(function(txt){texts[i]=txt;packCache[f.id]=txt;if(--left===0&&seq===packSeq)el.textContent=texts.map(function(c){return scopeCss(c,CHAT_SCOPE);}).join('\n');});return;}
+        if(--left===0&&seq===packSeq)el.textContent=texts.map(function(c){return scopeCss(c,CHAT_SCOPE);}).join('\n');
+      });
+    });
+  }
+  function syncThemePlugins(activeId){
+    /* 插件库在下方运行时里；这里只改启用标记，运行时读标记决定跑不跑 */
+    try{
+      var list=JSON.parse(localStorage.getItem('maomaoChat:plugins-v1')||'[]'),changed=false;
+      list.forEach(function(pl){if(pl.themeId){var on=pl.themeId===activeId;if(pl.enabled!==on){pl.enabled=on;changed=true;}}});
+      if(changed)localStorage.setItem('maomaoChat:plugins-v1',JSON.stringify(list));
+    }catch(e){}
   }
   var DEST={
     whole:{label:'整套主题',hint:'聊天室整套换（Kakao 作者文件）',ext:['apk','ktheme','zip']},
@@ -132,9 +171,9 @@
     dock:{label:'底栏',hint:'只换底栏',ext:['css','txt','png','jpg','jpeg','webp']},
     avatarframe:{label:'头像框',hint:'只换头像外面的框',ext:['css','txt','png','jpg','jpeg','webp']},
     font:{label:'字体',hint:'只换字体',ext:['ttf','otf','woff','woff2','zip']},
-    'css-global':{label:'全局 CSS',hint:'整台小手机都生效',ext:['css','txt']},
-    'css-home':{label:'聊天主页 CSS',hint:'只在聊天主页五页生效',ext:['css','txt']},
-    'css-session':{label:'聊天室 CSS',hint:'只在对话页生效',ext:['css','txt']}
+    'css-global':{label:'高级 · 整个 app',hint:'整个 app 都生效，一般不要贴这里',ext:['css','txt']},
+    'css-home':{label:'高级 · 聊天主页',hint:'只在聊天主页五页生效',ext:['css','txt']},
+    'css-session':{label:'高级 · 对话页',hint:'只在对话页生效',ext:['css','txt']}
   };
   function checkFile(dest,file){
     var d=DEST[dest];if(!d)return '不知道要装到哪里';
@@ -153,8 +192,80 @@
     applyCss:function(layer,id){var d=load();d.cssActive[layer]=id||'';save(d);},
     toggleCss:function(layer,id){var d=load();d.css[layer].forEach(function(s){if(s.id===id)s.enabled=s.enabled===false?true:false;});save(d);},
     deleteCss:function(layer,id){var d=load();d.css[layer]=d.css[layer].filter(function(x){return x.id!==id;});if(d.cssActive[layer]===id)d.cssActive[layer]='';save(d);},
-    resetAll:function(){var d=load();PARTS.forEach(function(p){d.active[p]='';});LAYERS.forEach(function(l){d.cssActive[l]='';});save(d);}
+
+    themes:function(){return load().themes;},
+    activeTheme:function(){return load().activeTheme;},
+    createTheme:function(name){var d=load();var t={id:uid('theme'),name:name||'我的主题',author:'',files:[],createdAt:Date.now()};d.themes.push(t);save(d);return t;},
+    renameTheme:function(id,name){var d=load();var t=themeById(d,id);if(t&&name)t.name=name;save(d);},
+    applyTheme:function(id){var d=load();d.activeTheme=id||'';syncThemePlugins(d.activeTheme);save(d);
+      if(window.MaomaoFoundation.plugins&&window.MaomaoFoundation.plugins.runEnabled)window.MaomaoFoundation.plugins.runEnabled();},
+    deleteTheme:function(id){var d=load();var t=themeById(d,id);
+      if(t)t.files.forEach(function(f){if(f.kind==='css'){delImg('themefile:'+f.id);delete packCache[f.id];}
+        if(f.kind==='js'&&f.pluginId&&window.MaomaoFoundation.plugins)window.MaomaoFoundation.plugins.remove(f.pluginId);});
+      d.themes=d.themes.filter(function(x){return x.id!==id;});
+      if(d.activeTheme===id){d.activeTheme='';syncThemePlugins('');}
+      save(d);},
+    addThemeFiles:function(themeId,files,done){
+      var d=load(),t=themeById(d,themeId);if(!t){done&&done('找不到这套主题');return;}
+      var list=Array.prototype.slice.call(files||[]),errs=[],left=list.length;
+      if(!left){done&&done('没选文件');return;}
+      function fin(){if(--left>0)return;var d2=load(),t2=themeById(d2,themeId);
+        if(t2){var have={};t2.files.forEach(function(f){have[f.id]=1;});
+          t.files.forEach(function(f){if(!have[f.id])t2.files.push(f);});
+          save(d2);}
+        done&&done(errs.length?errs.join('；'):'');}
+      list.forEach(function(file){
+        var ext=(file.name.split('.').pop()||'').toLowerCase();
+        if(ext==='css'||ext==='txt'){
+          file.text().then(function(txt){
+            var fid=uid('tfile');packCache[fid]=txt;
+            putImg('themefile:'+fid,new Blob([txt],{type:'text/css'}),function(){
+              t.files.push({id:fid,name:file.name,kind:'css'});fin();});
+          }).catch(function(){errs.push(file.name+' 读不了');fin();});
+        }else if(ext==='js'){
+          if(!window.MaomaoFoundation.plugins){errs.push(file.name+' 插件运行时没就绪');fin();return;}
+          window.MaomaoFoundation.plugins.install(file,function(man,err){
+            if(man){t.files.push({id:uid('tfile'),name:file.name,kind:'js',pluginId:man.id,pluginName:man.name||file.name});
+              if(man.author&&!t.author)t.author=man.author;
+              syncThemePlugins(load().activeTheme);}
+            else errs.push(file.name+' 装不上，文件可能不对');
+            fin();
+          },themeId);
+        }else{errs.push(file.name+' 不是 CSS/JS，一套主题里只装这两样');fin();}
+      });
+    },
+    removeThemeFile:function(themeId,fileId){var d=load(),t=themeById(d,themeId);if(!t)return;
+      var f=t.files.filter(function(x){return x.id===fileId;})[0];
+      if(f&&f.kind==='css'){delImg('themefile:'+f.id);delete packCache[f.id];}
+      if(f&&f.kind==='js'&&f.pluginId&&window.MaomaoFoundation.plugins)window.MaomaoFoundation.plugins.remove(f.pluginId);
+      t.files=t.files.filter(function(x){return x.id!==fileId;});save(d);},
+    resetAll:function(){var d=load();PARTS.forEach(function(p){d.active[p]='';});LAYERS.forEach(function(l){d.cssActive[l]='';});d.activeTheme='';syncThemePlugins('');save(d);}
   };
+  function migratePack(){
+    var d=load();if(d.migratedPack)return;
+    var cssSchemes=[];LAYERS.forEach(function(l){(d.css[l]||[]).forEach(function(s){cssSchemes.push({layer:l,scheme:s,wasActive:d.cssActive[l]===s.id&&s.enabled!==false});});});
+    var plugins=[];try{plugins=JSON.parse(localStorage.getItem('maomaoChat:plugins-v1')||'[]');}catch(e){}
+    d.migratedPack=true;
+    if(!cssSchemes.length&&!plugins.length){save(d);return;}
+    var t={id:uid('theme'),name:'我之前贴的主题',author:'',files:[],createdAt:Date.now()};
+    var anyActive=false,left=cssSchemes.length;
+    cssSchemes.forEach(function(item){
+      if(item.wasActive)anyActive=true;
+      var fid=uid('tfile');packCache[fid]=item.scheme.css;
+      t.files.push({id:fid,name:(item.scheme.name||'主题')+'.css',kind:'css'});
+      putImg('themefile:'+fid,new Blob([item.scheme.css],{type:'text/css'}),function(){if(--left===0)apply();});
+    });
+    plugins.forEach(function(pl){pl.themeId=t.id;if(pl.enabled!==false)anyActive=true;
+      t.files.push({id:uid('tfile'),name:(pl.name||pl.id)+'.js',kind:'js',pluginId:pl.id,pluginName:pl.name||pl.id});
+      if(pl.author&&!t.author)t.author=pl.author;});
+    try{localStorage.setItem('maomaoChat:plugins-v1',JSON.stringify(plugins));}catch(e){}
+    d.themes.push(t);
+    if(anyActive)d.activeTheme=t.id;
+    LAYERS.forEach(function(l){d.cssActive[l]='';}); /* 旧三层数据保留在高级里，不再双份生效 */
+    syncThemePlugins(d.activeTheme);
+    save(d);
+  }
+  migratePack();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){apply();});else apply();
   window.addEventListener('storage',function(e){if(e.key===KEY)apply();});
 })();
@@ -270,14 +381,14 @@
   function runEnabled(){loadP().filter(function(p){return p.enabled!==false;}).forEach(runPlugin);}
   F.plugins={
     list:loadP,
-    install:function(file,done){
+    install:function(file,done,themeId){
       file.text().then(function(txt){
         var blob=new Blob([txt],{type:'text/javascript'});var url=URL.createObjectURL(blob);
         import(url).then(function(mod){
           var def=mod.default||mod;var man=def.manifest||{id:F.uid('plugin'),name:file.name};
           F.putImg('plugin:'+man.id,blob,function(){
             var list=loadP().filter(function(p){return p.id!==man.id;});
-            list.push({id:man.id,name:man.name||file.name,author:man.author||'',version:man.version||'',description:man.description||'',settings:man.settings||[],enabled:true});
+            list.push({id:man.id,name:man.name||file.name,author:man.author||'',version:man.version||'',description:man.description||'',settings:man.settings||[],enabled:themeId?(window.MaomaoFoundation.activeTheme()===themeId):true,themeId:themeId||''});
             saveP(list);emit('plugins.changed');done&&done(man);
           });
         }).catch(function(e){done&&done(null,e);});
@@ -285,7 +396,7 @@
     },
     setEnabled:function(id,on){var list=loadP();list.forEach(function(p){if(p.id===id)p.enabled=!!on;});saveP(list);if(on)runEnabled();emit('plugins.changed');},
     remove:function(id){saveP(loadP().filter(function(p){return p.id!==id;}));F.delImg('plugin:'+id);emit('plugins.changed');},
-    slots:slots,emit:emit
+    slots:slots,emit:emit,runEnabled:runEnabled
   };
   /* session / header 钩子：conv 挂 session-main，phone 挂 chat-room-layer，
      对话顶栏进 conv 成 :scope > .page-header，列表时回原位 */
@@ -300,6 +411,9 @@
   var pend=false;
   new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;hookDom();});})
     .observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){hookDom();runEnabled();});
-  else{hookDom();runEnabled();}
+  function maybeRun(){hookDom();
+    /* 插件只在聊天室和美化工坊设置页跑，桌面/设置不受主题影响 */
+    if(document.querySelector('.conv')||document.getElementById('app'))runEnabled();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',maybeRun);
+  else maybeRun();
 })();

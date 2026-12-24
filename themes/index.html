@@ -434,8 +434,8 @@ function bindThemeRows(el){
   /* 地基：零件方案库 + CSS 三层 + 导入选目的地（整套与零件分开） */
   var FD=window.MaomaoFoundation;
   var PART_ZH={bubble:'气泡',wallpaper:'壁纸',icons:'图标',dock:'底栏',avatarframe:'头像框',font:'字体'};
-  var LAYER_ZH={global:'全局美化',home:'聊天主页',session:'聊天室会话'};
-  var LAYER_HINT={global:'整台小手机都生效，包括桌面和聊天室',home:'只在聊天主页五页生效，不进对话页',session:'只在对话页生效，不串到外面五页'};
+  var LAYER_ZH={global:'高级 · 整个 app',home:'高级 · 聊天主页',session:'高级 · 对话页'};
+  var LAYER_HINT={global:'整个 app 都生效，包括桌面，一般不要贴这里；聊天室主题去聊天室 Me 页「主题」装一套',home:'只在聊天主页五页生效，不进对话页',session:'只在对话页生效，不串到外面五页'};
   var PRESETS={
     bubble:[['干净灰白',{him:'#f4f4f5',me:'#f4f4f5',border:'transparent',text:'#222222',radius:18}],['粉粉胶囊',{him:'#ffe3ee',me:'#ffd3e4',border:'transparent',text:'#5a2a3a',radius:999}],['黑白分明',{him:'#ffffff',me:'#161616',border:'#e5e5e5',text:'#222222',radius:14}]],
     wallpaper:[['奶油白',{color:'#fffafc'}],['浅粉',{color:'#fff0f5'}],['雾蓝',{color:'#eef4fb'}]],
@@ -503,7 +503,7 @@ function bindThemeRows(el){
   }
   function openCssCat(cat){
     var d=FD.load();
-    var html='<div class="repo-cat-sub"><span class="cs-zh">主题</span><span>CSS 三层，各存各的，默认主题也能换</span></div>';
+    var html='<div class="repo-cat-sub"><span class="cs-zh">主题</span><span>高级设置 · 旧三层 CSS。换主题去聊天室 Me 页「主题」，一套里装 CSS/JS</span></div>';
     FD.LAYERS.forEach(function(layer){
       html+='<div class="fd-form"><b>'+LAYER_ZH[layer]+'</b><div class="fd-note">'+LAYER_HINT[layer]+'</div>';
       d.css[layer].forEach(function(s){
@@ -529,17 +529,26 @@ function bindThemeRows(el){
     });
   }
   function fdImportFile(file,presetDest){
-    var dests=Object.keys(FD.DEST);
-    var mask=fdModal('导入到哪里','选这个文件装到哪里，哥哥先验文件类型对不对。'+
-      dests.map(function(k){return '<button type="button" class="fd-dest" data-dest="'+k+'"><b>'+FD.DEST[k].label+'</b><span>'+FD.DEST[k].hint+'</span></button>';}).join(''),
+    /* 不弹长列表：默认去聊天室加入一套主题；零件/高级才展开短选项 */
+    if(presetDest){fdDoImport(file,presetDest);return;}
+    var mask=fdModal('把文件装到哪里',
+      '<button type="button" class="fd-dest" data-short="theme"><b>加入一套主题</b><span>去聊天室 Me 页「主题」，CSS/JS 都装同一套里</span></button>'+
+      '<button type="button" class="fd-dest" data-short="part"><b>单独零件</b><span>只换气泡、壁纸、底栏这一小块</span></button>'+
+      '<button type="button" class="fd-dest" data-short="adv"><b>高级设置</b><span>旧的三层 CSS，一般不用</span></button>',
     function(m){
-      m.querySelectorAll('[data-dest]').forEach(function(b){b.onclick=function(){
-        var dest=b.dataset.dest,err=FD.checkFile(dest,file);
-        if(err){toast(err);return;}
-        mask.remove();fdDoImport(file,dest);
+      m.querySelectorAll('[data-short]').forEach(function(b){b.onclick=function(){
+        var k=b.dataset.short;
+        if(k==='theme'){mask.remove();location.href='../chat/';return;}
+        var keys=k==='part'?['bubble','wallpaper','icons','dock','avatarframe','font']:['css-home','css-session','css-global'];
+        var body=m.querySelector('.md-desc');
+        body.innerHTML=keys.map(function(dk){return '<button type="button" class="fd-dest" data-dest="'+dk+'"><b>'+FD.DEST[dk].label+'</b><span>'+FD.DEST[dk].hint+'</span></button>';}).join('');
+        body.querySelectorAll('[data-dest]').forEach(function(db){db.onclick=function(){
+          var dest=db.dataset.dest,err=FD.checkFile(dest,file);
+          if(err){toast(err);return;}
+          mask.remove();fdDoImport(file,dest);
+        };});
       };});
     });
-    if(presetDest){/* 预选目的地仍让她确认落点 */}
   }
   function fdDoImport(file,dest){
     var name=file.name.replace(/\.[^.]+$/,'');
@@ -582,7 +591,7 @@ function bindThemeRows(el){
       '<button type="button" class="fd-btn danger" data-pldel="'+pl.id+'">删除</button></div>';
     }).join('');
     renderPage(cat.name,
-      '<div class="repo-cat-sub"><span class="cs-zh">插件</span><span>Float 插件装在这里，许可证声明随文件保留</span></div>'+
+      '<div class="repo-cat-sub"><span class="cs-zh">插件</span><span>主题插件优先装进聊天室「主题」那一套里；这里是单独装的，许可证声明随文件保留</span></div>'+
       (list.length?rows:'<div class="fd-note">还没有装插件。选插件 .js 文件装进来，启用后回聊天室生效。</div>')+
       '<div class="fd-form"><b>装插件</b><div class="fd-note">只装你信任的插件，它能在聊天室里跑。</div>'+
       '<label class="fd-btn on">选插件文件<input type="file" accept=".js" id="fdPluginFile" hidden></label></div><div id="fdPluginSlots"></div>',
@@ -602,7 +611,7 @@ function bindThemeRows(el){
 function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
   var cur=findTheme(PREFS.themeId);
   function cat(id){return THEME_REPO.filter(function(c){return c.id===id;})[0];}
-  function cnt(c){var n=c.themes.length;try{if(window.MaomaoFoundation&&MaomaoFoundation.PARTS.indexOf(c.id)>=0)n=MaomaoFoundation.load().parts[c.id].length;if(c.id==='theme'){var d=MaomaoFoundation.load();n=d.css.global.length+d.css.home.length+d.css.session.length;}}catch(e){}return n?'<span class="rt-count">'+n+' 套</span>':'';}
+  function cnt(c){var n=c.themes.length;try{if(window.MaomaoFoundation&&MaomaoFoundation.PARTS.indexOf(c.id)>=0)n=MaomaoFoundation.load().parts[c.id].length;if(c.id==='theme'){var d=MaomaoFoundation.load();n=(d.themes||[]).length;}}catch(e){}return n?'<span class="rt-count">'+n+' 套</span>':'';}
   function tile(c){var deco=c.id==='home'?'lace-bow':'lace-butterfly';return '<button class="repo-tile" type="button" data-cat="'+c.id+'"><span class="lace '+deco+'" aria-hidden="true"></span><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span><span class="rt-count">'+(c.themes.length?c.themes.length+' 套':'')+'</span></button>';}
   var cr=cat('chatroom');
   var g1='<div class="repo-group"><div class="repo-gnum">01</div>'+
@@ -626,10 +635,9 @@ function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
       var deco={mcp:'lace-star',js:'lace-butterfly',app:'lace-bow',game:'lace-rose'}[id];
       return '<button class="repo-pill" type="button" data-cat="'+c.id+'"><span class="lace '+deco+'" aria-hidden="true"></span><span class="rt-en">'+c.name+'</span>'+(c.zh?'<span class="rt-zh">'+c.zh+'</span>':'<span class="rt-zh">&nbsp;</span>')+'</button>';}).join('')+'</div></div>';
   renderPage('美化工坊',
-    '<div class="fd-form"><b>导入文件</b><div class="fd-note">选文件后哥哥问你装到哪里：整套、气泡、壁纸、图标、底栏、头像框、字体，或者三层 CSS。</div><label class="fd-btn on">选文件导入<input type="file" id="fdHomeFile" hidden></label></div>'+g1+g2+g3+g4+g5,
+    '<div class="fd-form"><b>主题在聊天室里换</b><div class="fd-note">一套主题里装 CSS 和 JS，在聊天室 Me 页点「主题」，一行一套点着穿。这里只留零件和高级设置。</div><a class="fd-btn on" href="../chat/" style="display:inline-block;text-decoration:none">去聊天室换主题</a></div>'+g1+g2+g3+g4+g5,
   function(el){
     el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){openCategory(b.dataset.cat);};});
-    var hf=el.querySelector('#fdHomeFile');if(hf)hf.onchange=function(){var f=hf.files&&hf.files[0];if(f)fdImportFile(f);};
   });
 }
 function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat',cat:catId},'');

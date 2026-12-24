@@ -1014,6 +1014,42 @@ body[data-kakao-import="1"] .topbar.plain[data-page="contacts"]{display:flex!imp
 body[data-kakao-import="1"][data-kakao-bubble="1"] .msg .bubble{text-align:left}
 body[data-kakao-import="1"] .msg-main{max-width:86%}
 
+
+  /* 主题一套管理：收在聊天室里面，和其它页同一手机框/字号/边距 */
+  .tp-panel{position:absolute;inset:0;z-index:60;background:#ffffff!important;color:#161616!important;display:none;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+  .tp-panel.on{display:flex}
+  .tp-head{flex:none;height:calc(54px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;display:flex;align-items:center;gap:8px}
+  .tp-back{width:34px;height:34px;border:0;background:none;font-size:22px;line-height:1;color:#161616;cursor:pointer;padding:0}
+  .tp-title{flex:1;font-size:20px;font-weight:700;letter-spacing:-.3px}
+  .tp-edit{border:0;background:#f2f2f4;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:#161616;cursor:pointer;font-family:inherit}
+  .tp-body{flex:1;overflow-y:auto;padding:6px 16px calc(28px + env(safe-area-inset-bottom,0px));scrollbar-width:none}
+  .tp-body::-webkit-scrollbar{display:none}
+  .tp-sec{font-size:12.5px;color:#8e8e93;margin:10px 2px 8px}
+  .tp-row{width:100%;display:flex;align-items:center;gap:13px;padding:11px 2px;border:0;border-bottom:1px solid #f2f2f2;background:none!important;cursor:pointer;font-family:inherit;text-align:left;color:#161616}
+  .tp-tile{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:21px;font-weight:700;color:#ffffff;background:linear-gradient(135deg,#f6c9da,#e58bb0)}
+  .tp-tile.dark{background:#161616}
+  .tp-main{flex:1;min-width:0}
+  .tp-name{display:block;font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tp-sub{display:block;margin-top:3px;font-size:12.5px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tp-radio{flex:none;width:23px;height:23px;border-radius:50%;border:1.6px solid #d8d8dc;box-sizing:border-box;position:relative}
+  .tp-row.on .tp-radio{border-color:#f5c518;background:#fee500}
+  .tp-row.on .tp-radio::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#161616}
+  .tp-more{flex:none;width:32px;height:32px;border:0;background:none;font-size:18px;color:#8e8e93;cursor:pointer}
+  .tp-del{flex:none;border:0;background:#fff0f0;color:#d33;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .tp-new{width:100%;margin-top:18px;height:48px;border:0;border-radius:14px;background:#161616;color:#ffffff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  .tp-note{margin-top:14px;font-size:12.5px;line-height:1.6;color:#8e8e93;text-align:center}
+  .tp-file{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid #f2f2f2;font-size:14px}
+  .tp-file .tp-fname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tp-kind{flex:none;font-size:11px;font-weight:700;color:#a34a6b;background:#ffeef5;border-radius:6px;padding:2px 7px}
+  .tp-nameinput{width:100%;height:48px;border:1px solid #eeeeee;border-radius:14px;padding:0 14px;font-size:15.5px;font-weight:600;font-family:inherit;box-sizing:border-box;color:#161616;background:#ffffff}
+  .tp-add{display:grid;place-items:center;width:100%;margin-top:16px;height:48px;border-radius:14px;background:#ffeef5;color:#a34a6b;font-size:15px;font-weight:600;cursor:pointer;box-sizing:border-box}
+  .tp-mask{position:absolute;inset:0;z-index:70;background:rgba(0,0,0,.32);display:none;align-items:flex-end}
+  .tp-mask.on{display:flex}
+  .tp-sheet{width:100%;background:#ffffff;border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+  .tp-sheet h3{font-size:15px;font-weight:700;text-align:center;margin:8px 0 12px;color:#161616}
+  .tp-opt{width:100%;height:50px;border:0;border-radius:14px;background:#f7f7f8;font-size:15px;font-weight:600;color:#161616;cursor:pointer;font-family:inherit;margin-top:8px}
+  .tp-opt.primary{background:#161616;color:#ffffff}
+  .tp-opt.cancel{background:none;color:#8e8e93}
 </style>
 
 <style id="x-plain-20261223">
@@ -1812,6 +1848,7 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
       </div>
       <div class="section-label st-main">Preferences</div>
       <div class="settings-group st-main">
+        <button class="settings-item" type="button" id="themeEntry"><span class="si-text"><span class="si-title">主题</span><span class="si-sub" id="themeEntrySub">黑白仿X</span></span></button>
         <button class="settings-item" type="button" data-act="聊天软件设置"><span class="si-text"><span class="si-title">聊天软件设置</span><span class="si-sub">底栏样式与数据</span></span></button>
         <button class="settings-item" type="button" data-act="About"><span class="si-text"><span class="si-title">About</span><span class="si-sub">Studio Noir OS</span></span></button>
       </div>
@@ -1855,6 +1892,13 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
     </div>
   </section>
 
+
+  <!-- 主题一套：列表/编辑都在聊天室里面 -->
+  <section class="tp-panel" id="tpPanel" aria-label="主题">
+    <div class="tp-head"><button class="tp-back" id="tpBack" type="button" aria-label="返回">‹</button><div class="tp-title" id="tpTitle">主题</div><button class="tp-edit" id="tpEdit" type="button">编辑</button></div>
+    <div class="tp-body" id="tpBody"></div>
+  </section>
+  <div class="tp-mask" id="tpMask"><div class="tp-sheet" id="tpSheet"></div></div>
   <div class="toast" id="toast"></div>
   <div class="sheet-mask" id="sheetMask"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
   <!-- 底栏：白色玻璃胶囊 + 同高同白加号圆钮，选中格展开带斜体小字 -->
@@ -3049,5 +3093,118 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
 </script>
 
 <script src="../assets/profile-banner.js?v=20261223banner2"></script>
+<script src="../assets/foundation.js"></script>
+<script>
+/* 主题一套管理（聊天室里面）：一行一套单选，文件都装同一套里，不选位置 */
+(function(){
+  var FD=window.MaomaoFoundation;if(!FD)return;
+  var panel=document.getElementById('tpPanel'),body=document.getElementById('tpBody'),
+      title=document.getElementById('tpTitle'),editBtn=document.getElementById('tpEdit'),
+      mask=document.getElementById('tpMask'),sheet=document.getElementById('tpSheet');
+  var editing=false,detailId=null;
+  function esc(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function toast(m){var t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on');},2000);}}
+  function subOf(t){
+    var css=t.files.filter(function(f){return f.kind==='css';}).length,
+        js=t.files.filter(function(f){return f.kind==='js';}).length,parts=[];
+    if(css)parts.push(css+' 份 CSS');if(js)parts.push(js+' 个插件');
+    return (t.author?'©'+t.author+' · ':'')+(parts.join(' · ')||'还没有文件，点 › 装 CSS/JS');
+  }
+  function syncEntry(){
+    var sub=document.getElementById('themeEntrySub');if(!sub)return;
+    var d=FD.load(),t=d.themes.filter(function(x){return x.id===d.activeTheme;})[0];
+    sub.textContent=t?t.name:'黑白仿X';
+  }
+  function renderList(){
+    detailId=null;title.textContent='主题';editBtn.textContent=editing?'完成':'编辑';editBtn.style.display='';
+    var d=FD.load();
+    var html='<div class="tp-sec">自定义主题</div>';
+    html+='<div class="tp-row'+(!d.activeTheme?' on':'')+'" data-tp-apply=""><span class="tp-tile dark">黑</span><span class="tp-main"><span class="tp-name">黑白仿X</span><span class="tp-sub">咱家默认 · 不穿自定义主题</span></span><span class="tp-radio"></span></div>';
+    d.themes.forEach(function(t){
+      html+='<div class="tp-row'+(d.activeTheme===t.id?' on':'')+'" data-tp-apply="'+t.id+'">'+
+        '<span class="tp-tile">'+esc((t.name||'主').slice(0,1))+'</span>'+
+        '<span class="tp-main"><span class="tp-name">'+esc(t.name)+'</span><span class="tp-sub">'+esc(subOf(t))+'</span></span>'+
+        (editing?'<button type="button" class="tp-del" data-tp-del="'+t.id+'">删除</button>'
+                :'<button type="button" class="tp-more" data-tp-open="'+t.id+'" aria-label="编辑这套文件">›</button><span class="tp-radio"></span>')+
+        '</div>';
+    });
+    html+='<button type="button" class="tp-new" id="tpNew">新建一套主题</button>'+
+          '<div class="tp-note">一套主题里装 CSS 和 JS，点一行整套穿上，只换聊天室，桌面和设置不动。</div>';
+    body.innerHTML=html;
+    body.querySelectorAll('[data-tp-apply]').forEach(function(r){r.onclick=function(e){
+      if(e.target.closest('[data-tp-open],[data-tp-del]'))return;
+      var id=r.dataset.tpApply,hadJs=false;
+      var cur=FD.load(),old=cur.themes.filter(function(x){return x.id===cur.activeTheme;})[0];
+      if(old&&old.id!==id)hadJs=old.files.some(function(f){return f.kind==='js';});
+      FD.applyTheme(id);syncEntry();renderList();
+      toast(id?'穿上这套了，回列表看':'恢复黑白仿X了'+(hadJs?'，插件刷新聊天室后完全撤下':''));
+    };});
+    body.querySelectorAll('[data-tp-open]').forEach(function(b){b.onclick=function(){renderDetail(b.dataset.tpOpen);};});
+    body.querySelectorAll('[data-tp-del]').forEach(function(b){b.onclick=function(){
+      if(confirm('删掉这套主题？里面的 CSS 和插件一起删。')){FD.deleteTheme(b.dataset.tpDel);syncEntry();renderList();toast('删掉了');}
+    };});
+    document.getElementById('tpNew').onclick=function(){
+      var name=prompt('这套主题叫什么名字？','我的主题');if(name===null)return;
+      var t=FD.createTheme(name.trim()||'我的主题');renderDetail(t.id);
+    };
+  }
+  function renderDetail(id){
+    detailId=id;editBtn.style.display='none';
+    var d=FD.load(),t=d.themes.filter(function(x){return x.id===id;})[0];
+    if(!t)return renderList();
+    title.textContent='这套主题';
+    var html='<input class="tp-nameinput" id="tpName" value="'+esc(t.name)+'" aria-label="主题名字">'+
+      '<div class="tp-sec">里面的文件 · 默认就装进这套，不用选位置</div>';
+    if(!t.files.length)html+='<div class="tp-note" style="text-align:left;margin:4px 2px">还没有文件。把列表 CSS、对话 CSS、插件 JS 一起选进来，都装这一套里。</div>';
+    t.files.forEach(function(f){
+      html+='<div class="tp-file"><span class="tp-kind">'+(f.kind==='css'?'CSS':'JS')+'</span><span class="tp-fname">'+esc(f.name)+'</span>'+
+        '<button type="button" class="tp-del" data-tp-fdel="'+f.id+'">删除</button></div>';
+    });
+    html+='<label class="tp-add">添加 CSS / JS 文件<input type="file" id="tpFiles" accept=".css,.js,.txt" multiple hidden></label>'+
+      '<button type="button" class="tp-new" id="tpApplyThis">'+(d.activeTheme===id?'✓ 正在穿这套':'穿上这套')+'</button>'+
+      '<div class="tp-note">只换聊天室列表和对话，桌面、设置、美化工坊不受影响。</div>';
+    body.innerHTML=html;
+    document.getElementById('tpName').onchange=function(){FD.renameTheme(id,this.value.trim()||t.name);syncEntry();};
+    body.querySelectorAll('[data-tp-fdel]').forEach(function(b){b.onclick=function(){FD.removeThemeFile(id,b.dataset.tpFdel);renderDetail(id);toast('文件删掉了');};});
+    document.getElementById('tpFiles').onchange=function(){
+      var files=this.files;if(!files||!files.length)return;
+      toast('装进这套里…');
+      FD.addThemeFiles(id,files,function(err){
+        renderDetail(id);
+        toast(err||'装好了，点「穿上这套」看');
+      });
+    };
+    document.getElementById('tpApplyThis').onclick=function(){FD.applyTheme(id);syncEntry();renderDetail(id);toast('穿上这套了');};
+  }
+  function openPanel(){panel.classList.add('on');editing=false;renderList();}
+  function closePanel(){panel.classList.remove('on');mask.classList.remove('on');syncEntry();}
+  var entry=document.getElementById('themeEntry');
+  if(entry)entry.onclick=openPanel;
+  document.getElementById('tpBack').onclick=function(){if(detailId)renderList();else closePanel();};
+  editBtn.onclick=function(){editing=!editing;renderList();};
+  mask.onclick=function(e){if(e.target===mask)mask.classList.remove('on');};
+  /* 导入小弹窗：只有短短三个选项，默认加入当前这套 */
+  window.__maomaoThemeImport=function(files){
+    var d=FD.load(),cur=d.themes.filter(function(x){return x.id===d.activeTheme;})[0];
+    sheet.innerHTML='<h3>把文件装到哪里</h3>'+
+      (cur?'<button type="button" class="tp-opt primary" data-tp-dest="cur">加入这套主题</button>':'')+
+      '<button type="button" class="tp-opt'+(cur?'':' primary')+'" data-tp-dest="new">新建一套</button>'+
+      '<button type="button" class="tp-opt" data-tp-dest="part">单独零件</button>'+
+      '<button type="button" class="tp-opt cancel" data-tp-dest="cancel">取消</button>';
+    mask.classList.add('on');
+    sheet.querySelectorAll('[data-tp-dest]').forEach(function(b){b.onclick=function(){
+      mask.classList.remove('on');var dest=b.dataset.tpDest;
+      if(dest==='cancel')return;
+      if(dest==='part'){toast('单独零件在美化工坊 02 组里换');return;}
+      var t=cur;
+      if(dest==='new'){var name=prompt('这套主题叫什么名字？','我的主题');if(name===null)return;t=FD.createTheme(name.trim()||'我的主题');}
+      FD.addThemeFiles(t.id,files,function(err){openPanel();renderDetail(t.id);toast(err||'装进这套了');});
+    };});
+  };
+  syncEntry();
+  window.addEventListener('maomao-foundation',syncEntry);
+})();
+</script>
+
 </body>
 </html>
