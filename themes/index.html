@@ -360,7 +360,7 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
 <body>
 <div class="page"><main id="app"></main></div>
 <div id="toast"></div>
-<script src="../assets/foundation.js?v=20261224fd3"></script>
+<script src="../assets/foundation.js?v=20261225fd4"></script>
 <script>
 (function(){
   /* 美化工坊独立应用页：和聊天页共用同源存储键 maomaoChat:prefs，
@@ -636,7 +636,7 @@ function bindThemeRows(el){
 
 function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
   function cat(id){return THEME_REPO.filter(function(c){return c.id===id;})[0];}
-  function cntNum(c){var n=c.themes.length;try{if(window.MaomaoFoundation&&MaomaoFoundation.PARTS.indexOf(c.id)>=0)n=MaomaoFoundation.load().parts[c.id].length;if(c.id==='theme'){var d=MaomaoFoundation.load();n=(d.themes||[]).length;}}catch(e){}return n;}
+  function cntNum(c){return c.themes.length;}
   /* 小图案自己画：苹果/翅膀/蛋糕/四叶草/布丁/百合/爱心/星星/蝴蝶结/草莓/月亮/花 */
   var MOTIF={
     apple:'<svg viewBox="0 0 48 48"><path d="M24 13c-2-4 1-8 6-8 0 5-3 8-6 8Z" fill="#8fbf6f"/><path d="M24 15c-6-5-17-1-17 9 0 9 7 17 11 17 2 0 3-1 6-1s4 1 6 1c4 0 11-8 11-17 0-10-11-14-17-9Z" fill="#f6a8bd"/><ellipse cx="17" cy="22" rx="4" ry="7" fill="#fff" opacity=".55" transform="rotate(-18 17 22)"/></svg>',
@@ -673,7 +673,6 @@ function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
       '<div class="fold-grid">'+ids.map(function(id){return folder(cat(id));}).join('')+'</div>';
   }
   renderPage('美化工坊',
-    '<div class="fd-form"><b>主题在聊天室里换</b><div class="fd-note">一套主题里装 CSS 和 JS，在聊天室 Me 页点「主题」，一行一套点着穿。这里只留零件和高级设置。</div><a class="fd-btn on" href="../chat/" style="display:inline-block;text-decoration:none">去聊天室换主题</a></div>'+
     group('01',['chatroom','home','theme'])+
     group('02',['bubble','avatarframe','wallpaper','dock','icons','font'])+
     group('03',['chat','contacts','moments','me'])+
@@ -685,9 +684,7 @@ function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
 }
 function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat',cat:catId},'');
   var cat=THEME_REPO.filter(function(c){return c.id===catId;})[0];if(!cat)return openRepo(true);
-  if(window.MaomaoFoundation&&MaomaoFoundation.PARTS.indexOf(cat.id)>=0)return openPartCat(cat);
-  if(cat.id==='theme'&&window.MaomaoFoundation)return openCssCat(cat);
-  if(cat.id==='js'&&window.MaomaoFoundation)return openJsCat(cat);
+  /* 干净版：零件/CSS三层/插件管理器入口先藏起来，数据不删；分类只显示主题或干净空状态 */
   renderPage(cat.name,
     '<div class="repo-cat-sub">'+(cat.zh?'<span class="cs-zh">'+cat.zh+'</span>':'')+'<span>'+cat.desc+'</span>'+(cat.themes.length?'<span class="cs-count">'+cat.themes.length+' 套</span>':'')+'</div>'+
     (cat.themes.length?cat.themes.map(function(t){return themeRowHtml(cat,t,false);}).join('')

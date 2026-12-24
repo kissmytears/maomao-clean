@@ -138,9 +138,8 @@
   var packCache={},packSeq=0;
   function themeById(d,id){return (d.themes||[]).filter(function(t){return t.id===id;})[0]||null;}
 
-  /* 内置主题（不用导入，点一行就穿）：两套分开，各罩各的，互不影响。
-     Strawberry Guestbook 只罩列表五页（.pages），样子是咱家自写实现；
-     Soft Blank 只罩对话页（.conv）+ 三个插件，原文件保留许可证声明。 */
+  /* 内置皮肤已撤下入口、默认不穿（用户令撤掉）：文件和数据保留在仓库/手机里，以后她要再放出来。
+     Strawberry Guestbook / Soft Blank 注册表留着供恢复，applyBuiltin 不再穿、插件停用。 */
   var BUILTIN=[
     {id:'strawberry-guestbook',name:'Strawberry Guestbook',sub:'内置 · 聊天室列表',tile:'莓',scope:'.pages',
      css:['assets/builtin/strawberry-list.css'],js:[]},
@@ -159,7 +158,7 @@
   function applyBuiltin(d){
     BUILTIN.forEach(function(b){
       var el=styleEl('maomao-builtin-'+b.id);
-      var on=(d.activeBuiltin||[]).indexOf(b.id)>=0;
+      var on=false; /* 皮肤已撤：永不穿 */
       if(!on||!document.querySelector(b.scope)){el.textContent='';return;}
       var texts=new Array(b.css.length),left=b.css.length;
       b.css.forEach(function(path,i){
@@ -176,7 +175,7 @@
     try{
       var list=JSON.parse(localStorage.getItem('maomaoChat:plugins-v1')||'[]');
       BUILTIN.forEach(function(b){
-        var on=(d.activeBuiltin||[]).indexOf(b.id)>=0;
+        var on=false; /* 皮肤已撤：插件停用 */
         (b.js||[]).forEach(function(j){
           var ex=list.filter(function(p){return p.id===j.id;})[0];
           if(ex){ex.builtinSrc=j.src;ex.themeId='builtin:'+b.id;ex.enabled=on;}
@@ -247,13 +246,9 @@
     toggleCss:function(layer,id){var d=load();d.css[layer].forEach(function(s){if(s.id===id)s.enabled=s.enabled===false?true:false;});save(d);},
     deleteCss:function(layer,id){var d=load();d.css[layer]=d.css[layer].filter(function(x){return x.id!==id;});if(d.cssActive[layer]===id)d.cssActive[layer]='';save(d);},
 
-    builtinThemes:function(){return BUILTIN;},
+    builtinThemes:function(){return [];}, /* 皮肤入口已撤，注册表保留供以后恢复 */
     activeBuiltin:function(){return load().activeBuiltin||[];},
-    toggleBuiltin:function(id){var d=load();var i=(d.activeBuiltin||[]).indexOf(id);
-      if(i>=0)d.activeBuiltin.splice(i,1);else d.activeBuiltin.push(id);
-      syncBuiltinPlugins(d);save(d);
-      if(window.MaomaoFoundation.plugins&&window.MaomaoFoundation.plugins.runEnabled)window.MaomaoFoundation.plugins.runEnabled();
-      return d.activeBuiltin;},
+    toggleBuiltin:function(){return [];}, /* 皮肤已撤，不能再穿 */
     themes:function(){return load().themes;},
     activeTheme:function(){return load().activeTheme;},
     createTheme:function(name){var d=load();var t={id:uid('theme'),name:name||'我的主题',author:'',files:[],createdAt:Date.now()};d.themes.push(t);save(d);return t;},
@@ -326,6 +321,8 @@
     syncThemePlugins(d.activeTheme);
     save(d);
   }
+  /* 皮肤已撤：清掉已穿状态回黑白仿X，插件停用；主题/零件/CSS 数据不删 */
+  (function(){var d=load();if((d.activeBuiltin||[]).length){d.activeBuiltin=[];syncBuiltinPlugins(d);try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}else syncBuiltinPlugins(d);})();
   migratePack();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){apply();});else apply();
   window.addEventListener('storage',function(e){if(e.key===KEY)apply();});

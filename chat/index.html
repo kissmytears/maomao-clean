@@ -1848,7 +1848,7 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
       </div>
       <div class="section-label st-main">Preferences</div>
       <div class="settings-group st-main">
-        <button class="settings-item" type="button" id="themeEntry"><span class="si-text"><span class="si-title">主题</span><span class="si-sub" id="themeEntrySub">黑白仿X</span></span></button>
+        <!-- 主题入口已撤：干净版只留黑白仿X，皮肤入口以后她要再放 -->
         <button class="settings-item" type="button" data-act="聊天软件设置"><span class="si-text"><span class="si-title">聊天软件设置</span><span class="si-sub">底栏样式与数据</span></span></button>
         <button class="settings-item" type="button" data-act="About"><span class="si-text"><span class="si-title">About</span><span class="si-sub">Studio Noir OS</span></span></button>
       </div>
@@ -3093,9 +3093,9 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
 </script>
 
 <script src="../assets/profile-banner.js?v=20261223banner2"></script>
-<script src="../assets/foundation.js?v=20261224fd3"></script>
+<script src="../assets/foundation.js?v=20261225fd4"></script>
 <script>
-/* 主题一套管理（聊天室里面）：一行一套单选，文件都装同一套里，不选位置 */
+/* 干净版主题（聊天室里面）：只留黑白仿X + 两套内置点选；导入/编辑/零件等入口先藏起来，数据不删 */
 (function(){
   var FD=window.MaomaoFoundation;
   var panel0=document.getElementById('tpPanel'),body0=document.getElementById('tpBody'),entry0=document.getElementById('themeEntry');
@@ -3125,24 +3125,16 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
     sub.textContent=names.length?names.join(' + '):'黑白仿X';
   }
   function renderList(){
-    detailId=null;title.textContent='主题';editBtn.textContent=editing?'完成':'编辑';editBtn.style.display='';
+    detailId=null;title.textContent='主题';editBtn.style.display='none';
     var d=FD.load();
-    var html='<div class="tp-sec">自定义主题</div>';
+    var html='';
     html+='<div class="tp-row'+(!d.activeTheme&&!(d.activeBuiltin||[]).length?' on':'')+'" data-tp-apply=""><span class="tp-tile dark">黑</span><span class="tp-main"><span class="tp-name">黑白仿X</span><span class="tp-sub">咱家默认 · 不穿自定义主题</span></span><span class="tp-radio"></span></div>';
     (FD.builtinThemes?FD.builtinThemes():[]).forEach(function(b){
       var on=(d.activeBuiltin||[]).indexOf(b.id)>=0;
-      html+='<div class="tp-row'+(on?' on':'')+'" data-tp-builtin="'+b.id+'"><span class="tp-tile">'+esc(b.tile||'主')+'</span><span class="tp-main"><span class="tp-name">'+esc(b.name)+'</span><span class="tp-sub">'+esc(b.sub)+' · 不用导入，点一行穿上</span></span><span class="tp-radio"></span></div>';
+      html+='<div class="tp-row'+(on?' on':'')+'" data-tp-builtin="'+b.id+'"><span class="tp-tile">'+esc(b.tile||'主')+'</span><span class="tp-main"><span class="tp-name">'+esc(b.name)+'</span><span class="tp-sub">'+esc(b.sub)+'</span></span><span class="tp-radio"></span></div>';
     });
-    (d.themes||[]).forEach(function(t){
-      html+='<div class="tp-row'+(d.activeTheme===t.id?' on':'')+'" data-tp-apply="'+t.id+'">'+
-        '<span class="tp-tile">'+esc((t.name||'主').slice(0,1))+'</span>'+
-        '<span class="tp-main"><span class="tp-name">'+esc(t.name)+'</span><span class="tp-sub">'+esc(subOf(t))+'</span></span>'+
-        (editing?'<button type="button" class="tp-del" data-tp-del="'+t.id+'">删除</button>'
-                :'<button type="button" class="tp-more" data-tp-open="'+t.id+'" aria-label="编辑这套文件">›</button><span class="tp-radio"></span>')+
-        '</div>';
-    });
-    html+='<button type="button" class="tp-new" id="tpNew">新建一套主题</button>'+
-          '<div class="tp-note">一套主题里装 CSS 和 JS，点一行整套穿上，只换聊天室，桌面和设置不动。</div>';
+    /* 已导入的自定义主题数据保留，干净版先不在列表里露面 */
+    html+='<div class="tp-note">点一行穿上，再点脱下。</div>';
     body.innerHTML=html;
     body.querySelectorAll('[data-tp-apply]').forEach(function(r){r.onclick=function(e){
       if(e.target.closest('[data-tp-open],[data-tp-del]'))return;
@@ -3159,14 +3151,6 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
       FD.toggleBuiltin(id);syncEntry();renderList();
       toast(was?'脱下来了':'穿上啦，回'+(id==='soft-blank'?'对话':'列表')+'看');
     };});
-    body.querySelectorAll('[data-tp-open]').forEach(function(b){b.onclick=function(){renderDetail(b.dataset.tpOpen);};});
-    body.querySelectorAll('[data-tp-del]').forEach(function(b){b.onclick=function(){
-      if(confirm('删掉这套主题？里面的 CSS 和插件一起删。')){FD.deleteTheme(b.dataset.tpDel);syncEntry();renderList();toast('删掉了');}
-    };});
-    document.getElementById('tpNew').onclick=function(){
-      var name=prompt('这套主题叫什么名字？','我的主题');if(name===null)return;
-      var t=FD.createTheme(name.trim()||'我的主题');renderDetail(t.id);
-    };
   }
   function renderDetail(id){
     detailId=id;editBtn.style.display='none';
@@ -3203,24 +3187,8 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
   document.getElementById('tpBack').onclick=function(){if(detailId)renderList();else closePanel();};
   editBtn.onclick=function(){editing=!editing;renderList();};
   mask.onclick=function(e){if(e.target===mask)mask.classList.remove('on');};
-  /* 导入小弹窗：只有短短三个选项，默认加入当前这套 */
-  window.__maomaoThemeImport=function(files){
-    var d=FD.load(),cur=(d.themes||[]).filter(function(x){return x.id===d.activeTheme;})[0];
-    sheet.innerHTML='<h3>把文件装到哪里</h3>'+
-      (cur?'<button type="button" class="tp-opt primary" data-tp-dest="cur">加入这套主题</button>':'')+
-      '<button type="button" class="tp-opt'+(cur?'':' primary')+'" data-tp-dest="new">新建一套</button>'+
-      '<button type="button" class="tp-opt" data-tp-dest="part">单独零件</button>'+
-      '<button type="button" class="tp-opt cancel" data-tp-dest="cancel">取消</button>';
-    mask.classList.add('on');
-    sheet.querySelectorAll('[data-tp-dest]').forEach(function(b){b.onclick=function(){
-      mask.classList.remove('on');var dest=b.dataset.tpDest;
-      if(dest==='cancel')return;
-      if(dest==='part'){toast('单独零件在美化工坊 02 组里换');return;}
-      var t=cur;
-      if(dest==='new'){var name=prompt('这套主题叫什么名字？','我的主题');if(name===null)return;t=FD.createTheme(name.trim()||'我的主题');}
-      FD.addThemeFiles(t.id,files,function(err){openPanel();renderDetail(t.id);toast(err||'装进这套了');});
-    };});
-  };
+  /* 干净版：不弹位置选择，导入入口先藏起来 */
+  window.__maomaoThemeImport=function(){};
   syncEntry();
   window.addEventListener('maomao-foundation',syncEntry);
 })();
