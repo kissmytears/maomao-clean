@@ -130,3 +130,52 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){apply();});else apply();
   window.addEventListener('storage',function(e){if(e.key===KEY)apply();});
 })();
+
+/* Float 默认地基别名层：咱家 DOM 挂上 Float 默认结构类名/变量，
+   Float 的 CSS 主题贴上直接生效，不逐套映射。功能数据不动。 */
+(function(){
+  'use strict';
+  var vars=':root{--c-accent:#161616;--c-border:#e8e8ea;--c-border-sub:#f0f0f0;--c-bubble-other:#f4f4f5;--c-bubble-self:#f4f4f5;--c-card:#ffffff;--c-card-border:#eeeeee;--c-danger:#d33;--c-fill:#f2f2f4;--c-glass:rgba(255,255,255,.72);--c-glass-border:rgba(0,0,0,.12);--c-glass-elevated:rgba(255,255,255,.9);--c-header-bg:#ffffff;--c-icon:#8a8a8a;--c-icon-active:#161616;--c-input:#f7f7f8;--c-input-border:#e8e8ea;--c-link:#1d9bf0;--c-page-body-bg:#ffffff;--c-panel:#ffffff;--c-panel-border:#eeeeee;--c-success:#00ba7c;--c-text:#161616;--c-text-hint:#a9a9a9;--c-text-sub:#8e8e93;--c-text-title:#161616;--app-text-scale:1}'
+    +'.ts-10{font-size:10px}.ts-11{font-size:11px}.ts-12{font-size:12px}.ts-13{font-size:13px}.ts-14{font-size:14px}.ts-15{font-size:15px}.ts-16{font-size:16px}.ts-18{font-size:18px}.ts-20{font-size:20px}.ts-24{font-size:24px}.ts-28{font-size:28px}.ts-32{font-size:32px}.ts-36{font-size:36px}.ts-48{font-size:48px}.px-5{padding-left:20px;padding-right:20px}.flex-1{flex:1;min-width:0}';
+  var st=document.createElement('style');st.id='maomao-float-base';st.textContent=vars;(document.head||document.documentElement).appendChild(st);
+  function add(el,cls){if(el&&el.classList)cls.split(' ').forEach(function(c){el.classList.add(c);});}
+  function decorate(root){
+    root=root||document;
+    var phone=document.querySelector('.phone')||document.body;
+    add(phone,'chat-app');
+    var conv=document.querySelector('.conv');
+    if(conv&&conv.classList.contains('on'))phone.setAttribute('data-room-active','');else phone.removeAttribute('data-room-active');
+    document.querySelectorAll('.pages').forEach(function(p){add(p,'page-shell page-body');});
+    document.querySelectorAll('.topbar.plain').forEach(function(h){add(h,'page-header');
+      var t=h.querySelector('.title');add(t,'page-title');
+      var side=h.querySelector('.side');add(side,'page-header-right');
+    });
+    document.querySelectorAll('.chat-search-bar').forEach(function(b){var i=b.querySelector('input');if(i&&!i.dataset.floatPh){i.dataset.floatPh=i.placeholder;i.placeholder='Search chats...';}});
+    document.querySelectorAll('.chat-groups').forEach(function(g){add(g,'chat-list-tabs');g.querySelectorAll('button').forEach(function(b){add(b,'chat-list-tab');if(b.classList.contains('on'))add(b,'active');else b.classList.remove('active');});});
+    document.querySelectorAll('.chat-row').forEach(function(r){add(r,'minimal-list-item');
+      add(r.querySelector('.ava'),'minimal-avatar-wrapper chat-contact-avatar');
+      add(r.querySelector('.name'),'ts-16');add(r.querySelector('.prev'),'ts-13');add(r.querySelector('.time'),'ts-12');
+      var main=r.querySelector('.row-main')||r.children[1];add(main,'flex-1');
+    });
+    document.querySelectorAll('.list-card').forEach(function(c){add(c,'px-5');});
+    var tabbar=document.querySelector('.tabbar');add(tabbar,'chat-tab-bar chat-bottom-glass-bar');
+    document.querySelectorAll('.tabbar .tab').forEach(function(t){add(t,'chat-tab');if(t.classList.contains('on'))add(t,'chat-tab-active');else t.classList.remove('chat-tab-active');});
+    if(conv){add(conv,'chat-room-wrapper');
+      add(conv.querySelector('.msgs'),'chat-scroll-anchored page-body');
+      conv.querySelectorAll('.msg').forEach(function(m){add(m,'chat-msg-wrapper');
+        add(m.querySelector('.ava'),'chat-msg-avatar');
+        var b=m.querySelector('.bubble');add(b,m.classList.contains('me')?'chat-bubble-role-user':'chat-bubble-role-assistant');
+        var main=m.querySelector('.msg-main');add(main,'chat-msg-content-wrap');
+      });
+      add(conv.querySelector('.inputbar'),'chat-input-bar');
+      var inp=conv.querySelector('.composer input');add(inp,'chat-input-textarea');
+      var comp=conv.querySelector('.composer');add(comp,'chat-input-actions');
+      var send=conv.querySelector('.send-btn');if(send)send.setAttribute('aria-label','发送');
+    }
+  }
+  function run(){decorate();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  var pending=false;
+  new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;decorate();});})
+    .observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+})();
