@@ -330,6 +330,32 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .fd-colors label{font-size:12px;color:#8e8e93;display:flex;align-items:center;gap:6px;margin:0}
   .fd-dest{display:block;width:100%;text-align:left;padding:12px;border:0;border-bottom:1px solid #f2f2f2;background:#fff;font:inherit;cursor:pointer}
   .fd-dest b{display:block;font-size:14px}.fd-dest span{font-size:11.5px;color:#a9a9a9}
+
+  /* 分类小文件夹：粉/蓝/绿波点文件夹，中间小图案，CSS/SVG 自己画 */
+  .fold-sec{display:flex;align-items:baseline;gap:8px;margin:22px 2px 12px}
+  .fold-sec .fs-num{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;color:#d8a7bd}
+  .fold-sec .fs-line{flex:1;border-top:1px solid #f6e3ec}
+  .fold-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 12px}
+  .fold{border:0;background:none;padding:0;font:inherit;cursor:pointer;text-align:center;color:#161616}
+  .fold-shape{position:relative;display:block;aspect-ratio:1.18;border-radius:10px 12px 12px 12px;
+    box-shadow:inset 0 0 0 1px rgba(190,130,160,.18),0 4px 10px rgba(200,140,170,.14)}
+  .fold-shape::before{content:"";position:absolute;left:0;top:-11px;width:46%;height:14px;
+    border-radius:9px 12px 0 0;background:inherit;box-shadow:inset 0 0 0 1px rgba(190,130,160,.14)}
+  .fold-shape::after{content:"";position:absolute;inset:0;border-radius:inherit;
+    background-image:radial-gradient(circle,rgba(190,120,155,.45) 1.6px,transparent 2.1px);
+    background-size:17px 17px;background-position:5px 7px}
+  .fold.pink .fold-shape{background-color:#ffe9f2}
+  .fold.blue .fold-shape{background-color:#e3eefc}
+  .fold.blue .fold-shape::after{background-image:radial-gradient(circle,rgba(255,255,255,.95) 1.8px,transparent 2.3px)}
+  .fold.green .fold-shape{background-color:#e6f4e4}
+  .fold.peach .fold-shape{background-color:#ffefe2}
+  .fold.lilac .fold-shape{background-color:#f0e8fb}
+  .fold-motif{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+  .fold-motif svg{width:46px;height:46px;filter:drop-shadow(0 2px 3px rgba(160,90,120,.22))}
+  .fold-name{display:block;margin-top:14px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:13.5px;font-weight:600;line-height:1.15}
+  .fold-zh{display:block;margin-top:2px;font-size:11.5px;color:#a9a9a9}
+  .fold-count{display:inline-block;margin-top:3px;font-size:10.5px;color:#c48aa6;background:#fdf0f5;border-radius:999px;padding:1px 7px}
+  .fold:active .fold-shape{transform:scale(.97)}
 </style></head>
 <body>
 <div class="page"><main id="app"></main></div>
@@ -609,33 +635,50 @@ function bindThemeRows(el){
   }
 
 function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
-  var cur=findTheme(PREFS.themeId);
   function cat(id){return THEME_REPO.filter(function(c){return c.id===id;})[0];}
-  function cnt(c){var n=c.themes.length;try{if(window.MaomaoFoundation&&MaomaoFoundation.PARTS.indexOf(c.id)>=0)n=MaomaoFoundation.load().parts[c.id].length;if(c.id==='theme'){var d=MaomaoFoundation.load();n=(d.themes||[]).length;}}catch(e){}return n?'<span class="rt-count">'+n+' 套</span>':'';}
-  function tile(c){var deco=c.id==='home'?'lace-bow':'lace-butterfly';return '<button class="repo-tile" type="button" data-cat="'+c.id+'"><span class="lace '+deco+'" aria-hidden="true"></span><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span><span class="rt-count">'+(c.themes.length?c.themes.length+' 套':'')+'</span></button>';}
-  var cr=cat('chatroom');
-  var g1='<div class="repo-group"><div class="repo-gnum">01</div>'+
-    '<button class="repo-widecard" type="button" data-cat="chatroom"><span class="lace lace-rabbit" aria-hidden="true"></span><span class="lace lace-heartstrip" aria-hidden="true"></span><span class="wc-body"><span class="rt-en">'+cr.name+'</span><span class="rt-zh">'+cr.zh+'</span>'+cnt(cr)+'</span></button>'+
-    '<div class="repo-grid">'+tile(cat('home'))+tile(cat('theme'))+'</div></div>';
-  var g2='<div class="repo-group"><div class="repo-gnum">02</div><div class="repo-card">'+
-    ['bubble','avatarframe','wallpaper','dock','icons','font'].map(function(id){var c=cat(id);
-      var deco={bubble:'lace-butterfly',avatarframe:'lace-bow',wallpaper:'lace-rose',dock:'lace-star',icons:'lace-dove',font:'lace-heartstrip'}[id];
-      return '<button class="repo-row" type="button" data-cat="'+c.id+'"><span class="lace '+deco+'" aria-hidden="true"></span><span class="rt-en">'+c.name+'</span><span class="rt-right"><span class="rt-zh2">'+c.zh+'</span>'+cnt(c)+'<span class="rt-arrow">›</span></span></button>';}).join('')+'</div></div>';
-  var g3='<div class="repo-group"><div class="repo-gnum">03</div><div class="repo-quad">'+
-    ['chat','contacts','moments','me'].map(function(id){var c=cat(id);
-      var deco={chat:'lace-star',contacts:'lace-bow',moments:'lace-rose',me:'lace-dove'}[id];
-      if(id==='chat')return '<button class="repo-cell" type="button" data-cat="'+c.id+'"><span class="lace '+deco+'" aria-hidden="true"></span><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span></button>';
-      return '<button class="repo-cell" type="button" data-cat="'+c.id+'"><span class="lace '+deco+'" aria-hidden="true"></span><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span>'+cnt(c)+'</button>';}).join('')+'</div></div>';
-  var g4='<div class="repo-group"><div class="repo-gnum">04</div><div class="repo-card"><div class="repo-mini-grid">'+
-    ['worldbook','preset','style','voice'].map(function(id){var c=cat(id);
-      var deco={worldbook:'lace-dove',preset:'lace-star',style:'lace-rose',voice:'lace-bow'}[id];
-      return '<button class="repo-mini" type="button" data-cat="'+c.id+'"><span class="lace '+deco+'" aria-hidden="true"></span><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span>'+cnt(c)+'</button>';}).join('')+'</div></div></div>';
-  var g5='<div class="repo-group"><div class="repo-gnum">05</div><div class="repo-pills">'+
-    ['mcp','js','app','game'].map(function(id){var c=cat(id);
-      var deco={mcp:'lace-star',js:'lace-butterfly',app:'lace-bow',game:'lace-rose'}[id];
-      return '<button class="repo-pill" type="button" data-cat="'+c.id+'"><span class="lace '+deco+'" aria-hidden="true"></span><span class="rt-en">'+c.name+'</span>'+(c.zh?'<span class="rt-zh">'+c.zh+'</span>':'<span class="rt-zh">&nbsp;</span>')+'</button>';}).join('')+'</div></div>';
+  function cntNum(c){var n=c.themes.length;try{if(window.MaomaoFoundation&&MaomaoFoundation.PARTS.indexOf(c.id)>=0)n=MaomaoFoundation.load().parts[c.id].length;if(c.id==='theme'){var d=MaomaoFoundation.load();n=(d.themes||[]).length;}}catch(e){}return n;}
+  /* 小图案自己画：苹果/翅膀/蛋糕/四叶草/布丁/百合/爱心/星星/蝴蝶结/草莓/月亮/花 */
+  var MOTIF={
+    apple:'<svg viewBox="0 0 48 48"><path d="M24 13c-2-4 1-8 6-8 0 5-3 8-6 8Z" fill="#8fbf6f"/><path d="M24 15c-6-5-17-1-17 9 0 9 7 17 11 17 2 0 3-1 6-1s4 1 6 1c4 0 11-8 11-17 0-10-11-14-17-9Z" fill="#f6a8bd"/><ellipse cx="17" cy="22" rx="4" ry="7" fill="#fff" opacity=".55" transform="rotate(-18 17 22)"/></svg>',
+    wing:'<svg viewBox="0 0 48 48"><path d="M6 34c10 2 24-2 34-16-8 1-12 3-15 5 6-6 9-10 10-14C24 12 12 22 8 30c-1 2-2 3-2 4Z" fill="#fff"/><path d="M10 36c7 1 16-2 24-10" stroke="#e8c9d6" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
+    cake:'<svg viewBox="0 0 48 48"><path d="M8 22h32v16a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="#fff3d9"/><path d="M8 22c4 4 7-2 11 2s7-2 11 0 7-3 10-2v6H8Z" fill="#fff"/><circle cx="24" cy="15" r="6" fill="#e5484d"/><path d="M24 9c1-3 4-4 6-4-1 3-3 5-6 4Z" fill="#7fb069"/><rect x="8" y="31" width="32" height="4" fill="#f6a8bd"/></svg>',
+    clover:'<svg viewBox="0 0 48 48"><g fill="#6fae5e"><circle cx="17" cy="17" r="8"/><circle cx="31" cy="17" r="8"/><circle cx="17" cy="30" r="8"/><circle cx="31" cy="30" r="8"/></g><path d="M24 28c0 7-2 11-6 14" stroke="#57894b" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
+    pudding:'<svg viewBox="0 0 48 48"><path d="M10 20h28l-3 17a4 4 0 0 1-4 3H17a4 4 0 0 1-4-3Z" fill="#f7cf7d"/><path d="M10 20c3-6 25-6 28 0-3 4-7 2-10 4s-6 1-9-1-6-1-9-3Z" fill="#7a4a2b"/><ellipse cx="24" cy="43" rx="15" ry="2.6" fill="#f2d5e2"/></svg>',
+    lily:'<svg viewBox="0 0 48 48"><g fill="#fff"><path d="M24 6c4 7 4 14 0 20-4-6-4-13 0-20Z"/><path d="M8 14c8 1 14 5 17 12C17 27 10 22 8 14Z"/><path d="M40 14c-8 1-14 5-17 12 8 1 15-4 17-12Z"/><path d="M13 34c5-4 11-5 16-2-4 5-10 6-16 2Z"/><path d="M35 34c-5-4-11-5-16-2 4 5 10 6 16 2Z"/></g><circle cx="24" cy="27" r="3" fill="#f2c94c"/></svg>',
+    heart:'<svg viewBox="0 0 48 48"><path d="M24 41S7 30 7 18c0-6 5-10 10-10 4 0 6 2 7 4 1-2 3-4 7-4 5 0 10 4 10 10 0 12-17 23-17 23Z" fill="#f28bb4"/><ellipse cx="16" cy="17" rx="4" ry="6" fill="#fff" opacity=".5" transform="rotate(-20 16 17)"/></svg>',
+    star:'<svg viewBox="0 0 48 48"><path d="m24 5 5.6 12.4L43 19l-10 9.2L35.6 42 24 35.4 12.4 42 15 28.2 5 19l13.4-1.6Z" fill="#f7cf7d"/></svg>',
+    bow:'<svg viewBox="0 0 48 48"><path d="M22 24 7 13c-3 7-3 15 0 22Z" fill="#f6a8bd"/><path d="m26 24 15-11c3 7 3 15 0 22Z" fill="#f6a8bd"/><circle cx="24" cy="24" r="5" fill="#e87ea6"/></svg>',
+    berry:'<svg viewBox="0 0 48 48"><path d="M24 42S11 32 11 21c0-6 6-9 13-9s13 3 13 9c0 11-13 21-13 21Z" fill="#ef6a8a"/><path d="M14 14c4-5 16-5 20 0-4 2-7 1-10-2-3 3-6 4-10 2Z" fill="#7fb069"/><g fill="#ffe3ec"><circle cx="19" cy="22" r="1.6"/><circle cx="29" cy="22" r="1.6"/><circle cx="24" cy="29" r="1.6"/></g></svg>',
+    moon:'<svg viewBox="0 0 48 48"><path d="M34 5a18 18 0 1 0 9 27A15 15 0 0 1 34 5Z" fill="#f7cf7d"/></svg>',
+    flower:'<svg viewBox="0 0 48 48"><g fill="#f9c6d8"><circle cx="24" cy="12" r="7"/><circle cx="35" cy="20" r="7"/><circle cx="31" cy="33" r="7"/><circle cx="17" cy="33" r="7"/><circle cx="13" cy="20" r="7"/></g><circle cx="24" cy="23" r="6" fill="#f7cf7d"/></svg>',
+    angel:'<svg viewBox="0 0 48 48"><text x="24" y="30" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#713a53">Angel</text></svg>'
+  };
+  var LOOK={
+    chatroom:['pink','wing'],home:['blue','lily'],theme:['pink','angel'],
+    bubble:['pink','berry'],avatarframe:['lilac','bow'],wallpaper:['blue','heart'],
+    dock:['peach','pudding'],icons:['green','clover'],font:['pink','cake'],
+    chat:['pink','apple'],contacts:['blue','heart'],moments:['peach','flower'],me:['lilac','moon'],
+    worldbook:['green','clover'],preset:['pink','star'],style:['blue','lily'],voice:['peach','berry'],
+    mcp:['lilac','star'],js:['pink','bow'],app:['blue','apple'],game:['green','clover']
+  };
+  function folder(c){
+    var look=LOOK[c.id]||['pink','heart'],n=cntNum(c);
+    return '<button class="fold '+look[0]+'" type="button" data-cat="'+c.id+'">'+
+      '<span class="fold-shape"><span class="fold-motif" aria-hidden="true">'+(MOTIF[look[1]]||MOTIF.heart)+'</span></span>'+
+      '<span class="fold-name">'+c.name+'</span><span class="fold-zh">'+(c.zh||'&nbsp;')+'</span>'+
+      (n?'<span class="fold-count">'+n+' 套</span>':'')+'</button>';
+  }
+  function group(num,ids){
+    return '<div class="fold-sec"><span class="fs-num">'+num+'</span><span class="fs-line"></span></div>'+
+      '<div class="fold-grid">'+ids.map(function(id){return folder(cat(id));}).join('')+'</div>';
+  }
   renderPage('美化工坊',
-    '<div class="fd-form"><b>主题在聊天室里换</b><div class="fd-note">一套主题里装 CSS 和 JS，在聊天室 Me 页点「主题」，一行一套点着穿。这里只留零件和高级设置。</div><a class="fd-btn on" href="../chat/" style="display:inline-block;text-decoration:none">去聊天室换主题</a></div>'+g1+g2+g3+g4+g5,
+    '<div class="fd-form"><b>主题在聊天室里换</b><div class="fd-note">一套主题里装 CSS 和 JS，在聊天室 Me 页点「主题」，一行一套点着穿。这里只留零件和高级设置。</div><a class="fd-btn on" href="../chat/" style="display:inline-block;text-decoration:none">去聊天室换主题</a></div>'+
+    group('01',['chatroom','home','theme'])+
+    group('02',['bubble','avatarframe','wallpaper','dock','icons','font'])+
+    group('03',['chat','contacts','moments','me'])+
+    group('04',['worldbook','preset','style','voice'])+
+    group('05',['mcp','js','app','game']),
   function(el){
     el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){openCategory(b.dataset.cat);};});
   });
