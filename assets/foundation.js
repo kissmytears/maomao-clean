@@ -26,28 +26,56 @@
   /* CSS 作用域：每条选择器加层前缀，body/html/:root 改写到层根，@media 内层同样处理 */
   function scopeCss(css,scope){
     css=String(css||'').replace(/@import[^;]+;/gi,'');
-    function scopeBlock(text){
+    /* 先剥注释（尊重字符串），注释里的撇号/花括号不能弄坏解析；许可证注释随原文件保留在方案数据里 */
+    css=(function(str){var out='',q=null;for(var i=0;i<str.length;i++){var c=str[i];
+      if(q){out+=c;if(c==='\\')out+=str[++i]||'';else if(c===q)q=null;continue;}
+      if(c==='"'||c==="'"){q=c;out+=c;continue;}
+      if(c==='/'&&str[i+1]==='*'){var e=str.indexOf('*/',i+2);i=e<0?str.length:e+1;continue;}
+      out+=c;}return out;})(css);
+    function splitTop(str,sep){
+      var out=[],depth=0,q=null,cur='';
+      for(var i=0;i<str.length;i++){var c=str[i];
+        if(q){cur+=c;if(c==='\\')cur+=str[++i]||'';else if(c===q)q=null;continue;}
+        if(c==='"'||c==="'"){q=c;cur+=c;continue;}
+        if(c==='('||c==='[')depth++;if(c===')'||c===']')depth--;
+        if(c===sep&&depth===0){out.push(cur);cur='';}else cur+=c;}
+      if(cur)out.push(cur);return out;
+    }
+    function scopeSel(sel){
+      sel=sel.trim();if(!sel)return sel;
+      if(/^(body|html|:root)([\s.#:\[]|$)/.test(sel))return sel.replace(/^(body|html|:root)/,scope);
+      if(sel.indexOf(scope)===0)return sel;
+      return scope+' '+sel;
+    }
+    function walk(str){
       var out='',i=0;
-      while(i<text.length){
-        var open=text.indexOf('{',i);if(open<0){out+=text.slice(i);break;}
-        var head=text.slice(i,open).trim();
-        var depth=1,j=open+1;
-        while(j<text.length&&depth>0){if(text[j]==='{')depth++;else if(text[j]==='}')depth--;j++;}
-        var body=text.slice(open+1,j-1);
-        if(/^@(media|supports)/i.test(head))out+=head+'{'+scopeBlock(body)+'}';
-        else if(/^@/.test(head))out+=head+'{'+body+'}';
-        else if(head){
-          var sels=head.split(',').map(function(s){s=s.trim();if(!s)return s;
-            if(/^(body|html|:root)([\s.#:\[]|$)/.test(s))return s.replace(/^(body|html|:root)/,scope);
-            if(s.indexOf(scope)===0)return s;
-            return scope+' '+s;}).filter(Boolean);
-          out+=sels.join(',')+'{'+body+'}';
-        }
-        i=j;
+      while(i<str.length){
+        var start=i,depth=0,q=null;
+        while(i<str.length){var c=str[i];
+          if(q){if(c==='\\')i++;else if(c===q)q=null;i++;continue;}
+          if(c==='"'||c==="'"){q=c;i++;continue;}
+          if(c==='/'&&str[i+1]==='*'){var e=str.indexOf('*/',i+2);i=e<0?str.length:e+2;continue;}
+          if(c==='('||c==='[')depth++;if(c===')'||c===']')depth--;
+          if(depth===0&&(c==='{'||c===';'))break;
+          i++;}
+        var prelude=str.slice(start,i).trim();
+        if(i>=str.length){out+=prelude;break;}
+        if(str[i]===';'){out+=prelude+';';i++;continue;}
+        var bstart=++i,bdepth=1;q=null;
+        while(i<str.length&&bdepth>0){var c2=str[i];
+          if(q){if(c2==='\\')i++;else if(c2===q)q=null;i++;continue;}
+          if(c2==='"'||c2==="'"){q=c2;i++;continue;}
+          if(c2==='/'&&str[i+1]==='*'){var e2=str.indexOf('*/',i+2);i=e2<0?str.length:e2+2;continue;}
+          if(c2==='{')bdepth++;if(c2==='}'){bdepth--;if(!bdepth)break;}
+          i++;}
+        var body=str.slice(bstart,i);i++;
+        if(/^@(media|supports|layer|container)/i.test(prelude))out+=prelude+'{'+walk(body)+'}';
+        else if(/^@/.test(prelude))out+=prelude+'{'+body+'}';
+        else if(prelude)out+=splitTop(prelude,',').map(scopeSel).join(',')+'{'+body+'}';
       }
       return out;
     }
-    return scopeBlock(css);
+    return walk(css);
   }
   function styleEl(id){var el=document.getElementById(id);if(!el){el=document.createElement('style');el.id=id;(document.head||document.documentElement).appendChild(el);}return el;}
   function esc(v){return String(v||'').replace(/[<>"']/g,'');}
@@ -164,7 +192,7 @@
       add(conv.querySelector('.msgs'),'chat-scroll-anchored page-body');
       conv.querySelectorAll('.msg').forEach(function(m){add(m,'chat-msg-wrapper');
         add(m.querySelector('.ava'),'chat-msg-avatar');
-        var b=m.querySelector('.bubble');add(b,m.classList.contains('me')?'chat-bubble-role-user':'chat-bubble-role-assistant');
+        var b=m.querySelector('.bubble');var me=m.classList.contains('me');add(b,me?'chat-bubble-role-user':'chat-bubble-role-assistant');if(b)b.setAttribute('data-ui',me?'bubble-user':'bubble-bot');m.setAttribute('data-role',me?'user':'assistant');
         var main=m.querySelector('.msg-main');add(main,'chat-msg-content-wrap');
       });
       add(conv.querySelector('.inputbar'),'chat-input-bar');
@@ -178,4 +206,100 @@
   var pending=false;
   new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;decorate();});})
     .observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+})();
+
+/* Float 插件运行时：ctx API（storage/settings/timers/hooks/ui/data），
+   插件文件存 IndexedDB，启用后以 ES module 加载。许可证声明随文件保留。 */
+(function(){
+  'use strict';
+  var F=window.MaomaoFoundation;if(!F)return;
+  var PKEY='maomaoChat:plugins-v1';
+  function loadP(){try{return JSON.parse(localStorage.getItem(PKEY)||'[]');}catch(e){return[];}}
+  function saveP(v){try{localStorage.setItem(PKEY,JSON.stringify(v));}catch(e){}}
+  var hooks={},slots={};
+  function emit(ev){(hooks[ev]||[]).forEach(function(cb){try{cb();}catch(e){}});}
+  function makeCtx(plugin){
+    var sid=plugin.id;
+    function skey(k){return 'maomaoChat:plugin:'+sid+':'+k;}
+    var settings={};
+    (plugin.manifest.settings||[]).forEach(function(s){settings[s.key]=s.default;});
+    try{Object.assign(settings,JSON.parse(localStorage.getItem(skey('__settings'))||'{}'));}catch(e){}
+    var changeCbs=[];
+    return {
+      manifest:plugin.manifest,
+      system:{
+        storage:{
+          get:function(k){try{var v=localStorage.getItem(skey(k));return v?JSON.parse(v):undefined;}catch(e){return undefined;}},
+          set:function(k,v){try{localStorage.setItem(skey(k),JSON.stringify(v));}catch(e){}},
+          remove:function(k){try{localStorage.removeItem(skey(k));}catch(e){}}
+        },
+        settings:{
+          get:function(k){return settings[k];},
+          set:function(k,v){settings[k]=v;try{localStorage.setItem(skey('__settings'),JSON.stringify(settings));}catch(e){}changeCbs.forEach(function(cb){try{cb(k,v);}catch(e){}});},
+          onChange:function(cb){changeCbs.push(cb);}
+        },
+        timers:{setTimeout:function(fn,ms){return setTimeout(fn,ms);},clearTimeout:function(id){clearTimeout(id);},setInterval:function(fn,ms){return setInterval(fn,ms);},clearInterval:function(id){clearInterval(id);}}
+      },
+      hooks:{on:function(ev,cb){(hooks[ev]=hooks[ev]||[]).push(cb);}},
+      ui:{
+        slot:function(name,render){(slots[name]=slots[name]||[]).push({plugin:plugin,render:render});},
+        toast:function(msg){var t=document.getElementById('toast');if(t){t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on');},1800);}}
+      },
+      data:{
+        sessions:{list:function(){return [{id:'main',contactId:'he',characterId:'he',title:'哥哥',name:'哥哥'}];}},
+        characters:{get:function(id){return {id:id||'he',name:'哥哥',avatar:'../avatars/he-avatar.svg'};}},
+        messages:{list:function(){return Array.prototype.map.call(document.querySelectorAll('.conv .msg'),function(m,i){
+          var t=m.querySelector('.msg-time,.k-time');var b=m.querySelector('.bubble');
+          return {id:'m'+i,role:m.classList.contains('me')?'user':'assistant',content:b?b.textContent:'',createdAt:Date.now(),time:t?t.textContent:''};
+        });}}
+      }
+    };
+  }
+  var running={};
+  function runPlugin(plugin){
+    if(running[plugin.id])return;running[plugin.id]=true;
+    F.imgUrl('plugin:'+plugin.id,function(u){
+      if(!u){running[plugin.id]=false;return;}
+      import(u).then(function(mod){
+        var def=mod.default||mod;
+        if(def&&typeof def.setup==='function')def.setup(makeCtx(plugin));
+        emit('app.ready');emit('session.opened');
+      }).catch(function(e){console.warn('plugin load failed',plugin.id,e);});
+    });
+  }
+  function runEnabled(){loadP().filter(function(p){return p.enabled!==false;}).forEach(runPlugin);}
+  F.plugins={
+    list:loadP,
+    install:function(file,done){
+      file.text().then(function(txt){
+        var blob=new Blob([txt],{type:'text/javascript'});var url=URL.createObjectURL(blob);
+        import(url).then(function(mod){
+          var def=mod.default||mod;var man=def.manifest||{id:F.uid('plugin'),name:file.name};
+          F.putImg('plugin:'+man.id,blob,function(){
+            var list=loadP().filter(function(p){return p.id!==man.id;});
+            list.push({id:man.id,name:man.name||file.name,author:man.author||'',version:man.version||'',description:man.description||'',settings:man.settings||[],enabled:true});
+            saveP(list);emit('plugins.changed');done&&done(man);
+          });
+        }).catch(function(e){done&&done(null,e);});
+      });
+    },
+    setEnabled:function(id,on){var list=loadP();list.forEach(function(p){if(p.id===id)p.enabled=!!on;});saveP(list);if(on)runEnabled();emit('plugins.changed');},
+    remove:function(id){saveP(loadP().filter(function(p){return p.id!==id;}));F.delImg('plugin:'+id);emit('plugins.changed');},
+    slots:slots,emit:emit
+  };
+  /* session / header 钩子：conv 挂 session-main，phone 挂 chat-room-layer，
+     对话顶栏进 conv 成 :scope > .page-header，列表时回原位 */
+  function hookDom(){
+    var phone=document.querySelector('.phone');if(phone)phone.classList.add('chat-room-layer');
+    var conv=document.querySelector('.conv');var top=document.getElementById('topbar');
+    if(conv){conv.classList.add('session-main');
+      if(top&&conv.classList.contains('on')&&top.parentNode!==conv){top.classList.add('page-header');conv.insertBefore(top,conv.firstChild);}
+      if(top&&!conv.classList.contains('on')&&top.parentNode===conv){var main=document.querySelector('main.pages,main');if(main)main.parentNode.insertBefore(top,main);}
+    }
+  }
+  var pend=false;
+  new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;hookDom();});})
+    .observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){hookDom();runEnabled();});
+  else{hookDom();runEnabled();}
 })();

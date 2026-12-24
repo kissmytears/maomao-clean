@@ -573,6 +573,32 @@ function bindThemeRows(el){
     });
   }
 
+
+  function openJsCat(cat){
+    var list=FD.plugins?FD.plugins.list():[];
+    var rows=list.map(function(pl){
+      return '<div class="fd-row"><span class="fd-name"></span>'+
+      '<button type="button" class="fd-btn'+(pl.enabled!==false?' on':'')+'" data-plen="'+pl.id+'">'+(pl.enabled!==false?'已启用':'启用')+'</button>'+
+      '<button type="button" class="fd-btn danger" data-pldel="'+pl.id+'">删除</button></div>';
+    }).join('');
+    renderPage(cat.name,
+      '<div class="repo-cat-sub"><span class="cs-zh">插件</span><span>Float 插件装在这里，许可证声明随文件保留</span></div>'+
+      (list.length?rows:'<div class="fd-note">还没有装插件。选插件 .js 文件装进来，启用后回聊天室生效。</div>')+
+      '<div class="fd-form"><b>装插件</b><div class="fd-note">只装你信任的插件，它能在聊天室里跑。</div>'+
+      '<label class="fd-btn on">选插件文件<input type="file" accept=".js" id="fdPluginFile" hidden></label></div><div id="fdPluginSlots"></div>',
+    function(el){
+      el.querySelectorAll('.fd-row .fd-name').forEach(function(n,i){n.innerHTML='';n.textContent=list[i].name;var sub=document.createElement('span');sub.className='fd-sub';sub.textContent=(list[i].author?list[i].author+' · ':'')+(list[i].description||'');n.appendChild(sub);});
+      el.querySelectorAll('[data-plen]').forEach(function(b){b.onclick=function(){var pl=list.filter(function(x){return x.id===b.dataset.plen;})[0];FD.plugins.setEnabled(b.dataset.plen,pl.enabled===false);toast(pl.enabled===false?'插件启用了，回聊天室看':'插件停用了，刷新聊天室生效');openJsCat(cat);};});
+      el.querySelectorAll('[data-pldel]').forEach(function(b){b.onclick=function(){FD.plugins.remove(b.dataset.pldel);toast('插件删掉了');openJsCat(cat);};});
+      var slotHost=el.querySelector('#fdPluginSlots');
+      ((FD.plugins.slots||{})['settings.section']||[]).forEach(function(sl){var h=document.createElement('div');h.className='fd-form';slotHost.appendChild(h);try{sl.render(h);}catch(e){}});
+      el.querySelector('#fdPluginFile').onchange=function(){var f=this.files&&this.files[0];if(!f)return;
+        fdApplyConfirm('聊天室里运行','装插件「'+f.name+'」，它能在聊天室里跑，只装你信任的',function(){
+          FD.plugins.install(f,function(man,err){if(man){toast('装好了：'+man.name);openJsCat(cat);}else toast('这个插件装不上，文件可能不对');});
+        });};
+    });
+  }
+
 function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
   var cur=findTheme(PREFS.themeId);
   function cat(id){return THEME_REPO.filter(function(c){return c.id===id;})[0];}
@@ -610,6 +636,7 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
   var cat=THEME_REPO.filter(function(c){return c.id===catId;})[0];if(!cat)return openRepo(true);
   if(window.MaomaoFoundation&&MaomaoFoundation.PARTS.indexOf(cat.id)>=0)return openPartCat(cat);
   if(cat.id==='theme'&&window.MaomaoFoundation)return openCssCat(cat);
+  if(cat.id==='js'&&window.MaomaoFoundation)return openJsCat(cat);
   renderPage(cat.name,
     '<div class="repo-cat-sub">'+(cat.zh?'<span class="cs-zh">'+cat.zh+'</span>':'')+'<span>'+cat.desc+'</span>'+(cat.themes.length?'<span class="cs-count">'+cat.themes.length+' 套</span>':'')+'</div>'+
     (cat.themes.length?cat.themes.map(function(t){return themeRowHtml(cat,t,false);}).join('')
