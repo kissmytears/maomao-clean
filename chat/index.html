@@ -1531,7 +1531,7 @@ body[data-kakao-import="1"] .msg .bubble{font-size:13px;line-height:1.35;padding
    insets 36/20/6/37。九宫格只拉中间 1pt 纯粉列/行，装饰区原尺寸。
    气泡本体只放文字+作者 insets，九宫格铺在 ::before 上整幅对齐，
    文字落在作者定的位置，不被边框宽度顶走。字号照作者基准
-   （iOS 字体第三格/安卓 13pt 一档）取 15px/18px 行高，
+   （iOS 字体第三格/安卓 13pt 一档）取 14px/18px 行高，
    单行气泡高 36+18+6=60px 与作者图高一致。 */
 body[data-kakao-import="1"][data-kakao-bubble="1"] .msg .bubble{position:relative;z-index:0;background:none;border:0;border-radius:0;min-width:0;text-align:left;font-size:14px;line-height:18px;color:#272727}
 body[data-kakao-import="1"][data-kakao-bubble="1"] .msg .bubble::before{content:"";position:absolute;inset:0;z-index:-1;border-style:solid;border-color:transparent;pointer-events:none}
@@ -3049,6 +3049,5 @@ body[data-kakao-import="1"] .kk-pill svg{width:13px;height:13px;vertical-align:-
 </script>
 
 <script src="../assets/profile-banner.js?v=20261223banner2"></script>
-<script src="../assets/foundation.js"></script>
 </body>
 </html>
