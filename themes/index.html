@@ -298,6 +298,22 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .repo-modal .md-row{display:flex;gap:12px;padding:11px 2px;border-bottom:1px solid #f5f5f6;font-size:12.5px;line-height:1.55}
   .repo-modal .md-row .mr-k{flex:none;width:64px;color:#a9a9a9}
   .repo-modal .md-row .mr-v{color:#3a3a3e;font-weight:600}
+
+  .kk-list-head{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 4px}
+  .kk-list-title{font-size:19px;font-weight:700;color:#1c1c1e}
+  .kk-edit-btn{border:0;background:#f2f2f4;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600;color:#1c1c1e;cursor:pointer}
+  .kk-list-sub{font-size:13px;color:#8a8a8e;margin:10px 2px 6px}
+  .kk-empty{font-size:13px;color:#a8a8ad;padding:14px 2px}
+  .kk-row{display:flex;align-items:center;gap:14px;padding:12px 2px;border-bottom:1px solid #f3f3f5;cursor:pointer}
+  .kk-icon{width:56px;height:56px;border-radius:12px;background:#fdf3f7;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center}
+  .kk-icon img{width:100%;height:100%;object-fit:cover}
+  .kk-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .kk-name{font-size:16px;color:#1c1c1e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kk-author{font-size:13px;color:#9a9aa0}
+  .kk-radio{width:26px;height:26px;border-radius:50%;border:2px solid #c9c9ce;flex:none;box-sizing:border-box}
+  .kk-radio.on{background:#fee500;border-color:#fee500;position:relative}
+  .kk-radio.on::after{content:'';position:absolute;inset:7px;border-radius:50%;background:#1c1c1e}
+  .kk-del{border:0;background:#fff0f3;color:#d6336c;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex:none}
 </style></head>
 <body>
 <div class="page"><main id="app"></main></div>
@@ -438,13 +454,13 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
   /* 本地导入图：IndexedDB，只存这台手机浏览器 */
   var IMP_CFG={
     'online-sugarbunnies':{db:'maomaoSugar',stamp:'maomaoSugar:stamp',value:'sugar',keys:[['bg','背景图'],['deco','装饰图'],['bubble','气泡图']]},
-    'online-kakao':{db:'maomaoKakao',stamp:'maomaoKakao:stamp',value:'kakao-import',keys:[['mainBg','五页背景图'],['bg','对话背景图'],['bubbleHim','哥哥气泡图'],['bubbleMe','我的气泡图'],['tabChatOn','底栏图标']]}
+    'online-kakao':{db:'maomaoKakao',stamp:'maomaoKakao:stamp',value:'kakao-import',keys:[['mainBg','五页背景图'],['bg','对话背景图'],['bubbleHim','哥哥气泡图'],['bubbleMe','我的气泡图'],['avaHim','哥哥头像'],['avaMe','宝宝头像'],['tabChatOn','底栏图标']]}
   };
   function sugarDb(cb,cfg){try{var r=indexedDB.open(cfg?cfg.db:'maomaoSugar',1);r.onupgradeneeded=function(){r.result.createObjectStore('imgs');};r.onsuccess=function(){cb(r.result);};r.onerror=function(){toast('这台手机存不了导入图');};}catch(e){toast('这台手机存不了导入图');}}
   function sugarStamp(cfg){try{localStorage.setItem(cfg?cfg.stamp:'maomaoSugar:stamp',String(Date.now()));}catch(e){}}
-  function sugarPut(k,file,done,cfg){sugarDb(function(db){var tx=db.transaction('imgs','readwrite');tx.objectStore('imgs').put(file,k);tx.oncomplete=function(){sugarStamp(cfg);done&&done();};tx.onerror=function(){toast('导入失败，换张小一点的图试试');};},cfg);}
+  function sugarPut(k,file,done,cfg){sugarDb(function(db){var tx=db.transaction('imgs','readwrite');tx.objectStore('imgs').put(file,((cfg&&cfg.prefix)||'')+k);tx.oncomplete=function(){sugarStamp(cfg);done&&done();};tx.onerror=function(){toast('导入失败，换张小一点的图试试');};},cfg);}
   function sugarClear(done,cfg){sugarDb(function(db){var tx=db.transaction('imgs','readwrite');tx.objectStore('imgs').clear();tx.oncomplete=function(){sugarStamp(cfg);done&&done();};},cfg);}
-  function sugarStatus(el,cfg){var st=el.querySelector('#impStatus');if(!st)return;cfg=cfg||IMP_CFG['online-sugarbunnies'];sugarDb(function(db){var got={};cfg.keys.forEach(function(pair){var k=pair[0];var g=db.transaction('imgs').objectStore('imgs').get(k);g.onsuccess=function(){got[k]=!!g.result;st.textContent=cfg.keys.map(function(p2){return p2[1]+'：'+(got[p2[0]]?'已导入':'未导入');}).join(' · ');};});},cfg);}
+  function sugarStatus(el,cfg){var st=el.querySelector('#impStatus');if(!st)return;cfg=cfg||IMP_CFG['online-sugarbunnies'];sugarDb(function(db){var got={};cfg.keys.forEach(function(pair){var k=pair[0];var g=db.transaction('imgs').objectStore('imgs').get(((cfg&&cfg.prefix)||'')+k);g.onsuccess=function(){got[k]=!!g.result;st.textContent=cfg.keys.map(function(p2){return p2[1]+'：'+(got[p2[0]]?'已导入':'未导入');}).join(' · ');};});},cfg);}
 
   /* 作者主题文件本地解包：zip 中央目录解析 + 原生 DecompressionStream，不上传 */
   function unzipEntries(buf){
@@ -553,7 +569,7 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
       text:val(main,'-ios-text-color'),tabBg:val(tab,'-background-sidebar-color')||val(main,'background-color'),
       border:val(block('SectionTitleStyle-Main'),'border-color')};
   }
-  function importThemeFile(file,cat,t,el,cfg){cfg=cfg||IMP_CFG[t.id];
+  function importThemeFile(file,cat,t,el,cfg){cfg=cfg||IMP_CFG[t.id];var themeInfo={name:file.name.replace(/\.(ktheme|apk|zip)$/i,''),author:'',id:''};
     file.arrayBuffer().then(function(buf){
       var entries=unzipEntries(buf);
       /* apk：用 arsc 对照表给每张图挂真名，并读主题颜色 */
@@ -567,6 +583,10 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
             ['bg',pickExact(entries,['theme_chatroom_background_image','chatroomBgImage'])],
             ['bubbleMe',pickExact(entries,['theme_chatroom_bubble_me_01_image','chatroomBubbleSend01'])],
             ['bubbleHim',pickExact(entries,['theme_chatroom_bubble_you_01_image','chatroomBubbleReceive01'])],
+            ['avaHim',pickExact(entries,['theme_profile_01_image','profileImg01'])],
+            ['avaMe',pickExact(entries,['theme_profile_02_image','profileImg02'])],
+            ['deco',pickExact(entries,['theme_profile_03_image','profileImg03'])],
+            ['icon',pickExact(entries,['theme_profile_03_image','profileImg03','theme_profile_01_image','profileImg01'])],
             ['tabBgImg',pickExact(entries,['theme_maintab_cell_image','maintabBgImage'])],
             ['tabChat',pickExact(entries,['theme_maintab_ico_chats_image','maintabIcoChats'])],
             ['tabChatOn',pickExact(entries,['theme_maintab_ico_chats_focused_image','maintabIcoChatsSelected'])],
@@ -591,11 +611,14 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
           ];
         }
         jobs=jobs.filter(function(j){return j[1];});
+        if(cfg&&cfg.value==='kakao-import'){var tid=(themeInfo.id||themeInfo.name||'theme').replace(/[^a-zA-Z0-9_-]+/g,'-').slice(0,60)||('t'+Date.now());themeInfo.id=tid;cfg.prefix='t:'+tid+':';}
         if(!jobs.length){toast('这个文件里没找到能用的图，手动选图放吧');return;}
         var done=0,names=[],total=jobs.length+(meta?1:0);
         function step(){if(++done===total){
-          PREFS.convTheme=cfg.value;PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;savePrefs();
-          toast('主题已存进你的手机（'+names.length+' 处），整套换上了');openTheme(cat,t.id,true);
+          PREFS.convTheme=cfg.value;PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;
+          if(cfg&&cfg.value==='kakao-import'){PREFS.kakaoThemeId=themeInfo.id;
+            sugarDb(function(db){var g=db.transaction('imgs').objectStore('imgs').get('themes:index');g.onsuccess=function(){var idx=Array.isArray(g.result)?g.result:[];idx=idx.filter(function(x){return x.id!==themeInfo.id;});idx.push({id:themeInfo.id,name:themeInfo.name,author:themeInfo.author});var tx=db.transaction('imgs','readwrite');tx.objectStore('imgs').put(idx,'themes:index');tx.oncomplete=function(){savePrefs();toast('主题已存进你的手机（'+names.length+' 处），整套换上了');openTheme(cat,t.id,true);};};},cfg);
+          }else{savePrefs();toast('主题已存进你的手机（'+names.length+' 处），整套换上了');openTheme(cat,t.id,true);}
         }}
         if(meta)sugarPut('meta',meta,function(){names.push('meta');step();},cfg);
         jobs.forEach(function(j){
@@ -624,10 +647,73 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
       }else{
         var cssEntry=entries.filter(function(e){return /\.css$/i.test(e.name);})[0];
         if(cssEntry){
-          entryBlob(cssEntry).then(function(b){return b.text();}).then(function(txt){meta=cssColors(txt);finish();}).catch(finish);
+          entryBlob(cssEntry).then(function(b){return b.text();}).then(function(txt){meta=cssColors(txt);var mn=txt.match(/-kakaotalk-theme-name:\s*'([^']+)'/);if(mn)themeInfo.name=mn[1];var ma=txt.match(/-kakaotalk-author-name:\s*'([^']+)'/);if(ma)themeInfo.author=ma[1];var mi=txt.match(/-kakaotalk-theme-id:\s*'([^']+)'/);if(mi)themeInfo.id=mi[1];finish();}).catch(finish);
         }else finish();
       }
     }).catch(function(){toast('这个文件解不开，手动选图放吧');});
+  }
+
+  /* Kakao 主题列表：照 Kakao「主题」页，一行一个导入主题，右边单选黄点，编辑可删除，多套并存 */
+  var kkEditMode=false;
+  function kkRenderList(el,cat,t,cfg){
+    var box=el.querySelector('#kkList');if(!box)return;
+    sugarDb(function(db){
+      var store=db.transaction('imgs').objectStore('imgs');
+      var g=store.get('themes:index');
+      g.onsuccess=function(){
+        var idx=Array.isArray(g.result)?g.result:null;
+        function draw(list){
+          var active=(PREFS.convTheme==='kakao-import')?(PREFS.kakaoThemeId||(list.length?list[list.length-1].id:'')):'';
+          var html='<div class="kk-list-head"><span class="kk-list-title">主题</span><button type="button" class="kk-edit-btn" id="kkEdit">'+(kkEditMode?'完成':'编辑')+'</button></div><div class="kk-list-sub">自定义主题</div>';
+          if(!list.length)html+='<div class="kk-empty">还没有导入主题，选下面的文件导入第一套</div>';
+          list.forEach(function(th){
+            var sel=th.id===active;
+            html+='<div class="kk-row" data-id="'+th.id+'"><span class="kk-icon"><img alt=""></span><span class="kk-meta"><span class="kk-name"></span><span class="kk-author"></span></span>'+(kkEditMode?'<button type="button" class="kk-del" data-del="'+th.id+'">删除</button>':'<span class="kk-radio'+(sel?' on':'')+'"></span>')+'</div>';
+          });
+          box.innerHTML=html;
+          box.querySelectorAll('.kk-row').forEach(function(row,i){
+            row.querySelector('.kk-name').textContent=list[i].name||'导入的主题';
+            row.querySelector('.kk-author').textContent=list[i].author?('©'+list[i].author):'';
+            var pre=list[i].id==='legacy'?'':'t:'+list[i].id+':';
+            var gi=db.transaction('imgs').objectStore('imgs').get(pre+'icon');
+            gi.onsuccess=function(){var v=gi.result;if(v){row.querySelector('.kk-icon img').src=URL.createObjectURL(v);}else{var g2=db.transaction('imgs').objectStore('imgs').get(pre+'avaHim');g2.onsuccess=function(){if(g2.result)row.querySelector('.kk-icon img').src=URL.createObjectURL(g2.result);};}};
+            row.onclick=function(e){
+              if(e.target.closest('.kk-del'))return;
+              PREFS.convTheme='kakao-import';PREFS.kakaoThemeId=list[i].id;PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;savePrefs();sugarStamp(cfg);
+              toast('已换上「'+(list[i].name||'导入的主题')+'」');openTheme(cat,t.id,true);
+            };
+          });
+          var eb=box.querySelector('#kkEdit');if(eb)eb.onclick=function(){kkEditMode=!kkEditMode;draw(list);};
+          box.querySelectorAll('.kk-del').forEach(function(btn){
+            btn.onclick=function(){
+              var id=btn.dataset.del,pre=id==='legacy'?'':'t:'+id+':';
+              var tx=db.transaction('imgs','readwrite'),st=tx.objectStore('imgs');
+              ['mainBg','bg','bubbleMe','bubbleHim','avaHim','avaMe','deco','icon','tabBgImg','tabChat','tabChatOn','tabContacts','tabContactsOn','tabDiscover','tabDiscoverOn','tabFav','tabFavOn','tabMe','tabMeOn','meta'].forEach(function(k){st.delete(pre+k);});
+              var rest=list.filter(function(x){return x.id!==id;});st.put(rest,'themes:index');
+              tx.oncomplete=function(){
+                if(PREFS.kakaoThemeId===id||(id==='legacy'&&!PREFS.kakaoThemeId)){
+                  if(rest.length){PREFS.kakaoThemeId=rest[rest.length-1].id;}
+                  else{PREFS.convTheme='bwx';PREFS.themeId='online-bwx';PREFS.kakaoThemeId='';}
+                  savePrefs();
+                }
+                sugarStamp(cfg);toast('这套主题删掉了');openTheme(cat,t.id,true);
+              };
+            };
+          });
+        }
+        if(idx)draw(idx);
+        else{
+          var gm=store.get('meta'),gb=store.get('bg');
+          var seen={};function chk(){if(seen.meta===undefined||seen.bg===undefined)return;
+            if(seen.meta||seen.bg){var legacy=[{id:'legacy',name:'导入的主题',author:''}];
+              var tx=db.transaction('imgs','readwrite');tx.objectStore('imgs').put(legacy,'themes:index');tx.oncomplete=function(){draw(legacy);};
+            }else draw([]);
+          }
+          gm.onsuccess=function(){seen.meta=!!gm.result;chk();};
+          gb.onsuccess=function(){seen.bg=!!gb.result;chk();};
+        }
+      };
+    },cfg);
   }
   /* 粉雾元气泡泡字体本地导入：授权为个人非商用，字体文件不进仓库，只存手机 IndexedDB */
   function pinkFontDb(cb){try{var r=indexedDB.open('maomaoPinkFont',1);r.onupgradeneeded=function(){r.result.createObjectStore('fonts');};r.onsuccess=function(){cb(r.result);};r.onerror=function(){toast('这台手机存不了导入字体');};}catch(e){toast('这台手机存不了导入字体');}}
@@ -657,7 +743,7 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
     'online-bwx':[['Includes','包含什么','聊天室整套：外面四页（Chat、Contacts、Moments、Me）、底栏和对话页一起换。干净白底黑字，哥哥名片带背景图，搜索框是 iOS 圆角浅灰底；底栏是悬浮圆胶囊，对话双气泡、联系人单人、主页爱心图标。'],
       ['How','怎么用','点下面「应用这套」就换上，刷新聊天室看。以后换了别的默认风格，想穿回这一套，回 Chatroom 分类里应用「黑白仿X」就行。'],
       ['Import','导入说明','无需插件，也不用导入任何文件，应用了就是现在这套样子。']],
-    'online-kakao':[['Includes','包含什么','照 KakaoTalk 骨架整套换：好友、聊天、动态、收藏、更多五页，底栏五格图标加小字，对话页顶栏、日期胶囊、气泡和输入栏都是 Kakao 版式。没导入是白色简约骨架；导入作者主题后穿主题皮，背景、气泡、图标、颜色一起换。内容还是咱家的，哥哥一个联系人、主线支线存档都在。'],
+    'online-kakao':[['Includes','包含什么','照 KakaoTalk 骨架整套换：好友、聊天、动态、收藏、更多五页，底栏五格图标加小字，对话页顶栏、日期胶囊、气泡和输入栏都是 Kakao 版式。没导入是白色简约骨架；导入作者主题后穿主题皮，背景、气泡、图标、颜色、哥哥和宝宝的头像一起换（头像用主题包里的图，清除或切回就恢复你自己的头像）。内容还是咱家的，哥哥一个联系人、主线支线存档都在。'],
       ['How','怎么用','在下面导入门里选你下载好的作者主题文件（安卓选 .apk，苹果选 .ktheme），导入好自动整套换上，回聊天室看。没导入时先保持黑白仿X的样子。'],
       ['Import','导入说明','主题文件只在你的手机里解开，图和颜色只存在你的手机里，不上传、不进仓库。哥哥名片和 Contacts 页的横幅还是你自己那张，不被主题盖掉。不想要了点「清除导入图」，五页、底栏、对话页全部恢复黑白仿X。']],
     'online-glass':[['Includes','包含什么','聊天室整套旧样式：外面四页、底栏和对话页一起换。玻璃悬浮药丸、白条纹背景图，是之前那套的样子。'],
@@ -678,7 +764,7 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
     '<div class="repo-detail-desc">'+t.desc+'</div></div>'+
     '<div class="repo-preview-card">'+previewHtml(cat,t)+'<span class="lace lace-heartstrip" aria-hidden="true"></span></div>'+
     '<div class="repo-meta-line"><span class="ml-en">'+cat.name+'</span>'+(cat.zh?' · '+cat.zh:'')+' · '+(using?'使用中':'未使用')+'</div>'+
-    introHtml+'<div class="acts"><button class="act'+(using?' is-using':'')+'" id="repoApply" type="button">'+(using?'✓ 使用中':'应用这套')+'</button></div>'+(IMP_CFG[t.id]?'<div class="repo-import"><span class="lace lace-bow imp-lace" aria-hidden="true"></span><h4>'+(t.id==='online-kakao'?'导入 Kakao 主题文件':'导入我的主题图')+'</h4><p>'+(t.id==='online-kakao'?'选你下载好的作者主题文件（安卓 .apk / 苹果 .ktheme），哥哥在你手机里解开，整套铺上：五页背景和颜色、底栏五格图标、对话背景和双方气泡。也可以手动选图。没导入就是干净的 Kakao 白色骨架。':'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取图当背景、气泡和底栏装饰；也可以手动选图。')+'只存在你的手机里，不上传、不进仓库。</p><div class="imp-row"><label class="imp-btn">导入作者主题文件<input type="file" accept=".ktheme,.apk,.zip" id="impTheme" hidden></label></div><div class="imp-row"><label class="imp-btn">导入背景图<input type="file" accept="image/*" id="impBg" hidden></label>'+(t.id==='online-kakao'?'<label class="imp-btn">导入哥哥气泡图<input type="file" accept="image/*" id="impBubbleHim" hidden></label></div><div class="imp-row"><label class="imp-btn">导入我的气泡图<input type="file" accept="image/*" id="impBubbleMe" hidden></label>':'<label class="imp-btn">导入装饰图<input type="file" accept="image/*" id="impDeco" hidden></label>')+'</div><div class="imp-row"><button class="imp-clear" id="impClear" type="button">清除导入图</button></div><div class="imp-status" id="impStatus"></div></div>':'')+(t.id==='online-pinkcat'?'<div class="repo-import"><span class="lace lace-butterfly imp-lace" aria-hidden="true"></span><h4>导入元气泡泡字体</h4><p>这款是个人非商用字体，哥哥不能把字体文件放进公开仓库，你自己下载导入，只存在你的手机里，粉雾整套（列表、四页、对话、底栏）一起生效。<br>1. 点下面链接下载造字工房元气泡泡；2. 下载完回来点「导入元气泡泡」，选下载的压缩包，或解压出来的 .ttf / .otf 文件；3. 导入好就自动换上，不想要了点清除。</p><div class="imp-row"><a class="imp-btn" style="flex:1;display:block;text-align:center;height:40px;line-height:40px;border-radius:999px;background:#fff;border:1px solid #f0d5c4;color:#a85d7d;font-size:13px;font-weight:600;text-decoration:none" href="https://m.font.chinaz.com/24052404336.html" target="_blank" rel="noopener">打开下载页</a></div><div class="imp-row"><label class="imp-btn">导入元气泡泡<input type="file" accept=".ttf,.otf,.woff,.woff2,.zip" id="impFont" hidden></label></div><div class="imp-row"><button class="imp-clear" id="fontClear" type="button">清除导入字体</button></div><div class="imp-status" id="fontStatus">元气泡泡：未导入，现在是干净圆润字</div></div>':''),
+    introHtml+'<div class="acts"><button class="act'+(using?' is-using':'')+'" id="repoApply" type="button">'+(using?'✓ 使用中':'应用这套')+'</button></div>'+(IMP_CFG[t.id]?'<div class="repo-import"><span class="lace lace-bow imp-lace" aria-hidden="true"></span><h4>'+(t.id==='online-kakao'?'导入 Kakao 主题文件':'导入我的主题图')+'</h4><p>'+(t.id==='online-kakao'?'选你下载好的作者主题文件（安卓 .apk / 苹果 .ktheme），哥哥在你手机里解开，整套铺上：五页背景和颜色、底栏五格图标、对话背景和双方气泡。也可以手动选图。没导入就是干净的 Kakao 白色骨架。':'导入作者的 Kakao 主题文件（.ktheme 或 .apk），哥哥在你手机里解开取图当背景、气泡和底栏装饰；也可以手动选图。')+'只存在你的手机里，不上传、不进仓库。</p>'+(t.id==='online-kakao'?'<div id="kkList"></div>':'')+'<div class="imp-row"><label class="imp-btn">导入作者主题文件<input type="file" accept=".ktheme,.apk,.zip" id="impTheme" hidden></label></div><div class="imp-row"><label class="imp-btn">导入背景图<input type="file" accept="image/*" id="impBg" hidden></label>'+(t.id==='online-kakao'?'<label class="imp-btn">导入哥哥气泡图<input type="file" accept="image/*" id="impBubbleHim" hidden></label></div><div class="imp-row"><label class="imp-btn">导入我的气泡图<input type="file" accept="image/*" id="impBubbleMe" hidden></label>':'<label class="imp-btn">导入装饰图<input type="file" accept="image/*" id="impDeco" hidden></label>')+'</div><div class="imp-row"><button class="imp-clear" id="impClear" type="button">清除导入图</button></div><div class="imp-status" id="impStatus"></div></div>':'')+(t.id==='online-pinkcat'?'<div class="repo-import"><span class="lace lace-butterfly imp-lace" aria-hidden="true"></span><h4>导入元气泡泡字体</h4><p>这款是个人非商用字体，哥哥不能把字体文件放进公开仓库，你自己下载导入，只存在你的手机里，粉雾整套（列表、四页、对话、底栏）一起生效。<br>1. 点下面链接下载造字工房元气泡泡；2. 下载完回来点「导入元气泡泡」，选下载的压缩包，或解压出来的 .ttf / .otf 文件；3. 导入好就自动换上，不想要了点清除。</p><div class="imp-row"><a class="imp-btn" style="flex:1;display:block;text-align:center;height:40px;line-height:40px;border-radius:999px;background:#fff;border:1px solid #f0d5c4;color:#a85d7d;font-size:13px;font-weight:600;text-decoration:none" href="https://m.font.chinaz.com/24052404336.html" target="_blank" rel="noopener">打开下载页</a></div><div class="imp-row"><label class="imp-btn">导入元气泡泡<input type="file" accept=".ttf,.otf,.woff,.woff2,.zip" id="impFont" hidden></label></div><div class="imp-row"><button class="imp-clear" id="fontClear" type="button">清除导入字体</button></div><div class="imp-status" id="fontStatus">元气泡泡：未导入，现在是干净圆润字</div></div>':''),
   function(el){
     el.querySelector('#repoPreview').onclick=function(){
       var box=document.createElement('div');box.className='repo-lightbox';
@@ -715,7 +801,7 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
     };
     if(IMP_CFG[t.id]){
       var cfg=IMP_CFG[t.id];
-      sugarStatus(el,cfg);
+      if(t.id==='online-kakao')cfg.prefix=(PREFS.kakaoThemeId&&PREFS.kakaoThemeId!=='legacy')?('t:'+PREFS.kakaoThemeId+':'):'';sugarStatus(el,cfg);if(t.id==='online-kakao')kkRenderList(el,cat,t,cfg);
       [['#impBg','bg','背景图'],['#impDeco','deco','装饰图'],['#impBubbleHim','bubbleHim','哥哥气泡图'],['#impBubbleMe','bubbleMe','我的气泡图']].forEach(function(pair){
         var inp=el.querySelector(pair[0]);if(!inp)return;
         inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;
