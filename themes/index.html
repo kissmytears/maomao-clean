@@ -314,10 +314,27 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
   .kk-radio.on{background:#fee500;border-color:#fee500;position:relative}
   .kk-radio.on::after{content:'';position:absolute;inset:7px;border-radius:50%;background:#1c1c1e}
   .kk-del{border:0;background:#fff0f3;color:#d6336c;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex:none}
+
+  .fd-note{font-size:12.5px;color:#8e8e93;line-height:1.6;margin:4px 0 14px}
+  .fd-row{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid #f2f2f2}
+  .fd-row .fd-name{flex:1;min-width:0;font-size:14px;font-weight:600}
+  .fd-row .fd-sub{display:block;font-size:11px;color:#a9a9a9;font-weight:400;margin-top:2px}
+  .fd-btn{flex:none;height:34px;padding:0 14px;border:1px solid #e8e8ea;border-radius:999px;background:#fff;font:inherit;font-size:12.5px;cursor:pointer}
+  .fd-btn.on{background:#161616;color:#fff;border-color:#161616}
+  .fd-btn.danger{color:#d33}
+  .fd-sw{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid #eee}
+  .fd-form{margin:16px 0;padding:14px;border:1px solid #f0f0f0;border-radius:16px}
+  .fd-form input[type=text],.fd-form textarea{width:100%;box-sizing:border-box;border:1px solid #e8e8ea;border-radius:10px;padding:10px;font:inherit;font-size:13px}
+  .fd-form textarea{min-height:90px;font-family:ui-monospace,monospace}
+  .fd-colors{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+  .fd-colors label{font-size:12px;color:#8e8e93;display:flex;align-items:center;gap:6px;margin:0}
+  .fd-dest{display:block;width:100%;text-align:left;padding:12px;border:0;border-bottom:1px solid #f2f2f2;background:#fff;font:inherit;cursor:pointer}
+  .fd-dest b{display:block;font-size:14px}.fd-dest span{font-size:11.5px;color:#a9a9a9}
 </style></head>
 <body>
 <div class="page"><main id="app"></main></div>
 <div id="toast"></div>
+<script src="../assets/foundation.js"></script>
 <script>
 (function(){
   /* 美化工坊独立应用页：和聊天页共用同源存储键 maomaoChat:prefs，
@@ -351,6 +368,9 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
     {id:'bubble',group:2,name:'Bubble',zh:'气泡',desc:'对话气泡样子',themes:[]},
     {id:'avatarframe',group:2,name:'Avatar Frame',zh:'头像框',desc:'头像外面的框',themes:[]},
     {id:'wallpaper',group:2,name:'Wallpaper',zh:'壁纸',desc:'聊天和桌面壁纸',themes:[]},
+    {id:'dock',group:2,name:'Dock',zh:'底栏',desc:'底栏单独换',themes:[]},
+    {id:'icons',group:2,name:'Icons',zh:'图标',desc:'底栏图标单独换',themes:[]},
+    {id:'font',group:2,name:'Font',zh:'字体',desc:'字体单独换',themes:[]},
     {id:'chat',group:3,name:'Chat',zh:'对话',desc:'Chat 页单独美化',themes:[]},
     {id:'contacts',group:3,name:'Contacts',zh:'联系他',desc:'Contacts 页单独美化',themes:[]},
     {id:'moments',group:3,name:'Moments',zh:'朋友圈',desc:'Moments 页单独美化',themes:[]},
@@ -410,18 +430,161 @@ function bindThemeRows(el){
     if(cat){if(!(history.state&&history.state.view==='cat'&&history.state.cat===cat.id))history.pushState({view:'cat',cat:cat.id},'');openTheme(cat,b.dataset.theme);}
   };});
 }
+
+  /* 地基：零件方案库 + CSS 三层 + 导入选目的地（整套与零件分开） */
+  var FD=window.MaomaoFoundation;
+  var PART_ZH={bubble:'气泡',wallpaper:'壁纸',icons:'图标',dock:'底栏',avatarframe:'头像框',font:'字体'};
+  var LAYER_ZH={global:'全局美化',home:'聊天主页',session:'聊天室会话'};
+  var LAYER_HINT={global:'整台小手机都生效，包括桌面和聊天室',home:'只在聊天主页五页生效，不进对话页',session:'只在对话页生效，不串到外面五页'};
+  var PRESETS={
+    bubble:[['干净灰白',{him:'#f4f4f5',me:'#f4f4f5',border:'transparent',text:'#222222',radius:18}],['粉粉胶囊',{him:'#ffe3ee',me:'#ffd3e4',border:'transparent',text:'#5a2a3a',radius:999}],['黑白分明',{him:'#ffffff',me:'#161616',border:'#e5e5e5',text:'#222222',radius:14}]],
+    wallpaper:[['奶油白',{color:'#fffafc'}],['浅粉',{color:'#fff0f5'}],['雾蓝',{color:'#eef4fb'}]],
+    dock:[['白玻璃',{bg:'rgba(255,255,255,.85)',color:'#161616',radius:999}],['粉胶囊',{bg:'#ffe3ee',color:'#a34a6b',radius:999}],['黑底栏',{bg:'#161616',color:'#ffffff',radius:0}]],
+    icons:[['黑色图标',{color:'#161616',size:24}],['粉色图标',{color:'#e58bb0',size:24}],['大图标',{color:'#161616',size:28}]],
+    avatarframe:[['粉环',{color:'#ffb9d2',ring:'#ffffff',width:2,radius:50}],['黑环',{color:'#161616',ring:'#ffffff',width:2,radius:50}],['方角框',{color:'#e5e5e5',ring:'#ffffff',width:1,radius:28}]],
+    font:[['苹方',{family:'PingFang SC'}],['圆润字',{family:'Yuanti SC'}]]
+  };
+  function fdModal(title,bodyHtml,onMount){
+    var mask=document.createElement('div');mask.className='repo-modal-mask';
+    mask.innerHTML='<div class="repo-modal" role="dialog" aria-modal="true"><div class="md-name">'+title+'</div><div class="md-desc">'+bodyHtml+'</div><div class="md-acts"><button type="button" class="md-cancel">取消</button></div></div>';
+    document.body.appendChild(mask);
+    mask.onclick=function(e){if(e.target===mask)mask.remove();};
+    mask.querySelector('.md-cancel').onclick=function(){mask.remove();};
+    if(onMount)onMount(mask);
+    return mask;
+  }
+  function fdApplyConfirm(where,what,done){
+    var mask=document.createElement('div');mask.className='repo-modal-mask';
+    mask.innerHTML='<div class="repo-modal" role="dialog" aria-modal="true"><div class="md-name">应用前确认</div><div class="md-rows"><div class="md-row"><span class="mr-k">作用位置</span><span class="mr-v">'+where+'</span></div><div class="md-row"><span class="mr-k">换什么</span><span class="mr-v">'+what+'</span></div><div class="md-row"><span class="mr-k">插件 / 导入</span><span class="mr-v">无需插件，只存这台手机</span></div></div><div class="md-acts"><button type="button" class="md-cancel">取消</button><button type="button" class="md-apply">应用</button></div></div>';
+    document.body.appendChild(mask);
+    mask.onclick=function(e){if(e.target===mask)mask.remove();};
+    mask.querySelector('.md-cancel').onclick=function(){mask.remove();};
+    mask.querySelector('.md-apply').onclick=function(){mask.remove();done();};
+  }
+  function openPartCat(cat){
+    var kind=cat.id,d=FD.load(),list=d.parts[kind],active=d.active[kind];
+    var rows=list.map(function(s){
+      var sw=(s.data&&(s.data.me||s.data.color||s.data.bg))||'#f4f4f5';
+      return '<div class="fd-row"><span class="fd-sw" style="background:'+sw+'"></span><span class="fd-name"></span>'+
+      '<button type="button" class="fd-btn'+(s.id===active?' on':'')+'" data-apply="'+s.id+'">'+(s.id===active?'使用中':'应用')+'</button>'+
+      '<button type="button" class="fd-btn" data-rename="'+s.id+'">改名</button>'+
+      '<button type="button" class="fd-btn danger" data-del="'+s.id+'">删除</button></div>';
+    }).join('');
+    var presets=(PRESETS[kind]||[]).map(function(p,i){return '<button type="button" class="fd-btn" data-preset="'+i+'">'+p[0]+'</button>';}).join(' ');
+    renderPage(cat.name,
+      '<div class="repo-cat-sub"><span class="cs-zh">'+cat.zh+'</span><span>单独换'+PART_ZH[kind]+'，不冲掉整套其它部位</span></div>'+
+      (list.length?rows:'<div class="fd-note">还没有存过'+PART_ZH[kind]+'方案。下面选一个现成的存下来，或者导入文件。</div>')+
+      '<div class="fd-form"><b>存一套现成的</b><div class="fd-colors">'+presets+'</div>'+
+      '<b>自己调</b><input type="text" id="fdName" placeholder="方案名字，如 粉粉'+PART_ZH[kind]+'">'+
+      '<div class="fd-colors"><label>主色 <input type="color" id="fdC1" value="#ffe3ee"></label><label>副色 <input type="color" id="fdC2" value="#ffd3e4"></label></div>'+
+      '<button type="button" class="fd-btn on" id="fdSave">存下来并应用</button> '+
+      '<label class="fd-btn">导入文件<input type="file" id="fdFile" hidden></label></div>'+
+      '<button type="button" class="fd-btn" id="fdOff">不用零件，恢复整套样子</button>',
+    function(el){
+      el.querySelectorAll('.fd-row .fd-name').forEach(function(n,i){n.textContent=list[i].name;});
+      el.querySelectorAll('[data-apply]').forEach(function(b){b.onclick=function(){fdApplyConfirm('只换'+PART_ZH[kind],'应用这套'+PART_ZH[kind]+'方案，整套其它部位不动',function(){FD.applyPart(kind,b.dataset.apply);toast(PART_ZH[kind]+'换上了');openPartCat(cat);});};});
+      el.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){FD.deletePart(kind,b.dataset.del);toast('删掉了');openPartCat(cat);};});
+      el.querySelectorAll('[data-rename]').forEach(function(b){b.onclick=function(){var s=list.filter(function(x){return x.id===b.dataset.rename;})[0];var name=prompt('改个名字',s?s.name:'');if(name){FD.renamePart(kind,b.dataset.rename,name);openPartCat(cat);}};});
+      el.querySelectorAll('[data-preset]').forEach(function(b){b.onclick=function(){var p=PRESETS[kind][+b.dataset.preset];FD.addPart(kind,p[0],JSON.parse(JSON.stringify(p[1])));toast('存好并换上了');openPartCat(cat);};});
+      el.querySelector('#fdSave').onclick=function(){
+        var name=el.querySelector('#fdName').value.trim()||('我的'+PART_ZH[kind]);
+        var c1=el.querySelector('#fdC1').value,c2=el.querySelector('#fdC2').value,data={};
+        if(kind==='bubble')data={him:c1,me:c2,border:'transparent',text:'#333333',radius:18};
+        else if(kind==='wallpaper')data={color:c1};
+        else if(kind==='dock')data={bg:c1,color:c2,radius:999};
+        else if(kind==='icons')data={color:c1,size:24};
+        else if(kind==='avatarframe')data={color:c1,ring:'#ffffff',width:2,radius:50};
+        else if(kind==='font')data={family:'PingFang SC'};
+        FD.addPart(kind,name,data);toast('存好并换上了');openPartCat(cat);
+      };
+      el.querySelector('#fdOff').onclick=function(){FD.applyPart(kind,'');toast('恢复整套样子了');openPartCat(cat);};
+      el.querySelector('#fdFile').onchange=function(){var f=this.files&&this.files[0];if(f)fdImportFile(f,kind);};
+    });
+  }
+  function openCssCat(cat){
+    var d=FD.load();
+    var html='<div class="repo-cat-sub"><span class="cs-zh">主题</span><span>CSS 三层，各存各的，默认主题也能换</span></div>';
+    FD.LAYERS.forEach(function(layer){
+      html+='<div class="fd-form"><b>'+LAYER_ZH[layer]+'</b><div class="fd-note">'+LAYER_HINT[layer]+'</div>';
+      d.css[layer].forEach(function(s){
+        var on=d.cssActive[layer]===s.id&&s.enabled!==false;
+        html+='<div class="fd-row"><span class="fd-name" data-cssname="'+layer+':'+s.id+'"></span>'+
+        '<button type="button" class="fd-btn'+(on?' on':'')+'" data-cssapply="'+layer+':'+s.id+'">'+(on?'使用中':'应用')+'</button>'+
+        '<button type="button" class="fd-btn" data-csstoggle="'+layer+':'+s.id+'">'+(s.enabled===false?'启用':'停用')+'</button>'+
+        '<button type="button" class="fd-btn danger" data-cssdel="'+layer+':'+s.id+'">删除</button></div>';
+      });
+      html+='<input type="text" id="cssName-'+layer+'" placeholder="方案名字"><textarea id="cssText-'+layer+'" placeholder="把 CSS 粘贴到这里，如 .bubble{background:#ffe3ee}"></textarea>'+
+      '<button type="button" class="fd-btn on" data-csssave="'+layer+'">存下来并应用</button> '+
+      '<label class="fd-btn">导入 .css<input type="file" accept=".css,.txt" data-cssfile="'+layer+'" hidden></label></div>';
+    });
+    html+='<button type="button" class="fd-btn" id="fdReset">零件和 CSS 全停，恢复默认</button>';
+    renderPage(cat.name,html,function(el){
+      FD.LAYERS.forEach(function(layer){d.css[layer].forEach(function(s){var n=el.querySelector('[data-cssname="'+layer+':'+s.id+'"]');if(n)n.textContent=s.name;});});
+      el.querySelectorAll('[data-cssapply]').forEach(function(b){b.onclick=function(){var p=b.dataset.cssapply.split(':');fdApplyConfirm(LAYER_HINT[p[0]],'应用这套'+LAYER_ZH[p[0]]+' CSS',function(){FD.applyCss(p[0],p[1]);toast('换上了');openCssCat(cat);});};});
+      el.querySelectorAll('[data-csstoggle]').forEach(function(b){b.onclick=function(){var p=b.dataset.csstoggle.split(':');FD.toggleCss(p[0],p[1]);openCssCat(cat);};});
+      el.querySelectorAll('[data-cssdel]').forEach(function(b){b.onclick=function(){var p=b.dataset.cssdel.split(':');FD.deleteCss(p[0],p[1]);openCssCat(cat);};});
+      el.querySelectorAll('[data-csssave]').forEach(function(b){b.onclick=function(){var layer=b.dataset.csssave;var css=el.querySelector('#cssText-'+layer).value.trim();if(!css){toast('先粘贴 CSS');return;}FD.addCss(layer,el.querySelector('#cssName-'+layer).value.trim()||LAYER_ZH[layer]+'方案',css);toast('存好并换上了');openCssCat(cat);};});
+      el.querySelectorAll('[data-cssfile]').forEach(function(inp){inp.onchange=function(){var f=inp.files&&inp.files[0];if(f)fdImportFile(f,'css-'+inp.dataset.cssfile);};});
+      el.querySelector('#fdReset').onclick=function(){FD.resetAll();toast('恢复默认了');openCssCat(cat);};
+    });
+  }
+  function fdImportFile(file,presetDest){
+    var dests=Object.keys(FD.DEST);
+    var mask=fdModal('导入到哪里','选这个文件装到哪里，哥哥先验文件类型对不对。'+
+      dests.map(function(k){return '<button type="button" class="fd-dest" data-dest="'+k+'"><b>'+FD.DEST[k].label+'</b><span>'+FD.DEST[k].hint+'</span></button>';}).join(''),
+    function(m){
+      m.querySelectorAll('[data-dest]').forEach(function(b){b.onclick=function(){
+        var dest=b.dataset.dest,err=FD.checkFile(dest,file);
+        if(err){toast(err);return;}
+        mask.remove();fdDoImport(file,dest);
+      };});
+    });
+    if(presetDest){/* 预选目的地仍让她确认落点 */}
+  }
+  function fdDoImport(file,dest){
+    var name=file.name.replace(/\.[^.]+$/,'');
+    if(dest==='whole'){
+      var cat=THEME_REPO.filter(function(c){return c.id==='chatroom';})[0];
+      var t=cat.themes.filter(function(x){return x.id==='online-kakao';})[0];
+      openTheme(cat,'online-kakao',true);
+      setTimeout(function(){importThemeFile(file,cat,t,app,IMP_CFG['online-kakao']);},60);
+      return;
+    }
+    if(dest.indexOf('css-')===0){
+      file.text().then(function(txt){FD.addCss(dest.slice(4),name,txt);toast('CSS 存好并换上了');openCssCat(THEME_REPO.filter(function(c){return c.id==='theme';})[0]);});
+      return;
+    }
+    var ext=(file.name.split('.').pop()||'').toLowerCase();
+    if(ext==='css'||ext==='txt'){
+      file.text().then(function(txt){FD.addPart(dest,name,{css:txt});toast(PART_ZH[dest]+'存好并换上了');openPartCat(THEME_REPO.filter(function(c){return c.id===dest;})[0]);});
+      return;
+    }
+    if(dest==='font'){
+      var key=FD.uid('font');FD.putImg(key,file,function(){FD.addPart('font',name,{family:'MaomaoFont-'+key.slice(-6),img:key});toast('字体存好并换上了');openPartCat(THEME_REPO.filter(function(c){return c.id==='font';})[0]);});
+      return;
+    }
+    var ikey=FD.uid(dest);
+    FD.putImg(ikey,file,function(){
+      var data={img:ikey};
+      if(dest==='wallpaper')data={img:ikey};
+      if(dest==='bubble')data={him:'#ffe3ee',me:'#ffd3e4',border:'transparent',text:'#333333',radius:18,img:ikey};
+      FD.addPart(dest,name,data);toast(PART_ZH[dest]+'存好并换上了');
+      openPartCat(THEME_REPO.filter(function(c){return c.id===dest;})[0]);
+    });
+  }
+
 function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
   var cur=findTheme(PREFS.themeId);
   function cat(id){return THEME_REPO.filter(function(c){return c.id===id;})[0];}
-  function cnt(c){return c.themes.length?'<span class="rt-count">'+c.themes.length+' 套</span>':'';}
+  function cnt(c){var n=c.themes.length;try{if(window.MaomaoFoundation&&MaomaoFoundation.PARTS.indexOf(c.id)>=0)n=MaomaoFoundation.load().parts[c.id].length;if(c.id==='theme'){var d=MaomaoFoundation.load();n=d.css.global.length+d.css.home.length+d.css.session.length;}}catch(e){}return n?'<span class="rt-count">'+n+' 套</span>':'';}
   function tile(c){var deco=c.id==='home'?'lace-bow':'lace-butterfly';return '<button class="repo-tile" type="button" data-cat="'+c.id+'"><span class="lace '+deco+'" aria-hidden="true"></span><span class="rt-en">'+c.name+'</span><span class="rt-zh">'+c.zh+'</span><span class="rt-count">'+(c.themes.length?c.themes.length+' 套':'')+'</span></button>';}
   var cr=cat('chatroom');
   var g1='<div class="repo-group"><div class="repo-gnum">01</div>'+
     '<button class="repo-widecard" type="button" data-cat="chatroom"><span class="lace lace-rabbit" aria-hidden="true"></span><span class="lace lace-heartstrip" aria-hidden="true"></span><span class="wc-body"><span class="rt-en">'+cr.name+'</span><span class="rt-zh">'+cr.zh+'</span>'+cnt(cr)+'</span></button>'+
     '<div class="repo-grid">'+tile(cat('home'))+tile(cat('theme'))+'</div></div>';
   var g2='<div class="repo-group"><div class="repo-gnum">02</div><div class="repo-card">'+
-    ['bubble','avatarframe','wallpaper'].map(function(id){var c=cat(id);
-      var deco={bubble:'lace-butterfly',avatarframe:'lace-bow',wallpaper:'lace-rose'}[id];
+    ['bubble','avatarframe','wallpaper','dock','icons','font'].map(function(id){var c=cat(id);
+      var deco={bubble:'lace-butterfly',avatarframe:'lace-bow',wallpaper:'lace-rose',dock:'lace-star',icons:'lace-dove',font:'lace-heartstrip'}[id];
       return '<button class="repo-row" type="button" data-cat="'+c.id+'"><span class="lace '+deco+'" aria-hidden="true"></span><span class="rt-en">'+c.name+'</span><span class="rt-right"><span class="rt-zh2">'+c.zh+'</span>'+cnt(c)+'<span class="rt-arrow">›</span></span></button>';}).join('')+'</div></div>';
   var g3='<div class="repo-group"><div class="repo-gnum">03</div><div class="repo-quad">'+
     ['chat','contacts','moments','me'].map(function(id){var c=cat(id);
@@ -437,13 +600,16 @@ function openRepo(fromHist){ if(!fromHist)history.pushState({view:'home'},'');
       var deco={mcp:'lace-star',js:'lace-butterfly',app:'lace-bow',game:'lace-rose'}[id];
       return '<button class="repo-pill" type="button" data-cat="'+c.id+'"><span class="lace '+deco+'" aria-hidden="true"></span><span class="rt-en">'+c.name+'</span>'+(c.zh?'<span class="rt-zh">'+c.zh+'</span>':'<span class="rt-zh">&nbsp;</span>')+'</button>';}).join('')+'</div></div>';
   renderPage('美化工坊',
-    g1+g2+g3+g4+g5,
+    '<div class="fd-form"><b>导入文件</b><div class="fd-note">选文件后哥哥问你装到哪里：整套、气泡、壁纸、图标、底栏、头像框、字体，或者三层 CSS。</div><label class="fd-btn on">选文件导入<input type="file" id="fdHomeFile" hidden></label></div>'+g1+g2+g3+g4+g5,
   function(el){
     el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){openCategory(b.dataset.cat);};});
+    var hf=el.querySelector('#fdHomeFile');if(hf)hf.onchange=function(){var f=hf.files&&hf.files[0];if(f)fdImportFile(f);};
   });
 }
 function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat',cat:catId},'');
   var cat=THEME_REPO.filter(function(c){return c.id===catId;})[0];if(!cat)return openRepo(true);
+  if(window.MaomaoFoundation&&MaomaoFoundation.PARTS.indexOf(cat.id)>=0)return openPartCat(cat);
+  if(cat.id==='theme'&&window.MaomaoFoundation)return openCssCat(cat);
   renderPage(cat.name,
     '<div class="repo-cat-sub">'+(cat.zh?'<span class="cs-zh">'+cat.zh+'</span>':'')+'<span>'+cat.desc+'</span>'+(cat.themes.length?'<span class="cs-count">'+cat.themes.length+' 套</span>':'')+'</div>'+
     (cat.themes.length?cat.themes.map(function(t){return themeRowHtml(cat,t,false);}).join('')
