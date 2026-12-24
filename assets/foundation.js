@@ -10,12 +10,12 @@
   var LAYERS=['global','home','session'];
   var SCOPES={global:'body',home:'.pages',session:'.conv'};
   var CHAT_SCOPE='.phone';
-  function blank(){var d={parts:{},active:{},css:{},cssActive:{},themes:[],activeTheme:'',activeBuiltin:[],migratedPack:false};PARTS.forEach(function(p){d.parts[p]=[];d.active[p]='';});LAYERS.forEach(function(l){d.css[l]=[];d.cssActive[l]='';});return d;}
+  function blank(){var d={parts:{},active:{},css:{},cssActive:{},themes:[],activeTheme:'',activeBuiltin:[],migratedPack:false,defaultReset20261225:false};PARTS.forEach(function(p){d.parts[p]=[];d.active[p]='';});LAYERS.forEach(function(l){d.css[l]=[];d.cssActive[l]='';});return d;}
   function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(!v||typeof v!=='object')return blank();var d=blank();
     PARTS.forEach(function(p){if(Array.isArray(v.parts&&v.parts[p]))d.parts[p]=v.parts[p].filter(function(s){return s&&s.id&&s.name;});if(v.active)d.active[p]=v.active[p]||'';});
     LAYERS.forEach(function(l){if(Array.isArray(v.css&&v.css[l]))d.css[l]=v.css[l].filter(function(s){return s&&s.id&&typeof s.css==='string';});if(v.cssActive)d.cssActive[l]=v.cssActive[l]||'';});
     if(Array.isArray(v.themes))d.themes=v.themes.filter(function(t){return t&&t.id&&t.name;}).map(function(t){t.files=Array.isArray(t.files)?t.files.filter(function(f){return f&&f.id&&f.name&&(f.kind==='css'||f.kind==='js');}):[];return t;});
-    d.activeTheme=v.activeTheme||'';d.activeBuiltin=Array.isArray(v.activeBuiltin)?v.activeBuiltin.filter(function(x){return typeof x==='string';}):[];d.migratedPack=!!v.migratedPack;
+    d.activeTheme=v.activeTheme||'';d.activeBuiltin=Array.isArray(v.activeBuiltin)?v.activeBuiltin.filter(function(x){return typeof x==='string';}):[];d.migratedPack=!!v.migratedPack;d.defaultReset20261225=!!v.defaultReset20261225;
     return d;}catch(e){return blank();}}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}apply(d);try{window.dispatchEvent(new CustomEvent('maomao-foundation'));}catch(e){}}
   function uid(p){return p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
@@ -321,8 +321,27 @@
     syncThemePlugins(d.activeTheme);
     save(d);
   }
-  /* 皮肤已撤：清掉已穿状态回黑白仿X，插件停用；主题/零件/CSS 数据不删 */
-  (function(){var d=load();if((d.activeBuiltin||[]).length){d.activeBuiltin=[];syncBuiltinPlugins(d);try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}else syncBuiltinPlugins(d);})();
+  /* 换回默认皮肤黑白仿X（用户 2026-12-25 令）：一次性清掉全部已穿状态——
+     内置皮肤、自定义主题包、三层 CSS、零件、Kakao 穿着、插件启用，全部脱下回默认；
+     数据文件全保留不删，只是都不穿。标记后不再清她以后新穿的。 */
+  (function(){
+    var d=load();
+    if(!d.defaultReset20261225){
+      PARTS.forEach(function(p){d.active[p]='';});
+      LAYERS.forEach(function(l){d.cssActive[l]='';});
+      d.activeTheme='';d.activeBuiltin=[];d.migratedPack=true;d.defaultReset20261225=true;
+      try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}
+      try{var pl=JSON.parse(localStorage.getItem('maomaoChat:plugins-v1')||'[]');
+        pl.forEach(function(x){x.enabled=false;});
+        localStorage.setItem('maomaoChat:plugins-v1',JSON.stringify(pl));}catch(e){}
+      try{var pr=JSON.parse(localStorage.getItem('maomaoChat:prefs')||'{}');
+        pr.convTheme='bwx';pr.onlineTheme='white';pr.momentsTheme='white';pr.contactTheme='white';
+        pr.meTheme='white';pr.dockTheme='white';pr.chatBg='white';
+        pr.bubble='#f4f4f5';pr.meBubble='#f4f4f5';pr.bubbleBorder='transparent';
+        localStorage.setItem('maomaoChat:prefs',JSON.stringify(pr));}catch(e){}
+    }
+    syncBuiltinPlugins(d);
+  })();
   migratePack();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){apply();});else apply();
   window.addEventListener('storage',function(e){if(e.key===KEY)apply();});
