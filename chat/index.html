@@ -2106,6 +2106,80 @@ body[data-skin="default"] .dt-tab-ava img{width:100%;height:100%;object-fit:cove
 body[data-skin="default"] .dt-tab-ava:active{transform:translate(-50%,-58%) scale(.94)}
 body[data-skin="default"] #page-chat .chat-search-wrap{width:fit-content;margin:10px auto 2px}
 body[data-skin="default"] #page-chat .chat-search-wrap .chat-search-bar{margin:0;background:none!important;background-color:transparent!important;border:0!important;box-shadow:none!important}
+/* 第一页照参考图再纠正：会话卡紧凑方形头像/底栏四格/资料区比例，只默认套 */
+body[data-skin="default"] .dt-ref-profile{margin:18px 24px 16px}
+body[data-skin="default"] .dt-ref-date{margin-top:10px}
+body[data-skin="default"] .dt-ref-sign{margin-top:9px}
+body[data-skin="default"] .dt-ref-ava{width:56px;height:56px}
+body[data-skin="default"] .dt-ref-bubble{right:-4px;top:-28px;padding:4px 10px;font-size:12.5px}
+body[data-skin="default"] .dt-ref-bubble::after{left:14px}
+body[data-skin="default"] #page-chat .list-card{padding:8px 6px;border-radius:24px}
+body[data-skin="default"] #page-chat .chat-sec-label{display:none}
+body[data-skin="default"] #page-chat .row-note{display:none}
+body[data-skin="default"] #page-chat .chat-row{gap:14px;padding:10px 14px;align-items:center}
+body[data-skin="default"] #page-chat .chat-row .ava-frame{width:52px;height:52px;flex:0 0 52px;padding:0;border:0;border-radius:6px;overflow:hidden;background:#f6e9f1;box-shadow:none}
+body[data-skin="default"] #page-chat .chat-row .ava{width:100%;height:100%;border-radius:6px;overflow:hidden;background:#f6e9f1}
+body[data-skin="default"] #page-chat .chat-row .ava img{width:100%;height:100%;object-fit:cover;border-radius:6px;transform:scale(1.42)}
+body[data-skin="default"] #page-chat .chat-row .prev{margin-top:5px}
+body[data-skin="default"] .dt-branch-access{margin:6px 10px 8px}
+body[data-skin="default"] .chat-sec[data-group="archive"] .tl-wrap{margin:2px 8px 0}
+body[data-skin="default"] .chat-sec[data-group="archive"] .chat-row{padding:10px 0 10px 16px}
+body[data-skin="default"] .chat-sec[data-group="archive"] .tl-date{top:12px}
+body[data-skin="default"] .tabbar{padding:8px 18px;justify-content:space-between}
+body[data-skin="default"] .tab:nth-child(2){margin-right:0}
+body[data-skin="default"] .dt-tab-ava{display:none!important}
+body[data-skin="default"]:has(.pages[data-page="chat"]) .tab.on,body[data-skin="default"] .tab.on{background:#2b272b;color:#fff}
+/* 列表不要大白卡：行直接排在浅粉白背景上，只默认套第一页 */
+body[data-skin="default"] #page-chat .list-card{margin:0 8px;padding:2px 0;background:transparent;border:0;border-radius:0;box-shadow:none}
+body[data-skin="default"] #page-chat .chat-row{padding:11px 16px}
+body[data-skin="default"] #page-chat .chat-row .ava img{transform:scale(1.5);mix-blend-mode:multiply}
+body[data-skin="default"] .dt-ref-ava img{transform:scale(1.38)}
+body[data-skin="default"] .dt-branch-access{margin:6px 16px 8px}
+</style>
+
+<style>
+/* ===== 首页重新做（2026-12-25）：照参考图量 + 六张粉图淡淡装饰，只默认套第一页 ===== */
+body[data-skin="default"]:has(.pages[data-page="chat"]) .phone,body[data-skin="default"] .pages[data-page="chat"]{background:linear-gradient(180deg,#ffffff 0%,#fdf5f9 34%,#f9e8f2 68%,#f4dce9 100%)}
+body[data-skin="default"] #page-chat{position:relative;isolation:isolate;padding:0 0 104px}
+body[data-skin="default"] #page-chat>*{position:relative;z-index:1}
+body[data-skin="default"] #page-chat .chat-search-wrap,body[data-skin="default"] #page-chat .chat-search-bar{background:transparent!important;box-shadow:none!important}
+body[data-skin="default"] #page-chat::before{content:"";position:absolute;z-index:0;right:-72px;top:118px;width:270px;height:270px;background:url(../assets/images/pink-cat-wings.svg) center/cover no-repeat;opacity:.5;mix-blend-mode:multiply;pointer-events:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 42%,transparent 72%);mask-image:radial-gradient(circle at 50% 50%,#000 42%,transparent 72%)}
+body[data-skin="default"] #page-chat::after{content:"";position:absolute;z-index:0;left:-58px;bottom:96px;width:230px;height:230px;background:url(../assets/images/pink-wings-dots.svg) center/cover no-repeat;opacity:.38;mix-blend-mode:multiply;pointer-events:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 72%);mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 72%)}
+body[data-skin="default"] .topbar.plain[data-page="chat"]{height:calc(50px + env(safe-area-inset-top,0px));background:transparent}
+body[data-skin="default"] .topbar.plain[data-page="chat"] .title{top:calc(env(safe-area-inset-top,0px) + 14px);font-size:16px;font-weight:700;letter-spacing:.03em;color:#2b2227}
+body[data-skin="default"] #page-chat .chat-search-wrap{margin:12px auto 0}
+body[data-skin="default"] #page-chat .chat-search-bar{gap:6px}
+body[data-skin="default"] #page-chat .chat-search-bar svg{width:28px;height:28px;padding:6px;background:rgba(255,255,255,.55);border-color:rgba(232,205,220,.9)}
+body[data-skin="default"] #page-chat .chat-search-bar input{width:52px;font-size:14px;font-weight:500;color:#5b4b54}
+body[data-skin="default"] .dt-ref-profile{margin:24px 24px 18px;align-items:flex-end}
+body[data-skin="default"] .dt-ref-welcome{font-size:13.5px;font-weight:500;color:#6f8fb3;letter-spacing:.01em}
+body[data-skin="default"] .dt-ref-date{margin-top:13px;gap:7px;font-size:14px;color:#3d3238}
+body[data-skin="default"] .dt-ref-date .cal{width:24px;height:20px;border:1.5px solid #3d3238;border-radius:4px;font-size:7px;letter-spacing:1.5px;background:rgba(255,255,255,.35)}
+body[data-skin="default"] .dt-ref-sign{margin-top:11px;font-size:12.5px;color:#b3a0aa}
+body[data-skin="default"] .dt-ref-ava{width:54px;height:54px;border-color:rgba(255,255,255,.9);box-shadow:0 5px 16px rgba(190,150,170,.16)}
+body[data-skin="default"] .dt-ref-bubble{right:-3px;top:-27px;padding:3px 9px;font-size:12px;border-width:1.4px}
+body[data-skin="default"] #page-chat .chat-groups{margin:0 16px 10px;padding:4px;border-radius:28px;background:rgba(255,255,255,.94)}
+body[data-skin="default"] #page-chat .chat-groups button{height:42px;border-radius:22px;font-size:14.5px;font-weight:500;color:#4a3d44}
+body[data-skin="default"] #page-chat .chat-groups button.on{background:#f9e6f0;font-weight:700}
+body[data-skin="default"] #page-chat .list-card{margin:0 6px;padding:2px 0;background:transparent;border:0;box-shadow:none}
+body[data-skin="default"] #page-chat .chat-row{gap:13px;padding:10px 16px;align-items:center}
+body[data-skin="default"] #page-chat .chat-row .ava-frame{width:50px;height:50px;flex:0 0 50px;border-radius:5px;background:#f7e8f0}
+body[data-skin="default"] #page-chat .chat-row .ava{border-radius:5px;background:#f7e8f0}
+body[data-skin="default"] #page-chat .chat-row .name-txt{font-size:15px;font-weight:600}
+body[data-skin="default"] #page-chat .chat-row .prev{margin-top:4px;font-size:12.5px;color:#8d7c85}
+body[data-skin="default"] #page-chat .chat-row .name .time{font-size:11px;color:#c4b4bd}
+body[data-skin="default"] .tabbar{height:68px;padding:7px 18px;border-radius:34px;background:radial-gradient(circle 34px at 50% -18px,transparent 33px,rgba(255,255,255,.97) 34px)}
+body[data-skin="default"] .tab{flex:0 0 52px;height:52px}
+body[data-skin="default"] .tab.on{flex:0 0 52px;background:#2b272b;color:#fff;border-radius:16px}
+
+/* 铲干净（2026-12-25 宝宝令）：默认套只留四页干净，旧皮肤入口/仿X残留/重复按钮/多余小标题全藏，只默认套 */
+body[data-skin="default"] .topbar.plain .top-sub{display:none!important}
+body[data-skin="default"] .topbar.plain .title{font-family:"PingFang SC","PingFang TC",-apple-system,sans-serif;font-size:17px;font-weight:700;letter-spacing:.04em}
+body[data-skin="default"] .topbar.plain[data-page="contacts"] .title,body[data-skin="default"] .topbar.plain[data-page="discover"] .title,body[data-skin="default"] .topbar.plain[data-page="me"] .title,body[data-skin="default"] .topbar.plain[data-page="favorites"] .title{left:0;right:0;text-align:center;top:calc(env(safe-area-inset-top,0px) + 15px)}
+body[data-skin="default"] .he-send,body[data-skin="default"] .he-follow,body[data-skin="default"] .cx-send,body[data-skin="default"] .cx-follow{display:none!important}
+body[data-skin="default"] .dt-sec-label{display:none!important}
+body[data-skin="default"] .dt-sec{margin-top:14px}
+body[data-skin="default"] .row-dots,body[data-skin="default"] .tab-plus{display:none!important}
 </style>
 </head>
 <body>
@@ -2613,7 +2687,13 @@ body[data-skin="default"] #page-chat .chat-search-wrap .chat-search-bar{margin:0
         else if(sec.group==='branch')note.textContent=fromName(c);
         else note.textContent='主窗口压缩存档';
         b.querySelector('.tl-date').textContent=c.date||'';
-        b.querySelector('.prev').textContent=(sec.group==='archive'?(c.summary||c.prev):c.prev);
+        var _pv=(sec.group==='archive'?(c.summary||c.prev):c.prev);
+        var _pf=(typeof PREFS!=='undefined'&&PREFS)?PREFS:(function(){try{return JSON.parse(localStorage.getItem('maomaoChat:prefs')||'{}');}catch(e){return {};}})();
+        if(_pf.skin!=='bwx'&&_pf.convTheme!=='pinkcat'&&_pf.convTheme!=='kakao-import'){
+          if(sec.group==='main'&&c.pinned)_pv='驻守 · '+_pv;
+          else if(sec.group==='branch')_pv=fromName(c)+' · '+_pv;
+        }
+        b.querySelector('.prev').textContent=_pv;
         b.querySelector('.time').textContent=c.time;
         var rd=b.querySelector('.row-dots');if(rd)rd.addEventListener('click',function(e){e.stopPropagation();openRowMenu(c);});
         attachLongPress(b,c);
@@ -2675,7 +2755,7 @@ body[data-skin="default"] #page-chat .chat-search-wrap .chat-search-bar{margin:0
   function syncChatPreview(text,time,id){
     id=id||currentWindowId;var c=CHATS.filter(function(x){return x.id===id;})[0];if(!c)return;
     c.prev=text;c.time=fmtListTime({time:time,ts:Date.now()});var row=chatList.querySelector('.chat-row[data-id="'+id+'"]');
-    if(row){row.querySelector('.prev').textContent=text;row.querySelector('.time').textContent=c.time;}
+    if(row){var _t=text;if(document.body.dataset.skin==='default'&&row.classList.contains('pinned')&&row.dataset.group==='main')_t='驻守 · '+text;row.querySelector('.prev').textContent=_t;row.querySelector('.time').textContent=c.time;}
   }
 
   /* 搜索：能搜对话里发过的信息；搜索时藏分组胶囊，样子和平时不一样 */
@@ -3171,6 +3251,11 @@ body[data-skin="default"] #page-chat .chat-search-wrap .chat-search-bar{margin:0
     });
   }
   function nowClock(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+  function createConversation(){
+    var id='conv-'+Date.now();
+    WINDOWS[id]={id:id,name:'哥哥',group:'branch',from:'main',pinned:false,seenCount:0,msgs:[]};
+    saveWindows();refreshChatMeta(id);openConv('He',false,id);
+  }
   function createBranch(){
     sheetForm('新建支线',[{id:'name',label:'支线名字',value:'He · 支线'}],'创建',function(v){
       var id='branch-'+Date.now();WINDOWS[id]={id:id,name:v.name||'He · 支线',group:'branch',from:'main',pinned:false,seenCount:0,msgs:[{me:false,text:'支线开好了，不影响主线',time:nowClock(),ts:Date.now(),thinking:SEED_THINK['支线开好了，不影响主线']}]};
@@ -3732,9 +3817,9 @@ body[data-skin="default"] #page-chat .chat-search-wrap .chat-search-bar{margin:0
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"/></svg></button>';
       document.getElementById('momentPlus').addEventListener('click', publishMoment);
     } else if (current === 'chat' && PREFS.skin !== 'bwx' && PREFS.convTheme !== 'pinkcat' && PREFS.convTheme !== 'kakao-import') {
-      topSide.innerHTML = '<button class="dt-new-window" id="newWindowBtn" type="button" aria-label="新建窗口" title="新建窗口">' +
+      topSide.innerHTML = '<button class="dt-new-window" id="newWindowBtn" type="button" aria-label="新建对话" title="新建对话">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>';
-      document.getElementById('newWindowBtn').addEventListener('click', function(){ createBranch(); });
+      document.getElementById('newWindowBtn').addEventListener('click', function(){ createConversation(); });
       var _rd=document.getElementById('dtRefDate'),_rw=document.getElementById('dtRefWelcome');
       if(_rd){var _n=new Date();_rd.textContent=String(_n.getMonth()+1).padStart(2,'0')+'-'+String(_n.getDate()).padStart(2,'0')+' / '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][_n.getDay()];}
       if(_rw){_rw.textContent='欢迎回来，'+((typeof PROFILE!=='undefined'&&PROFILE.name&&PROFILE.name!=='Me')?PROFILE.name:'宝宝');}
@@ -3823,7 +3908,7 @@ body[data-skin="default"] #page-chat .chat-search-wrap .chat-search-bar{margin:0
     renderTopSide();
     TABS.forEach(function(t){
       document.getElementById('page-' + t.key).classList.toggle('on', t.key === key);
-      if(t.key === key){ var _dt=(typeof PREFS!=='undefined'&&PREFS.skin!=='bwx'&&PREFS.convTheme!=='pinkcat'&&PREFS.convTheme!=='kakao-import'); if(_dt&&t.key==='chat'){ topTitle.textContent='聊天室'; topSub.textContent='欢迎回来，'+((typeof PROFILE!=='undefined'&&PROFILE.name&&PROFILE.name!=='Me')?PROFILE.name:'宝宝'); } else { topTitle.textContent = (typeof PREFS!=='undefined'&&PREFS.convTheme==='kakao-import')?({chat:'채팅',contacts:'친구',discover:'지금',favorites:'즐겨찾기',me:'더보기'}[t.key]||t.title):t.title; topSub.textContent = t.sub; } }
+      if(t.key === key){ var _dt=(typeof PREFS!=='undefined'&&PREFS.skin!=='bwx'&&PREFS.convTheme!=='pinkcat'&&PREFS.convTheme!=='kakao-import'); if(_dt){ topTitle.textContent=({chat:'聊天室',contacts:'联系他',discover:'朋友圈',favorites:'收藏',me:'我的'}[t.key]||t.title); topSub.textContent=''; } else { topTitle.textContent = (typeof PREFS!=='undefined'&&PREFS.convTheme==='kakao-import')?({chat:'채팅',contacts:'친구',discover:'지금',favorites:'즐겨찾기',me:'더보기'}[t.key]||t.title):t.title; topSub.textContent = t.sub; } }
     });
     tabbar.querySelectorAll('.tab').forEach(function(el){
       el.classList.toggle('on', el.dataset.key === key);
