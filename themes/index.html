@@ -363,7 +363,8 @@ html,body{height:100dvh;margin:0;background:#fff;color:#161616;font-family:-appl
     {id:'home',group:1,name:'Home',zh:'桌面',desc:'桌面整套样子',themes:[]},
     {id:'theme',group:1,name:'Theme',zh:'主题',desc:'整台小手机整套',themes:[]},
     {id:'chatroom',group:1,name:'Chatroom',zh:'聊天室',desc:'聊天室整套 · 四页加对话页一起换',themes:[
-      {id:'online-bwx',name:'黑白仿X',desc:'黑白仿 X 的样子：干净白底、哥哥名片背景图、iOS 圆角搜索框，底栏圆胶囊，双气泡、单人、爱心图标。',preview:'../avatars/chat-banner.svg',applyTo:'聊天室整套 · 四页、底栏和对话页',need:'无需插件',vars:{pref:'convTheme',value:'bwx',all:{onlineTheme:'white',momentsTheme:'white',contactTheme:'white',meTheme:'white',dockTheme:'white',chatBg:'white'},him:'#f4f4f5',me:'#f4f4f5',border:'transparent'}},
+      {id:'online-default',name:'默认主题',desc:'白色简约四页目录：聊天列表、联系他、朋友圈、我的。默认是地基，My Theme 调整的就是这一套。',preview:'../avatars/me-avatar.svg',applyTo:'聊天室整套 · 四页目录、底栏和对话页',need:'无需插件',vars:{pref:'convTheme',value:'bwx',skin:'default',all:{onlineTheme:'white',momentsTheme:'white',contactTheme:'white',meTheme:'white',dockTheme:'white',chatBg:'white'},him:'#f4f4f5',me:'#f4f4f5',border:'transparent'}},
+      {id:'online-bwx',name:'黑白仿X',desc:'存好的皮肤整套：黑白仿 X 的样子，哥哥名片背景图、iOS 圆角搜索框，底栏圆胶囊。皮肤覆盖默认主题，随时切回默认。',preview:'../avatars/chat-banner.svg',applyTo:'聊天室整套 · 四页、底栏和对话页',need:'无需插件',vars:{pref:'convTheme',value:'bwx',skin:'bwx',all:{onlineTheme:'white',momentsTheme:'white',contactTheme:'white',meTheme:'white',dockTheme:'white',chatBg:'white'},him:'#f4f4f5',me:'#f4f4f5',border:'transparent'}},
       {id:'online-kakao',name:'导入 Kakao 主题',desc:'照 KakaoTalk 自己的版式骨架整套换：好友、聊天、动态、收藏、更多五页加底栏和对话页。没导入是干净 Kakao 白色骨架，导入作者主题文件（安卓 .apk / 苹果 .ktheme）后穿主题皮。',preview:'previews/online-kakao.svg',applyTo:'聊天室整套 · Kakao 骨架五页、底栏五格、对话页',need:'需要导入作者主题文件（.apk / .ktheme / .zip），只在你的手机里解开存着，不上传、不进仓库',vars:{pref:'convTheme',value:'kakao-import',all:{onlineTheme:'white',momentsTheme:'white',contactTheme:'white',meTheme:'white',dockTheme:'white',chatBg:'white'},him:'#f4f4f5',me:'#f4f4f5',border:'transparent'}}
     ]},
     {id:'bubble',group:2,name:'Bubble',zh:'气泡',desc:'对话气泡样子',themes:[]},
@@ -413,6 +414,7 @@ function bindSearch(el){
   clr.onclick=function(){inp.value='';inp.oninput();inp.focus();};
 }
 function isUsing(cat,t){
+  if(t.vars&&t.vars.skin)return (PREFS.skin||'default')===t.vars.skin&&(PREFS.convTheme||'bwx')==='bwx';
   if(t.vars&&t.vars.pref==='convTheme')return (PREFS.convTheme||'kakao')===t.vars.value;
   return (PREFS.themeByCat&&PREFS.themeByCat[cat.id]===t.id)||(!PREFS.themeByCat[cat.id]&&PREFS.themeId===t.id);
 }
@@ -813,7 +815,7 @@ function openCategory(catId,fromHist){ if(!fromHist)history.pushState({view:'cat
         if(!jobs.length){toast('这个文件里没找到能用的图，手动选图放吧');return;}
         var done=0,names=[],total=jobs.length+(meta?1:0);
         function step(){if(++done===total){
-          PREFS.convTheme=cfg.value;PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;
+          PREFS.convTheme=cfg.value;if(cfg.value==='kakao-import')PREFS.skin='bwx';PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;
           if(cfg&&cfg.value==='kakao-import'){PREFS.kakaoThemeId=themeInfo.id;
             sugarDb(function(db){var g=db.transaction('imgs').objectStore('imgs').get('themes:index');g.onsuccess=function(){var idx=Array.isArray(g.result)?g.result:[];idx=idx.filter(function(x){return x.id!==themeInfo.id;});idx.push({id:themeInfo.id,name:themeInfo.name,author:themeInfo.author});var tx=db.transaction('imgs','readwrite');tx.objectStore('imgs').put(idx,'themes:index');tx.oncomplete=function(){savePrefs();toast('主题已存进你的手机（'+names.length+' 处），整套换上了');openTheme(cat,t.id,true);};};},cfg);
           }else{savePrefs();toast('主题已存进你的手机（'+names.length+' 处），整套换上了');openTheme(cat,t.id,true);}
@@ -972,6 +974,7 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
     };
     function doApply(){
       if(t.vars.pref)PREFS[t.vars.pref]=t.vars.value;
+      if(t.vars.skin)PREFS.skin=t.vars.skin;
       if(t.vars.all)Object.keys(t.vars.all).forEach(function(k){PREFS[k]=t.vars.all[k];});
       if(t.vars.listScheme)PREFS.listScheme=t.vars.listScheme;
       if(t.vars.him&&(cat.id==='bubble'||cat.id==='chatroom'))PREFS.bubble=t.vars.him;
@@ -1003,7 +1006,7 @@ function openTheme(cat,themeId,fromHist){ if(!fromHist)history.pushState({view:'
       [['#impBg','bg','背景图'],['#impDeco','deco','装饰图'],['#impBubbleHim','bubbleHim','哥哥气泡图'],['#impBubbleMe','bubbleMe','我的气泡图']].forEach(function(pair){
         var inp=el.querySelector(pair[0]);if(!inp)return;
         inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;
-          sugarPut(pair[1],f,function(){PREFS.convTheme=cfg.value;PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;savePrefs();toast(pair[2]+'已存进你的手机');openTheme(cat,t.id,true);},cfg);
+          sugarPut(pair[1],f,function(){PREFS.convTheme=cfg.value;if(cfg.value==='kakao-import')PREFS.skin='bwx';PREFS.themeId=t.id;PREFS.themeByCat=PREFS.themeByCat||{};PREFS.themeByCat[cat.id]=t.id;savePrefs();toast(pair[2]+'已存进你的手机');openTheme(cat,t.id,true);},cfg);
         };
       });
       var tf=el.querySelector('#impTheme');
