@@ -2114,8 +2114,8 @@ body[data-skin="default"] .dt-ref-ava{width:56px;height:56px}
 body[data-skin="default"] .dt-ref-bubble{right:-4px;top:-28px;padding:4px 10px;font-size:12.5px}
 body[data-skin="default"] .dt-ref-bubble::after{left:14px}
 body[data-skin="default"] #page-chat .list-card{padding:8px 6px;border-radius:24px}
-body[data-skin="default"] #page-chat .chat-sec-label{display:none}
-body[data-skin="default"] #page-chat .row-note{display:none}
+body[data-skin="default"] #page-chat .chat-sec-label{display:none!important}
+body[data-skin="default"] #page-chat .row-note{display:none!important}
 body[data-skin="default"] #page-chat .chat-row{gap:14px;padding:10px 14px;align-items:center}
 body[data-skin="default"] #page-chat .chat-row .ava-frame{width:52px;height:52px;flex:0 0 52px;padding:0;border:0;border-radius:6px;overflow:hidden;background:#f6e9f1;box-shadow:none}
 body[data-skin="default"] #page-chat .chat-row .ava{width:100%;height:100%;border-radius:6px;overflow:hidden;background:#f6e9f1}
@@ -2184,6 +2184,71 @@ body[data-skin="default"] .row-dots,body[data-skin="default"] .tab-plus{display:
 body[data-skin="default"] .dt-tab-ava{display:block!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid #fff;background:#fff;box-shadow:0 8px 22px rgba(190,150,170,.30);padding:0;cursor:pointer;z-index:2}
 body[data-skin="default"] .tab:nth-child(2){margin-right:64px}
 </style>
+<style>
+/* ===== 首页一模一样照参考图量（2026-12-25 宝宝令）：1134宽图按390缩放
+   边距14/分类条高48圆角24/白卡圆角14/行高60/方形头像42/资料头像50，
+   只默认套第一页；每个元素真交互，不做静态摆设 ===== */
+body[data-skin="default"]:has(.pages[data-page="chat"]) .phone,body[data-skin="default"] .pages[data-page="chat"]{background:linear-gradient(180deg,#f4f4f5 0%,#ffffff 16%,#fdf6fa 42%,#f7e6f0 68%,#fbf2f7 100%)}
+body[data-skin="default"] #page-chat::before,body[data-skin="default"] #page-chat::after{display:none!important;content:none!important}
+body[data-skin="default"] .topbar.plain[data-page="chat"]{height:calc(48px + env(safe-area-inset-top,0px));background:transparent}
+body[data-skin="default"] .topbar.plain[data-page="chat"] .title{left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);text-align:center;font-size:16px;font-weight:700;letter-spacing:.03em;color:#1d171b}
+body[data-skin="default"] .topbar.plain[data-page="chat"] .side{top:calc(env(safe-area-inset-top,0px) + 6px);padding-right:14px}
+body[data-skin="default"] .dt-new-window{width:34px;height:34px;background:rgba(255,255,255,.72);border:1px solid rgba(238,222,232,.95);color:#6b5560}
+body[data-skin="default"] #page-chat{padding:0 0 104px}
+body[data-skin="default"] #page-chat .chat-search-wrap{margin:14px auto 0;width:fit-content}
+body[data-skin="default"] #page-chat .chat-search-bar{display:flex;align-items:center;gap:7px;height:32px;background:transparent!important;border:0!important;box-shadow:none!important;padding:0}
+body[data-skin="default"] #page-chat .chat-search-bar svg{width:27px;height:27px;padding:6px;box-sizing:border-box;background:rgba(255,255,255,.7);border:1px solid rgba(236,214,228,.95);border-radius:50%;color:#c39bb1;flex:none}
+body[data-skin="default"] #page-chat .chat-search-bar input{width:54px;background:transparent!important;border:0;outline:0;font-size:15px;font-weight:500;color:#4a3d44;text-align:left;padding:0}
+body[data-skin="default"] #page-chat .chat-search-bar input::placeholder{color:#6b5a63}
+body[data-skin="default"] .dt-ref-profile{margin:26px 22px 20px;align-items:flex-end}
+body[data-skin="default"] .dt-ref-welcome{font-size:13.5px;font-weight:500;color:#6f8fb3;letter-spacing:.01em}
+body[data-skin="default"] .dt-ref-date{margin-top:14px;gap:8px;font-size:13.5px;color:#3d3238}
+body[data-skin="default"] .dt-ref-date .cal{width:21px;height:17px;border:1.6px solid #241d21;border-radius:4px;background:#241d21;color:#fff;font-size:6px;letter-spacing:1px}
+body[data-skin="default"] .dt-ref-sign{margin-top:12px;font-size:13px;color:#bdb0b7}
+body[data-skin="default"] .dt-ref-ava{width:50px;height:50px;border:1.4px solid rgba(233,215,225,.95);background:#fff;box-shadow:0 4px 14px rgba(190,150,170,.14);cursor:pointer}
+body[data-skin="default"] .dt-ref-bubble{right:-8px;top:-30px;padding:4px 11px;font-size:13px;font-weight:600;border:1.5px solid #241d21;border-radius:999px;background:#fff;color:#241d21;cursor:pointer}
+body[data-skin="default"] #page-chat .chat-groups{margin:0 14px 14px;padding:0;height:48px;background:rgba(255,255,255,.94);border:1px solid rgba(242,230,238,.95);border-radius:24px;box-shadow:none;display:flex;align-items:stretch}
+body[data-skin="default"] #page-chat .chat-groups button{flex:1;height:48px;border:0;background:none;border-radius:24px;font-size:15px;font-weight:500;color:#4a3d44;cursor:pointer;padding:0}
+body[data-skin="default"] #page-chat .chat-groups button.on{background:none;font-weight:700;color:#1d171b;box-shadow:none}
+body[data-skin="default"] #page-chat .list-card{margin:0 14px;padding:9px 0;background:rgba(255,255,255,.97);border:1px solid rgba(242,230,238,.95);border-radius:14px;box-shadow:none}
+body[data-skin="default"] #page-chat .chat-sec-label,body[data-skin="default"] #page-chat .row-note{display:none!important}
+body[data-skin="default"] #page-chat .chat-row{gap:13px;padding:9px 15px;min-height:60px;box-sizing:border-box;align-items:center;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+body[data-skin="default"] #page-chat .chat-row .ava-frame{width:42px;height:42px;flex:0 0 42px;border-radius:2px;overflow:hidden;background:#f7e8f0;border:0;padding:0}
+body[data-skin="default"] #page-chat .chat-row .ava{width:100%;height:100%;border-radius:2px;overflow:hidden;background:#f7e8f0}
+body[data-skin="default"] #page-chat .chat-row .ava img{width:100%;height:100%;object-fit:cover;border-radius:2px;transform:scale(1.45);mix-blend-mode:multiply}
+body[data-skin="default"] #page-chat .chat-row .name{display:flex;align-items:baseline;gap:8px}
+body[data-skin="default"] #page-chat .chat-row .name-txt{font-size:15px;font-weight:600;color:#1d171b}
+body[data-skin="default"] #page-chat .chat-row .prev{margin-top:5px;font-size:12.5px;line-height:1.35;color:#8d7c85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-skin="default"] #page-chat .chat-row .name .time{margin-left:auto;flex:none;font-size:11px;color:#c9bcc3;padding-top:2px}
+body[data-skin="default"] .dt-branch-access{margin:8px 14px 0;background:rgba(255,255,255,.94);border:1px solid rgba(242,230,238,.95);border-radius:14px}
+body[data-skin="default"] .tabwrap{width:min(430px,calc(100vw - 24px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+body[data-skin="default"] .tabbar{height:66px;padding:7px 16px;border-radius:33px;background:radial-gradient(circle 33px at 50% -17px,transparent 32px,rgba(255,255,255,.97) 33px);border:1px solid rgba(242,230,238,.95);box-shadow:0 12px 32px rgba(190,150,170,.18);justify-content:space-between}
+body[data-skin="default"] .tab{flex:0 0 52px;height:52px;border-radius:50%;background:rgba(249,238,244,.8);color:#c9a9bb;gap:0}
+body[data-skin="default"] .tab:nth-child(2){margin-right:64px}
+body[data-skin="default"] .tab svg{width:22px;height:22px}
+body[data-skin="default"] .tab .lbl{display:none}
+body[data-skin="default"] .tab.on{flex:0 0 52px;background:#2b272b;color:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(43,39,43,.25)}
+body[data-skin="default"] .dt-tab-ava{display:block!important;width:54px;height:54px}
+body[data-skin="default"] #page-chat .chat-search-bar input{transition:width .25s ease}
+body[data-skin="default"] #page-chat.searching .chat-search-bar input{width:170px}
+body[data-skin="default"] #page-chat.searching .dt-ref-profile{display:none}
+body[data-skin="default"] .dt-ref-ava,body[data-skin="default"] .dt-ref-bubble{font-family:inherit;padding:0}
+body[data-skin="default"] .dt-ref-bubble{padding:4px 11px}
+body[data-skin="default"] #page-chat .chat-groups button.on{background:#fdf3f8}
+body[data-skin="default"] #page-chat:not([data-group="branch"]) .dt-branch-access{display:none!important}
+body[data-skin="default"] #page-chat[data-group="branch"] .dt-branch-access{margin:4px 10px 6px;padding:9px 12px}
+body[data-skin="default"] #page-chat:not([data-group="archive"]) .chat-sec[data-group="archive"] .tl-wrap{margin:0;padding-left:0}
+body[data-skin="default"] #page-chat:not([data-group="archive"]) .chat-sec[data-group="archive"] .tl-wrap::before{display:none}
+body[data-skin="default"] #page-chat:not([data-group="archive"]) .chat-sec[data-group="archive"] .chat-row{padding:9px 15px}
+body[data-skin="default"] #page-chat:not([data-group="archive"]) .chat-sec[data-group="archive"] .chat-row::before{display:none}
+body[data-skin="default"] #page-chat:not([data-group="archive"]) .chat-sec[data-group="archive"] .ava-frame{display:block}
+body[data-skin="default"] #page-chat:not([data-group="archive"]) .chat-sec[data-group="archive"] .tl-date{display:none}
+body[data-skin="default"] #page-chat:not([data-group="archive"]) .chat-sec[data-group="archive"] .name .time{display:block}
+body[data-skin="default"] .dt-ref-ava img{transform:scale(1.15)}
+body[data-skin="default"] .tab.on{flex:0 0 48px;height:48px;border-radius:15px}
+body[data-skin="default"]:has(.pages[data-page="chat"]) .phone,body[data-skin="default"] .pages[data-page="chat"]{background-color:#fdf6fa;background-image:radial-gradient(circle,rgba(228,138,182,.55) 1.7px,transparent 1.9px),radial-gradient(circle,rgba(255,255,255,.9) 1px,transparent 1.3px),linear-gradient(180deg,#f4f4f5 0%,#ffffff 16%,#fdf6fa 42%,#f7e6f0 68%,#fbf2f7 100%);background-size:19px 19px,19px 19px,100% 100%;background-position:0 0,9px 9px,0 0}
+body[data-skin="default"] #page-chat::after{display:block!important;content:""!important;position:absolute;z-index:0;left:-70px;bottom:70px;width:220px;height:220px;background:url(../assets/images/pink-wings-dots.svg) center/cover no-repeat;opacity:.34;mix-blend-mode:multiply;pointer-events:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 38%,transparent 72%);mask-image:radial-gradient(circle at 50% 50%,#000 38%,transparent 72%)}
+</style>
 </head>
 <body>
 <div class="phone" id="phone">
@@ -2238,7 +2303,7 @@ body[data-skin="default"] .tab:nth-child(2){margin-right:64px}
           <div class="dt-ref-date"><span class="cal">•••</span><span id="dtRefDate"></span></div>
           <div class="dt-ref-sign">今天也和哥哥在一起</div>
         </div>
-        <div class="dt-ref-ava-wrap"><span class="dt-ref-bubble">在呢</span><span class="dt-ref-ava"><img src="../avatars/me-avatar.svg" alt=""></span></div>
+        <div class="dt-ref-ava-wrap"><button type="button" class="dt-ref-bubble" id="dtRefBubble" aria-label="打开对话窗口">在呢</button><button type="button" class="dt-ref-ava" id="dtRefAva" aria-label="我的资料"><img src="../avatars/me-avatar.svg" alt=""></button></div>
       </div>
       <div class="chat-groups" id="chatGroups" role="tablist" aria-label="窗口分组">
         <button type="button" data-group="main" role="tab" aria-selected="false">Main</button>
@@ -2666,7 +2731,7 @@ body[data-skin="default"] .tab:nth-child(2){margin-right:64px}
     SECTIONS.forEach(function(sec){
       var rows=CHATS.filter(function(c){return (c.group||'main')===sec.group;});
       var wrap=document.createElement('div');wrap.className='chat-sec';wrap.dataset.group=sec.group;
-      wrap.innerHTML='<div class="chat-sec-label">'+sec.icon+'<span>'+sec.label+'</span>'+'</div>';
+      wrap.innerHTML=(document.body.dataset.skin==='default'?'':'<div class="chat-sec-label">'+sec.icon+'<span>'+sec.label+'</span>'+'</div>');
       if(sec.group==='branch'){
         var acc=branchAccess();
         var bar=document.createElement('div');bar.className='dt-branch-access';
@@ -2686,15 +2751,14 @@ body[data-skin="default"] .tab:nth-child(2){margin-right:64px}
         b.querySelector('.name-txt').textContent=c.name;
         b.querySelector('.row-id').textContent=(c.id==='main'&&typeof HE_PROFILE!=='undefined'&&HE_PROFILE.id)?(HE_PROFILE.id.charAt(0)==='@'?HE_PROFILE.id:'@'+HE_PROFILE.id):(c.handle||'');
         var note=b.querySelector('.row-note');
-        if(sec.group==='main')note.textContent=c.pinned?'驻守窗口 · 主线':'主线窗口';
+        if(document.body.dataset.skin==='default')note.textContent='';else if(sec.group==='main')note.textContent=c.pinned?'驻守窗口 · 主线':'主线窗口';
         else if(sec.group==='branch')note.textContent=fromName(c);
         else note.textContent='主窗口压缩存档';
         b.querySelector('.tl-date').textContent=c.date||'';
         var _pv=(sec.group==='archive'?(c.summary||c.prev):c.prev);
         var _pf=(typeof PREFS!=='undefined'&&PREFS)?PREFS:(function(){try{return JSON.parse(localStorage.getItem('maomaoChat:prefs')||'{}');}catch(e){return {};}})();
         if(_pf.skin!=='bwx'&&_pf.convTheme!=='pinkcat'&&_pf.convTheme!=='kakao-import'){
-          if(sec.group==='main'&&c.pinned)_pv='驻守 · '+_pv;
-          else if(sec.group==='branch')_pv=fromName(c)+' · '+_pv;
+          if(sec.group==='branch'&&document.body.dataset.skin!=='default')_pv=fromName(c)+' · '+_pv;
         }
         b.querySelector('.prev').textContent=_pv;
         b.querySelector('.time').textContent=c.time;
@@ -2758,7 +2822,7 @@ body[data-skin="default"] .tab:nth-child(2){margin-right:64px}
   function syncChatPreview(text,time,id){
     id=id||currentWindowId;var c=CHATS.filter(function(x){return x.id===id;})[0];if(!c)return;
     c.prev=text;c.time=fmtListTime({time:time,ts:Date.now()});var row=chatList.querySelector('.chat-row[data-id="'+id+'"]');
-    if(row){var _t=text;if(document.body.dataset.skin==='default'&&row.classList.contains('pinned')&&row.dataset.group==='main')_t='驻守 · '+text;row.querySelector('.prev').textContent=_t;row.querySelector('.time').textContent=c.time;}
+    if(row){var _t=text;row.querySelector('.prev').textContent=_t;row.querySelector('.time').textContent=c.time;}
   }
 
   /* 搜索：能搜对话里发过的信息；搜索时藏分组胶囊，样子和平时不一样 */
@@ -2831,7 +2895,7 @@ body[data-skin="default"] .tab:nth-child(2){margin-right:64px}
   });
   var GROUP_SEQ=['main','branch','archive','all'];
   function setChatGroup(g,dir){
-    chatGroup=g;
+    chatGroup=g;pageChat.dataset.group=g;
     document.querySelectorAll('#chatGroups button[data-group]').forEach(function(x){
       x.classList.toggle('on', x.dataset.group===g);
       x.setAttribute('aria-selected', x.dataset.group===g ? 'true' : 'false');
@@ -3792,6 +3856,8 @@ body[data-skin="default"] .tab:nth-child(2){margin-right:64px}
   }
 
   var _dta=document.getElementById('dtTabAva'); if(_dta)_dta.addEventListener('click',function(){openConv('He',false,'main');});
+  var _dra=document.getElementById('dtRefAva'); if(_dra)_dra.addEventListener('click',function(){showPage('me');});
+  var _drb=document.getElementById('dtRefBubble'); if(_drb)_drb.addEventListener('click',function(){openConv('He',false,'main');});
   TABS.forEach(function(t){
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'tab' + (t.key === 'chat' ? ' on' : '');
