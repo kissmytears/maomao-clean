@@ -44,6 +44,21 @@
 <title>WeChat</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
+<style id="tabbar-only">
+/* 底栏（2026-12-25 宝宝令）：Chats/Friends/Discover/Me 首字母大写，iOS 图标，选中实心未选线条。只写底栏。 */
+.page{display:none}
+.page.on{display:block}
+.pages{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.tabwrap{position:fixed;left:0;right:0;bottom:0;z-index:50}
+.tabwrap.hide{display:none}
+.dt-tab-ava,.tab-plus{display:none!important}
+.tabbar{display:flex;background:rgba(255,255,255,.84);backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);border-top:.5px solid rgba(0,0,0,.12);padding:6px 10px calc(6px + env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif}
+.tabbar .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;margin:0;padding:4px 0 2px;color:#8e8e93;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabbar .tab svg{width:25px;height:25px;display:block}
+.tabbar .tab .lbl{font-size:10px;line-height:1.2;font-weight:500;letter-spacing:.01em}
+.tabbar .tab.on{color:#000}
+.tabbar .tab:active{opacity:.55}
+</style>
 </head>
 <body>
 <div class="phone" id="phone">
@@ -1415,7 +1430,7 @@
   if((PREFS.prefsVersion||0)<4){PREFS.prefsVersion=4;PREFS.convTheme='bwx';PREFS.onlineTheme='white';PREFS.momentsTheme='white';PREFS.contactTheme='white';PREFS.meTheme='white';PREFS.dockTheme='white';PREFS.chatBg='white';PREFS.bubble='#f4f4f5';PREFS.meBubble='#f4f4f5';PREFS.bubbleBorder='transparent';PREFS.themeId='online-bwx';PREFS.themeByCat={chatroom:'online-bwx'};storeSet('prefs',PREFS);}
   var PC_ICONS={chat:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>',contacts:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',discover:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>',me:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'};
   var DT_ICONS={chat:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>',contacts:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/>',discover:'<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="M19 15.5l.8 2.2L22 18.5l-2.2.8L19 21.5l-.8-2.2L16 18.5l2.2-.8z"/>',me:'<path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/>'};
-  function applyTabIcons(){try{if(typeof TABS==='undefined')return;var _gl=(PREFS.skin!=='bwx'&&PREFS.convTheme!=='pinkcat'&&PREFS.convTheme!=='kakao-import')?{main:'主线',branch:'支线',archive:'归档',all:'全部'}:{main:'Main',branch:'Branch',archive:'Archive',all:'All'};document.querySelectorAll('#chatGroups button[data-group]').forEach(function(x){x.textContent=_gl[x.dataset.group]||x.textContent;});var _cs=document.getElementById('chatSearch');if(_cs)_cs.placeholder=(PREFS.skin!=='bwx'&&PREFS.convTheme!=='pinkcat'&&PREFS.convTheme!=='kakao-import')?'搜索':'愛很渺小只塞得下一顆真心';var pc=PREFS.convTheme==='pinkcat';var dt=(PREFS.skin!=='bwx'&&!pc&&PREFS.convTheme!=='kakao-import');document.querySelectorAll('#tabbar .tab').forEach(function(el){var t=TABS.filter(function(x){return x.key===el.dataset.key;})[0];var svg=el.querySelector('svg');if(t&&svg)svg.innerHTML=dt?(DT_ICONS[t.key]||t.svg):(pc?PC_ICONS[t.key]:((((PREFS.skin==='bwx'&&(PREFS.convTheme==='default'||PREFS.convTheme==='bwx'))||PREFS.convTheme==='kakao-import'||(PREFS.skin!=='bwx'&&PREFS.myTheme&&PREFS.myTheme.icon==='solid'))&&el.classList.contains('on')&&t.svgSolid)?t.svgSolid:t.svg));var lb=el.querySelector('.lbl');if(t&&lb)lb.textContent=pc?({chat:'Chats',contacts:'Contact',discover:'Discover',favorites:'Favorites',me:'Me'}[t.key]||t.label):(PREFS.convTheme==='kakao-import'?({chat:'채팅',contacts:'친구',discover:'지금',favorites:'즐겨찾기',me:'더보기'}[t.key]||t.label):t.label.toLowerCase());});
+  function applyTabIcons(){try{if(typeof TABS==='undefined')return;var _gl=(PREFS.skin!=='bwx'&&PREFS.convTheme!=='pinkcat'&&PREFS.convTheme!=='kakao-import')?{main:'主线',branch:'支线',archive:'归档',all:'全部'}:{main:'Main',branch:'Branch',archive:'Archive',all:'All'};document.querySelectorAll('#chatGroups button[data-group]').forEach(function(x){x.textContent=_gl[x.dataset.group]||x.textContent;});var _cs=document.getElementById('chatSearch');if(_cs)_cs.placeholder=(PREFS.skin!=='bwx'&&PREFS.convTheme!=='pinkcat'&&PREFS.convTheme!=='kakao-import')?'搜索':'愛很渺小只塞得下一顆真心';var pc=PREFS.convTheme==='pinkcat';var dt=(PREFS.skin!=='bwx'&&!pc&&PREFS.convTheme!=='kakao-import');document.querySelectorAll('#tabbar .tab').forEach(function(el){var t=TABS.filter(function(x){return x.key===el.dataset.key;})[0];var svg=el.querySelector('svg');if(t&&svg)svg.innerHTML=el.classList.contains('on')?t.svgSolid:t.svg;var lb=el.querySelector('.lbl');if(t&&lb)lb.textContent=t.label;});
   var vc=document.querySelector('.composer .ib-emoji-left');if(vc){vc.setAttribute('aria-label',pc?'语音':'表情');var vs=vc.querySelector('svg');if(vs)vs.innerHTML=pc?'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/><path d="M18 7a7.5 7.5 0 0 1 0 10"/>':'<circle cx="12" cy="12" r="9.2"/><circle cx="8.6" cy="9.8" r=".6" fill="currentColor"/><circle cx="15.4" cy="9.8" r=".6" fill="currentColor"/><path d="M7.8 14.2a5.4 5.4 0 0 0 8.4 0"/>';}
   var kp=document.querySelector('.composer .k-plus svg');if(kp)kp.innerHTML=pc?'<path d="M12 5v14M5 12h14"/>':'<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/>';
   if(dt){var onTab=document.querySelector('.cx-tab.on');if(onTab&&onTab.dataset.cxTab==='cxPane4'){document.querySelectorAll('.cx-tab').forEach(function(x){x.classList.toggle('on',x.dataset.cxTab==='cxPane1');});document.querySelectorAll('.cx-pane').forEach(function(x){x.classList.toggle('on',x.id==='cxPane1');x.style.display='';});}}
@@ -1613,23 +1628,20 @@
     });
   })();
 
-  /* 底栏五格：Chat / Contacts / Moments / Favorites / Me */
+  /* 底栏四格：Chats / Friends / Discover / Me 首字母大写，iOS 图标选中实心未选线条 */
   var TABS = [
-    {key:'chat', label:'Chat', title:'Chat', sub:'Say something…',
-     svg:'<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
-     svgSolid:'<path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/><path fill="currentColor" stroke="none" d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/>'},
-    {key:'contacts', label:'Contact', title:'Contacts', sub:'Only you',
-     svg:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-     svgSolid:'<circle cx="12" cy="7" r="4" fill="currentColor" stroke="none"/><path fill="currentColor" stroke="none" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2z"/>'},
-    {key:'discover', label:'Moments', title:'Moments', sub:'：最 近ᯣ.ᯣก？',
-     svg:'<path d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13" r="3.6"/>',
-     svgSolid:'<path fill="currentColor" stroke="none" d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13" r="3.4" fill="#ffffff" stroke="none"/>'},
-    {key:'favorites', label:'Favorites', title:'Favorites', sub:'收藏 · 喜欢的话都在这里',
-     svg:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/>',
-     svgSolid:'<path fill="currentColor" stroke="none" d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/>'},
-    {key:'me', label:'Me', title:'Me', sub:'★☆ Noanswer［眼淚會替你回答］',
-     svg:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
-     svgSolid:'<path fill="currentColor" stroke="none" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'}
+    {key:'chat', label:'Chats', title:'Chats', sub:'',
+     svg:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>',
+     svgSolid:'<path fill="currentColor" stroke="none" d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>'},
+    {key:'contacts', label:'Friends', title:'Friends', sub:'',
+     svg:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+     svgSolid:'<circle cx="9" cy="7" r="4" fill="currentColor" stroke="none"/><path fill="currentColor" stroke="none" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2z"/><path fill="currentColor" stroke="none" d="M22 21v-2a4 4 0 0 0-3-3.87 6 6 0 0 1 0 5.87z"/><path fill="currentColor" stroke="none" d="M16 3.13a4 4 0 0 1 0 7.75 6 6 0 0 0 0-7.75z"/>'},
+    {key:'discover', label:'Discover', title:'Discover', sub:'',
+     svg:'<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/>',
+     svgSolid:'<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path fill="#fff" stroke="none" d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/>'},
+    {key:'me', label:'Me', title:'Me', sub:'',
+     svg:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.2"/><path d="M5.5 20.5c1-3.2 3.5-4.8 6.5-4.8s5.5 1.6 6.5 4.8"/>',
+     svgSolid:'<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r="3.2" fill="#fff" stroke="none"/><path fill="#fff" stroke="none" d="M5.5 20.5c1-3.2 3.5-4.8 6.5-4.8s5.5 1.6 6.5 4.8a10 10 0 0 1-13 0z"/>'}
   ];
   var tabbar = document.getElementById('tabbar');
   var tabwrap = document.getElementById('tabwrap');
@@ -1658,7 +1670,7 @@
     b.type = 'button'; b.className = 'tab' + (t.key === 'chat' ? ' on' : '');
     b.dataset.key = t.key;
     b.setAttribute('aria-label', t.label);
-    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + t.svg + '</svg><span class="lbl">' + t.label.toLowerCase() + '</span>';
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (t.key === 'chat' ? t.svgSolid : t.svg) + '</svg><span class="lbl">' + t.label + '</span>';
     b.addEventListener('click', function(){ showPage(t.key); });
     tabbar.appendChild(b);
   });
@@ -1774,6 +1786,7 @@
       document.getElementById('page-' + t.key).classList.toggle('on', t.key === key);
       if(t.key === key){ var _dt=(typeof PREFS!=='undefined'&&PREFS.skin!=='bwx'&&PREFS.convTheme!=='pinkcat'&&PREFS.convTheme!=='kakao-import'); if(_dt){ topTitle.textContent=({chat:'聊天室',contacts:'联系他',discover:'朋友圈',favorites:'收藏',me:'我的'}[t.key]||t.title); topSub.textContent=''; } else { topTitle.textContent = (typeof PREFS!=='undefined'&&PREFS.convTheme==='kakao-import')?({chat:'채팅',contacts:'친구',discover:'지금',favorites:'즐겨찾기',me:'더보기'}[t.key]||t.title):t.title; topSub.textContent = t.sub; } }
     });
+    document.getElementById('page-favorites').classList.toggle('on', key === 'favorites');
     tabbar.querySelectorAll('.tab').forEach(function(el){
       el.classList.toggle('on', el.dataset.key === key);
     });
