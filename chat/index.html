@@ -46,7 +46,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Noto+Serif+SC:wght@200;300;400;600&family=Rajdhani:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=Pinyon+Script&family=Noto+Serif+SC:wght@200;300;400;600&family=Rajdhani:wght@300;400;500&display=swap">
 <link rel="preload" as="image" href="https://u2.fukit.cn/bzv26AUJF">
 <link rel="preload" as="image" href="https://u2.fukit.cn/ykJBsP6Ic">
 <style>
@@ -1054,7 +1054,8 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   /* ===== 默认主题（2026-12-25 宝宝令：白色简约四页目录）=====
      结构学 Float/Mio/IB/RikkaHub/Cleos 的干净排法：顶栏固定、列表行、设置分组、底栏贴底；
      皮是咱家白色简约，不照抄哪一家。黑白仿X 是皮肤（data-skin=bwx），不是默认。 */
-  body[data-skin="default"]{--dt-accent:#161616;--dt-ink:#161616;--dt-sub:#8e8e93;--dt-line:#f0f0f2;--dt-bg:#ffffff;background:var(--dt-bg);color:var(--dt-ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+  body[data-skin="default"]{--dt-accent:#161616;--dt-ink:#161616;--dt-sub:#8e8e93;--dt-line:#f0f0f2;--dt-bg:#ffffff;background:var(--dt-bg);color:var(--dt-ink);font-family:"Inter","PingFang SC","PingFang TC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-style:normal}
+  body[data-skin="default"] button,body[data-skin="default"] input,body[data-skin="default"] textarea,body[data-skin="default"] select{font-family:"Inter","PingFang SC","PingFang TC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-style:normal}
   body[data-skin="default"][data-dt-wall="gray"]{--dt-bg:#fafafa}
   body[data-skin="default"] .phone,body[data-skin="default"] .pages{background:var(--dt-bg)}
   body[data-skin="default"] .pages{padding-bottom:84px}
@@ -1242,13 +1243,13 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   body[data-skin="default"] .cx-dialog-btn{background:var(--dt-accent);color:#fff}
 
   /* ===== 默认四页换 chat2 骨架（2026-12-25 宝宝批准：照桌面第一页新 chat）=====
-     纯白、Georgia 斜体大标题、圆形头像、悬浮胶囊底栏（292x61、选中浅灰药丸+斜体小字），
+     纯白、Cinzel 艺术体正体大标题、Inter 正文英文、圆形头像、悬浮胶囊底栏（292x61、选中浅灰药丸+正体小字），
      线条少靠留白。朋友圈微信样子、我的主页结构不变，仿X 皮肤不动。 */
   body[data-skin="default"]{--dt-bg:#ffffff;--dt-sub:#8f8f8f}
   body[data-skin="default"] .pages{padding-bottom:104px}
   body[data-skin="default"] .topbar.plain{height:calc(98px + env(safe-area-inset-top,0px));background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0}
-  body[data-skin="default"] .topbar.plain .title{left:19px;top:calc(env(safe-area-inset-top,0px) + 20px);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:40px;letter-spacing:.01em;line-height:1;color:#161616}
-  body[data-skin="default"] .topbar.plain .top-sub{display:block;left:21px;top:calc(env(safe-area-inset-top,0px) + 68px)!important;font-family:Georgia,serif;font-style:italic;font-size:13px;color:#8f8f8f}
+  body[data-skin="default"] .topbar.plain .title{left:19px;top:calc(env(safe-area-inset-top,0px) + 24px);font-family:"Cinzel","Playfair Display",Georgia,serif;font-style:normal;font-weight:600;font-size:34px;letter-spacing:.06em;line-height:1;color:#161616}
+  body[data-skin="default"] .topbar.plain .top-sub{display:block;left:21px;top:calc(env(safe-area-inset-top,0px) + 68px)!important;font-family:"Inter","PingFang SC","PingFang TC",-apple-system,sans-serif;font-style:normal;font-size:13px;color:#8f8f8f}
   body[data-skin="default"] .topbar.plain .side{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 18px);padding-right:14px}
   body[data-skin="default"] .topbar.plain[data-page="contacts"]{height:calc(98px + env(safe-area-inset-top,0px))!important}
   /* 悬浮胶囊底栏照 chat2：292x61、距底9、白底细边投影，选中药丸#f0eff2展开斜体小字 */
@@ -1256,9 +1257,9 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   body[data-skin="default"] .tabbar{flex:1;height:61px;padding:7px 8px;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid #f2f2f2;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.09);justify-content:space-around}
   body[data-skin="default"] .tab{flex:1 1 0;height:47px;border-radius:999px;background:none;color:#8f8f8f;flex-direction:row;gap:6px;transition:flex-grow .45s cubic-bezier(.34,1.4,.64,1),background .25s ease}
   body[data-skin="default"] .tab svg{width:20px;height:20px}
-  body[data-skin="default"] .tab .lbl{display:block;max-width:0;opacity:0;margin:0;overflow:hidden;white-space:nowrap;font-family:Georgia,serif;font-style:italic;font-size:14.5px;line-height:1;transition:max-width .45s cubic-bezier(.34,1.4,.64,1),opacity .25s ease .05s}
-  body[data-skin="default"] .tab.on{flex-grow:1.7;background:#f0eff2;color:#161616}
-  body[data-skin="default"] .tab.on .lbl{max-width:84px;opacity:1;margin:0;font-weight:400}
+  body[data-skin="default"] .tab .lbl{display:block;max-width:0;opacity:0;margin:0;overflow:hidden;white-space:nowrap;font-family:"Inter",-apple-system,sans-serif;font-style:normal;font-weight:500;font-size:12.5px;line-height:1;letter-spacing:.01em;transition:max-width .45s cubic-bezier(.34,1.4,.64,1),opacity .25s ease .05s}
+  body[data-skin="default"] .tab.on{flex-grow:2.15;background:#f0eff2;color:#161616}
+  body[data-skin="default"] .tab.on .lbl{max-width:96px;opacity:1;margin:0;font-weight:500}
   body[data-skin="default"] .tab-plus{position:absolute;right:-68px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:52px;height:52px;padding:0;border:1px solid #f2f2f2;border-radius:50%;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px rgba(0,0,0,.09);color:#161616}
   body[data-skin="default"]:has(.pages[data-page="contacts"]) .tabwrap{background:none}
   body[data-skin="default"]:has(.pages[data-page="contacts"]) .tabbar{background:#fff;border:1px solid #f2f2f2;box-shadow:0 10px 30px rgba(0,0,0,.09)}
@@ -1269,13 +1270,13 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   body[data-skin="default"] .chat-search-wrap{margin:10px 19px 4px;max-width:calc(100% - 38px)}
   body[data-skin="default"] .chat-search-bar{height:40px;background:#f6f5f8;border:0;border-radius:999px;padding:0 16px}
   body[data-skin="default"] .chat-groups{margin:14px 19px 2px;background:#f6f5f8}
-  body[data-skin="default"] .chat-sec-label{padding:24px 19px 2px;font-family:Georgia,serif;font-size:10.5px;font-weight:400;letter-spacing:.26em;color:#b5b5b5}
+  body[data-skin="default"] .chat-sec-label{padding:24px 19px 2px;font-family:"Inter","PingFang SC","PingFang TC",-apple-system,sans-serif;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.22em;color:#b5b5b5}
   body[data-skin="default"] .chat-sec-label svg{display:none}
   body[data-skin="default"] .chat-row{gap:13px;padding:14px 19px}
   body[data-skin="default"] .chat-row .ava,body[data-skin="default"] .chat-row .ava-frame{width:46px;height:46px;flex:0 0 46px;border-radius:50%}
   body[data-skin="default"] .chat-row .name-txt{font-size:15px;font-weight:500}
   body[data-skin="default"] .chat-row .prev{margin-top:3px;font-size:12.5px;color:#8f8f8f}
-  body[data-skin="default"] .chat-row .name .time{font-family:Georgia,serif;font-style:italic;font-size:11px;color:#b5b5b5}
+  body[data-skin="default"] .chat-row .name .time{font-family:"Inter",-apple-system,sans-serif;font-style:normal;font-size:11px;color:#b5b5b5}
   /* Contacts：资料区留白，页签选中靠粗字，卡片浅灰无边 */
   body[data-skin="default"] .cx-profile{padding:0 19px}
   body[data-skin="default"] .cx-name{font-size:21px;font-weight:600}
@@ -1289,10 +1290,14 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   body[data-skin="default"] .dt-me{padding:2px 0 24px}
   body[data-skin="default"] .dt-me-head{padding:14px 19px 6px}
   body[data-skin="default"] .dt-sec{margin-top:30px}
-  body[data-skin="default"] .dt-sec-label{padding:0 19px 4px;font-family:Georgia,serif;font-size:10.5px;font-weight:400;letter-spacing:.26em;color:#b5b5b5}
+  body[data-skin="default"] .dt-sec-label{padding:0 19px 4px;font-family:"Inter","PingFang SC","PingFang TC",-apple-system,sans-serif;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.22em;color:#b5b5b5}
+  body[data-skin="default"] .dt-row-title .en{font-family:"Cinzel","Playfair Display",Georgia,serif;font-style:normal;font-weight:600;font-size:14.5px;letter-spacing:.05em}
   body[data-skin="default"] .dt-row{padding:14px 19px}
   body[data-skin="default"] .dt-row-title{font-size:15px;font-weight:500}
   body[data-skin="default"] .fav-row{padding:15px 19px}
+  /* 默认套英文字体收尾：联系他页标签/时间线也走 Inter 正体，名字标题 Cinzel 艺术体正体 */
+  body[data-skin="default"] .cx-info-label,body[data-skin="default"] .cx-rel-role,body[data-skin="default"] .cx-rel-foot,body[data-skin="default"] .cx-tl-year,body[data-skin="default"] .cx-tl-status{font-family:"Inter",-apple-system,sans-serif;font-style:normal}
+  body[data-skin="default"] .cx-rel-name,body[data-skin="default"] .cx-tl-title{font-family:"Cinzel","PingFang SC","PingFang TC",Georgia,serif;font-style:normal;letter-spacing:.03em}
 </style>
 
 <style id="x-plain-20261223">
