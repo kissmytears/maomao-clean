@@ -218,7 +218,7 @@
 (function () {
   var overlay = document.getElementById("appOverlay");
   var frame = document.getElementById("appFrame");
-  var APPS = { "chat/": "chat/?v=20261225default74", "themes/": "themes/?v=20261225repo29", "chat2/": "chat2/?v=20261223o", "setting/": "setting/?v=20261223f", "card/": "card/?v=20261223card4" };
+  var APPS = { "chat/": "chat/?v=20261225default75", "themes/": "themes/?v=20261225repo29", "chat2/": "chat2/?v=20261223o", "setting/": "setting/?v=20261223f", "card/": "card/?v=20261223card4" };
   function closeApp() {
     if (!overlay.classList.contains("open")) return;
     overlay.classList.remove("open");
@@ -977,7 +977,8 @@ window.DEVIL_RAIN_CONFIG={
 </script>
 <script>
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {}));
+    if ("serviceWorker" in navigator) { let reloaded=false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded && sessionStorage.getItem("sw-v113")) { reloaded=true; location.reload(); } sessionStorage.setItem("sw-v113","1"); }); }
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=113", { updateViaCache: "none" }).then(r => r.update()).catch(() => {}));
   }
 </script>
 
