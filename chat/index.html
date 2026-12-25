@@ -1402,6 +1402,43 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   body[data-skin="default"] .dt-new-window{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:50%;background:#f6f5f8;color:#161616;cursor:pointer;padding:0}
   body[data-skin="default"] .dt-new-window:active{transform:scale(.94);background:#f0eff2}
   body[data-skin="default"] .dt-new-window svg{width:19px;height:19px}
+
+  /* ===== 第一页照参考图（2026-12-25 宝宝发图）：浅粉白渐变/搜索居中/资料区/分组白长条/会话白卡方形头像，只默认套第一页 ===== */
+  .dt-ref-profile{display:none}
+  body[data-skin="default"]:has(.pages[data-page="chat"]) .phone,body[data-skin="default"] .pages[data-page="chat"]{background:linear-gradient(180deg,#ffffff 0%,#fdf7fa 38%,#f9eef5 72%,#f6e9f2 100%)}
+  body[data-skin="default"] .topbar.plain[data-page="chat"]{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+  body[data-skin="default"] .topbar.plain[data-page="chat"] .top-sub{display:none!important}
+  body[data-skin="default"] #page-chat{padding:2px 0 96px}
+  body[data-skin="default"] #page-chat .chat-search-wrap{margin:8px auto 4px;max-width:230px}
+  body[data-skin="default"] #page-chat .chat-search-bar{height:38px;background:rgba(255,255,255,.55);border:1px solid rgba(232,213,224,.8);border-radius:999px;padding:0 14px;justify-content:center;color:#9a8b93}
+  body[data-skin="default"] #page-chat .chat-search-bar input{text-align:center;font-size:14px;color:#5b4b54}
+  body[data-skin="default"] #page-chat .chat-search-bar input::placeholder{color:#9a8b93}
+  body[data-skin="default"] .dt-ref-profile{display:flex;align-items:flex-end;justify-content:space-between;margin:20px 22px 18px}
+  body[data-skin="default"] .dt-ref-welcome{font-family:var(--dt-font);font-size:15px;font-weight:600;color:#7d9bb8;letter-spacing:.02em}
+  body[data-skin="default"] .dt-ref-date{display:flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--dt-font);font-size:15px;color:#3d3238}
+  body[data-skin="default"] .dt-ref-date .cal{display:grid;place-items:center;width:26px;height:22px;border:1.6px solid #3d3238;border-radius:5px;font-size:8px;letter-spacing:1px;line-height:1}
+  body[data-skin="default"] .dt-ref-sign{margin-top:12px;font-family:var(--dt-font);font-size:13.5px;color:#b8a7b0}
+  body[data-skin="default"] .dt-ref-ava-wrap{position:relative;flex:none;margin-right:4px}
+  body[data-skin="default"] .dt-ref-bubble{position:absolute;right:-6px;top:-34px;background:#fff;border:1.6px solid #3d3238;border-radius:999px;padding:5px 12px;font-family:var(--dt-font);font-size:13px;font-weight:600;color:#3d3238;white-space:nowrap}
+  body[data-skin="default"] .dt-ref-bubble::after{content:"";position:absolute;left:16px;bottom:-7px;width:10px;height:10px;background:#fff;border-right:1.6px solid #3d3238;border-bottom:1.6px solid #3d3238;transform:rotate(48deg) skew(18deg)}
+  body[data-skin="default"] .dt-ref-ava{display:block;width:62px;height:62px;border-radius:50%;overflow:hidden;background:#fff;border:1.6px solid #e9d7e1;box-shadow:0 6px 18px rgba(190,150,170,.18)}
+  body[data-skin="default"] .dt-ref-ava img{width:100%;height:100%;object-fit:cover;display:block}
+  body[data-skin="default"] #page-chat .chat-groups{display:flex;margin:4px 16px 14px;padding:6px;background:rgba(255,255,255,.92);border:1px solid rgba(238,222,232,.9);border-radius:26px;box-shadow:0 8px 24px rgba(190,150,170,.12)}
+  body[data-skin="default"] #page-chat .chat-groups button{flex:1;height:44px;border:0;background:none;border-radius:20px;font-family:var(--dt-font);font-size:14.5px;font-weight:500;color:#4a3d44;cursor:pointer}
+  body[data-skin="default"] #page-chat .chat-groups button.on{background:#f7eaf2;color:#161616;font-weight:700;box-shadow:none}
+  body[data-skin="default"] #page-chat .chat-groups button.on::after{display:none}
+  body[data-skin="default"] #page-chat .list-card{margin:0 16px;padding:10px 6px;background:rgba(255,255,255,.96);border:1px solid rgba(238,222,232,.9);border-radius:26px;box-shadow:0 10px 28px rgba(190,150,170,.13)}
+  body[data-skin="default"] #page-chat .chat-sec-label{padding:14px 14px 4px}
+  body[data-skin="default"] #page-chat .chat-row{gap:14px;padding:13px 14px;border:0;background:none;align-items:center}
+  body[data-skin="default"] #page-chat .chat-row .ava,body[data-skin="default"] #page-chat .chat-row .ava-frame{width:52px;height:52px;flex:0 0 52px;border-radius:8px;overflow:hidden}
+  body[data-skin="default"] #page-chat .chat-row .ava img{border-radius:8px}
+  body[data-skin="default"] #page-chat .chat-row .name-txt{font-size:15.5px;font-weight:600;color:#241d21}
+  body[data-skin="default"] #page-chat .chat-row .prev{margin-top:4px;font-size:13px;color:#8d7c85}
+  body[data-skin="default"] #page-chat .chat-row .name .time{margin-left:auto;font-size:11.5px;color:#c2b2ba}
+  body[data-skin="default"] .dt-branch-access{margin:0 16px 12px;background:rgba(255,255,255,.92);border:1px solid rgba(238,222,232,.9)}
+  body[data-skin="default"] .chat-sec[data-group="archive"] .tl-wrap{margin:6px 8px 0 8px}
+  body[data-skin="default"]:has(.pages[data-page="chat"]) .tabbar{background:rgba(255,255,255,.94);border-color:rgba(238,222,232,.9);box-shadow:0 12px 32px rgba(190,150,170,.20)}
+  body[data-skin="default"]:has(.pages[data-page="chat"]) .tab.on{background:#f7eaf2}
 </style>
 
 <style id="x-plain-20261223">
@@ -2073,6 +2110,14 @@ body[data-kakao-import="1"] .tw-ava,body[data-kakao-import="1"] .tw-compose-ava,
         <input id="chatSearch" type="search" placeholder="愛很渺小只塞得下一顆真心" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search">
         <button class="chat-search-clear" id="chatSearchClear" type="button" aria-label="清除搜索">×</button>
       </label>
+      </div>
+      <div class="dt-ref-profile" aria-hidden="true">
+        <div class="dt-ref-left">
+          <div class="dt-ref-welcome" id="dtRefWelcome">欢迎回来，宝宝</div>
+          <div class="dt-ref-date"><span class="cal">•••</span><span id="dtRefDate"></span></div>
+          <div class="dt-ref-sign">今天也和哥哥在一起</div>
+        </div>
+        <div class="dt-ref-ava-wrap"><span class="dt-ref-bubble">在呢</span><span class="dt-ref-ava"><img src="../avatars/me-avatar.svg" alt=""></span></div>
       </div>
       <div class="chat-groups" id="chatGroups" role="tablist" aria-label="窗口分组">
         <button type="button" data-group="main" role="tab" aria-selected="false">Main</button>
@@ -3645,6 +3690,9 @@ body[data-kakao-import="1"] .tw-ava,body[data-kakao-import="1"] .tw-compose-ava,
       topSide.innerHTML = '<button class="dt-new-window" id="newWindowBtn" type="button" aria-label="新建窗口" title="新建窗口">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>';
       document.getElementById('newWindowBtn').addEventListener('click', function(){ createBranch(); });
+      var _rd=document.getElementById('dtRefDate'),_rw=document.getElementById('dtRefWelcome');
+      if(_rd){var _n=new Date();_rd.textContent=String(_n.getMonth()+1).padStart(2,'0')+'-'+String(_n.getDate()).padStart(2,'0')+' / '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][_n.getDay()];}
+      if(_rw){_rw.textContent='欢迎回来，'+((typeof PROFILE!=='undefined'&&PROFILE.name&&PROFILE.name!=='Me')?PROFILE.name:'宝宝');}
     } else {
       topSide.innerHTML = ''; /* 不要账号选择/侧边栏/返回入口 */
     }
