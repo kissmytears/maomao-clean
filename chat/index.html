@@ -1061,12 +1061,12 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   body[data-skin="default"] .pages[data-page="contacts"]{background:var(--dt-bg);padding-bottom:84px}
   body[data-skin="default"] .phone:has(.pages[data-page="contacts"]){background:var(--dt-bg)}
   /* 顶栏：四页统一固定白栏，标题左对齐 22px，副标藏起 */
-  body[data-skin="default"] .topbar.plain{height:calc(58px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--dt-line)}
+  body[data-skin="default"] .topbar.plain{height:calc(58px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:0}
   body[data-skin="default"] .topbar.plain .title{left:20px;right:auto;top:calc(env(safe-area-inset-top,0px) + 15px);font-size:22px;font-weight:700;letter-spacing:-.3px;line-height:1.2;color:var(--dt-ink)}
   body[data-skin="default"] .topbar.plain .top-sub{display:none}
   body[data-skin="default"] .topbar.plain .side{bottom:12px;padding-right:16px}
   /* 底栏：贴底白栏五格+加号，选中 accent，标签常显小字 */
-  body[data-skin="default"] .tabwrap{left:0;right:0;max-width:430px;margin:0 auto;bottom:0;gap:0;background:rgba(255,255,255,.94);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid var(--dt-line)}
+  body[data-skin="default"] .tabwrap{left:0;right:0;max-width:430px;margin:0 auto;bottom:0;gap:0;background:rgba(255,255,255,.94);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-top:0}
   body[data-skin="default"] .tabbar{height:calc(56px + env(safe-area-inset-bottom,0px));padding:0 2px env(safe-area-inset-bottom,0px);background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:0;box-shadow:none;justify-content:space-around}
   body[data-skin="default"] .tab{flex:1 1 0;height:56px;border-radius:0;background:none;color:#aeaeb2;flex-direction:column;gap:3px;transition:color .18s ease,transform .15s ease}
   body[data-skin="default"] .tab:active{transform:scale(.94);background:none}
@@ -1081,14 +1081,14 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   body[data-skin="default"] .chat-search-wrap{margin:14px 20px 6px;max-width:calc(100% - 40px)}
   body[data-skin="default"] .chat-search-bar{height:40px;background:#f5f5f7;border:0;border-radius:12px;padding:0 12px;color:var(--dt-sub)}
   body[data-skin="default"] .chat-search-bar input{font-size:14px;color:var(--dt-ink)}
-  body[data-skin="default"] .chat-groups{margin:4px 8px 0;padding:0;background:none;border:0;border-bottom:1px solid var(--dt-line);border-radius:0;gap:0;display:flex}
-  body[data-skin="default"] .chat-groups button{flex:1;height:44px;padding:0;border:0;border-radius:0;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--dt-sub);position:relative;cursor:pointer}
-  body[data-skin="default"] .chat-groups button.on{background:none;color:var(--dt-ink);font-weight:700;box-shadow:none}
-  body[data-skin="default"] .chat-groups button.on::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:28px;height:2.5px;border-radius:999px;background:var(--dt-accent)}
+  body[data-skin="default"] .chat-groups{margin:6px 20px 2px;padding:3px;background:#f5f5f7;border:0;border-radius:999px;gap:2px;display:flex}
+  body[data-skin="default"] .chat-groups button{flex:1;height:36px;padding:0;border:0;border-radius:999px;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--dt-sub);position:relative;cursor:pointer}
+  body[data-skin="default"] .chat-groups button.on{background:#fff;color:var(--dt-ink);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  body[data-skin="default"] .chat-groups button.on::after{display:none}
   body[data-skin="default"] .list-card{padding:0}
-  body[data-skin="default"] .chat-sec-label{padding:14px 20px 4px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--dt-sub);display:flex;align-items:center;gap:6px}
+  body[data-skin="default"] .chat-sec-label{padding:20px 20px 2px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--dt-sub);display:flex;align-items:center;gap:6px}
   body[data-skin="default"] .chat-sec-label svg{width:13px;height:13px}
-  body[data-skin="default"] .chat-row{gap:12px;padding:13px 20px;border-bottom:1px solid var(--dt-line);background:none;align-items:center}
+  body[data-skin="default"] .chat-row{gap:12px;padding:15px 20px;border-bottom:0;background:none;align-items:center}
   body[data-skin="default"] .chat-row .ava,body[data-skin="default"] .chat-row .ava-frame{width:48px;height:48px;flex:0 0 48px;border:0;border-radius:50%;overflow:hidden;background:#f5f5f7}
   body[data-skin="default"][data-dt-ava="square"] .chat-row .ava,body[data-skin="default"][data-dt-ava="square"] .chat-row .ava-frame,body[data-skin="default"][data-dt-ava="square"] .cx-ava,body[data-skin="default"][data-dt-ava="square"] .dt-me-ava{border-radius:14px}
   body[data-skin="default"] .chat-row .name-txt{font-size:15px;font-weight:600;color:var(--dt-ink)}
@@ -1102,15 +1102,15 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   body[data-skin="default"] .cx-decor{display:none}
   body[data-skin="default"] .cx-banner{height:calc(120px + env(safe-area-inset-top,0px));background:#f5f5f7 url(../avatars/chat-banner.svg) center 38%/cover no-repeat;border-bottom:0}
   body[data-skin="default"] .cx-banner::before{background:none}
-  body[data-skin="default"] .cx-back{background:rgba(255,255,255,.85);border:.5px solid rgba(0,0,0,.08);color:var(--dt-ink)}
+  body[data-skin="default"] .cx-back{background:rgba(255,255,255,.85);border:0;color:var(--dt-ink)}
   body[data-skin="default"] .cx-back svg{stroke:var(--dt-ink)}
   body[data-skin="default"] .cx-profile{padding:0 20px}
   body[data-skin="default"] .cx-ava-row{margin-top:-36px}
   body[data-skin="default"] .cx-ava{width:72px;height:72px;border:3px solid #fff;background:#f5f5f7}
   body[data-skin="default"] .cx-actions button{height:34px;padding:0 18px;font-size:14px;font-weight:600}
-  body[data-skin="default"] .cx-send{background:#fff;color:var(--dt-ink);border:1px solid #e5e5ea}
-  body[data-skin="default"] .cx-follow{background:var(--dt-accent);color:#fff;border:1px solid var(--dt-accent)}
-  body[data-skin="default"] .cx-follow.on{background:#fff;color:var(--dt-ink);border:1px solid #e5e5ea}
+  body[data-skin="default"] .cx-send{background:#f5f5f7;color:var(--dt-ink);border:0}
+  body[data-skin="default"] .cx-follow{background:var(--dt-accent);color:#fff;border:0}
+  body[data-skin="default"] .cx-follow.on{background:#f5f5f7;color:var(--dt-ink);border:0}
   body[data-skin="default"] .cx-name{font-size:20px;font-weight:700}
   body[data-skin="default"] .cx-verified{display:none}
   body[data-skin="default"] .cx-handle{color:var(--dt-sub);font-size:14px}
@@ -1120,22 +1120,22 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   body[data-skin="default"] .cx-meta .he-meta-link{color:var(--dt-accent)}
   body[data-skin="default"] .cx-stats{font-size:14px;color:var(--dt-sub)}
   body[data-skin="default"] .cx-stats b{color:var(--dt-ink)}
-  body[data-skin="default"] .cx-tabs{border-bottom:1px solid var(--dt-line);background:rgba(255,255,255,.94)}
+  body[data-skin="default"] .cx-tabs{border-bottom:0;background:rgba(255,255,255,.94)}
   body[data-skin="default"] .cx-tab{color:var(--dt-sub);font-size:14px;padding:13px 0}
   body[data-skin="default"] .cx-tab.on{color:var(--dt-ink);font-weight:700}
-  body[data-skin="default"] .cx-tab.on::after{background:var(--dt-accent);width:32px;height:2.5px}
+  body[data-skin="default"] .cx-tab.on::after{display:none}
   body[data-skin="default"] .cx-pane{padding:18px 20px}
-  body[data-skin="default"] .cx-card{border:1px solid var(--dt-line);border-radius:16px;padding:16px}
+  body[data-skin="default"] .cx-card{border:0;background:#fafafa;border-radius:16px;padding:16px}
   body[data-skin="default"] .cx-card::before,body[data-skin="default"] .cx-card::after{display:none}
-  body[data-skin="default"] .cx-card-img{border:1px solid var(--dt-line);background:#f5f5f7}
-  body[data-skin="default"] .cx-info-item{border-bottom:1px solid var(--dt-line)}
+  body[data-skin="default"] .cx-card-img{border:0;background:#f5f5f7}
+  body[data-skin="default"] .cx-info-item{border-bottom:0}
   body[data-skin="default"] .cx-info-label{color:var(--dt-sub)}
-  body[data-skin="default"] .cx-tag{background:#f5f5f7;color:var(--dt-ink);border:1px solid var(--dt-line);border-radius:999px}
-  body[data-skin="default"] .cx-section{border-left:1px solid var(--dt-line)}
+  body[data-skin="default"] .cx-tag{background:#f5f5f7;color:var(--dt-ink);border:0;border-radius:999px}
+  body[data-skin="default"] .cx-section{border-left:0}
   body[data-skin="default"] .cx-section-title{color:var(--dt-ink)}
   body[data-skin="default"] .cx-title-dot{background:#fff;border:2px solid var(--dt-accent)}
   body[data-skin="default"] .cx-section p,body[data-skin="default"] .cx-list li{color:#3a3a3c}
-  body[data-skin="default"] .cx-rel{border-bottom:1px solid var(--dt-line)}
+  body[data-skin="default"] .cx-rel{border-bottom:0}
   /* Moments 朋友圈（默认）：微信样子——封面+右下头像名字、方形头像、蓝灰名字、时间行、点赞评论灰底区 */
   body[data-skin="default"] #page-discover{background:#fff}
   body[data-skin="default"] .tw-compose{display:none}
@@ -1146,7 +1146,7 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   body[data-skin="default"] .wx-cover-name{margin-top:10px;font-size:17px;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
   body[data-skin="default"] .wx-cover-ava{width:64px;height:64px;border-radius:6px;overflow:hidden;background:#f5f5f7;box-shadow:0 1px 6px rgba(0,0,0,.12)}
   body[data-skin="default"] .wx-cover-ava img{width:100%;height:100%;object-fit:cover;display:block}
-  body[data-skin="default"] .wx-post{display:flex;gap:12px;padding:16px;border-bottom:1px solid #f0f0f0;background:#fff}
+  body[data-skin="default"] .wx-post{display:flex;gap:12px;padding:20px 16px;border-bottom:0;background:#fff}
   body[data-skin="default"] .wx-ava{flex:none;width:42px;height:42px;border-radius:5px;overflow:hidden;background:#f5f5f7}
   body[data-skin="default"] .wx-ava img{width:100%;height:100%;object-fit:cover;display:block}
   body[data-skin="default"] .wx-main{flex:1;min-width:0}
@@ -1173,7 +1173,9 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   body[data-skin="default"] .wx-reply-btn:disabled{background:#c9c9c9;cursor:default}
   body[data-skin="default"] .wx-empty{padding:40px 32px;text-align:center;color:#b2b2b2;font-size:14px;line-height:1.8}
   /* Favorites */
-  body[data-skin="default"] .fav-row{border-bottom:1px solid var(--dt-line);padding:14px 20px}
+  body[data-skin="default"] .fav-row{border-bottom:0;padding:16px 20px}
+  body[data-skin="default"] .chat-result{border-bottom:0;padding:15px 0}
+  body[data-skin="default"] .chat-result .ava{border:0}
   /* Me 我的主页（默认）：旧 Whatever 设置藏起，新结构显示 */
   .dt-me{display:none}
   body[data-skin="default"] #page-me .settings-profile,body[data-skin="default"] #page-me .st-cap,body[data-skin="default"] #page-me .st-page,body[data-skin="default"] #page-me .st-main{display:none!important}
@@ -1184,10 +1186,10 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   .dt-me-name{font-size:19px;font-weight:700;color:#161616}
   .dt-me-id{margin-top:2px;font-size:13px;color:#8e8e93}
   .dt-me-sig{margin-top:3px;font-size:13px;color:#3a3a3c}
-  .dt-sec{margin-top:22px}
+  .dt-sec{margin-top:28px}
   .dt-sec-label{padding:0 20px 6px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#8e8e93}
-  .dt-group{border-top:1px solid #f0f0f2}
-  .dt-row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 20px;border:0;border-bottom:1px solid #f0f0f2;background:none;font:inherit;text-align:left;cursor:pointer;color:#161616}
+  .dt-group{border-top:0}
+  .dt-row{display:flex;align-items:center;gap:12px;width:100%;padding:15px 20px;border:0;border-bottom:0;background:none;font:inherit;text-align:left;cursor:pointer;color:#161616}
   .dt-row:active{background:#fafafa}
   .dt-row-txt{flex:1;min-width:0}
   .dt-row-title{font-size:15px;font-weight:500}
@@ -1196,7 +1198,7 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   .dt-row-val{font-size:13px;color:#8e8e93;flex:none}
   .dt-row .chev{color:#c7c7cc;flex:none;display:flex}
   .dt-row .chev svg{width:7px;height:12px}
-  .dt-empty{padding:14px 20px;font-size:13px;color:#aeaeb2;border-bottom:1px solid #f0f0f2}
+  .dt-empty{padding:14px 20px;font-size:13px;color:#aeaeb2;border-bottom:0}
   /* My Theme 调整 sheet */
   .dt-swatches{display:flex;gap:10px;padding:6px 0 2px}
   .dt-swatch{width:34px;height:34px;border-radius:50%;border:2px solid #eee;cursor:pointer;padding:0}
@@ -1204,19 +1206,19 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   .dt-seg{display:flex;background:#f5f5f7;border-radius:10px;padding:3px;gap:2px}
   .dt-seg button{flex:1;border:0;background:none;font:inherit;font-size:13px;padding:7px 0;border-radius:8px;color:#8e8e93;cursor:pointer}
   .dt-seg button.on{background:#fff;color:#161616;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-  .dt-field{padding:12px 0;border-bottom:1px solid #f0f0f2}
+  .dt-field{padding:14px 0;border-bottom:0}
   .dt-field label{display:block;font-size:13px;font-weight:600;color:#161616;margin-bottom:8px}
   .dt-field input[type=range]{width:100%;accent-color:#161616}
   /* 对话页输入框形状随 My Theme */
   body[data-skin="default"][data-dt-input="square"] .composer{border-radius:14px}
   body[data-skin="default"] .send-btn{background:var(--dt-accent)}
   body[data-skin="default"] .tab .lbl{display:block}
-  body[data-skin="default"] .topbar.plain[data-page="contacts"]{display:flex!important;height:calc(58px + env(safe-area-inset-top,0px))!important;min-height:0;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--dt-line)}
+  body[data-skin="default"] .topbar.plain[data-page="contacts"]{display:flex!important;height:calc(58px + env(safe-area-inset-top,0px))!important;min-height:0;padding-top:env(safe-area-inset-top,0px);border-bottom:0}
   body[data-skin="default"] .topbar.plain[data-page="contacts"] .title{color:var(--dt-ink)}
   body[data-skin="default"]:has(.pages[data-page="contacts"]),body[data-skin="default"]:has(.pages[data-page="contacts"]) .phone{background:var(--dt-bg)}
   body[data-skin="default"]:has(.pages[data-page="contacts"]) .tabwrap{background:rgba(255,255,255,.94)}
   body[data-skin="default"] .cx-feed .tw-text,body[data-skin="default"] .cx-feed .tw-name{color:var(--dt-ink)}
-  body[data-skin="default"] .cx-feed .tw-post{border-bottom:1px solid var(--dt-line)}
+  body[data-skin="default"] .cx-feed .tw-post{border-bottom:0}
   body[data-skin="default"] .cx-rel-name,body[data-skin="default"] .cx-tl-title{color:var(--dt-ink)}
   body[data-skin="default"] .cx-rel-desc,body[data-skin="default"] .cx-tl-body{color:#3a3a3c}
   body[data-skin="default"] .cx-rel-role,body[data-skin="default"] .cx-rel-foot,body[data-skin="default"] .cx-tl-year{color:var(--dt-sub)}
@@ -1225,19 +1227,72 @@ body[data-kakao-import="1"] .msg-main{max-width:86%}
   body[data-skin="default"]:has(.pages[data-page="contacts"]) .tab.on{color:var(--dt-accent)}
   body[data-skin="default"]:has(.pages[data-page="contacts"]) .tab-plus{background:none;color:var(--dt-ink);border-color:transparent}
   body[data-skin="default"]:has(.pages[data-page="contacts"]) #page-contacts{background:var(--dt-bg);color:var(--dt-ink)}
-  body[data-skin="default"] .cx-tweet{border-bottom:1px solid var(--dt-line);padding:16px 20px}
+  body[data-skin="default"] .cx-tweet{border-bottom:0;padding:18px 20px}
   body[data-skin="default"] .cx-tw-name{color:var(--dt-ink)}
   body[data-skin="default"] .cx-tw-meta{color:var(--dt-sub)}
   body[data-skin="default"] .cx-tw-text{color:#3a3a3c}
   body[data-skin="default"] .cx-tw-ava{background:#f5f5f7}
-  body[data-skin="default"] .cx-tw-media{border:1px solid var(--dt-line);background:#f5f5f7}
+  body[data-skin="default"] .cx-tw-media{border:0;background:#f5f5f7}
   body[data-skin="default"] .cx-act{color:var(--dt-sub)}
   body[data-skin="default"] .cx-tl-year{color:var(--dt-ink)}
-  body[data-skin="default"] .cx-tl-body{background:#fafafa;border:1px solid var(--dt-line);color:#3a3a3c}
-  body[data-skin="default"] .cx-dialog{background:#fff;color:var(--dt-ink);border-color:var(--dt-line)}
+  body[data-skin="default"] .cx-tl-body{background:#fafafa;border:0;color:#3a3a3c}
+  body[data-skin="default"] .cx-dialog{background:#fff;color:var(--dt-ink);border:0}
   body[data-skin="default"] .cx-dialog-title{color:var(--dt-ink)}
   body[data-skin="default"] .cx-dialog-text{color:#3a3a3c}
   body[data-skin="default"] .cx-dialog-btn{background:var(--dt-accent);color:#fff}
+
+  /* ===== 默认四页换 chat2 骨架（2026-12-25 宝宝批准：照桌面第一页新 chat）=====
+     纯白、Georgia 斜体大标题、圆形头像、悬浮胶囊底栏（292x61、选中浅灰药丸+斜体小字），
+     线条少靠留白。朋友圈微信样子、我的主页结构不变，仿X 皮肤不动。 */
+  body[data-skin="default"]{--dt-bg:#ffffff;--dt-sub:#8f8f8f}
+  body[data-skin="default"] .pages{padding-bottom:104px}
+  body[data-skin="default"] .topbar.plain{height:calc(98px + env(safe-area-inset-top,0px));background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0}
+  body[data-skin="default"] .topbar.plain .title{left:19px;top:calc(env(safe-area-inset-top,0px) + 20px);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:40px;letter-spacing:.01em;line-height:1;color:#161616}
+  body[data-skin="default"] .topbar.plain .top-sub{display:block;left:21px;top:calc(env(safe-area-inset-top,0px) + 68px)!important;font-family:Georgia,serif;font-style:italic;font-size:13px;color:#8f8f8f}
+  body[data-skin="default"] .topbar.plain .side{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 18px);padding-right:14px}
+  body[data-skin="default"] .topbar.plain[data-page="contacts"]{height:calc(98px + env(safe-area-inset-top,0px))!important}
+  /* 悬浮胶囊底栏照 chat2：292x61、距底9、白底细边投影，选中药丸#f0eff2展开斜体小字 */
+  body[data-skin="default"] .tabwrap{left:calc(50% - 32px);right:auto;transform:translateX(-50%);width:min(272px,calc(100vw - 128px));max-width:272px;margin:0;bottom:calc(9px + env(safe-area-inset-bottom,0px));gap:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-top:0}
+  body[data-skin="default"] .tabbar{flex:1;height:61px;padding:7px 8px;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid #f2f2f2;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.09);justify-content:space-around}
+  body[data-skin="default"] .tab{flex:1 1 0;height:47px;border-radius:999px;background:none;color:#8f8f8f;flex-direction:row;gap:6px;transition:flex-grow .45s cubic-bezier(.34,1.4,.64,1),background .25s ease}
+  body[data-skin="default"] .tab svg{width:20px;height:20px}
+  body[data-skin="default"] .tab .lbl{display:block;max-width:0;opacity:0;margin:0;overflow:hidden;white-space:nowrap;font-family:Georgia,serif;font-style:italic;font-size:14.5px;line-height:1;transition:max-width .45s cubic-bezier(.34,1.4,.64,1),opacity .25s ease .05s}
+  body[data-skin="default"] .tab.on{flex-grow:1.7;background:#f0eff2;color:#161616}
+  body[data-skin="default"] .tab.on .lbl{max-width:84px;opacity:1;margin:0;font-weight:400}
+  body[data-skin="default"] .tab-plus{position:absolute;right:-68px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:52px;height:52px;padding:0;border:1px solid #f2f2f2;border-radius:50%;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px rgba(0,0,0,.09);color:#161616}
+  body[data-skin="default"]:has(.pages[data-page="contacts"]) .tabwrap{background:none}
+  body[data-skin="default"]:has(.pages[data-page="contacts"]) .tabbar{background:#fff;border:1px solid #f2f2f2;box-shadow:0 10px 30px rgba(0,0,0,.09)}
+  body[data-skin="default"]:has(.pages[data-page="contacts"]) .tab{color:#8f8f8f}
+  body[data-skin="default"]:has(.pages[data-page="contacts"]) .tab.on{background:#f0eff2;color:#161616}
+  body[data-skin="default"]:has(.pages[data-page="contacts"]) .tab-plus{background:#fff;color:#161616;border-color:#f2f2f2}
+  /* Chat：搜索药丸、分组药丸、行留白圆形头像 */
+  body[data-skin="default"] .chat-search-wrap{margin:10px 19px 4px;max-width:calc(100% - 38px)}
+  body[data-skin="default"] .chat-search-bar{height:40px;background:#f6f5f8;border:0;border-radius:999px;padding:0 16px}
+  body[data-skin="default"] .chat-groups{margin:14px 19px 2px;background:#f6f5f8}
+  body[data-skin="default"] .chat-sec-label{padding:24px 19px 2px;font-family:Georgia,serif;font-size:10.5px;font-weight:400;letter-spacing:.26em;color:#b5b5b5}
+  body[data-skin="default"] .chat-sec-label svg{display:none}
+  body[data-skin="default"] .chat-row{gap:13px;padding:14px 19px}
+  body[data-skin="default"] .chat-row .ava,body[data-skin="default"] .chat-row .ava-frame{width:46px;height:46px;flex:0 0 46px;border-radius:50%}
+  body[data-skin="default"] .chat-row .name-txt{font-size:15px;font-weight:500}
+  body[data-skin="default"] .chat-row .prev{margin-top:3px;font-size:12.5px;color:#8f8f8f}
+  body[data-skin="default"] .chat-row .name .time{font-family:Georgia,serif;font-style:italic;font-size:11px;color:#b5b5b5}
+  /* Contacts：资料区留白，页签选中靠粗字，卡片浅灰无边 */
+  body[data-skin="default"] .cx-profile{padding:0 19px}
+  body[data-skin="default"] .cx-name{font-size:21px;font-weight:600}
+  body[data-skin="default"] .cx-tabs{margin-top:14px}
+  body[data-skin="default"] .cx-tab{font-size:14px;padding:12px 0}
+  body[data-skin="default"] .cx-pane{padding:20px 19px}
+  body[data-skin="default"] .cx-card{background:#fafafa;border-radius:21px;padding:17px}
+  /* Moments 微信保留，只收边距到 19 */
+  body[data-skin="default"] .wx-post{padding:20px 19px}
+  /* Me：头留白、分区小字距、行留白 */
+  body[data-skin="default"] .dt-me{padding:2px 0 24px}
+  body[data-skin="default"] .dt-me-head{padding:14px 19px 6px}
+  body[data-skin="default"] .dt-sec{margin-top:30px}
+  body[data-skin="default"] .dt-sec-label{padding:0 19px 4px;font-family:Georgia,serif;font-size:10.5px;font-weight:400;letter-spacing:.26em;color:#b5b5b5}
+  body[data-skin="default"] .dt-row{padding:14px 19px}
+  body[data-skin="default"] .dt-row-title{font-size:15px;font-weight:500}
+  body[data-skin="default"] .fav-row{padding:15px 19px}
 </style>
 
 <style id="x-plain-20261223">
