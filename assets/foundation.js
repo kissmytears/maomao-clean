@@ -366,7 +366,7 @@
       var t=h.querySelector('.title');add(t,'page-title');
       var side=h.querySelector('.side');add(side,'page-header-right');
     });
-    document.querySelectorAll('.chat-search-bar').forEach(function(b){var i=b.querySelector('input');if(i&&!i.dataset.floatPh){i.dataset.floatPh=i.placeholder;i.placeholder='Search chats...';}});
+    document.querySelectorAll('.chat-search-bar').forEach(function(b){var i=b.querySelector('input');if(i){if(!i.dataset.floatPh)i.dataset.floatPh=i.placeholder;i.placeholder=(document.body&&document.body.dataset.skin==='default')?'搜索':'Search chats...';}});
     document.querySelectorAll('.chat-groups').forEach(function(g){add(g,'chat-list-tabs');g.querySelectorAll('button').forEach(function(b){add(b,'chat-list-tab');if(b.classList.contains('on'))add(b,'active');else b.classList.remove('active');});});
     document.querySelectorAll('.chat-row').forEach(function(r){add(r,'minimal-list-item');
       add(r.querySelector('.ava'),'minimal-avatar-wrapper chat-contact-avatar');
