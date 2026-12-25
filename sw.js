@@ -1,5 +1,5 @@
 /* 小猫屋最小 service worker：页面网络优先（不拿旧版糊弄），静态资源后台更新 */
-const CACHE = "maomao-clean-v111";
+const CACHE = "maomao-clean-v112";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(["manifest.webmanifest", "avatars/1797773291517.png"])).then(() => self.skipWaiting()));
 });

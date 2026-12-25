@@ -2180,6 +2180,9 @@ body[data-skin="default"] .he-send,body[data-skin="default"] .he-follow,body[dat
 body[data-skin="default"] .dt-sec-label{display:none!important}
 body[data-skin="default"] .dt-sec{margin-top:14px}
 body[data-skin="default"] .row-dots,body[data-skin="default"] .tab-plus{display:none!important}
+
+body[data-skin="default"] .dt-tab-ava{display:block!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid #fff;background:#fff;box-shadow:0 8px 22px rgba(190,150,170,.30);padding:0;cursor:pointer;z-index:2}
+body[data-skin="default"] .tab:nth-child(2){margin-right:64px}
 </style>
 </head>
 <body>
@@ -2505,7 +2508,7 @@ body[data-skin="default"] .row-dots,body[data-skin="default"] .tab-plus{display:
   <div class="sheet-mask" id="sheetMask"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
   <!-- 底栏：白色玻璃胶囊 + 同高同白加号圆钮，选中格展开带斜体小字 -->
   <div class="tabwrap" id="tabwrap">
-    <nav class="tabbar" id="tabbar"></nav><button class="dt-tab-ava" id="dtTabAva" type="button" aria-label="我的"><img src="../avatars/me-avatar.svg" alt=""></button>
+    <nav class="tabbar" id="tabbar"></nav><button class="dt-tab-ava" id="dtTabAva" type="button" aria-label="打开对话窗口"><img src="../avatars/he-avatar.svg" alt=""></button>
     <button class="tab-plus" id="tabPlus" type="button" aria-label="添加"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg></button>
   </div>
 </div>
@@ -3788,7 +3791,7 @@ body[data-skin="default"] .row-dots,body[data-skin="default"] .tab-plus{display:
     history.pushState({maomaoLayer:'list'}, '');
   }
 
-  var _dta=document.getElementById('dtTabAva'); if(_dta)_dta.addEventListener('click',function(){showPage('me');});
+  var _dta=document.getElementById('dtTabAva'); if(_dta)_dta.addEventListener('click',function(){openConv('He',false,'main');});
   TABS.forEach(function(t){
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'tab' + (t.key === 'chat' ? ' on' : '');
